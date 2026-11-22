@@ -395,7 +395,11 @@ Release Contract
    :realized_by: docs/Syspilot Contracts/release.md
 
    Release shall close only when every included artifact and gate has terminal
-   status and completion evidence, and publication evidence is recorded.
+   status and completion evidence, publication evidence is recorded, and, in this
+   order, the release state on `main` is merged back into `development`,
+   `main` and `development` are both pushed so that both remote branches
+   contain the post-release evidence and closure record, and Release has sent
+   the closure outcome to the Project Manager.
 
 .. vc:: Release closure has complete terminal evidence
    :id: SYSP_VC_RELEASE_CLOSURE_1
@@ -403,4 +407,5 @@ Release Contract
    :verifies: SYSP_REQ_RELEASE_CLOSURE
 
    The closure checklist and release record contain terminal artifact/gate
-   evidence and the publication outcome, with Release responsible for closure.
+   evidence, the publication outcome and one item for each of the three closure
+   steps, with Release responsible for closure.

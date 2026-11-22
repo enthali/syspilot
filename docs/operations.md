@@ -148,8 +148,12 @@ template headings. It does not establish evidence-only changes: Quality and
 Release must review the complete P-to-R diff before publication, including
 unprotected procedure and failure-rule text. Non-evidence changes are rejected
 or require a new preflight. Evidence unavailable in R is recorded after the tag
-in a later record-only commit, without moving the tag.
-[Branching](branching.md) explains the sequence and comparison in more detail.
+in a later record-only commit, without moving the tag. Release closes only after
+merging the release state on `main` back into `development`, pushing both `main`
+and `development` so both remote branches contain the post-release evidence and
+closure record, and sending the closure outcome to the Project Manager, in that
+order. [Branching](branching.md) explains the sequence and comparison in more
+detail.
 
 Release notes remain release-facing documentation rather than part of the
 Technical Writer's documentation ownership map. The Technical Writer may still

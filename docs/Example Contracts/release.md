@@ -12,7 +12,7 @@ This process applies the [Contract Documents](contract-documents.md) method. The
 - **Initial responsibility:** Project Manager, who creates the Release Contract, completes its objective and scope, and prepares it for the User-owned `Release start` gate.
 - **First handoff:** Release.
 - **Closure responsibility:** Release.
-- **Closure conditions:** The checklist in the template's `Closure` section.
+- **Closure conditions:** The checklist in the template's `Closure` section, including the required order after publication: merge the release state on `{release branch}` back into `{integration branch}`, push both branches so both remotes contain the post-release evidence and closure record, then send the closure outcome to the Project Manager.
 
 Release work starts only after the User sets the `Release start` gate to `approved`. The preflight is the final check before publication: when it passes and Quality has recorded `proceed`, Release publishes. When the preflight fails, Release records the failure as an open quality issue and transfers responsibility to the owner of the affected artifact; the release continues once the issue is resolved.
 
@@ -211,6 +211,7 @@ Publish only when `Release verification` is `proceed` and Open Quality Issues is
 4. Watch `{publication workflow}` to completion.
 5. Verify that the published release text is the version's release-notes entry and that `{publication target}` shows the version.
 6. After the tag run, record evidence that cannot exist in R (R's commit, the tag, workflow run, published release, publication target and outcome) in a later commit changing only this record. It does not move the tag. After a successful tag run, also record its baseline below: run id, commit, runner image version, resolved dependency list, and language/build-tool versions. Admin's environment comparison for the next release reads this record rather than relying on an old run log remaining available.
+7. Complete Closure in order: merge the release state from `{release branch}` back into `{integration branch}`, push `{release branch}` and `{integration branch}` so both remote branches contain the post-release evidence and closure record, and then send the closure outcome to the Project Manager.
 
 If `{publication workflow}` fails after the tag is pushed, stop, record the failure as the Contract's blocker, and escalate to the User. This includes a partial publication in which a publication target was updated and a later job failed. The tag stays where it is; moving or deleting it and any force-push need the User's explicit decision, and the usual fix is a new patch version.
 
@@ -243,5 +244,8 @@ Recorded after the tag, in the record-only commit of step 6:
 - [ ] Publication evidence is recorded after the tag, including the tag-run baseline.
 - [ ] Current blocker is `none`.
 - [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [ ] The release state on `{release branch}` is merged back into `{integration branch}`.
+- [ ] `{release branch}` and `{integration branch}` are pushed, and both remote branches contain the post-release evidence and closure record.
+- [ ] Release sent the closure outcome to the Project Manager.
 
 **Final outcome:** {published version and workflow run}

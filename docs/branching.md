@@ -159,3 +159,8 @@ Evidence unavailable in R, such as R's SHA and the workflow/publication outcome,
 is recorded after the tag in a later commit changing only the release record.
 That commit does not move the tag. A successful tag run also records its
 environment baseline for the next release.
+
+Release then closes in order: merge the release state on `main` back into
+`development`, push `main` and `development` so both remote branches carry the
+post-release evidence and closure record, and send the closure outcome to the
+Project Manager.
