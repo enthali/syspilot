@@ -1,6 +1,6 @@
 # Change Contract: release-closure-steps
 
-**Status:** active<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -67,7 +67,7 @@ Order of work: Architect (specification impact), Release (Release Process and te
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | The User released the Contract in chat on 2026-11-22 at 15:09 ("contract approved", in answer to the Project Manager's request to read the Contract and release it); the Project Manager set the gate on that statement | approved |
-| Version control | yes | Project Manager | Feature branch `feature/release-closure-steps`; squash-integrated into `development` at closure | active |
+| Version control | yes | Project Manager | Feature branch `feature/release-closure-steps`; squash-integrated into `development` at closure | complete: squash commit 7c3b068 `feat: release-closure-steps` |
 | Infrastructure impact | yes | Admin | Workflow, checker and configured environment assessed; no changes needed for the post-publication manual steps. Focused checker tests pass; actual future closure execution is not proven | complete |
 | Product specification and architecture decisions | yes | Architect | Changed specification and architecture artifacts are linked and checked; Affected Artifacts built from the impact query, every reported ID dispositioned | approved |
 | Release Process and Release Contract template | yes | Release | `docs/Syspilot Contracts/release.md` states the three closure steps in order and the template's `Closure` checklist carries one item for each; strict documentation build passes | complete |
@@ -77,7 +77,7 @@ Order of work: Architect (specification impact), Release (Release Process and te
 | Acceptance test design and results | not applicable: Quality reviews the Markdown process artifacts and the automated checks directly | Tester | Requirement tests written and run by the Tester, with their commands and results, and the means for User validation trace to the intended outcome | not applicable |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; current verification judgment is `proceed` and no open quality issue remains | complete |
 | User validation and approval | yes | User | The User accepted the outcome in chat on 2026-11-22 at 15:53 ("ja nimm sie auf", in answer to the Project Manager's question whether to record the validation as passed); the Project Manager recorded it | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | complete |
 
 ## Architecture And Specification
 
@@ -212,16 +212,16 @@ Current responsibility remains with the User from Quality's handoff until the va
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** The User accepted the outcome on 2026-11-22. The Release Process and the canonical Release Contract template require that Release closes in order: merge the release state on `main` back into `development`, push `main` and `development`, and send the closure outcome to the Project Manager; the Example Contract, `branching.md`, `operations.md` and `SYSP_REQ_RELEASE_CLOSURE` carry the same steps, and one test checks the template. Squash commit `7c3b068` on `development`. Checkout statistics: 422.8 AIU, 7 actors, 58% before the first handover to Quality.
