@@ -100,10 +100,14 @@ project intake without an ontology Change. A requested adjustment starts a
 normal Change before modification and uses the existing Ontology skill only as
 technical guidance.
 
-Deferred practical scenarios remain undemonstrated. Automated text, scaffold,
-and fixture checks are not end-to-end runtime proof, and a reported Setup run
-does not establish which individual scenarios passed. Keep those evidence
-limits separate from the supported installation steps in
+One live adopting Setup in a fresh project exercised the installed example
+guidelines, the nine Actor starter contexts, and the bootstrap model. The User
+confirmed that the first Admin session used Claude Sonnet 5.5. That run did not
+exercise declining Model Considerations or preserving existing guidelines and
+Actor memory. Deferred practical scenarios remain undemonstrated. Automated
+text, scaffold, and fixture checks are not end-to-end runtime proof, and a
+reported Setup run does not establish which individual scenarios passed.
+Keep those evidence limits separate from the supported installation steps in
 [Getting Started](getting-started.md).
 
 ## Updates Are Separate Changes
