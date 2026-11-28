@@ -1,9 +1,9 @@
 # Change Contract: setup-actor-models
 
-**Status:** active<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
-**Current blocker:** Verify that declining the guide writes no model line in a live Setup.<br>
+**Current blocker:** none<br>
 **Created:** 2026-11-23<br>
 - **Operation Mode**: user-guided for the Architect, autonomous for every other actor, agreed with the User on 2026-11-23.
 
@@ -18,7 +18,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
-| 2026-11-24 | 01:17 | Project Manager | Architect | Contract released by the User, user-guided for you, autonomous for everyone else. Open for you with the User: confirm that "line 69" means the clause "Setup changes no `model:` line" and not the whole adoption paragraph; decide the order for the Admin, which Jarvis starts with `initialMessage` before a line set afterwards can apply; then the Affected Artifacts query. |
+| 2026-11-24 | 01:16 | Project Manager | Architect | Contract released by the User, user-guided for you, autonomous for everyone else. Open for you with the User: confirm that "line 69" means the clause "Setup changes no `model:` line" and not the whole adoption paragraph; decide the order for the Admin, which Jarvis starts with `initialMessage` before a line set afterwards can apply; then the Affected Artifacts query. |
 | 2026-11-24 | 01:31 | Architect | Developer | Specified in `SYSP_REQ_SETUP_ACTORS` and `SYSP_VC_SETUP_ACTORS_9` with the User: lines set before creating the two Actors, only when the guide is adopted. Wording for `setup.md` is in my Decisions table; the Goal text still says unconditional, which the Project Manager reconciles. |
 | 2026-11-24 | 01:39 | Developer | Technical Writer | Edited setup.md and added a test; build and suite pass. Guide (docs/model-considerations.md, getting-started) must match; the model: survival after creation is not yet run-verified. |
 | 2026-11-27 | 17:42 | Technical Writer | Admin | Updated `docs/model-considerations.md`, `docs/getting-started.md`, `docs/operations.md` and `SYSP_DOC_MODEL_RECOMMENDATION` (`SYSP_REQ_SETUP_ACTORS`), verified `Example sync` needs no edit, and got `CONSULTRESPOND` from Architect and Developer; `Infrastructure impact` is open for you. |
@@ -73,7 +73,7 @@ Order of work: Architect (specification impact and the Admin order, with the Use
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | The User released the Contract in chat on 2026-11-24 at 01:16 ("contract approved", in answer to the Project Manager's request to read the Contract and release it); the Project Manager set the gate on that statement | approved |
-| Version control | yes | Project Manager | Feature branch `feature/setup-actor-models`; squash-integrated into `development` at closure | active |
+| Version control | yes | Project Manager | Merged into the seed branch at `01105da` and squash-integrated with it into `development` at `1482046` | merged |
 | Infrastructure impact | yes | Admin | Agent creation, generated Setup script and model identifier assessed; settled fallback and unverified first-session behavior recorded below | complete |
 | Product specification and architecture decisions | yes | Architect | Changed specification and architecture artifacts are linked and checked; Affected Artifacts built from the impact query, every reported ID dispositioned; the order for the Admin decided with the User | approved |
 | User-facing documentation | yes | Technical Writer | `docs/model-considerations.md`, `docs/getting-started.md`, and `docs/operations.md` updated and re-synced (`91b4212`) to match `SYSP_REQ_SETUP_ACTORS` (`2e1e95e`) and `docs/Syspilot Contracts/setup.md` (`48b41d4`); `SYSP_DOC_MODEL_RECOMMENDATION` includes `SYSP_REQ_SETUP_ACTORS`; confirmed by Architect and Developer (`CONSULTRESPOND` on `91b4212`); strict clean Sphinx build, target seeded-copy `-W` build, and 273 tests pass | complete |
@@ -82,7 +82,7 @@ Order of work: Architect (specification impact and the Admin order, with the Use
 | Acceptance test design and results | not applicable: Quality reviews the Markdown process artifacts and the automated checks directly | Tester | Requirement tests written and run by the Tester, with their commands and results, and the means for User validation trace to the intended outcome | not applicable |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; current verification judgment is `proceed` and no open quality issue remains | complete |
 | User validation and approval | yes | User | User accepted in chat on 2026-11-27 at 20:50 and reported a successful Setup in a new project that day; see User Validation And Approval for evidence limits | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Live adoption evidence and remaining verification limit recorded; combined integration checked | complete |
 
 ## Architecture And Specification
 
@@ -224,16 +224,16 @@ On 2026-11-28 the User ran Setup in `sypTest` with `v0.12.0-rc.1` (`782ac57`, th
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
 - [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Integrated with `coding-guidelines-and-actor-seeds` at `1482046`. The live adopting run confirmed both bootstrap model lines and the actual first Admin session model. The decline path is covered at the Setup-instruction level, not by a live run; on 2026-11-28 the User said no second installation was needed, and Quality's consultation on the combined revision supported closure (strict build with zero warnings and 303 tests passed). The original PM handoff time was corrected to the minute of commit `92428a9`. Statistics: `.syspilot/stats/setup-actor-models-stat.md`.

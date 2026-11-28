@@ -1,9 +1,9 @@
 # Change Contract: coding-guidelines-and-actor-seeds
 
-**Status:** active<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
-**Current blocker:** Verify the Setup path with confirmed existing guidelines and preservation of pre-existing Actor memory.<br>
+**Current blocker:** none<br>
 **Created:** 2026-11-28<br>
 - **Operation Mode**: autonomous
 
@@ -98,7 +98,7 @@ The role texts refer to the guidelines rather than copying the rules into Actor 
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | The User wrote "contract freigegeben" in chat on 2026-11-28 at 07:24 after reviewing the updated Contract; recorded by the Project Manager | approved |
-| Version control | yes | Project Manager | `feature/coding-guidelines-and-actor-seeds`; squash-integrated into `development` at closure | active |
+| Version control | yes | Project Manager | `feature/coding-guidelines-and-actor-seeds`, including `setup-actor-models`, squash-integrated into `development` at `1482046` | merged |
 | Infrastructure impact | yes | Admin | Jarvis 0.36.0 source and isolated storage/collision probes assessed; live UI and actual seeds remain unverified | complete |
 | Product specification and architecture decisions | yes | Architect | Record affected artifact dispositions and verify the specification and evidence boundaries | approved |
 | Coding guidelines | yes | Quality | `docs/coding-guidelines.md` created with the ownership statement and the three numbered rules of Intent And Outcome, worded as there and without Needs markup or Syspilot references; the strict build reports only the missing toctree entry, which the Technical Writer adds. The User agreed this wording when approving the Contract on 2026-11-28 | complete |
@@ -108,7 +108,7 @@ The role texts refer to the guidelines rather than copying the rules into Actor 
 | Acceptance test design and results | yes | Tester | Evidence covers both guideline paths, summary rendering and delivery, and preservation of existing Actor memory | complete |
 | Quality review | yes | Quality | Independently assess the Setup and seed changes against the agreed rules and record a judgment | complete |
 | User validation and approval | not applicable: User explicitly delegated validation of this Change to the Project Manager | User | The User delegated validation in chat on 2026-11-28 for this Change and the separate model follow-up; no direct User validation occurred | not applicable |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Delegated validation completed with documented evidence limits; combined integration checked | complete |
 
 ## Architecture And Specification
 
@@ -273,16 +273,16 @@ Live evidence received on 2026-11-28: Setup in `sypTest` used `v0.12.0-rc.1` (`7
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
 - [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Integrated with `setup-actor-models` at `1482046`. Delegated validation used the live seeded installation and the User's confirmation of correct Actor contexts. Existing guidelines, pre-existing Actors, and the manual creation path have inspection or automated evidence, not live coverage in this run. On 2026-11-28 the User said no second installation was needed, and Quality's consultation on the combined revision supported closure (strict build with zero warnings and 303 tests passed). Statistics: `.syspilot/stats/coding-guidelines-and-actor-seeds-stat.md`.
