@@ -6,6 +6,24 @@
 > consistent; CalVer was a brief interlude, reverted per the Release Agent
 > Tailoring Workflow (see `release-agent-tailoring-semver`).
 
+## v0.12.0 - Tested Setup and complete release closure
+
+### Summary
+
+This minor release extends the tested Pristine Setup flow with project-owned coding guidelines, role-specific Actor starter contexts and reproducible model seeds, and makes release closure explicit and repeatable.
+
+### Changes, in integration order
+
+- **Tag-based Setup lookup** — Setup selects Syspilot releases from Git tags instead of GitHub Release objects, so the pinned source is available consistently for adoption and bootstrap.
+- **Release closure steps** — Release closure now requires merging the release state from `main` back to `development`, pushing both branches with the post-release record, and notifying the Project Manager in that order.
+- **Setup Actor models** — When the User adopts Model Considerations, Setup seeds the Admin and Technical Writer agent files with the agreed model and records what it changed.
+- **Coding guidelines and Actor starter contexts** — Adopting projects receive a visible, maintainable guidelines document and one role-specific starter context per Actor; the setup-seed workflow preserves the project-owned role model.
+
+### Known limitations
+
+- The combined adopting Setup was exercised from the `v0.12.0-rc.1` candidate and retains the tested agent-file bootstrap.
+- Publication is not atomic: Pages can be deployed before GitHub Release creation fails.
+
 ## v0.11.0 - Contract and ontology improvements
 
 ### Summary
