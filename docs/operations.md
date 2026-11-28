@@ -65,6 +65,12 @@ it occurs and to the Project Manager, in its own Handover log. If a User decisio
 passed, the executor sets the affected gates back to open and passes them again
 before sealing the project state.
 
+Before preparing Actor starter text, Setup confirms the project's coding
+guidelines path. It preserves a confirmed existing document or installs the
+[example guidelines](coding-guidelines.md) and adds the installed copy to the target
+navigation. Setup reads the [starter texts](Example%20Actor%20Memory%20Seeds/index.md)
+from the pinned release rather than installing the source folder.
+
 Setup also installs the `syspilot.contract-statistics` skill, creates
 `.syspilot/stats/`, and prepares its Git ignore entry. That edit is additive:
 existing `.gitignore` content stays intact, and an existing entry or rule that
@@ -73,6 +79,19 @@ folder is exempt from the blocker for ignored generated destinations.
 The Project Manager uses the skill after validation at Contract checkout;
 see [Contract Statistics](contract-statistics.md) for running it and interpreting
 the local record.
+
+When the User adopts [model considerations](model-considerations.md), Setup
+places `docs/model-considerations.md` into the target documentation, writes
+`model: Claude Sonnet 5.5` into `.github/agents/Technical Writer.agent.md` and
+`.github/agents/Admin.agent.md` before creating each of those two Actors when no
+such Actor existed before Setup (adding only a missing `model:` line when an
+agent file existed without its Actor, never replacing an existing `model:` line,
+never touching a pre-existing Actor's agent file, adding any missing
+post-creation line for the next session start only on adoption for an Actor
+created in this Setup, and setting no other `model:` line), and tasks the
+Technical Writer with steps 1 to 3 and the monthly heartbeat. Declining the
+guide installs nothing and writes no `model:` line, and adoption pre-approves no
+later model switch.
 
 The successful handoff identifies the selected ontology and its configured
 path. The Project Manager explains its artifact types, statuses, and

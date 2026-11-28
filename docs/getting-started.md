@@ -77,10 +77,14 @@ permission to install it. If Setup cannot verify or install Jarvis, it records
 a blocker and explains how to continue. If an installation it performs requires
 a reload, Setup gives you a prompt to resume in a new chat.
 
-Setup creates the nine Actors and leaves any existing Actors unchanged. If the
-session cannot create Actors, Setup stops and offers two ways forward: enable
-Actor creation in the Chat tool picker or create them by hand as the Contract
-describes.
+Setup confirms which coding guidelines your project will use. It keeps a
+confirmed existing guide or installs a navigable, editable copy of the
+[example guidelines](coding-guidelines.md). Setup gives each new Actor
+[starter memory](Example%20Actor%20Memory%20Seeds/index.md) with its role-card
+path and any pointers specific to its role. Existing Actor memory stays
+unchanged. If the session cannot create Actors, Setup offers two ways forward:
+enable Actor creation in the Chat tool picker or create the Actors by hand
+using the same starter text.
 
 An ordinary chat session does not offer the Jarvis messaging tools. In that case
 Setup creates the other eight Actors, transfers its record to the Admin actor,
@@ -139,11 +143,20 @@ ontology's artifact types, statuses, and relationships, and asks whether it fits
 the project. If the User accepts it, normal project intake
 continues without an ontology Change. If the User requests an adjustment, the
 Project Manager starts a normal Change before anyone modifies the ontology;
-the existing Ontology skill supplies technical guidance inside that Change. When
-you adopted `docs/model-considerations.md`, Setup changes no agent file's
-`model:` line and sends the Technical Writer a separate task to run steps 1 to 3
-and set a monthly heartbeat, recording any send failure without blocking the
-Project Manager handoff.
+the existing Ontology skill supplies technical guidance inside that Change. When you adopted `docs/model-considerations.md`, Setup writes
+`model: Claude Sonnet 5.5` into `.github/agents/Technical Writer.agent.md` and
+`.github/agents/Admin.agent.md` immediately before creating each of those two
+Actors when no such Actor existed before Setup so their first sessions run on
+that model (adding only a missing `model:` line when the agent file already
+existed without its Actor, never replacing an existing `model:` line, never
+touching the agent file of an Actor that existed before Setup, and — only on
+adoption, for an Actor created in this Setup by Jarvis or manually — adding any
+still-missing `model:` line after creation for the next session start before
+messaging the Technical Writer), sets no other `model:` line, pre-approves no
+later model switch, and sends the Technical Writer a separate task to run steps
+1 to 3 and set a monthly heartbeat, recording each `model:` line and any send
+failure without blocking the Project Manager handoff. When you decline the
+guide, Setup installs nothing and writes no `model:` line.
 
 ## Read the Reference Implementation
 

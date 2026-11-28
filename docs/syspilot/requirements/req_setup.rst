@@ -124,6 +124,8 @@ Pristine Syspilot Setup
    selected Contracts from ``docs/Example Contracts/`` in project-named folders.
    Neither source index nor Syspilot's Setup Process shall be copied as an
    installed Contract; the materialized Setup record shall remain available.
+   ``docs/Example Actor Memory Seeds/`` is a release-owned input read at
+   summary composition; Setup installs none of it.
    Before script generation, the User shall choose Contracts, with Change
    recommended first and later addition explained. Contract Documents and all
    selected dependencies shall be added, disclosed and recorded.
@@ -135,6 +137,18 @@ Pristine Syspilot Setup
    except the ignored ``.syspilot/stats/`` folder that Setup itself prepares.
    The version-controlled ``.syspilot/project.toml`` shall record supplied tag,
    full source commit and approved project baseline.
+
+   Before composing Actor summaries, Setup shall ask the User for the project's
+   coding guidelines. A confirmed existing project-root-relative file is the
+   guidelines path, is used and recorded unchanged and receives no edit.
+   Otherwise Setup installs the seeded copy ``docs/coding-guidelines.md`` of the
+   release (``SYSP_REQ_CODING_GUIDELINES``) at ``docs/coding-guidelines.md``,
+   which becomes the guidelines path; the project owns and adapts that copy
+   after handoff. A User decline is not an outcome, because the Actor summaries
+   of Developer, Tester and Quality name a path that shall resolve; an occupied
+   ``docs/coding-guidelines.md`` follows the collision rule of
+   ``SYSP_REQ_SETUP_NAMING``, and without a resolving path the Actor gate is
+   blocked until the User names one.
 
 .. vc:: Setup installs the declared source inventory
    :id: SYSP_VC_SETUP_INSTALLATION_1
@@ -176,6 +190,17 @@ Pristine Syspilot Setup
 
    Version-controlled baseline readback matches the supplied tag, full source
    commit and approved project state.
+
+.. vc:: Setup resolves the coding guidelines path before the summaries
+   :id: SYSP_VC_SETUP_INSTALLATION_6
+   :status: approved
+   :verifies: SYSP_REQ_SETUP_INSTALLATION
+
+   With confirmed existing guidelines, the recorded path is that file, which
+   stays byte-identical. Without them, ``docs/coding-guidelines.md`` exists and
+   equals its release source, and the navigation lists ``coding-guidelines``.
+   In both cases the path resolves before any summary is composed, and no seed
+   file is installed.
 
 .. req:: Setup Script Integrity
    :id: SYSP_REQ_SETUP_SCRIPT
@@ -554,11 +579,19 @@ Pristine Syspilot Setup
    with exact name and summary, no initialMessage except transferred Admin.
    Setup shall write neither ``actor.yaml`` nor ``context.md`` and open no Actor session.
 
-   Each one-paragraph summary shall give domain, installed role-card path and
-   instruction to read ``docs/<Project name> Contracts/index.md`` each session
-   and follow applicable processes. Both paths shall be explicitly
-   project-root-relative code spans resolving to installed files.
-   Existing Actors shall be shown before creation; ``created: false`` shall
+   Each Actor's one-paragraph summary shall be its seed paragraph from
+   ``docs/Example Actor Memory Seeds/`` of the pinned release (``SYSP_REQ_ACTOR_SEEDS``),
+   with every placeholder replaced by its resolved path and nothing added or
+   removed, so that automatic and manual creation show equivalent text.
+   The replaced paths shall be explicitly project-root-relative code spans
+   resolving to installed or confirmed files: the installed role card, the
+   installed ``docs/<Project name> Contracts/index.md`` and the confirmed
+   coding guidelines path of ``SYSP_REQ_SETUP_INSTALLATION``. Only the Project Manager seed
+   names the Contract registry; no seed instructs another Actor to read it.
+   A substituted path shall contain no control character, line break included,
+   and no backtick, because a line break is not preserved in ``actor.yaml`` and
+   a backtick ends the code span; Setup shall reject such a confirmed path by
+   asking again and never alter it. Existing Actors shall be shown before creation; ``created: false`` shall
    be recorded as pre-existing and left unchanged, not claimed as configured.
    Created/pre-existing disposition and returned or scanned path shall be
    recorded per Actor and used for persistence decisions and ignore checks.
@@ -569,14 +602,31 @@ Pristine Syspilot Setup
    Discovery shall use ``jarvis_listActors`` with up to 60 seconds allowed.
    Resumed Setup shall retain its before scan.
 
-   Missing creation tools shall offer ACTORS ``+`` with nine names/summaries.
-   Manual creation shall count only expected names absent before, both context
-   paths and explicit name-by-name User confirmation. Ambiguous/colliding state
+   Missing creation tools shall offer ACTORS ``+`` with nine names and the same
+   rendered summaries.
+   Manual creation shall count only expected names absent before, every path its
+   rendered summary names and explicit name-by-name User confirmation. Ambiguous/colliding state
    shall block; missing context paths shall fail the Actor gate with correction
    left to the User. Resumption shall scan for actual Actor paths, not write them.
    Actor creation shall send no messages except the two Admin-request variants
    in ``SYSP_REQ_SETUP_CONTINUATION``. Setup shall disclose
    ``jarvis.actors.openSessionOnCreate`` behavior without editing settings.
+
+   Only when the User adopted the Model Considerations guide, so that the
+   Technical Writer and the Admin can carry it out, Setup shall write the line
+   ``model: Claude Sonnet 5.5`` into the agent file
+   ``.github/agents/<Actor name>.agent.md`` of exactly these two Actors,
+   before it creates the Actor, because Jarvis keeps the front matter of an
+   agent file that exists and the first session then starts on that model.
+   Setup shall set no other ``model:`` line, leave the agent file of an Actor
+   that existed before Setup unchanged, and never replace a ``model:`` line
+   that an agent file already carries. When an Actor is created in this Setup,
+   by Jarvis or manually, and its agent file lacks the line after creation,
+   including an agent file that existed without the Actor, Setup shall add the
+   line before the Technical Writer receives its task and record that it
+   applies from the next session start. Each line and its result shall be
+   recorded as evidence. Setup
+   pre-approves no later model change.
 
 .. vc:: Jarvis creation preserves existing Actors
    :id: SYSP_VC_SETUP_ACTORS_1
@@ -592,8 +642,9 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   Every new context contains the domain and both resolvable root-relative paths;
-   the paths name installed authority sources.
+   Every new context contains its rendered seed: the role, the resolvable
+   root-relative role-card path and the further paths its role's seed names; the
+   paths name installed or confirmed authority sources, and no placeholder is left.
 
 .. vc:: Actor observations distinguish scanning from discovery
    :id: SYSP_VC_SETUP_ACTORS_3
@@ -608,7 +659,7 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   User confirmation, before-scan absence and both paths establish each manual
+   User confirmation, before-scan absence and every path of the rendered summary establish each manual
    creation. Ambiguity or missing paths blocks without Setup writing Actor files.
 
 .. vc:: Actor creation sends only the declared continuation request
@@ -618,6 +669,21 @@ Pristine Syspilot Setup
 
    Only the declared Admin continuation request is sent; no other creation-stage
    message or queue write occurs.
+
+.. vc:: Actor summaries are the rendered seeds
+   :id: SYSP_VC_SETUP_ACTORS_10
+   :status: approved
+   :verifies: SYSP_REQ_SETUP_ACTORS
+
+   The summary of each created Actor equals its seed paragraph from the pinned
+   release with the placeholders replaced and no other change, and the manual
+   path shows the same text. The summary is one physical line, and reading the
+   written ``actor.yaml`` ``summary`` field and ``context.md`` back returns that exact
+   string, with each code span holding exactly the resolved path. A confirmed
+   path with a control character or backtick is rejected and asked for again.
+   Only the Project Manager summary names the Contract
+   registry; Developer, Tester and Quality summaries name the guidelines path
+   they resolved. Pre-existing Actors receive no seed and keep their context.
 
 .. vc:: Actor persistence uses observed locations
    :id: SYSP_VC_SETUP_ACTORS_6
@@ -642,6 +708,18 @@ Pristine Syspilot Setup
 
    Setup opens no Actor session and explains the auto-open setting without
    editing User or project settings.
+
+.. vc:: Setup sets the models of the Technical Writer and the Admin only on adoption
+   :id: SYSP_VC_SETUP_ACTORS_9
+   :status: approved
+   :verifies: SYSP_REQ_SETUP_ACTORS
+
+   After an adopting Setup in an empty project the agent files of the Technical
+   Writer and the Admin carry ``model: Claude Sonnet 5.5`` and no other agent
+   file carries a ``model:`` line; after a declining Setup none does. The agent
+   file of a pre-existing Actor is unchanged, an agent file that exists
+   without its Actor receives the line after creation unless it carries a
+   ``model:`` line already, and the evidence records each line with its result.
 
 .. req:: Setup Verifies Before It Claims
    :id: SYSP_REQ_SETUP_GATES
@@ -722,8 +800,9 @@ Pristine Syspilot Setup
    It shall bind the selected ontology
    with literal ``needs_from_toml = "<path relative to conf.py>"``.
    It shall exclude ``changes/*``.
-   The root shall list only existing project-named Actor/Contract registries
-   and, when Setup installed it, the project-named ontology page;
+   The root shall list only existing project-named Actor/Contract registries,
+   when Setup installed it the project-named ontology page, and when Setup
+   installed them the guides ``model-considerations`` and ``coding-guidelines``;
    each registry shall carry a hidden toctree of exactly installed pages.
    Syspilot's own ontology page is neither installed nor generated; Setup
    installs only the Example Ontology's page.

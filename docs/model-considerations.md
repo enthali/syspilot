@@ -154,8 +154,23 @@ cache share, output volume, and long-context threshold before switching.
 ## Adoption During Setup
 
 Setup asks the User whether to adopt this guide. Only on yes does it place
-`docs/model-considerations.md` into the project's documentation and message the
-Technical Writer to run steps 1 to 3 and set a monthly heartbeat. Setup changes
-no `model:` line on any agent file, and adoption does not pre-approve later
-model switches (the choice and delivery status are recorded in
-`.syspilot/setup-contract.md`).
+`docs/model-considerations.md` into the project's documentation, write the
+bootstrap model `model: Claude Sonnet 5.5` into
+`.github/agents/Technical Writer.agent.md` and `.github/agents/Admin.agent.md`
+immediately before creating each of those two Actors when no such Actor existed
+before Setup (adding only a missing `model:` line when the agent file already
+existed without its Actor, and never replacing an existing `model:` line, so
+Jarvis keeps the front matter and their first sessions can carry out this guide
+before any role-table recommendations are agreed with the User), and message the
+Technical Writer to run steps 1 to 3 and set a monthly heartbeat. Setup sets no
+other `model:` line, never touches the agent file of an Actor that existed
+before Setup, and never replaces an existing `model:` line; only on adoption, if
+either of the two Actors was created in this Setup (by Jarvis or manually) and
+its agent file lacks `model:` after creation (including an agent file that
+existed without its Actor), Setup adds the line before messaging the Technical
+Writer and records that it takes effect on the next session start. On no, Setup
+installs nothing and writes no `model:` line. Adoption does not pre-approve
+later model switches: every subsequent `model:` change is made by the Admin only
+after the User agrees a changed recommendation (the adoption choice, each
+`model:` line and result, and task delivery status are recorded in the `Model
+Considerations` Evidence Summary row of `.syspilot/setup-contract.md`).

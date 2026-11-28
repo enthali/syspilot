@@ -91,6 +91,18 @@ class ActorCreationTests(unittest.TestCase):
         self.assertIn("name by name", text)
         self.assertIn("any ambiguous or colliding state", text.replace("Any other Actor, and any", "any"))
 
+    def test_model_lines_are_set_only_on_adoption_for_the_two_actors(self):
+        text = SETUP.split("### Syspilot Actor Setup", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("`model: Claude Sonnet 5.5` immediately before creating that Actor", text)
+        self.assertIn("`.github/agents/Technical Writer.agent.md` and `.github/agents/Admin.agent.md`", text)
+        self.assertIn("Set no other `model:` line", text)
+        self.assertIn("Only when the guide was adopted, after creation, read the agent file", text)
+        self.assertIn("never touch the agent file of an Actor that existed before Setup, and write nothing when the guide was declined", text)
+        self.assertIn("never replace a `model:` line a file already carries", text)
+        transfer = SETUP.split("### Transfer To The Admin", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("the Admin's agent file with its `model:` line is written first", transfer)
+        self.assertNotIn("Setup changes no `model:` line", SETUP)
+
     def test_nine_role_cards_are_named(self):
         for name in ("Project Manager", "Architect", "Developer", "Tester", "Quality",
                      "Release", "Research", "Technical Writer", "Admin"):
@@ -207,13 +219,30 @@ class ProjectNameTests(unittest.TestCase):
         for line in inventory.splitlines():
             if line.startswith(("| Actor", "| Contract registry", "| Contract processes")):
                 self.assertNotIn("`docs/Syspilot Actors/", line)
-        self.assertIn("`docs/<Project name> Contracts/index.md` at the start of every session", SETUP)
+        self.assertNotIn("at the start of every session", SETUP)
         self.assertIn("with the recorded name", SETUP)
         self.assertIn("`docs/<Project name> Contracts/`", section("## Phase 7"))
         self.assertIn("no folder named after Syspilot", section("## Phase 5"))
 
     def test_the_seeded_copies_are_not_substituted(self):
         self.assertNotIn("substitut", SETUP.lower())
+
+
+class ActorSeedAndGuidelinesTests(unittest.TestCase):
+    def test_summary_is_the_rendered_seed_and_only_the_project_manager_names_the_registry(self):
+        for text in ("the paragraph of its seed in `docs/Example Actor Memory Seeds/`",
+                     "`{coding guidelines path}`", "`{contract registry path}`",
+                     "Only the Project Manager seed names the registry",
+                     "receives no seed", "equal the rendered seed as one physical line"):
+            self.assertIn(text, SETUP)
+
+    def test_guidelines_path_has_no_decline_and_blocks_the_actor_gate(self):
+        text = SETUP.split("### Coding Guidelines Path", 1)[1].split("\n### ", 1)[0]
+        self.assertIn("There is no decline", text)
+        self.assertIn("`docs/coding-guidelines.md`", text)
+        self.assertIn("ask again and never alter it", text)
+        self.assertIn("the Actor gate stays blocked", text)
+        self.assertIn("`coding-guidelines`", SETUP.split("## Phase 3", 1)[1])
 
 
 class DocumentationScaffoldTests(unittest.TestCase):

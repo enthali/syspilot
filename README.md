@@ -12,7 +12,7 @@ state. Instead of asking an agent to rediscover your entire project on every
 change, you hand it explicit links, owned artifacts, and an outcome somebody can
 actually check.
 
-> Syspilot is an experimental method for contract-driven development, used to
+> Syspilot is a method for contract-driven development, used to
 > build Syspilot itself and other successful projects, including
 > [Jarvis](https://github.com/enthali/Jarvis) and
 > [zonal-rc-car](https://github.com/enthali/zonal-rc-car). Expect some rough

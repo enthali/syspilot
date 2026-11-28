@@ -64,7 +64,7 @@ realized documents remain free of Sphinx-Needs markup.
    :id: SYSP_DOC_MODEL_RECOMMENDATION
    :status: implemented
    :realized_by: docs/model-considerations.md
-   :includes: SYSP_REQ_TECHNICAL_WRITER, SYSP_REQ_ADMIN
+   :includes: SYSP_REQ_TECHNICAL_WRITER, SYSP_REQ_ADMIN, SYSP_REQ_SETUP_ACTORS
 
    Dated actor-model recommendations, their workload and pricing rationale,
    and the monthly refresh with User agreement before Admin changes models.
@@ -123,6 +123,24 @@ realized documents remain free of Sphinx-Needs markup.
    The generic role cards of the nine persistent actors that Setup copies into
    an adopting project, with the declaration of deliberate deviations from
    Syspilot's own cards.
+
+.. doc:: Example Actor Memory Seeds
+   :id: SYSP_DOC_ACTOR_SEEDS
+   :status: implemented
+   :realized_by: docs/Example Actor Memory Seeds/index.md
+   :includes: SYSP_REQ_ACTOR_SEEDS
+
+   The release-owned starter texts that Setup renders for new Actors without
+   installing the source folder.
+
+.. doc:: Coding Guidelines
+   :id: SYSP_DOC_CODING_GUIDELINES
+   :status: implemented
+   :realized_by: docs/coding-guidelines.md
+   :includes: SYSP_REQ_CODING_GUIDELINES
+
+   The Quality-owned guidelines for Syspilot, also supplied as an editable
+   example in a project that has no confirmed guidelines.
 
 .. doc:: Syspilot Ontology Reference
    :id: SYSP_DOC_SYSPILOT_ONTOLOGY
