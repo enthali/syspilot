@@ -8,9 +8,8 @@ ownership, evidence, and current responsibility visible while work progresses.
 
 .. note::
 
-    Syspilot is an experimental project for contract-driven development.
-    Pristine Setup is implemented: it installs Syspilot into your project
-    through the Contract in the release you choose. Start with
+    Pristine Setup installs Syspilot into your project through the Contract in
+    the release you choose. Start with
     :doc:`getting-started` for installation, and see :doc:`operations` for the
     distinction between reported Setup runs and demonstrated scenario coverage.
 
@@ -36,6 +35,7 @@ Syspilot Actors & Processes
    Syspilot Contracts/index
    Syspilot Ontology <Syspilot Ontology/ontology>
    Example Actors/index
+   Example Actor Memory Seeds/index
    Example Contracts <Example Contracts/index>
    Example Ontology <Example Ontology/ontology>
 
@@ -60,6 +60,7 @@ User Guides
    getting-started
    product-model
    change-contract
+   coding-guidelines
    contract-statistics
    model-considerations
    customization

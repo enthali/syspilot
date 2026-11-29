@@ -18,7 +18,7 @@ Tester
    - write and run requirement tests from those scenarios, provide the means
      for User validation, and record commands and results;
    - challenge normal behavior, boundaries, loopholes, and failure conditions;
-     and
+   - follow the project's coding guidelines when writing or changing tests; and
    - record reproducible results and surface unclear or inconsistent
      specifications to their owner.
 
@@ -45,3 +45,11 @@ Tester
 
    Unclear or inconsistent specifications have explicit questions for their
    owner rather than unowned assumptions in the test result.
+
+.. vc:: Tester follows the coding guidelines
+   :id: SYSP_VC_TESTER_4
+   :status: approved
+   :verifies: SYSP_REQ_TESTER
+
+   The role card states the duty to follow the project's coding guidelines when
+   writing or changing tests, without naming a project path.

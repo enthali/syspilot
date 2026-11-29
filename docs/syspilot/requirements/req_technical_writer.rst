@@ -28,8 +28,8 @@ Technical Writer
      with the reasons, and holds the refresh steps; refresh it monthly, agree
      with the User every refresh that changes a recommendation, and only then
      leave the change of the ``model:`` lines of the agent files to the Admin;
-   - maintain ``docs/Example Actors/``, ``docs/Example Contracts/`` and
-     ``docs/Example Ontology/`` in
+   - maintain ``docs/Example Actors/``, ``docs/Example Contracts/``,
+     ``docs/Example Ontology/`` and ``docs/Example Actor Memory Seeds/`` in
      every Change through its ``Example sync`` row, deciding for each changed
      role card, Contract process or ontology type or link whether the change
      also holds for a general project, and declaring each deliberate deviation

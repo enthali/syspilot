@@ -51,10 +51,15 @@ leave before new actors arrive, for the reason given under Pitfalls.
 4. **Decide where actor memory lives.** Versioned with the project or private is
    a project decision. Keep all actor folders in one place, under one
    decision, and apply it to each generated actor directory as one unit.
-5. **Create the nine actors.** Each `context.md` starts with two durable
-   instructions: read the actor's role card, and read the Contract registry at
-   session start. The [Setup Contract](Syspilot%20Contracts/setup.md) lists the
-   roles and the files each actor folder holds.
+5. **Create the nine actors.** Use the selected release's
+   [starter texts](Example%20Actor%20Memory%20Seeds/index.md) with your project
+   paths. Confirm your coding guidelines first; if you do not have any, use the
+   [example](coding-guidelines.md) as a starting point. Each new actor's
+   `context.md` points to its role card. Only the Project Manager seed points
+   to the Contract registry; the Developer, Tester, and Quality seeds point to
+   the coding guidelines. Enter each rendered starter paragraph on one line;
+   use paths without backticks or control characters. Leave existing actor
+   memory to its owner.
 6. **Derive your Contracts and role cards** from the selected release's generic
    examples in `docs/Example Contracts/` and `docs/Example Actors/`. Syspilot's own
    `docs/Syspilot Contracts/` and `docs/Syspilot Actors/` stay its working
@@ -68,9 +73,8 @@ leave before new actors arrive, for the reason given under Pitfalls.
    copied, with the text of `docs/Example Contracts/index.md` above its
    `Processes` heading as the preamble, which is what Setup does. Install
    the actors' registry the same way, in the folder you chose for the role cards
-   (Setup: `docs/<Project name> Actors/`). Whatever folder names you choose, each
-   actor's `context.md` must name its role card and the registry by their
-   project-root-relative paths. Install
+   (Setup: `docs/<Project name> Actors/`). Use project-root-relative paths in
+   Actor memory, regardless of the folder names you choose. Install
    `syspilot.contract-handling.instructions.md`, and keep project-specific
    knowledge in actor memory or in the project-owned levels that
    [Customization](customization.md) describes.

@@ -300,6 +300,18 @@ class ReleaseRecordTests(unittest.TestCase):
         self.assertIn("Publication", headings)
         self.assertEqual(headings[-1], "Closure")
 
+    def test_the_canonical_closure_checklist_carries_the_three_ordered_steps(self):
+        text = (ROOT / "docs/Syspilot Contracts/release.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+        closure = text.split("## Canonical Release Contract Template\n", 1)[1].rsplit("## Closure\n", 1)[1]
+        steps = [
+            "The release state on `main` is merged back into `development`.",
+            "`main` and `development` are pushed, and both remote branches contain the post-release evidence and closure record.",
+            "Release sent the closure outcome to the Project Manager.",
+        ]
+        positions = [closure.find("- [ ] " + step) for step in steps]
+        self.assertTrue(all(p >= 0 for p in positions), positions)
+        self.assertEqual(positions, sorted(positions))
+
 
 if __name__ == "__main__":
     unittest.main()

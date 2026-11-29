@@ -65,6 +65,12 @@ it occurs and to the Project Manager, in its own Handover log. If a User decisio
 passed, the executor sets the affected gates back to open and passes them again
 before sealing the project state.
 
+Before preparing Actor starter text, Setup confirms the project's coding
+guidelines path. It preserves a confirmed existing document or installs the
+[example guidelines](coding-guidelines.md) and adds the installed copy to the target
+navigation. Setup reads the [starter texts](Example%20Actor%20Memory%20Seeds/index.md)
+from the pinned release rather than installing the source folder.
+
 Setup also installs the `syspilot.contract-statistics` skill, creates
 `.syspilot/stats/`, and prepares its Git ignore entry. That edit is additive:
 existing `.gitignore` content stays intact, and an existing entry or rule that
@@ -74,6 +80,19 @@ The Project Manager uses the skill after validation at Contract checkout;
 see [Contract Statistics](contract-statistics.md) for running it and interpreting
 the local record.
 
+When the User adopts [model considerations](model-considerations.md), Setup
+places `docs/model-considerations.md` into the target documentation, writes
+`model: Claude Sonnet 5.5` into `.github/agents/Technical Writer.agent.md` and
+`.github/agents/Admin.agent.md` before creating each of those two Actors when no
+such Actor existed before Setup (adding only a missing `model:` line when an
+agent file existed without its Actor, never replacing an existing `model:` line,
+never touching a pre-existing Actor's agent file, adding any missing
+post-creation line for the next session start only on adoption for an Actor
+created in this Setup, and setting no other `model:` line), and tasks the
+Technical Writer with steps 1 to 3 and the monthly heartbeat. Declining the
+guide installs nothing and writes no `model:` line, and adoption pre-approves no
+later model switch.
+
 The successful handoff identifies the selected ontology and its configured
 path. The Project Manager explains its artifact types, statuses, and
 relationships and asks the User whether it fits. Acceptance continues normal
@@ -81,10 +100,14 @@ project intake without an ontology Change. A requested adjustment starts a
 normal Change before modification and uses the existing Ontology skill only as
 technical guidance.
 
-Deferred practical scenarios remain undemonstrated. Automated text, scaffold,
-and fixture checks are not end-to-end runtime proof, and a reported Setup run
-does not establish which individual scenarios passed. Keep those evidence
-limits separate from the supported installation steps in
+One live adopting Setup in a fresh project exercised the installed example
+guidelines, the nine Actor starter contexts, and the bootstrap model. The User
+confirmed that the first Admin session used Claude Sonnet 5.5. That run did not
+exercise declining Model Considerations or preserving existing guidelines and
+Actor memory. Deferred practical scenarios remain undemonstrated. Automated
+text, scaffold, and fixture checks are not end-to-end runtime proof, and a
+reported Setup run does not establish which individual scenarios passed.
+Keep those evidence limits separate from the supported installation steps in
 [Getting Started](getting-started.md).
 
 ## Updates Are Separate Changes
@@ -148,8 +171,12 @@ template headings. It does not establish evidence-only changes: Quality and
 Release must review the complete P-to-R diff before publication, including
 unprotected procedure and failure-rule text. Non-evidence changes are rejected
 or require a new preflight. Evidence unavailable in R is recorded after the tag
-in a later record-only commit, without moving the tag.
-[Branching](branching.md) explains the sequence and comparison in more detail.
+in a later record-only commit, without moving the tag. Release closes only after
+merging the release state on `main` back into `development`, pushing both `main`
+and `development` so both remote branches contain the post-release evidence and
+closure record, and sending the closure outcome to the Project Manager, in that
+order. [Branching](branching.md) explains the sequence and comparison in more
+detail.
 
 Release notes remain release-facing documentation rather than part of the
 Technical Writer's documentation ownership map. The Technical Writer may still

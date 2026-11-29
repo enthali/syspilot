@@ -14,7 +14,8 @@ Developer
      process;
    - realize the approved specification in maintainable product artifacts;
    - write and run focused automated unit tests that show the implementation
-     behaves as intended, and record their commands and results; and
+     behaves as intended, and record their commands and results;
+   - follow the project's coding guidelines when changing code or tests; and
    - surface simpler approaches, specification conflicts, and material
      implementation improvements to the responsible owner.
 
@@ -33,3 +34,11 @@ Developer
 
    The role card and implementation evidence leave specification conflicts,
    simpler alternatives and material improvements with the responsible owner.
+
+.. vc:: Developer follows the coding guidelines
+   :id: SYSP_VC_DEVELOPER_3
+   :status: approved
+   :verifies: SYSP_REQ_DEVELOPER
+
+   The role card states the duty to follow the project's coding guidelines when
+   changing code or tests, without naming a project path.

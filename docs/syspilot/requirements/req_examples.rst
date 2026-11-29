@@ -63,6 +63,65 @@ Example Actors And Contracts
      ``includes`` to this requirement, and maintains the folder through every
      Change's ``Example sync`` row.
 
+.. req:: Example Actor Memory Seeds
+   :id: SYSP_REQ_ACTOR_SEEDS
+   :status: approved
+   :implements: SYSP_US_EXAMPLES
+   :realized_by: docs/Example Actor Memory Seeds/index.md
+
+   Syspilot shall ship ``docs/Example Actor Memory Seeds/`` with one seed per
+   persistent Actor and a documentation-only ``index.md``, as the starter
+   memory of each new Actor of an adopting project:
+
+   - each seed file is named like its role card and contains the title line
+     ``# <Actor name>``, a blank line and exactly one paragraph on one physical
+     line, which is the complete starter text of the role; the single line makes
+     the Jarvis summary and the single-line manual Description input the same
+     string, because Jarvis does not preserve a line break in ``actor.yaml``,
+     so that the text Jarvis writes as
+     ``context.md`` after the same title equals the seed once the placeholders
+     are replaced;
+   - every paragraph names the role and points to its role card with the
+     placeholder ``{role card path}``;
+   - the placeholders beyond the role card are exactly these: the Project
+     Manager seed carries ``{contract registry path}`` for initializing
+     Contracts; the Developer and Tester seeds carry
+     ``{coding guidelines path}`` for changing code or tests and for writing or
+     changing tests; the Quality seed carries ``{coding guidelines path}`` for
+     reviewing code and test changes and for citing the applicable rule; the
+     Admin, Architect, Release, Research and Technical Writer seeds carry no
+     further placeholder;
+   - each placeholder stands inside a code span, so that the replaced path is
+     a project-root-relative code span;
+   - a seed points to the guidelines and role card instead of restating their
+     rules or content, and contains no link, Needs markup or reference to a
+     Syspilot folder; and
+   - the folder is a release-owned input that Setup reads from the pinned
+     release and does not install; an existing Actor keeps its own memory.
+
+   The Technical Writer owns one ``doc`` Need for the folder, linked by
+   ``includes`` to this requirement, and maintains the folder through every
+   Change's ``Example sync`` row. Setup's use of the seeds is specified in
+   ``SYSP_REQ_SETUP_ACTORS``.
+
+.. vc:: Seeds carry exactly the specified pointers
+   :id: SYSP_VC_ACTOR_SEEDS_1
+   :status: approved
+   :verifies: SYSP_REQ_ACTOR_SEEDS
+
+   The folder holds nine seeds and the index; each seed is a title and one
+   paragraph on a single physical line, names its role and ``{role card path}``, and contains exactly the
+   additional placeholders its role specifies, each inside a code span.
+
+.. vc:: Seeds hold pointers, not rules
+   :id: SYSP_VC_ACTOR_SEEDS_2
+   :status: approved
+   :verifies: SYSP_REQ_ACTOR_SEEDS
+
+   No seed contains a link, Needs markup, a reference to a Syspilot folder or
+   the wording of a coding guideline or role-card responsibility, and the
+   documentation build including the folder reports zero warnings.
+
 .. vc:: Example Ontology defines the complete type and link set
    :id: SYSP_VC_EXAMPLE_ONTOLOGY_1
    :status: approved
