@@ -13,11 +13,11 @@
 		"jarvis.messages.logging": true,
 		"workbench.colorCustomizations": {
 			"titleBar.activeBackground": "#40ff1a",
-			"titleBar.activeForeground": "#111111",
-			"titleBar.inactiveBackground": "default",
-			"titleBar.inactiveForeground": "default",
-			"statusBar.background": "#1b6b0b",
-			"statusBar.foreground": "default"
+			"titleBar.activeForeground": "#111111",			
+			"titleBar.inactiveBackground": "#40ff1a",
+			"titleBar.inactiveForeground": "#111111",
+			"statusBar.background": "#40ff1a",
+			"statusBar.foreground": "#111111"
 		},
 		"jarvis.actors.folder": "C:\\workspace\\actor-context\\syspilot",
 		"jarvis.actor.autoProvision": true,
