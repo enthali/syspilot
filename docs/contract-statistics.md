@@ -72,10 +72,19 @@ Each table has a generated one-line summary. Model time comes from recorded call
 durations. Active time approximates actor runtime using short gaps between
 calls and includes tool and wait time; it is not wall-clock project duration.
 
-Sessions are selected by repository and time, not by whether their content is
-about this Contract. Parallel unrelated work in the same repository is included.
-Actor names come from session summaries; unrecognized names remain visible as
-unnamed sessions. The figures describe usage, not the quality of an actor's work.
+Within the time window, the record includes sessions whose working directory
+is the main checkout, an active Git worktree listed by
+`git worktree list --porcelain`, or a path inside the repository's Jarvis
+worktree directory (`<repo>.worktrees/`). The last rule includes historical
+sessions even after a Jarvis worktree is removed. Sibling repositories whose
+names merely share a prefix, such as `<repo>.worktrees-other`, are excluded.
+Selection does not inspect session content to decide whether it belongs to
+the Contract, so unrelated work in an included checkout or worktree also counts.
+
+Actor names come from session summaries. A worktree-qualified name such as
+`Developer@<worktree>` stays separate from `Developer` in the per-actor tables.
+Unrecognized names remain visible as unnamed sessions. The figures describe
+usage, not the quality of an actor's work.
 
 Per-actor commit counts, tool-call counts and tool durations are not available
 from the local store. The header's commit count is a repository-history figure,

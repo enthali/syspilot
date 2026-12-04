@@ -23,7 +23,7 @@ python .github/skills/syspilot.contract-statistics/scripts/contract_stats.py <co
 - **Start:** the earliest commit by author date, across all branches and following file moves, whose version of the Contract shows the start gate as approved. The gate is the row `Contract release` (Change) or `Release start` (Release) whose status starts with `approved`. Commit messages are never read.
 - **End:** the time the skill runs.
 - `--start` and `--end` (ISO timestamps) override either. `--contract-file` names the Contract path when the name does not locate it.
-- Sessions count when they ran in this repository; the actor name is taken from `Actor "<name>"` in the session summary.
+- Sessions count when they ran in the repository checkout, in an active Git worktree reported by `git worktree list --porcelain`, or below `<repo>.worktrees/` next to the repository, which also holds removed Jarvis worktrees. Sibling repositories whose names merely share a prefix do not count. The actor name is taken from `Actor "<name>"` in the session summary, so a worktree Actor appears as its own row, for example `Developer@<worktree>`.
 
 ## Record
 

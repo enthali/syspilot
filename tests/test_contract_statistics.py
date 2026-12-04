@@ -150,6 +150,35 @@ class RunTests(StatsCase):
         self.assertFalse(self.record().exists())
 
 
+class WorktreeSessionTests(StatsCase):
+    def add_session(self, sid, cwd, actor):
+        con = sqlite3.connect(self.store)
+        con.execute("INSERT INTO sessions VALUES(?, ?, ?)", (sid, str(cwd), f'Actor "{actor}"'))
+        con.execute("INSERT INTO assistant_usage_events VALUES(?, ?, 1000, 1000000000, 1, 1, 1, 1, 1, 1, 'user', NULL, 'm', 'high')",
+                    (sid, "2026-01-02T10:00:30Z"))
+        con.commit()
+        con.close()
+
+    def test_worktree_sessions_count_and_prefix_sharing_siblings_do_not(self):
+        commit(self.repo, "a.md", "x", "2026-01-01T00:00:00Z")
+        active = Path(self.tmp.name) / "elsewhere-wt"
+        git(self.repo, "worktree", "add", "-q", str(active), "-b", "wt")
+        make_store(self.store, self.repo)
+        namespace = Path(self.tmp.name) / "repo.worktrees"
+        self.add_session("a1", active, "Developer@active")
+        self.add_session("h1", namespace / "gone", "Tester@gone")
+        self.add_session("h2", namespace / "gone" / "docs", "Quality@gone")
+        for sid, name in (("x1", "repo-other"), ("x2", "repo.worktrees-other\\gone"), ("x3", "repo.worktrees"), ("x4", "unrelated")):
+            self.add_session(sid, Path(self.tmp.name) / name, f"Sibling{sid}")
+        cs.run(self.args(start="2026-01-02T00:00:00Z"))
+        text = self.record().read_text(encoding="utf-8")
+        for actor in ("Developer", "Developer@active", "Tester@gone", "Quality@gone"):
+            with self.subTest(actor=actor):
+                self.assertRegex(text, rf"(?m)^\| {actor} \|")
+        self.assertNotIn("Sibling", text)
+        self.assertNotIn("Other", text)
+
+
 class SetupTextTests(unittest.TestCase):
     def test_setup_installs_stats_folder_with_ignore_exception(self):
         text = (ROOT / "docs" / "Syspilot Contracts" / "setup.md").read_text(encoding="utf-8")

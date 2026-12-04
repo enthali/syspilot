@@ -10,7 +10,20 @@ Contract Statistics
    The skill ``syspilot.contract-statistics`` shall take a Contract name and
    write the Contract's usage record, for any Contract kind. It shall read the
    local Copilot session store read-only and attribute each model call to the
-   Actor whose session made it, within a window of the Contract.
+   Actor whose session made it (preserving the Actor name from the session
+   summary, including worktree-qualified names such as ``<Role>@<worktree>``),
+   within a window of the Contract.
+
+   A session shall match the target repository when its normalized ``cwd`` is:
+
+   - the main repository checkout;
+   - any active Git worktree reported for the repository by
+     ``git worktree list --porcelain``; or
+   - inside the repository's Jarvis worktree namespace
+     ``<repo>.worktrees/<worktree>`` (matched by path-segment boundary under
+     ``<repo>.worktrees/``), so decommissioned worktrees still match historical
+     runs without matching unrelated sibling repositories whose names merely
+     share a prefix (such as ``<repo>-other`` or ``<repo>.worktrees-other``).
 
    The window shall start at the first commit, in the history of the Contract's
    file across all branches and following renames, whose version of the file
@@ -56,6 +69,20 @@ Contract Statistics
    given start, an empty window, and a name that is not a plain file name each
    end with a non-zero exit and a message
    naming the cause; no record is written.
+
+.. vc:: Sessions in repository worktrees are included and unrelated siblings excluded
+   :id: SYSP_VC_CONTRACT_STATISTICS_SKILL_4
+   :status: approved
+   :verifies: SYSP_REQ_CONTRACT_STATISTICS_SKILL
+
+   For a session store containing main-checkout sessions, active Git worktree
+   sessions (reported by ``git worktree list --porcelain``), historical
+   ``<repo>.worktrees/<worktree>`` sessions whose worktree was removed, and
+   unrelated sibling-repository sessions (including prefix-sharing names such
+   as ``<repo>-other`` and ``<repo>.worktrees-other``), the skill attributes
+   all main-checkout and worktree Actor sessions (including ``<Role>@<worktree>``
+   names) to the usage and activity tables and excludes all unrelated sibling
+   sessions.
 
 .. req:: Contract Statistics Record
    :id: SYSP_REQ_CONTRACT_STATISTICS_RECORD

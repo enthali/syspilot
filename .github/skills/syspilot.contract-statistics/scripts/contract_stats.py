@@ -116,13 +116,29 @@ def norm_path(value):
     return (value or "").lower().replace("/", "\\").rstrip("\\")
 
 
+def worktree_roots(repo):
+    """Normalized paths of the repository checkout and of its active Git worktrees."""
+    roots = {norm_path(str(repo))}
+    out = _run_git(repo, "worktree", "list", "--porcelain")
+    if out.returncode == 0:
+        roots.update(norm_path(line[len("worktree "):]) for line in out.stdout.splitlines() if line.startswith("worktree "))
+    return roots
+
+
+def in_repository(cwd, roots, namespace):
+    """True for a checkout or active worktree, or any path inside the Jarvis worktree namespace of the repository."""
+    cwd = norm_path(cwd)
+    return cwd in roots or (cwd.startswith(namespace) and len(cwd) > len(namespace))
+
+
 def collect(store, repo, start, end, split_at):
     con = sqlite3.connect(f"file:{Path(store).as_posix()}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
-    repo_key = norm_path(str(repo))
+    roots = worktree_roots(repo)
+    namespace = norm_path(str(repo)) + ".worktrees\\"
     sessions = {}
     for row in con.execute("SELECT id, cwd, summary FROM sessions"):
-        if norm_path(row["cwd"]) != repo_key:
+        if not in_repository(row["cwd"], roots, namespace):
             continue
         match = ACTOR_RE.search(row["summary"] or "")
         sessions[row["id"]] = match.group(1) if match else f"(unnamed {row['id'][:8]})"
@@ -253,7 +269,7 @@ def render(contract, start, end, start_source, commits, stats, models, spans, ph
         "- The phase split uses the first commit of the Contract file whose `Current responsibility` is Quality; without that commit, or with an explicit start, the whole window is one phase.",
         "- Per-actor commit counts are not available: the session store holds no commit references. Total commits are in the header.",
         "- Tool calls and tool durations are not in the local store and are not recorded.",
-        "- Every session started in this repository counts; a parallel unrelated session inside the window is included.",
+        "- Every session started in this repository, in one of its active Git worktrees, or in its `<repo>.worktrees/` folder, including removed Jarvis worktrees, counts; a parallel unrelated session inside the window is included. An Actor of a worktree keeps its `<Role>@<worktree>` name as its own row.",
         "",
     ]
     return "\n".join(lines)
