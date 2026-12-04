@@ -1,6 +1,6 @@
 # Change Contract: contract-statistics-worktrees
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -57,13 +57,13 @@ Running `contract_stats.py` against a session store containing main-checkout ses
 **Applicability:** Each artifact owner decides and updates its own row.<br>
 **Scope change:** When the approved intent widens after a row reached a terminal status, `Intent and outcome` returns to `draft` until it is approved again, and each owner whose terminal row the wider intent may affect reassesses it: the owner sets the row back to `pending` or records in the row why its evidence still holds.<br>
 **Ownership:** The `Owner` column of this table is the only statement of artifact and gate ownership in the Contract; section headings name no artifact owner.<br>
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-04 | approved |
-| Version control | yes | Project Manager | Branch `feature/contract-statistics-worktrees` created from `development` at `543a889`; squash-integrated into `development` at closure | active |
+| Version control | yes | Project Manager | Branch `feature/contract-statistics-worktrees` created from `development` at `543a889`; squash-integrated into `development` at `dee4aef` | merged |
 | Infrastructure impact | not applicable: this Change modifies only the contract-statistics skill, its specification, user-facing documentation, and tests; no workflow, CI, or packaging artifact is affected | Admin | — | not applicable |
 | Product specification and architecture decisions | yes | Architect | Updated `SYSP_REQ_CONTRACT_STATISTICS_SKILL` and added `SYSP_VC_CONTRACT_STATISTICS_SKILL_4` in `docs/syspilot/requirements/req_contract_statistics.rst`; dispositioned all 6 impact candidates plus downstream artifacts; strict build 0 warnings | approved |
 | User-facing documentation | yes | Technical Writer | Guide explains worktree inclusion, sibling exclusion, and Actor attribution; Architect review and strict build passed; existing `doc` Need links remain current | complete |
@@ -72,7 +72,7 @@ Running `contract_stats.py` against a session store containing main-checkout ses
 | Acceptance test design and results | yes | Tester | Requirement tests written and run by the Tester, with their commands and results, and the means for User validation trace to the intended outcome | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; current verification judgment is `proceed` and no open quality issue remains | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-04 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, checkout statistics run, and squash integration at `dee4aef` recorded | complete |
 
 ## Architecture And Specification
 
@@ -214,16 +214,16 @@ Set this artifact to `not applicable` only when the User explicitly delegates va
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-04 and squash-integrated into `development` at `dee4aef` (`feat: contract-statistics-worktrees`). `syspilot.contract-statistics` now matches sessions in the main checkout, active Git worktrees, and removed `<repo>.worktrees/` directories while excluding unrelated sibling repositories and preserving `<Role>@<worktree>` attribution. Checkout statistics record generated in `.syspilot/stats/contract-statistics-worktrees-stat.md`.
