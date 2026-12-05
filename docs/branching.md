@@ -111,6 +111,8 @@ documentation, and content-unchanged moves of shipped Change Contracts into
 moves: the documentation tests, the strict documentation build, the release QA
 suites, and the automated version check. The newest release-notes heading
 supplies the version, and the documentation metadata is derived from it.
+The archive retains every included Change; the release notes cover only
+user-facing Changes.
 
 The validation-only workflow run is conditional: it is required when the files
 Admin lists as inputs of the Linux run changed since the last successful tag

@@ -82,6 +82,16 @@ Release Contract
    Internal relative links shall not be rewritten. No shipped Contract shall
    remain directly in ``docs/changes/``.
 
+   ``Change Inventory`` shall explicitly distinguish user-facing Changes from
+   Process Change contracts and purely internal Changes (those with no
+   user-facing product impact). All included Changes stay in ``Change Inventory``
+   and are archived under ``docs/changes/v{version}/``, while user-facing
+   release notes (``docs/releasenotes.md`` in Syspilot, ``{release notes file}``
+   in the Example template) cover only user-facing Changes in integration order
+   and exclude Process Change contracts and purely internal Changes. Quality's
+   independent release verification shall check release-notes coverage only for
+   user-facing entries.
+
 .. vc:: Release inventory has a disposition for every included Change
    :id: SYSP_VC_RELEASE_INVENTORY_1
    :status: approved
@@ -97,6 +107,17 @@ Release Contract
 
    Git history shows content-unchanged moves into the version archive before P;
    no included record remains flat, and a move after P fails the record rule.
+
+.. vc:: Release notes cover only user-facing Changes while inventory archives all
+   :id: SYSP_VC_RELEASE_INVENTORY_3
+   :status: approved
+   :verifies: SYSP_REQ_RELEASE_INVENTORY
+
+   The canonical and Example Release templates distinguish user-facing Changes
+   from Process Change and purely internal Changes in ``Change Inventory``,
+   archive every included Change under ``docs/changes/v{version}/``, require
+   release-notes entries only for user-facing Changes, and instruct Quality to
+   check release-notes coverage only for user-facing entries.
 
 .. req:: Release Local Preflight
    :id: SYSP_REQ_RELEASE_PREFLIGHT

@@ -170,4 +170,4 @@ realized documents remain free of Sphinx-Needs markup.
 
    The generic Contract processes that Setup copies into an adopting project:
    the registry, the Contract Document method, the Change and Release
-   templates, and the process-maintenance example.
+   templates, and the Process Change example.

@@ -60,7 +60,7 @@ Before generating the script, ask the User which example Contracts to install, r
 | Contract Documents | `contract-documents.md` | always installed | none |
 | Change Process | `change.md` | recommended first | Contract Documents |
 | Release Process | `release.md` | optional | Contract Documents |
-| Process Maintenance | `process-maintenance.md` | optional | Contract Documents, Change Process |
+| Process Change | `process-change.md` | optional | Contract Documents, Change Process |
 
 The nine role cards are installed whichever Contracts are selected, because a role card names no Contract process. An actor whose process is not installed, such as Release without the Release Process, has no assignment from that process until the project adopts it.
 
@@ -156,7 +156,7 @@ Create exactly these nine Actors through Jarvis. Each public role card is the se
 | Release | Packaging, release delivery | `docs/<Project name> Actors/Release.md` |
 | Research | Investigation, technical due diligence | `docs/<Project name> Actors/Research.md` |
 | Technical Writer | User-facing product documentation | `docs/<Project name> Actors/Technical Writer.md` |
-| Admin | Tools, repository infrastructure, process maintenance | `docs/<Project name> Actors/Admin.md` |
+| Admin | Tools, repository infrastructure, process change | `docs/<Project name> Actors/Admin.md` |
 
 `<Project name>` is the name recorded in the header of this record under Phase 1 step 6; every path above and below carries that name, followed by one space and `Actors` or `Contracts`. Setup writes no `actor.yaml` or `context.md` itself. Jarvis writes the `summary` as the body of the new `context.md` and offers no other input for its content, so the starter text of an Actor travels in the `summary`. The `summary` of each Actor is the paragraph of its seed in `docs/Example Actor Memory Seeds/` of the verified commit, which is the file without its title line and the blank line after it, with every placeholder replaced by a project-root-relative path with the recorded name and with nothing added or removed, so that automatic and manual creation show the same text: `{role card path}` becomes the role card path from the table, `{coding guidelines path}` becomes the guidelines path of the section Coding Guidelines Path, and `{contract registry path}` becomes `docs/<Project name> Contracts/index.md`. Only the Project Manager seed names the registry; no other Actor is told to read it. The seed text already puts each placeholder in a code span, so each replaced path is a project-root-relative code span and never as relative links, because the depth of an Actor folder below the project root depends on `jarvis.actors.folder`. The `summary` is one physical line, because the manual path takes a single-line input and a line break is not kept in `actor.yaml`. The summary contains no machine-specific path, session history, or preloaded project decisions.
 

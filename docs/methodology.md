@@ -53,7 +53,7 @@ sequence of transitions, such as Setup, carries the same rules in the form that
 fits: each transition is a Handover log entry.
 
 Syspilot also ships an adopter example in `docs/Example Contracts/`, the
-[Process Maintenance Contract](Example%20Contracts/process-maintenance.md).
+[Process Change Contract](Example%20Contracts/process-change.md).
 It shows how a project can maintain its own Contract templates, process
 registry, role cards, and the instructions and skills that govern them: the
 Admin changes the documents, and Quality compares each one with its peers of the

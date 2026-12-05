@@ -51,7 +51,7 @@ class SharedContractRulesTests(unittest.TestCase):
 
     def test_registry_lists_the_known_kinds(self):
         names = {path.stem for _, path in listed_kinds()}
-        self.assertTrue({"change", "release", "setup", "process-maintenance"} <= names)
+        self.assertTrue({"change", "release", "setup", "process-change"} <= names)
         for _, path in listed_kinds():
             self.assertTrue(path.exists(), path)
 
@@ -99,7 +99,7 @@ class SharedContractRulesTests(unittest.TestCase):
     def test_each_kind_presents_the_contract_at_the_user_owned_gate(self):
         for section, path in listed_kinds():
             text = read(path)
-            marker = "Present" if path.stem == "process-maintenance" else "User's editor"
+            marker = "Present" if path.stem == "process-change" else "User's editor"
             with self.subTest(kind=path.stem):
                 self.assertIn(marker, text)
 
@@ -132,7 +132,7 @@ class SharedContractRulesTests(unittest.TestCase):
         self.assertIn("the completed outcome is the last Handover-log line", handoff)
         self.assertIn("remaining work is in the open rows", handoff)
         self.assertNotIn("completed outcome, and remaining work", handoff)
-        example = " ".join(read(EXAMPLE_CONTRACTS / "process-maintenance.md").split())
+        example = " ".join(read(EXAMPLE_CONTRACTS / "process-change.md").split())
         self.assertIn("before sending the Contract path and the commit", example)
         self.assertNotIn("sending its path, commit, completed outcome", example)
         requirement = " ".join(read(ROOT / "docs" / "syspilot" / "requirements" / "req_contract_handling.rst").split())
@@ -165,7 +165,7 @@ class ProcessMaintenanceExampleTests(unittest.TestCase):
     """Package E: the example states what the Needs graph checks, and who presents the outcome."""
 
     def setUp(self):
-        self.example = read(EXAMPLE_CONTRACTS / "process-maintenance.md")
+        self.example = read(EXAMPLE_CONTRACTS / "process-change.md")
 
     def test_the_needs_graph_boundary_is_stated_without_overstatement(self):
         opening = self.example.split("\n## ", 1)[0]
@@ -188,7 +188,7 @@ class ProcessMaintenanceExampleTests(unittest.TestCase):
         index = read(EXAMPLE_CONTRACTS / "index.md")
         self.assertNotIn("examples/", index)
         self.assertNotIn("## Examples", index)
-        self.assertTrue((EXAMPLE_CONTRACTS / "process-maintenance.md").exists())
+        self.assertTrue((EXAMPLE_CONTRACTS / "process-change.md").exists())
         self.assertFalse((EXAMPLE_CONTRACTS / "examples").exists())
         self.assertFalse((CONTRACTS / "examples").exists())
 

@@ -77,10 +77,10 @@ The handing-over actor appends one line as the last act before handing over, in 
 |---|---|---|---|---|
 | Objective and scope | yes | Project Manager | Objective, included Changes, and known limitations are explicit and approved | draft / approved |
 | Release start | yes | User | User authorization to start the release; no other actor may set this gate | pending / approved |
-| Change inventory | yes | Release | Every included Change Contract is closed and integrated into `{integration branch}` | pending / complete |
+| Change inventory | yes | Release | Every included Change Contract is closed and integrated into `{integration branch}`, and its release-notes classification is recorded | pending / complete |
 | Version | yes | Release | The version is the tag under the project's versioning scheme; the tag form and the release-notes heading agree | pending / complete |
 | Preflight | yes | Release | The project's build, test, and version checks pass on the preflighted commit, with commands, commit, and results recorded; a validation-only workflow run is recorded only when a revalidation trigger fired | pending / passed / failed |
-| Release notes | yes | Release | `{release notes file}` holds exactly one heading for the version and covers every included Change | pending / complete |
+| Release notes | yes | Release | `{release notes file}` holds exactly one heading for the version and covers every included user-facing Change and no Process Change or purely internal Change | pending / complete |
 | User-facing documentation | yes / not applicable: {reason; keep the section with status `not applicable`} | Technical Writer | User-facing documentation describes what this release ships, including its version | pending / complete / not applicable |
 | Infrastructure impact | yes / not applicable: {reason; keep the section with status `not applicable`} | Admin | The publication workflow validates and publishes everything this release ships | pending / complete / not applicable |
 | Release verification | yes | Quality | Quality reviewed the recorded preflight commands and results; current judgment is `proceed` and no open quality issue remains | pending |
@@ -93,9 +93,11 @@ The handing-over actor appends one line as the last act before handing over, in 
 
 A Change is release-ready when its Change Contract is closed. Including a Change whose Contract is still open requires a User decision recorded here.
 
-| Change | Integrated commit | Contract closed |
-|---|---|---|
-| {change} | {sha} | yes / no |
+Release classifies each Change for the release notes. A Change is `user-facing` when it alters what an adopter of the product sees or does; a Process Change Contract and a Change with no user-facing product impact are `internal` and carry the reason. Every included Change stays in this inventory and is archived, whether `user-facing` or `internal`.
+
+| Change | Integrated commit | Contract closed | Release notes |
+|---|---|---|---|
+| {change} | {sha} | yes / no | user-facing / internal: {reason} |
 
 Archiving: before the preflight, move the Change Contract of every Change listed here to `docs/changes/v{version}/` in a commit on `{integration branch}`, by a move that changes no content; relative links inside a moved Contract are not rewritten, because an archived Contract is a closed historical record. P then already carries the archive layout, and the difference from P to R stays this record alone.
 
@@ -163,7 +165,7 @@ When no successful tag run exists to compare against, triggers 1 and 2 count as 
 
 **Status:** pending | complete
 
-Release is the only writer of `{release notes file}`. Add one entry per included Change, in integration order, stating what changed and why it matters to a user.
+Release is the only writer of `{release notes file}`. Add one entry per included `user-facing` Change, in integration order, stating what changed and why it matters to a user. A Change classified `internal` in the `Change Inventory`, including every Process Change, gets no entry.
 
 ## User-Facing Documentation
 
@@ -189,7 +191,7 @@ Release is the only writer of `{release notes file}`. Add one entry per included
 
 **Version and tag:** {version} / {tag form} (protected content: not changed after the preflighted commit)
 
-Quality verifies independently that every included Change is closed and represented in the release notes, that release-facing documentation describes the release honestly, and that the preflight evidence is complete and current. Quality reviews the recorded commands and results and executes a check itself only when a recorded result cannot support its judgment, recording the reason here. Quality communicates its judgment directly to Release.
+Quality verifies independently that every included Change is closed, that every `user-facing` Change is represented in the release notes and no `internal` Change is, that release-facing documentation describes the release honestly, and that the preflight evidence is complete and current. Quality reviews the recorded commands and results and executes a check itself only when a recorded result cannot support its judgment, recording the reason here. Quality communicates its judgment directly to Release.
 
 ### Open Quality Issues
 

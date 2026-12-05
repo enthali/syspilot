@@ -134,6 +134,12 @@ Release checks that owner's completed artifact rather than writing it. A release
 should not move because the calendar is impatient; it moves when its artifacts
 and evidence say it is ready.
 
+Release lists and archives every included Change, including Process Change
+Contracts and purely internal Changes. The release notes cover only included
+user-facing Changes: those that alter what an adopter sees or does. Quality
+checks release-notes coverage against that classification, not against the
+whole inventory.
+
 Each publication runs under a Release Contract, defined by the
 [Release process](Syspilot%20Contracts/release.md). Its preflight runs on the
 `development` commit to be released, with release notes, user documentation, and

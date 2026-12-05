@@ -29,8 +29,8 @@ SELECTIONS = {
     "contract documents only": ["contract-documents"],
     "change process": ["contract-documents", "change"],
     "release process": ["contract-documents", "release"],
-    "process maintenance with its requirement": ["contract-documents", "change", "process-maintenance"],
-    "every Contract": ["contract-documents", "change", "release", "process-maintenance"],
+    "process change with its requirement": ["contract-documents", "change", "process-change"],
+    "every Contract": ["contract-documents", "change", "release", "process-change"],
 }
 
 
@@ -127,9 +127,9 @@ class GeneratedScaffoldBuildTests(unittest.TestCase):
             self.assertIn("toctree", result.stdout + result.stderr)
 
     def test_a_contract_without_its_required_contract_breaks_the_build(self):
-        # Negative control for the Requires column: process maintenance links the Change Process.
+        # Negative control for the Requires column: process change links the Change Process.
         with tempfile.TemporaryDirectory() as folder:
-            result = build_target(Path(folder) / "target", ["contract-documents", "process-maintenance"],
+            result = build_target(Path(folder) / "target", ["contract-documents", "process-change"],
                                   extra_conf=self.DEPRECATED)
             self.assertNotEqual(result.returncode, 0)
 

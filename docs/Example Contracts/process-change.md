@@ -1,4 +1,4 @@
-# Process Maintenance Example
+# Process Change Example
 
 This is an optional example Contract. Without it, a project changes its own process documents through its [Change process](change.md), where the Needs graph covers specification Needs and their realization links, and Quality's recorded review verifies the Markdown content. This example adds a Contract for that work; it requires the Change process and the Contract Document method, and gains authority once the project has installed and tailored it.
 
@@ -8,8 +8,8 @@ This example applies the [Contract Document method](contract-documents.md) to a 
 
 - **Applicability:** Maintenance of an adopting project's own process documents: Contract templates, process registry, role cards, and instructions and skills that govern those processes; enumerate the included paths in each instance.
 - **Process owner:** Admin in the adopting project.
-- **Canonical template:** The `Process Maintenance Contract: {NAME}` section below, at the project-approved location of this example's adopted copy.
-- **Concrete instances:** `docs/changes/process-maintenance-{name}.md`, unless the adopting project explicitly selects another location.
+- **Canonical template:** The `Process Change Contract: {NAME}` section below, at the project-approved location of this example's adopted copy.
+- **Concrete instances:** `docs/changes/process-change-{name}.md`, unless the adopting project explicitly selects another location.
 - **Initial responsibility:** Project Manager, who settles the intent, affected documents, and approval arrangements with the User.
 - **First handoff:** Admin, after the User approves `Contract release`.
 - **Closure responsibility:** Project Manager.
@@ -40,7 +40,7 @@ For a mechanical headings-and-fields inventory, substitute the selected peer pat
 
 ## Canonical Template
 
-# Process Maintenance Contract: {NAME}
+# Process Change Contract: {NAME}
 
 **Status:** proposed | active | blocked | review | accepted | closed<br>
 **Process owner:** Admin<br>

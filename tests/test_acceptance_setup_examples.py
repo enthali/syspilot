@@ -18,14 +18,14 @@ ROLE_CARDS = {
     "Release", "Research", "Technical Writer", "Tester",
 }
 EXAMPLE_CONTRACT_FILES = {
-    "index.md", "contract-documents.md", "change.md", "release.md", "process-maintenance.md",
+    "index.md", "contract-documents.md", "change.md", "release.md", "process-change.md",
 }
 # Setup's Contract selection table: each installable Contract and what it requires.
 REQUIRES = {
     "contract-documents.md": set(),
     "change.md": {"contract-documents.md"},
     "release.md": {"contract-documents.md"},
-    "process-maintenance.md": {"contract-documents.md", "change.md"},
+    "process-change.md": {"contract-documents.md", "change.md"},
 }
 # Values that only hold for Syspilot's own repository.
 SYSPILOT_SPECIFIC = (
@@ -244,9 +244,17 @@ class ProcessRuleTests(unittest.TestCase):
     def test_the_release_process_verifies_the_rows_instead_of_merging(self):
         text = " ".join(read(CONTRACTS / "release.md").split())
         self.assertIn("`Example sync`", text)
-        self.assertRegex(text, r"\| Change \| Integrated commit \| Contract closed \| Example sync \|")
+        self.assertRegex(text, r"\| Change \| Integrated commit \| Contract closed \| Example sync \| Release notes \|")
         requirement = " ".join(read(REQUIREMENTS / "req_release_contract.rst").split())
         self.assertRegex(requirement, r"verifies the ``Example sync`` row of each")
+
+    def test_release_notes_cover_only_user_facing_changes_while_the_inventory_archives_all(self):
+        text = " ".join(read(CONTRACTS / "release.md").split())
+        self.assertIn("user-facing / internal: {reason}", text)
+        self.assertIn("every included Change stays in this inventory and is archived", text.replace("Every", "every"))
+        self.assertIn("a Process Change Contract and a Change with no user-facing product impact are `internal`", text)
+        self.assertIn("gets no entry", text)
+        self.assertIn("every `user-facing` Change is represented in the release notes and no `internal` Change is", text)
 
     def test_the_setup_inventory_names_the_example_folders_as_the_source(self):
         text = read(CONTRACTS / "setup.md")
@@ -274,8 +282,8 @@ class ProcessRuleTests(unittest.TestCase):
     def test_process_maintenance_names_the_moved_location(self):
         text = " ".join(read(REQUIREMENTS / "req_process_maintenance.rst").split())
         self.assertIn("docs/Example Contracts/", text)
-        self.assertIn("docs/Example Contracts/process-maintenance.md", text)
-        self.assertNotIn("examples/process-maintenance", text)
+        self.assertIn("docs/Example Contracts/process-change.md", text)
+        self.assertNotIn("examples/process-change", text)
         self.assertNotIn("docs/Syspilot Contracts/examples", text)
 
 
