@@ -1,6 +1,6 @@
 # Change Contract: modular-setup
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -72,13 +72,13 @@ Existing Users start Setup the same way. The initiating session only prepares wh
 **Applicability:** Each artifact owner decides and updates its own row.<br>
 **Scope change:** When the approved intent widens after a row reached a terminal status, `Intent and outcome` returns to `draft` until it is approved again, and each owner whose terminal row the wider intent may affect reassesses it: the owner sets the row back to `pending` or records in the row why its evidence still holds.<br>
 **Ownership:** The `Owner` column of this table is the only statement of artifact and gate ownership in the Contract; section headings name no artifact owner.<br>
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | The User wrote "contract approved" in chat on 2026-11-29 at 05:14 after reviewing the Contract; recorded by the Project Manager | approved |
-| Version control | yes | Project Manager | `feature/modular-setup`; squash-integrated into `development` at closure | active |
+| Version control | yes | Project Manager | `feature/modular-setup` squash-integrated into `development` at `5576750` (including the 2-line `Process Change` carry-forward in `setup-admin.md` and `test_acceptance_process_change_release_notes.py`) | merged |
 | Infrastructure impact | yes | Admin | Reassessed model discovery, collision and auto-open limitations; revised specification includes pre-creation stops and an evidence boundary. Target-host and first-session behavior remain unverified | complete |
 | Product specification and architecture decisions | yes | Architect | Specified two-Contract Setup and Bootstrap Admin model (`us_setup.rst`, `req_setup.rst`, `req_contract_statistics.rst`, `req_examples.rst`, incl. `SYSP_VC_SETUP_CONTINUATION_14`), dispositioned all impact candidates; strict build 0 warnings | approved |
 | User-facing documentation | yes | Technical Writer | Guides and ownership map updated for the amended Admin bootstrap model; Architect confirmed factual accuracy | complete |
@@ -87,7 +87,7 @@ Existing Users start Setup the same way. The initiating session only prepares wh
 | Acceptance test design and results | yes | Tester | Evidence covers Bootstrap, the queued Admin continuation with a User tool grant, and verified single-crew installation | complete |
 | Quality review | yes | Quality | Record the review judgment and evidence limits | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-05 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, checkout statistics run, and squash integration at `5576750` recorded | complete |
 
 ## Architecture And Specification
 
@@ -285,16 +285,16 @@ Set this artifact to `not applicable` only when the User explicitly delegates va
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-05 and squash-integrated into `development` at `5576750` (`feat: modular-setup`, carrying forward the `Process Change` rename into `setup-admin.md` and `tests/test_acceptance_process_change_release_notes.py`). Pristine Setup is split into `setup.md` (Bootstrap with Admin Terra/Haiku 5.5 bootstrap model and queued continuation) and `setup-admin.md` (Admin Setup). Checkout statistics record generated in `.syspilot/stats/modular-setup-stat.md`.
