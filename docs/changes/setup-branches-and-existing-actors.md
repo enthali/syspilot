@@ -1,6 +1,6 @@
 # Change Contract: setup-branches-and-existing-actors
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -67,13 +67,13 @@ Close two Setup usability gaps reported in GitHub #63 and #64 on top of the modu
 **Applicability:** Each artifact owner decides and updates its own row.<br>
 **Scope change:** When the approved intent widens after a row reached a terminal status, `Intent and outcome` returns to `draft` until it is approved again, and each owner whose terminal row the wider intent may affect reassesses it: the owner sets the row back to `pending` or records in the row why its evidence still holds.<br>
 **Ownership:** The `Owner` column of this table is the only statement of artifact and gate ownership in the Contract; section headings name no artifact owner.<br>
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
-| Contract release | yes | User | User authorized unattended start on 2026-12-04 and confirmed on 2026-12-05 (`USER REVIEW REQUIRED` on Contract wording at User validation) | approved (unattended; USER REVIEW REQUIRED) |
-| Version control | yes | Project Manager | Branch `feature/setup-branches-and-existing-actors` created from `feature/modular-setup` at `0145b51` (`USER REVIEW REQUIRED`: fast-forward/integrate after `modular-setup` merges into `development`) | active |
+| Contract release | yes | User | User authorized unattended start on 2026-12-04 and confirmed on 2026-12-05 (`USER REVIEW REQUIRED` on Contract wording at User validation; accepted on 2026-12-05) | approved (unattended; USER REVIEW REQUIRED) |
+| Version control | yes | Project Manager | Branch `feature/setup-branches-and-existing-actors` created from `feature/modular-setup` at `0145b51`; squash-integrated into `development` at `9f7eccb` after `modular-setup` (`5576750`) | merged |
 | Infrastructure impact | yes | Admin | Release workflow and source packaging assessed; no changes identified. Git topology and Jarvis evidence limits are recorded | complete |
 | Product specification and architecture decisions | yes | Architect | Added `SYSP_REQ_SETUP_BRANCHES` (`SYSP_VC_SETUP_BRANCHES_1..2`), added `SYSP_VC_SETUP_ACTORS_11`, and updated `SYSP_REQ_SETUP_INSTALLATION`, `_CONTINUATION_REQUEST`, `_ACTORS`, `_NAMING`, and `_HANDOFF` in `req_setup.rst`; dispositioned all impact candidates; strict build 0 warnings | approved |
 | User-facing documentation | yes | Technical Writer | Getting Started, Operations, Branching, and their Need links are updated; Architect factual review and strict build passed | complete |
@@ -82,7 +82,7 @@ Close two Setup usability gaps reported in GitHub #63 and #64 on top of the modu
 | Acceptance test design and results | yes | Tester | Requirement tests written and run by the Tester, with their commands and results, and the means for User validation trace to the intended outcome | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; current verification judgment is `proceed` and no open quality issue remains | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-05 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, checkout statistics run, and squash integration at `9f7eccb` recorded | complete |
 
 ## Architecture And Specification
 
@@ -247,16 +247,16 @@ Set this artifact to `not applicable` only when the User explicitly delegates va
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-05 and squash-integrated into `development` at `9f7eccb` (`feat: setup-branches-and-existing-actors`). Setup now discovers and confirms `{release branch}` and `{integration branch}` (with three-state integration branch handling, `.syspilot/project.toml` + handoff persistence, and seeded Contract placeholder substitution) and performs Kernel-compliant read-only inspection and self-update/consented onboarding for pre-existing Jarvis Actors. Checkout statistics record generated in `.syspilot/stats/setup-branches-and-existing-actors-stat.md`.
