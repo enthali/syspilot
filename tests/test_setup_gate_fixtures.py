@@ -2,7 +2,7 @@
 
 These tests show that the gate rules are stated in the Setup Contract and checkable on records. They do not show
 that a Setup executor obeys the rules and are not coverage of a practical Setup run. The required gates are read
-from the Phase 5 table of `setup.md`, never from the record under test.
+from the Phase 5 table of `setup-admin.md`, never from the record under test.
 """
 import re
 import sys
@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import setup_record_rules as rules  # noqa: E402
 
-SETUP = ROOT / "docs" / "Syspilot Contracts" / "setup.md"
+SETUP = ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md"
 
 
 def read(path):

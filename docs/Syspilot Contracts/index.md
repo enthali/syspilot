@@ -18,6 +18,7 @@ contract-documents
 change
 release
 setup
+setup-admin
 ```
 
 ---

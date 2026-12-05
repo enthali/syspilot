@@ -8,8 +8,8 @@ ownership, evidence, and current responsibility visible while work progresses.
 
 .. note::
 
-    Pristine Setup installs Syspilot into your project through the Contract in
-    the release you choose. Start with
+    Pristine Setup uses two Contracts from the release you choose: Bootstrap
+    prepares Admin, and Admin Setup installs and verifies the project. Start with
     :doc:`getting-started` for installation, and see :doc:`operations` for the
     distinction between reported Setup runs and demonstrated scenario coverage.
 

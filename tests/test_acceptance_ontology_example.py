@@ -19,7 +19,7 @@ SKILLS = ROOT / ".github" / "skills"
 TRACE = SKILLS / "syspilot.trace" / "scripts" / "analyze_trace.py"
 MECE = SKILLS / "syspilot.mece" / "scripts" / "analyze_mece.py"
 IMPACT = SKILLS / "syspilot.impact-python" / "scripts" / "get_need_links.py"
-SETUP = ROOT / "docs" / "Syspilot Contracts" / "setup.md"
+SETUP = ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md"
 
 TYPES = {"root", "story", "req", "design", "ac", "vc", "doc"}
 LINKS = {"tracked_by", "implements", "specializes", "details", "validates", "verifies", "includes"}

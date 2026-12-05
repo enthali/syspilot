@@ -14,7 +14,7 @@ DOCS = ROOT / "docs"
 SEEDS = DOCS / "Example Actor Memory Seeds"
 CARDS = DOCS / "Example Actors"
 GUIDELINES = DOCS / "coding-guidelines.md"
-SETUP = (DOCS / "Syspilot Contracts" / "setup.md")
+SETUP = (DOCS / "Syspilot Contracts" / "setup-admin.md")
 
 ROLES = ["Admin", "Architect", "Developer", "Project Manager", "Quality", "Release", "Research", "Technical Writer", "Tester"]
 EXTRA = {
@@ -143,7 +143,7 @@ class SetupProcedureTextTests(unittest.TestCase):
         self.assertIn("use it unchanged, and edit nothing in it", self.text)
         self.assertIn("`docs/coding-guidelines.md`, installed as a seeded copy", self.text)
         self.assertIn("There is no decline", self.text)
-        self.assertIn("Phase 1 step 6, before any Actor `summary` is composed", self.text)
+        self.assertIn("Phase 1 step 6, before any crew `summary` is composed", self.text)
         self.assertRegex(self.text, r"any other existing file there is never overwritten")
 
     def test_paths_with_control_characters_or_backticks_are_rejected_never_altered(self):

@@ -21,27 +21,37 @@ Pristine Syspilot Setup
 
    Given a supported project with no confirmed Syspilot installation and the
    exact release tag supplied by the bootstrap prompt,
-   When the materialized Setup Contract is executed from the initiating
-   Copilot session on a User-approved dedicated branch, and continued by the
-   Admin actor when that session lacks the Jarvis tools a later step needs,
+   When Bootstrap runs from the initiating Copilot session on a User-approved
+   dedicated branch to establish Jarvis and Admin and queue the Admin Setup
+   Contract, and Admin continues from the same pinned revision to verify or
+   provision tools, install and verify the project and single crew,
    Then the installed project records and verifies the supplied release and
    commit, preserves existing project work and documentation infrastructure,
    and receives User-guided commit and merge before the Project Manager
-   receives the successful handoff; or the Contract remains blocked with
+   receives the successful handoff; or the active Contract remains blocked with
    actionable evidence and does not claim installation success.
 
-.. ac:: Setup continues when the starting session lacks Jarvis tools
+.. ac:: Bootstrap queues Admin continuation without waiting
    :id: SYSP_AC_SETUP_2
    :status: approved
    :validates: SYSP_US_SETUP
 
-   Given an ordinary Copilot session that does not offer the Jarvis messaging
-   tools,
-   When it starts Setup,
-   Then Setup records which tools were missing and transfers the Setup record
-   to the Admin actor, which continues from the same record, or it reports the
-   failure and gives the User a manual path with a prompt in the User's
-   language, and it never reports a check or a delivery that did not happen.
+   Given an initiating Copilot session starting Pristine Setup,
+   When Bootstrap completes,
+   Then it has established Jarvis Core (and optional Jarvis Flow only with User
+   consent) and Admin, configured a newly created Admin before its first
+   session with the newest Terra model available in the target Copilot host or
+   Haiku 5.5 fallback independently of Model Considerations (blocking if
+   neither is available instead of starting on the host default, while keeping
+   an existing Admin's model unchanged), recorded the target, pinned source
+   revision and concrete next Contract, and queued Admin's continuation request
+   without provisioning the project or remaining crew and without waiting for
+   Admin's reply (or recorded a queueing blocker with a manual prompt in the
+   User's language without claiming delivery); and when the User switches to
+   Admin and enables the required tools, Admin continues from the queued
+   request without recreating the prompt, surfaces any missing tool as a
+   concrete blocker, and records actual continuation separately from the queued
+   request.
 
 .. ac:: Setup creates usable Actors and a building documentation
    :id: SYSP_AC_SETUP_3

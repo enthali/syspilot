@@ -156,7 +156,7 @@ class DocumentationTests(unittest.TestCase):
         return (CONTRACTS / rel).read_text(encoding="utf-8")
 
     def test_setup_installs_skill_and_ignores_stats_idempotently(self):
-        text = self.read("Syspilot Contracts/setup.md")
+        text = self.read("Syspilot Contracts/setup-admin.md")
         self.assertIn("Statistics folder", text)
         self.assertIn(".syspilot/stats/", text)
         self.assertIn("only when no existing rule already ignores that folder", text)

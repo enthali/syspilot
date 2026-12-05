@@ -80,6 +80,8 @@ class SharedContractRulesTests(unittest.TestCase):
 
     def test_each_kind_states_the_scope_change_rule(self):
         for _, path in listed_kinds():
+            if path.stem == "setup":
+                continue
             text = read(path)
             with self.subTest(kind=path.stem):
                 self.assertTrue(
@@ -89,6 +91,8 @@ class SharedContractRulesTests(unittest.TestCase):
 
     def test_each_kind_states_the_single_ownership_statement(self):
         for _, path in listed_kinds():
+            if path.stem == "setup":
+                continue
             text = read(path)
             with self.subTest(kind=path.stem):
                 self.assertTrue(
@@ -98,6 +102,8 @@ class SharedContractRulesTests(unittest.TestCase):
 
     def test_each_kind_presents_the_contract_at_the_user_owned_gate(self):
         for section, path in listed_kinds():
+            if path.stem == "setup-admin":
+                continue
             text = read(path)
             marker = "Present" if path.stem == "process-change" else "User's editor"
             with self.subTest(kind=path.stem):
@@ -139,7 +145,7 @@ class SharedContractRulesTests(unittest.TestCase):
         self.assertIn("names the Contract path and the committed state in the ``HANDOFF`` message", requirement)
 
     def test_setup_names_the_executor_as_sole_owner_of_the_phase_5_gates(self):
-        setup = read(CONTRACTS / "setup.md")
+        setup = read(CONTRACTS / "setup-admin.md")
         phase = setup.split("## Phase 5: Verify Installed Outcome", 1)[1].split("\n## ", 1)[0]
         self.assertIn("owns every gate", phase)
         self.assertIn("the User owns none", phase)
@@ -148,7 +154,7 @@ class SharedContractRulesTests(unittest.TestCase):
         self.assertGreater(sentence, table_end, "ownership sentence belongs directly under the gate table")
         self.assertRegex(
             read(ROOT / "docs" / "syspilot" / "requirements" / "req_setup.rst"),
-            r"verification-gate ownership\s+naming the executor as sole owner",
+            r"verification-gate ownership\s+naming Admin as sole owner",
         )
 
     def test_refresh_on_acknowledgement_is_stated_once_for_all_kinds(self):
@@ -330,7 +336,7 @@ class ActorRosterTests(unittest.TestCase):
         self.assertEqual(len(cards), 9)
         self.assertIn("Admin", cards)
         registry = read(ACTORS / "index.md")
-        setup = read(CONTRACTS / "setup.md")
+        setup = read(CONTRACTS / "setup-admin.md")
         for name in cards:
             with self.subTest(actor=name):
                 self.assertIn(f"{name.replace(' ', '%20')}.md", registry)
@@ -380,7 +386,7 @@ class ReleaseProcessTests(unittest.TestCase):
 
     def test_process_is_registered_and_installed_by_setup(self):
         self.assertRegex(read(CONTRACTS / "index.md"), r"(?m)^release$")
-        self.assertIn("Release Process", read(CONTRACTS / "setup.md"))
+        self.assertIn("Release Process", read(CONTRACTS / "setup-admin.md"))
 
     def test_preflight_commands_run_in_the_release_workflow_in_the_same_order(self):
         commands = (

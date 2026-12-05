@@ -66,7 +66,7 @@ class ProcessChangeNamingTests(unittest.TestCase):
         self.assertNotIn("process-maintenance.md", text)
 
     def test_the_setup_selection_table_offers_the_new_file(self):
-        text = read(SYSPILOT_CONTRACTS / "setup.md")
+        text = read(SYSPILOT_CONTRACTS / "setup-admin.md")
         self.assertIn("process-change.md", text)
         self.assertNotIn("process-maintenance", text)
 

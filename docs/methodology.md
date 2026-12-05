@@ -28,8 +28,9 @@ as long as that goal lasts. It writes down:
 
 Three kinds are defined today. A **Change Contract** governs one bounded change to
 versioned artifacts. A **Release Contract** governs one publication of a Syspilot
-version, from a closed set of Changes to the tag on `main`. A **Setup Contract** is
-bound to an exact release and governs installing Syspilot into a project. Each
+version, from a closed set of Changes to the tag on `main`. The **Setup Contracts**
+govern installation from one exact release: Bootstrap prepares Admin, and
+Admin Setup installs and verifies the project. Each
 process declares its own canonical template, applicability, artifact types,
 ownership, and closure conditions in the
 [process registry](Syspilot%20Contracts/index.md).

@@ -15,7 +15,8 @@ Example Actors And Contracts
      ``change.md``, ``release.md``, ``process-change.md`` and a
      documentation-only ``index.md``; Setup reuses its pre-``Processes`` preamble;
    - Contract examples install directly under their own file names; neither
-     index nor Syspilot's ``setup.md`` is installed;
+     index nor Syspilot's Setup Contracts (``setup.md``, ``setup-admin.md``)
+     are installed;
    - each inter-Contract relative link targets Contract Documents or a
      dependency declared in Setup's selection table and resolves after copying;
    - Contract examples leave project-specific branches, tag form, workflows,

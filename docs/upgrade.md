@@ -3,7 +3,7 @@
 This checklist is for a project that already works with actors, Contracts, and
 skills from an earlier Syspilot setup, or from a comparable earlier setup, and
 wants to adopt the Contract-driven actor model described here. The
-[Setup Contract](Syspilot%20Contracts/setup.md) installs into pristine projects
+[Bootstrap Contract](Syspilot%20Contracts/setup.md) starts installation in pristine projects
 only, so there is no automated upgrade path.
 Check the [release notes](releasenotes.md) before starting your upgrade.
 

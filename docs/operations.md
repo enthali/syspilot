@@ -37,33 +37,43 @@ python docs/test_docs_build.py -v
 
 ## Pristine Installation
 
-Pristine setup uses the selected release's canonical
-[Setup Contract](Syspilot%20Contracts/setup.md). A bootstrap prompt loads that
-Contract, materializes it as `.syspilot/setup-contract.md`, and asks the
-initiating Copilot session to execute it. The session is a temporary Contract
-executor; Setup is not a persistent actor. When the session lacks the Jarvis
-messaging tools, the record transfers to the Admin actor, which becomes the
-executor until the handoff to the Project Manager; only one session executes it
-at a time.
+The [Bootstrap Contract](Syspilot%20Contracts/setup.md) runs in the initiating
+Copilot chat and records its work in `.syspilot/setup-contract.md`. It pins the
+release, opens the record for Setup branch approval, checks Jarvis Core in
+the hosting VS Code instance, and offers optional Jarvis Flow. It then
+establishes Admin and queues the continuation without waiting for a reply.
+For an existing Admin, a direct queue append requires consent and can lose
+concurrent writes. Bootstrap never changes automatic delivery.
 
-The Contract verifies prerequisites, including Jarvis Core 0.32.0 or newer in
-the instance that hosts the session, which Setup may install after the User's
-consent, and release identity, audits a dry run,
-preserves existing project-owned configuration, installs the Syspilot role cards,
-creates nine persistent Syspilot actors through Jarvis, validates the target
-build, and completes User-guided Git
-integration before handoff. A mandatory gate that is `pending` or `failed`, such
-as Actor discovery or a documentation build with warnings, blocks the verified
-baseline and the handoff. Setup's direct writes to the Jarvis message files are
-short but not concurrency-safe; the Contract states that limit to the adopting
-User and records it, and asks for consent before appending to an existing
-Admin's queue. It records the exact release and commit in
-`.syspilot/project.toml`, permanently pinning the project's approved baseline.
-When it asks for the Setup branch approval it opens the Contract in the User's
-editor, and the executor records each transfer of the record, to the Admin when
-it occurs and to the Project Manager, in its own Handover log. If a User decision widens the approved scope after a gate has
-passed, the executor sets the affected gates back to open and passes them again
-before sealing the project state.
+Before creating a new Admin, Bootstrap selects the newest Copilot Terra
+offered by the target host by numeric version, or Haiku 5.5 if no Terra
+model is offered. It stops rather than using the host default if neither is
+available or it cannot establish the choice. If the host exposes only raw
+catalog IDs, Bootstrap asks the User to confirm the exact `model:` value.
+It checks for conflicting agent definitions and stops on an unresolved
+conflict rather than overwriting a different model line. Bootstrap writes or
+preserves the matching line in `.github/agents/Admin.agent.md` before
+creation and records the readback in the `Admin bootstrap model` row of
+`.syspilot/setup-contract.md`. Readback verifies the file, not the model
+actually used in the first Admin session. An existing Admin's model is
+unchanged.
+
+The User switches to Admin and enables the Jarvis tools there. Admin loads
+the [Admin Setup Contract](Syspilot%20Contracts/setup-admin.md) from the same
+pinned revision. Only Admin's committed acknowledgement in
+`.syspilot/setup-admin-contract.md` demonstrates continuation. Both records
+stay with the project; neither Setup template is installed as a project
+Contract.
+
+Admin reports missing chat tools as blockers. It checks Python 3.13 or newer,
+`uv`, and Sphinx-Needs on the execution host, reuses suitable tools, and
+installs missing tools only with authorization. It verifies provisioned tools
+in a fresh process or via a verified absolute executable. Admin audits a dry
+run, preserves project-owned configuration, provisions the remaining crew,
+validates the target build, and completes User-guided Git integration before
+handoff. Every mandatory gate must pass. If approved scope widens after a
+gate passes, Admin reopens and reruns the affected gates. The release tag and
+commit in `.syspilot/project.toml` pin the approved baseline.
 
 Before preparing Actor starter text, Setup confirms the project's coding
 guidelines path. It preserves a confirmed existing document or installs the
@@ -80,18 +90,10 @@ The Project Manager uses the skill after validation at Contract checkout;
 see [Contract Statistics](contract-statistics.md) for running it and interpreting
 the local record.
 
-When the User adopts [model considerations](model-considerations.md), Setup
-places `docs/model-considerations.md` into the target documentation, writes
-`model: Claude Sonnet 5.5` into `.github/agents/Technical Writer.agent.md` and
-`.github/agents/Admin.agent.md` before creating each of those two Actors when no
-such Actor existed before Setup (adding only a missing `model:` line when an
-agent file existed without its Actor, never replacing an existing `model:` line,
-never touching a pre-existing Actor's agent file, adding any missing
-post-creation line for the next session start only on adoption for an Actor
-created in this Setup, and setting no other `model:` line), and tasks the
-Technical Writer with steps 1 to 3 and the monthly heartbeat. Declining the
-guide installs nothing and writes no `model:` line, and adoption pre-approves no
-later model switch.
+Admin Setup offers the [Model Considerations guide](model-considerations.md).
+Adoption can set the initial model only for a newly created Technical Writer;
+it never changes Admin's model. Admin records the decision, model changes,
+and Technical Writer follow-up in the Admin Setup record.
 
 The successful handoff identifies the selected ontology and its configured
 path. The Project Manager explains its artifact types, statuses, and
@@ -100,8 +102,9 @@ project intake without an ontology Change. A requested adjustment starts a
 normal Change before modification and uses the existing Ontology skill only as
 technical guidance.
 
-One live adopting Setup in a fresh project exercised the installed example
-guidelines, the nine Actor starter contexts, and the bootstrap model. The User
+Before the split into two Contracts, one live adopting Setup in a fresh
+project exercised the installed example guidelines, the nine Actor starter
+contexts, and the bootstrap model. The User
 confirmed that the first Admin session used Claude Sonnet 5.5. That run did not
 exercise declining Model Considerations or preserving existing guidelines and
 Actor memory. Deferred practical scenarios remain undemonstrated. Automated

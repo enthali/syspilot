@@ -154,10 +154,11 @@ Product artifacts live in their canonical repository locations: role cards,
 processes, specifications, skills, instructions, and code are developed where
 their owning structures place them. `.github/` contains the installed instance
 used to work on this project. For a pristine project, the initiating Copilot
-session executes a release-bound Setup Contract to install the relevant product
-and project-instance artifacts without creating a persistent Setup actor or a
-second source of truth in the product repository. After successful Setup, the
-Project Manager presents the selected ontology to the User for an explicit fit
+session runs Bootstrap, which pins the release and prepares Admin. Admin then
+runs the installation Contract from that same revision. Neither step creates
+a persistent Setup actor or a second source of truth in the product repository.
+After successful Setup, the Project Manager presents the selected ontology
+to the User for an explicit fit
 decision. Acceptance starts normal intake; an adjustment request starts a
 normal Change before ontology modification.
 

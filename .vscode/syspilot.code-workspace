@@ -1,9 +1,15 @@
 {
 	"folders": [
 		{
+			"name": "syspilot",
 			"path": ".."
 		},
 		{
+			"name": "syspilot.worktrees",
+			"path": "../../syspilot.worktrees"
+		},
+		{
+			"name": "actor-context",
 			"path": "../../actor-context"
 		}
 	],

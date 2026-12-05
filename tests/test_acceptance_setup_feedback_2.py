@@ -15,7 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "Acme Widgets"
-SETUP = ROOT / "docs" / "Syspilot Contracts" / "setup.md"
+BOOTSTRAP = ROOT / "docs" / "Syspilot Contracts" / "setup.md"
+SETUP = ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md"
 EXAMPLE_ACTORS = ROOT / "docs" / "Example Actors"
 EXAMPLE_CONTRACTS = ROOT / "docs" / "Example Contracts"
 REQUIREMENTS = ROOT / "docs" / "syspilot" / "requirements"
@@ -39,7 +40,7 @@ def read(path):
 
 
 def setup_text():
-    return read(SETUP).replace("\r\n", "\n")
+    return (read(BOOTSTRAP) + "\n" + read(SETUP)).replace("\r\n", "\n")
 
 
 def scaffold_conf(ontology=f"{PROJECT} Ontology/ontology.toml", name=PROJECT):
@@ -176,15 +177,15 @@ class ContractTextCrossChecks(unittest.TestCase):
     def test_requirements_and_contract_agree_on_the_wait_times_and_paths(self):
         requirements = " ".join(read(REQUIREMENTS / "req_setup.rst").split())
         setup = " ".join(setup_text().split())
-        for value in ("120 seconds", "60 seconds", ".jarvis/messages/queue.json", ".jarvis/messages/autodelivery.json",
+        for value in ("60 seconds", ".jarvis/messages/queue.json", ".jarvis/messages/autodelivery.json",
                       "jarvis_createActor", "jarvis_core_createActor"):
             with self.subTest(value=value):
                 self.assertIn(value, requirements)
                 self.assertIn(value, setup)
 
     def test_the_transfer_uses_initial_message_only_for_the_admin_creation_and_never_writes_the_queue(self):
-        transfer = setup_text().split("### Transfer To The Admin", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("Setup never writes the queue file", transfer)
+        transfer = read(BOOTSTRAP).split("## Phase 2: Hand Off To The Admin", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("Bootstrap writes no queue file in this case", transfer)
         for match in re.finditer(r"initialMessage", transfer):
             context = transfer[max(0, match.start() - 80):match.start()]
             with self.subTest(context=context):
@@ -212,7 +213,7 @@ class ContractTextCrossChecks(unittest.TestCase):
             with self.subTest(need=need):
                 self.assertRegex(text, rf":verifies: SYSP_REQ_{need}\b")
                 block = re.search(rf"\.\. req::[^\n]*\n\s+:id: SYSP_REQ_{need}\n(.*?)\n\n", text, re.S).group(1)
-                self.assertIn(":realized_by: docs/Syspilot Contracts/setup.md", block)
+                self.assertRegex(block, r":realized_by: docs/Syspilot Contracts/setup(-admin)?\.md")
 
     def test_every_gate_requirement_status_word_is_the_one_the_contract_uses(self):
         requirement = read(REQUIREMENTS / "req_setup.rst")
@@ -298,7 +299,7 @@ class ProjectNamedFoldersScenario(unittest.TestCase):
         step = text.split("6. Confirm the project name", 1)[1].split(" 7. ", 1)[0]
         for fragment in ("before any destination is verified or written", "ask the User to confirm or change it",
                          "`Project name` header field", "reserved Windows device name", "is asked for again and never altered",
-                         "before the Actors folder scan and the tool check", "A resumed Setup keeps the recorded name",
+                         "before any crew `summary` is composed", "A resumed Setup keeps the recorded name",
                          "The name stays fixed once the first write to an installed destination in Phase 4"):
             self.assertIn(fragment, step)
 

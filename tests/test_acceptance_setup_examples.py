@@ -96,7 +96,7 @@ class FolderContentTests(unittest.TestCase):
                     self.assertTrue((EXAMPLE_CONTRACTS / target).exists())
 
     def test_the_setup_selection_table_states_the_requirements_the_links_need(self):
-        text = read(CONTRACTS / "setup.md")
+        text = read(CONTRACTS / "setup-admin.md")
         table = text.split("### Contract Selection", 1)[1].split("\n### ", 1)[0].split("\n## ", 1)[0]
         rows = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in table.splitlines() if line.startswith("|")][2:]
         stated = {}
@@ -110,7 +110,7 @@ class FolderContentTests(unittest.TestCase):
         self.assertEqual(stated, REQUIRES)
 
     def test_setup_generates_the_registry_from_the_example_preamble(self):
-        text = read(CONTRACTS / "setup.md")
+        text = read(CONTRACTS / "setup-admin.md")
         row = next(line for line in text.splitlines() if line.startswith("| Contract registry |"))
         self.assertIn("generated instance", row)
         self.assertIn("docs/<Project name> Contracts/index.md", row)
@@ -118,7 +118,7 @@ class FolderContentTests(unittest.TestCase):
         self.assertIn("\n## Processes", index)
 
     def test_setup_installs_selected_contracts_under_their_own_names_without_the_registry(self):
-        text = read(CONTRACTS / "setup.md")
+        text = read(CONTRACTS / "setup-admin.md")
         row = next(line for line in text.splitlines() if line.startswith("| Contract processes |"))
         self.assertIn("copy selected files", row)
         self.assertIn("directly below `docs/Example Contracts/`", row)
@@ -257,7 +257,7 @@ class ProcessRuleTests(unittest.TestCase):
         self.assertIn("every `user-facing` Change is represented in the release notes and no `internal` Change is", text)
 
     def test_the_setup_inventory_names_the_example_folders_as_the_source(self):
-        text = read(CONTRACTS / "setup.md")
+        text = read(CONTRACTS / "setup-admin.md")
         rows = {line.split("|")[1].strip(): line for line in text.splitlines() if line.startswith("| Actor role cards") or line.startswith("| Contract processes")}
         self.assertIn("docs/Example Actors/", rows["Actor role cards"])
         self.assertIn("docs/Example Contracts/", rows["Contract processes"])

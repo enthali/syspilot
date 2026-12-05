@@ -38,8 +38,9 @@ If the Contract does not describe a step you need, consult me on how to
 proceed.
 ```
 
-That is the entire entry point. It selects a tag and gets out of the way —
-everything version-specific lives in the Contract at that tag.
+That is the entire entry point. It selects a tag and starts Bootstrap.
+When Bootstrap queues the continuation, switch to the Admin chat and enable
+its Jarvis tools to continue the installation.
 See [Getting started](docs/getting-started.md) for what happens next, and for
 an overview of the supported setup.
 

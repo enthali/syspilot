@@ -143,7 +143,7 @@ Contract Statistics
    :id: SYSP_REQ_SETUP_STATISTICS
    :status: approved
    :implements: SYSP_US_CONTRACT_STATISTICS
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: docs/Syspilot Contracts/setup-admin.md
 
    Setup shall install the skill with the other release skills, create
    ``.syspilot/stats/``, and add that folder to the project's ``.gitignore``.

@@ -6,39 +6,43 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SETUP = (ROOT / "docs" / "Syspilot Contracts" / "setup.md").read_text(encoding="utf-8")
+BOOTSTRAP = (ROOT / "docs" / "Syspilot Contracts" / "setup.md").read_text(encoding="utf-8")
+SETUP = (ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md").read_text(encoding="utf-8")
 
 
-def section(heading):
-    return SETUP.split(heading, 1)[1].split("\n## ", 1)[0]
+def section(heading, text=SETUP):
+    return text.split(heading, 1)[1].split("\n## ", 1)[0]
 
 
 class ToolsAndVersionTests(unittest.TestCase):
     def test_minimum_jarvis_version_and_no_removed_tool_as_instruction(self):
-        self.assertIn("Jarvis Core 0.32.0 or newer", SETUP)
-        self.assertNotIn("0.25", SETUP)
-        for line in SETUP.splitlines():
+        self.assertIn("Jarvis Core 0.32.0 or newer", BOOTSTRAP)
+        self.assertNotIn("0.25", BOOTSTRAP + SETUP)
+        for line in (BOOTSTRAP + SETUP).splitlines():
             if "jarvis_listChatSessions" in line:
                 self.assertIn("no longer offers", line)
 
     def test_each_tool_is_recorded_by_name_and_createactor_gates_target_writes(self):
-        phase = section("## Phase 1")
+        phase = section("## Phase 1", BOOTSTRAP)
         for tool in ("jarvis_createActor", "jarvis_listActors", "jarvis_sendMessage", "jarvis_receiveMessage"):
             self.assertIn(f"`{tool}`", phase)
         self.assertIn("before any write to the target other than this record", phase)
         self.assertIn("jarvis_core_createActor", phase)
-        self.assertIn("manual creation path", phase)
+        self.assertIn("manual path", phase)
+        admin = section("## Phase 1")
+        for tool in ("jarvis_createActor", "jarvis_listActors", "jarvis_sendMessage", "jarvis_receiveMessage"):
+            self.assertIn(f"`{tool}`", admin)
+        self.assertIn("before any write other than this record", admin)
 
     def test_before_state_is_a_scan_recorded_before_the_tool_check(self):
-        phase = section("## Phase 1")
+        phase = section("## Phase 1", BOOTSTRAP)
         self.assertIn("This is a scan and not a listing", phase)
-        self.assertLess(phase.index("6. Confirm the project name"), phase.index("7. Record the Actors folder scan"))
         self.assertLess(phase.index("7. Record the Actors folder scan"), phase.index("8. Record, per tool name"))
         self.assertIn("A resumed Setup keeps this recorded scan", phase)
 
 
     def test_jarvis_core_is_established_in_the_hosting_instance_with_consent(self):
-        phase = section("## Phase 1")
+        phase = section("## Phase 1", BOOTSTRAP)
         step = phase.split("5. Verify VS Code", 1)[1].split("\n6. ", 1)[0]
         self.assertIn("from the shell's ancestry", step)
         self.assertIn("`--user-data-dir`", step)
@@ -57,15 +61,15 @@ class ToolsAndVersionTests(unittest.TestCase):
         self.assertLess(step.index("ask for consent"), step.index("install only"))
 
     def test_reload_is_a_distinct_condition_asked_only_when_tools_are_missing_after_install(self):
-        phase = section("## Phase 1")
+        phase = section("## Phase 1", BOOTSTRAP)
         self.assertIn("installed extension whose tools the session does not offer as a distinct condition", phase)
         self.assertIn("ask the User to reload the window only then", phase)
         self.assertIn("keeps the recorded before scan", phase)
         self.assertIn("Record that the reload was requested and that the resume prompt was given", phase)
         self.assertIn("to continue the Pristine Syspilot Setup recorded in `.syspilot/setup-contract.md` and to read that record first", phase)
-        self.assertIn("composed under the language rule of the Transfer To The Admin section", phase)
+        self.assertIn("composed under the language rule of Phase 2 step 7", phase)
         self.assertIn("reads the Jarvis version and its tools again", phase)
-        self.assertIn("| Jarvis Core instance and installation | pending | pending |", SETUP)
+        self.assertIn("| Jarvis Core instance and installation | pending | pending |", BOOTSTRAP)
 
 
 class ActorCreationTests(unittest.TestCase):
@@ -73,7 +77,7 @@ class ActorCreationTests(unittest.TestCase):
         text = SETUP.split("### Syspilot Actor Setup", 1)[1].split("\n## ", 1)[0]
         self.assertIn("Setup writes no `actor.yaml` or `context.md` itself", text)
         self.assertIn("without `initialMessage`", text)
-        self.assertIn("leave the Admin to the Transfer To The Admin section", text)
+        self.assertIn("the ninth, the Admin, exists from Bootstrap", text)
         self.assertNotIn("Setup writes these files directly", SETUP)
         self.assertNotIn("does not call `jarvis_createActor`", SETUP)
 
@@ -94,14 +98,31 @@ class ActorCreationTests(unittest.TestCase):
     def test_model_lines_are_set_only_on_adoption_for_the_two_actors(self):
         text = SETUP.split("### Syspilot Actor Setup", 1)[1].split("\n## ", 1)[0]
         self.assertIn("`model: Claude Sonnet 5.5` immediately before creating that Actor", text)
-        self.assertIn("`.github/agents/Technical Writer.agent.md` and `.github/agents/Admin.agent.md`", text)
-        self.assertIn("Set no other `model:` line", text)
-        self.assertIn("Only when the guide was adopted, after creation, read the agent file", text)
-        self.assertIn("never touch the agent file of an Actor that existed before Setup, and write nothing when the guide was declined", text)
+        self.assertIn("`.github/agents/Technical Writer.agent.md`", text)
+        self.assertNotIn(".github/agents/Admin.agent.md", text)
+        self.assertIn("Set no other `model:` line while creating Actors", text)
+        self.assertIn("Leave the agent file of the Admin unchanged", text)
+        self.assertIn("no `model:` line of the Admin is written here, whether the guide was adopted or declined", text)
         self.assertIn("never replace a `model:` line a file already carries", text)
-        transfer = SETUP.split("### Transfer To The Admin", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("the Admin's agent file with its `model:` line is written first", transfer)
         self.assertNotIn("Setup changes no `model:` line", SETUP)
+
+    def test_bootstrap_selects_and_writes_the_model_of_a_new_admin_before_creating_it(self):
+        step = " ".join(section("## Phase 2", BOOTSTRAP).split("\n5. When no Admin exists", 1)[1].split("\n6. ", 1)[0].split())
+        for phrase in ("newest available Copilot Terra model by the numeric version", "never by lexical order",
+                       "select Haiku 5.5", "create or start no Admin on the host default",
+                       "confirm the exact `model:` value with the User", "differing `model:` line unmodified",
+                       "write `.github/agents/Admin.agent.md` with the selected `model:` line", "read the file back",
+                       "do not rely on the `model` argument of `jarvis_createActor`",
+                       "Evidence Summary row `Admin bootstrap model`", "The agent file and the model of an existing Admin stay unchanged"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, step)
+        self.assertIn("first select and write its bootstrap model, then create it through `jarvis_createActor`", step)
+
+    def test_a_created_admin_gets_its_seed_and_an_existing_admin_is_untouched(self):
+        text = SETUP.split("### Syspilot Actor Setup", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("When the Admin was created by Bootstrap, and not before, once `docs/<Project name> Actors/Admin.md` is installed, update the Admin's own `context.md` to its rendered seed", text)
+        self.assertIn("A pre-existing Admin is not updated", text)
+        self.assertIn("an existing Admin is left untouched", text)
 
     def test_nine_role_cards_are_named(self):
         for name in ("Project Manager", "Architect", "Developer", "Tester", "Quality",
@@ -109,46 +130,69 @@ class ActorCreationTests(unittest.TestCase):
             self.assertIn(f"`docs/<Project name> Actors/{name}.md`", SETUP)
 
 
-class TransferTests(unittest.TestCase):
+class BootstrapHandoffTests(unittest.TestCase):
     def setUp(self):
-        self.text = SETUP.split("### Transfer To The Admin", 1)[1].split("\n## ", 1)[0]
+        self.text = section("## Phase 2", BOOTSTRAP)
 
-    def test_header_commit_precedes_the_admin_creation_and_setup_never_writes_the_queue(self):
-        self.assertLess(self.text.index("3. Make the transfer"), self.text.index("4. Create the Admin"))
-        self.assertLess(self.text.index("2. Add `Admin` to"), self.text.index("3. Make the transfer"))
+    def test_header_commit_precedes_the_admin_creation_and_bootstrap_never_writes_the_queue_for_a_new_admin(self):
+        self.assertLess(self.text.index("4. Set `Current responsibility` to `Admin`"), self.text.index("5. When no Admin exists"))
         self.assertIn("so that a request never exists for a record that does not name the Admin", self.text)
-        self.assertIn("Setup never writes the queue file", self.text)
-
-    def test_autodelivery_is_preserved_malformed_files_stop_and_the_limit_is_stated(self):
-        self.assertIn(".jarvis/messages/queue.json", self.text)
-        self.assertIn(".jarvis/messages/autodelivery.json", self.text)
-        self.assertIn("read it back", self.text)
-        self.assertIn("not a JSON array", self.text)
-        self.assertIn("this is a limit and not a safe path", self.text)
+        self.assertIn("Bootstrap writes no queue file in this case", self.text)
         self.assertIn("the request text as `initialMessage`", self.text)
+        self.assertIn("holds no project path that is not resolved yet", self.text)
+
+    def test_autodelivery_is_never_edited_and_the_setting_is_disclosed(self):
+        self.assertIn("Bootstrap never edits `.jarvis/messages/autodelivery.json`", self.text)
+        self.assertIn("`jarvis.actors.openSessionOnCreate`", self.text)
+        self.assertIn("Do not claim that omitting the edit disables", self.text)
 
     def test_existing_admin_gets_a_consented_direct_queue_append_after_the_commit(self):
         self.assertIn("ask the User in this step whether Setup may append the request", self.text)
         self.assertIn("no read back can show it", self.text)
-        step5 = self.text.split("5. When the Admin already exists", 1)[1].split("\n6. ", 1)[0]
-        self.assertIn("After the commit of step 3 and with the User's consent from step 1", step5)
-        self.assertIn("every entry read before the write is unchanged", step5)
-        self.assertIn("not a JSON array", step5)
-        self.assertIn("When the User withholds the consent, write nothing to the queue", step5)
+        step = self.text.split("6. When the Admin already exists", 1)[1].split("\n7. ", 1)[0]
+        self.assertIn("`created: false` never means queued", step)
+        self.assertIn("after the commit of step 4", step)
+        self.assertIn("every entry read before the write is unchanged", step)
+        self.assertIn("not a JSON array", step)
+        self.assertIn("When the User withholds the consent, write nothing to the queue", step)
 
-    def test_language_rule_and_continuation_evidence(self):
+    def test_request_language_receipt_and_no_wait(self):
         self.assertIn("in English when that language is ambiguous", self.text)
-        self.assertIn("The only evidence of continuation is the Admin's acknowledgement row", self.text)
-        self.assertIn("120 seconds", self.text)
+        self.assertIn("Only the Admin's committed acknowledgement in `.syspilot/setup-admin-contract.md` proves continuation", self.text)
+        self.assertIn("this session does not wait for it", self.text)
+        self.assertIn("never as absence", self.text)
         self.assertIn("No case is reported as delivered", self.text)
-        self.assertIn("acknowledgement is a row in the Evidence Summary", self.text)
         self.assertIn("manual prompt", self.text)
+        self.assertIn("docs/Syspilot Contracts/setup-admin.md", self.text)
 
-    def test_header_and_log_admit_the_admin_as_executor(self):
-        header = SETUP.split("## Handover log", 1)[0]
-        self.assertIn("**Executor:** initiating Copilot session | Admin", header)
-        self.assertRegex(header, r"\*\*Current responsibility:\*\*[^\n]*Admin[^\n]*Project Manager")
+    def test_header_names_the_next_contract_and_the_responsibility_moves_to_the_admin(self):
+        header = BOOTSTRAP.split("## Handover log", 1)[0]
+        self.assertIn("**Pinned source revision:**", header)
+        self.assertIn("**Next Contract:** `docs/Syspilot Contracts/setup-admin.md`", header)
+        self.assertRegex(header, r"\*\*Current responsibility:\*\*[^\n]*Admin")
 
+    def test_bootstrap_provisions_nothing_else(self):
+        for word in ("Phase 5", "Installation Jobs", "Documentation Scaffold"):
+            self.assertNotIn(word, BOOTSTRAP)
+        self.assertIn("`enthali.jarvis-flow`", BOOTSTRAP)
+
+
+class AdminContinuationTests(unittest.TestCase):
+    def setUp(self):
+        self.phase = section("## Phase 1")
+
+    def test_the_acknowledgement_is_a_committed_record_row_before_any_other_step(self):
+        self.assertIn("Verify that its committed header names the Admin", self.phase)
+        self.assertIn(".syspilot/setup-admin-contract.md", self.phase)
+        self.assertIn("The committed row is the only evidence of continuation", self.phase)
+        self.assertLess(self.phase.index("3. Record the continuation acknowledgement"), self.phase.index("4. Record, per tool name"))
+        self.assertIn("| Continuation acknowledgement | pending | pending |", SETUP)
+
+    def test_prerequisites_are_reused_or_provisioned_only_with_authorization(self):
+        step = self.phase.split("5. Verify Python 3.13", 1)[1].split("\n6. ", 1)[0]
+        self.assertIn("fresh process", step)
+        self.assertIn("Reuse what is suitable", step)
+        self.assertIn("only after the User explicitly authorizes it", step)
 
 class GateTests(unittest.TestCase):
     def setUp(self):
@@ -169,7 +213,7 @@ class GateTests(unittest.TestCase):
 
     def test_verified_and_handed_off_conditions_and_final_reread(self):
         seal = section("## Phase 6")
-        self.assertIn("Re-read this record and `.syspilot/project.toml`", seal)
+        self.assertIn("Re-read this record, the Bootstrap record, and `.syspilot/project.toml`", seal)
         self.assertIn("only after every gate is `passed`", seal)
         handoff = section("## Phase 7")
         self.assertIn("Otherwise keep Contract status `verified`, set `Current responsibility` to `Project Manager`", handoff)
@@ -206,7 +250,7 @@ class ProjectNameTests(unittest.TestCase):
             self.assertIn(device, self.step)
         self.assertIn("asked for again and never altered", self.step)
         self.assertIn("A later change is a widened scope", self.step)
-        self.assertIn("before the Actors folder scan and the tool check", self.step)
+        self.assertIn("before any crew `summary` is composed", self.step)
         self.assertIn("A resumed Setup keeps the recorded name", self.step)
         self.assertIn("the first write to an installed destination in Phase 4", self.step)
         self.assertIn("the branch, the header of this record, and the dry run are not such a write", self.step)
