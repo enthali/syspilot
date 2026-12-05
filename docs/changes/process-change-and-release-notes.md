@@ -1,6 +1,6 @@
 # Change Contract: process-change-and-release-notes
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -58,13 +58,13 @@ The handing-over actor appends one line as the last act before handing over, in 
 **Applicability:** Each artifact owner decides and updates its own row.<br>
 **Scope change:** When the approved intent widens after a row reached a terminal status, `Intent and outcome` returns to `draft` until it is approved again, and each owner whose terminal row the wider intent may affect reassesses it: the owner sets the row back to `pending` or records in the row why its evidence still holds.<br>
 **Ownership:** The `Owner` column of this table is the only statement of artifact and gate ownership in the Contract; section headings name no artifact owner.<br>
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-05 | approved |
-| Version control | yes | Project Manager | Branch `feature/process-change-and-release-notes` created from `development` at `b804cd3`; squash-integrated into `development` at closure | active |
+| Version control | yes | Project Manager | Branch `feature/process-change-and-release-notes` created from `development` at `b804cd3`; squash-integrated into `development` at `5574bb1` | merged |
 | Infrastructure impact | not applicable: this Change renames a Contract process, updates release-notes rules, and aligns specifications, documentation, examples, and tests; no workflow, CI, or packaging artifact is affected | Admin | — | not applicable |
 | Product specification and architecture decisions | yes | Architect | Updated `us_process_maintenance.rst`, `req_process_maintenance.rst`, `req_examples.rst`, and `req_release_contract.rst` (`SYSP_VC_RELEASE_INVENTORY_3`); dispositioned all impact candidates; strict build 0 warnings | approved |
 | User-facing documentation | yes | Technical Writer | Guides and documentation map use Process Change and distinguish the full archive from user-facing release notes; Architect review and strict build passed | complete |
@@ -73,7 +73,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Acceptance test design and results | yes | Tester | Requirement tests written and run by the Tester, with their commands and results, and the means for User validation trace to the intended outcome | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; current verification judgment is `proceed` and no open quality issue remains | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-05 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, checkout statistics run, and squash integration at `5574bb1` recorded | complete |
 
 ## Architecture And Specification
 
@@ -222,16 +222,16 @@ Set this artifact to `not applicable` only when the User explicitly delegates va
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-05 and squash-integrated into `development` at `5574bb1` (`feat: process-change-and-release-notes`). `Process Maintenance` is renamed to `Process Change` across active specifications, Contracts, Examples, guides, and tests, and `release.md` (Syspilot and Example) scopes user-facing release notes and Quality's release-notes coverage check to user-facing Changes while keeping all Changes in `Change Inventory` and archived under `docs/changes/v{version}/`. Checkout statistics record generated in `.syspilot/stats/process-change-and-release-notes-stat.md`.
