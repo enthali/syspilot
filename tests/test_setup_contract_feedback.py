@@ -269,7 +269,8 @@ class ProjectNameTests(unittest.TestCase):
         self.assertIn("no folder named after Syspilot", section("## Phase 5"))
 
     def test_the_seeded_copies_are_not_substituted(self):
-        self.assertNotIn("substitut", SETUP.lower())
+        self.assertIn("neither the project name nor any other value is substituted", SETUP)
+        self.assertNotIn("project name is substituted", SETUP.lower())
 
 
 class ActorSeedAndGuidelinesTests(unittest.TestCase):

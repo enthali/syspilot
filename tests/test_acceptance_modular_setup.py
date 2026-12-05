@@ -357,13 +357,13 @@ class InstallationBoundaryTests(unittest.TestCase):
         self.assertIn("create the eight crew Actors through Jarvis; the Admin exists from Bootstrap", A)
 
     def test_admin_setup_writes_no_message_except_the_two_declared_ones(self):
-        self.assertIn("Admin Setup writes no message to any queue and opens no Actor session itself", A)
-        self.assertIn("Its only messages are the Technical Writer's task and the handoff to the Project Manager", A)
+        self.assertIn("Admin Setup opens no Actor session itself", A)
+        self.assertIn("Its only messages are the consented onboarding messages of step 7, the Technical Writer's task and the handoff to the Project Manager", A)
 
     def test_the_handoff_to_the_project_manager_is_logged_and_committed_before_the_message(self):
         step = flat(numbered_step(section(A, "## Phase 7: Hand Off To Project Manager"), 1))
         self.assertIn("set `Current responsibility` to `Project Manager`, append the Handover-log entry", step)
-        self.assertIn("commit the Setup record on the target branch in one commit", step)
+        self.assertIn("commit the Setup record on `{integration branch}` in one commit", step)
 
     def test_a_pre_existing_admin_keeps_its_context_and_agent_file(self):
         self.assertIn("A pre-existing Admin is not updated", A)
@@ -570,6 +570,38 @@ class AdminBootstrapModelTests(unittest.TestCase):
         mc = flat(read(ROOT / "docs" / "model-considerations.md"))
         self.assertIn("This choice is independent of adopting this guide.", mc)
         self.assertNotIn("For an Admin created by Bootstrap, Admin adds", mc)
+
+
+class BranchTopologyAndExistingActorTests(unittest.TestCase):
+    def test_branches_are_confirmed_with_three_integration_states(self):
+        text = flat(section(A, "### Branch Topology", "### Contract Selection"))
+        for part in ("defaults to `development`", "explicitly select single-branch mode", "**local**",
+                     "**remote-only**", "local tracking branch from that remote reference", "**absent**",
+                     "from `{release branch}`", "`release_branch` and `integration_branch`"):
+            self.assertIn(part, text)
+
+    def test_only_the_branch_placeholders_are_substituted_in_seeded_contracts(self):
+        text = flat(A)
+        self.assertIn("changes no other byte", text)
+        self.assertIn("neither the project name nor any other value is substituted", text)
+
+    def test_the_setup_branch_merges_into_the_integration_branch_only(self):
+        step = flat(numbered_step(section(A, "## Phase 6", "## Phase 7"), 4))
+        self.assertIn("Merge the Setup branch into `{integration branch}`", step)
+        self.assertIn("`{release branch}` stays untouched", step)
+
+    def test_pre_existing_actors_are_inspected_and_onboarded_only_with_consent(self):
+        text = flat(A)
+        for part in ("Inspect every pre-existing target Actor", "Read its `context.md` only",
+                     "Never write or edit the `context.md` of another Actor",
+                     "only after that consent", "never as proof that the Actor has applied the update",
+                     "receives no message"):
+            self.assertIn(part, text)
+
+    def test_a_pre_existing_admin_self_checks_through_the_continuation_request(self):
+        step = flat(numbered_step(section(B, "## Phase 2", "## Failure"), 7))
+        self.assertIn("only when the Admin already existed before Bootstrap", step)
+        self.assertIn("adds the path when missing, preserving its existing memory", step)
 
 
 if __name__ == "__main__":

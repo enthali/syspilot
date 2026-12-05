@@ -72,14 +72,32 @@ in a fresh process or via a verified absolute executable. Admin audits a dry
 run, preserves project-owned configuration, provisions the remaining crew,
 validates the target build, and completes User-guided Git integration before
 handoff. Every mandatory gate must pass. If approved scope widens after a
-gate passes, Admin reopens and reruns the affected gates. The release tag and
-commit in `.syspilot/project.toml` pin the approved baseline.
+gate passes, Admin reopens and reruns the affected gates.
+
+Admin Setup confirms the release and integration branches with the User and
+records both in the Admin Setup record, `.syspilot/project.toml` (as
+`release_branch` and `integration_branch`), and the Project Manager handoff.
+It substitutes only the confirmed branch placeholders when copying `change.md`
+and, if selected, `release.md`. The release tag and commit in
+`.syspilot/project.toml` still pin the approved baseline. See
+[Branching](branching.md) for how Setup preserves existing branch history.
 
 Before preparing Actor starter text, Setup confirms the project's coding
 guidelines path. It preserves a confirmed existing document or installs the
 [example guidelines](coding-guidelines.md) and adds the installed copy to the target
 navigation. Setup reads the [starter texts](Example%20Actor%20Memory%20Seeds/index.md)
 from the pinned release rather than installing the source folder.
+
+Once the target paths resolve, Admin Setup compares each pre-existing target
+Actor's memory with its role's starter references: the role card for every
+Actor, the Contract registry for the Project Manager, and coding guidelines
+for Developer, Tester, and Quality. It reports missing paths without editing
+another Actor's memory. Bootstrap's continuation tells an existing Admin to
+check and update its own memory after its role card is installed. For other
+Actors with gaps, Admin sends one onboarding request per Actor only with User
+consent. If consent is withheld or sending fails, Admin gives the User the
+missing paths for manual use. The `Pre-existing Actors` evidence records the
+gaps and the send outcome, not whether a recipient applied the update.
 
 Setup also installs the `syspilot.contract-statistics` skill, creates
 `.syspilot/stats/`, and prepares its Git ignore entry. That edit is additive:

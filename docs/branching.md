@@ -90,8 +90,15 @@ because it writes into a project that does not know Syspilot yet:
 - Git is the cleanup boundary. Discarding the Setup branch returns the project
   to its exact starting state, which is why Setup deliberately implements no
   rollback mechanism of its own.
-- Once every gate passes, Setup asks the User how to commit and merge, then
-  merges into the branch the User selected.
+- Admin Setup inspects local and remote trunk branches and asks the User to
+  confirm a release branch and an integration branch. Integration defaults to
+  `development`. Only an explicit User choice makes the two names the same.
+- Once every gate passes and the User approves the Git integration, Admin Setup
+  merges the Setup branch into the confirmed integration branch. It reuses an
+  existing local branch, tracks a remote-only branch from its remote reference
+  to preserve its history, or creates an absent branch from the release branch.
+  If remotes disagree about a remote-only branch, or the confirmed release
+  branch is missing, Setup stops. A separate release branch stays untouched.
 
 ## Releases
 

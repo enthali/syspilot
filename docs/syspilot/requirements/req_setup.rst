@@ -143,8 +143,11 @@ Pristine Syspilot Setup
 
    Setup shall distinguish immutable release-owned artifacts, seeded copies,
    generated project instances and protected User-owned configuration.
-   Seeded copies shall match example sources at verification and belong to the
-   project after handoff; subsequent project adaptation shall not be a release deviation.
+   Seeded copies shall match example sources at verification — except that
+   seeded ``change.md`` and ``release.md`` substitute ``{integration branch}``
+   and ``{release branch}`` under ``SYSP_REQ_SETUP_BRANCHES`` with no other
+   change — and belong to the project after handoff; subsequent project
+   adaptation shall not be a release deviation.
 
    All nine role cards shall be installed from ``docs/Example Actors/`` and
    selected Contracts from ``docs/Example Contracts/`` in project-named folders.
@@ -164,7 +167,8 @@ Pristine Syspilot Setup
    preserving unrelated content. Ignored generated destinations shall block,
    except the ignored ``.syspilot/stats/`` folder that Setup itself prepares.
    The version-controlled ``.syspilot/project.toml`` shall record supplied tag,
-   full source commit and approved project baseline.
+   full source commit, confirmed ``release_branch`` and ``integration_branch``
+   (``SYSP_REQ_SETUP_BRANCHES``), and approved project baseline.
 
    Before composing Actor summaries, Setup shall ask the User for the project's
    coding guidelines. A confirmed existing project-root-relative file is the
@@ -613,7 +617,13 @@ Pristine Syspilot Setup
    names Admin and that next Contract, materialize
    ``.syspilot/setup-admin-contract.md`` from that pinned commit and record its
    continuation acknowledgement in ``.syspilot/setup-admin-contract.md`` (not
-   as a message, because Bootstrap is not an Actor) before executing it.
+   as a message, because Bootstrap is not an Actor) before executing it; and,
+   when ``Admin`` already existed before Bootstrap, the instruction that
+   ``Admin`` pre-existed and must inspect its own ``context.md`` once Admin
+   Setup confirms ``<Project name>`` and installs
+   ``docs/<Project name> Actors/Admin.md``, adding that resolved role-card path
+   if missing while preserving existing memory (deferring the actual path
+   comparison until the role-card path is resolved).
 
 .. vc:: Setup continuation prompts contain only the required context
    :id: SYSP_VC_SETUP_CONTINUATION_4
@@ -622,7 +632,8 @@ Pristine Syspilot Setup
 
    Request/manual text has the declared purpose, project and Bootstrap-record
    paths, concrete next Contract and pinned commit, verification/materialization
-   and acknowledgement instructions, with no extra instruction.
+   and acknowledgement instructions, plus the deferred self-check/self-update
+   instruction only when ``Admin`` pre-existed, with no extra instruction.
 
 .. req:: Setup Continuation Language
    :id: SYSP_REQ_SETUP_CONTINUATION_LANGUAGE
@@ -792,8 +803,30 @@ Pristine Syspilot Setup
    show equivalent text. Once Admin Setup has installed
    ``docs/<Project name> Actors/Admin.md``, if Admin was newly created in
    Bootstrap (absent from Bootstrap's before scan), Admin shall update its own
-   ``context.md`` to its rendered Admin seed; a pre-existing Admin's
-   ``context.md`` shall remain untouched.
+   ``context.md`` to its rendered Admin seed; if Admin existed before Bootstrap,
+   Bootstrap shall not modify its ``context.md`` directly and shall include the
+   deferred self-check instruction in the continuation request
+   (``SYSP_REQ_SETUP_CONTINUATION_REQUEST``) so Admin itself compares its own
+   ``context.md`` against the resolved ``docs/<Project name> Actors/Admin.md``
+   path once installed and adds it if missing while preserving existing memory.
+
+   For every pre-existing target Actor (``created: false`` or present in
+   Bootstrap's before scan), once the target paths are resolved, Setup shall
+   inspect its ``context.md`` read-only against that role's expected starter
+   references from ``docs/Example Actor Memory Seeds/`` (role card for all nine;
+   Contract registry for Project Manager only; coding guidelines for Developer,
+   Tester and Quality only), surface any missing references to the User, and
+   never directly overwrite or edit another Actor's ``context.md``. For each
+   pre-existing crew Actor missing one or more expected starter references,
+   Admin Setup shall ask the User for consent to send an onboarding message
+   (via Admin's messaging tools) naming those missing starter paths so the
+   owning Actor can self-update its own ``context.md`` while preserving
+   existing memory; sending that message shall be recorded only as queued/sent
+   and never claimed as proof that the receiving Actor has already applied the
+   self-update. Without consent (or on send failure), Admin shall send
+   nothing (or record the failure) and provide the missing starter paths to the
+   User for manual paste. Pre-existing Actors already carrying all expected
+   starter references shall receive no onboarding message.
    The replaced paths shall be explicitly project-root-relative code spans
    resolving to installed or confirmed files: the installed role card, the
    installed ``docs/<Project name> Contracts/index.md`` and the confirmed
@@ -823,7 +856,9 @@ Pristine Syspilot Setup
    shall fail the Actor gate with correction left to the User. Resumption shall
    scan for actual Actor paths, not write them.
    Actor creation shall send no messages except Bootstrap's Admin continuation
-   request under ``SYSP_REQ_SETUP_CONTINUATION``. Setup shall disclose
+   request under ``SYSP_REQ_SETUP_CONTINUATION`` and Admin Setup's
+   User-consented onboarding messages to pre-existing target Actors missing
+   expected starter references. Setup shall disclose
    ``jarvis.actors.openSessionOnCreate`` behavior without editing settings.
 
    A newly created Admin's bootstrap model is configured by Bootstrap under
@@ -879,13 +914,33 @@ Pristine Syspilot Setup
    User confirmation, before-scan absence and every path of the rendered summary establish each manual
    creation. Ambiguity or missing paths blocks without Setup writing Actor files.
 
-.. vc:: Actor creation sends only the declared continuation request
+.. vc:: Actor creation sends only declared continuation and consented onboarding messages
    :id: SYSP_VC_SETUP_ACTORS_5
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   Only the declared Admin continuation request is sent; no other creation-stage
-   message or queue write occurs.
+   Only Bootstrap's Admin continuation request and Admin Setup's User-consented
+   onboarding messages to pre-existing target Actors with missing starter
+   references are sent; no other creation-stage message or queue write occurs,
+   and no unconsented message is sent.
+
+.. vc:: Pre-existing Actors are inspected read-only and onboarded only through their owning Actor
+   :id: SYSP_VC_SETUP_ACTORS_11
+   :status: approved
+   :verifies: SYSP_REQ_SETUP_ACTORS
+
+   Every pre-existing (``created: false``) target Actor's ``context.md`` is
+   inspected read-only once target paths are resolved against its role-specific
+   starter references (role card for all; Contract registry for Project Manager
+   only; coding guidelines for Developer, Tester and Quality only) and is never
+   directly overwritten by Setup. Missing references are surfaced to the User;
+   a pre-existing Admin receives the deferred self-check instruction in the
+   Bootstrap continuation request and updates only its own ``context.md`` once
+   its role-card path is resolved, preserving existing memory; other
+   pre-existing target Actors with missing references receive a User-consented
+   onboarding message naming the missing paths (recorded as queued/sent without
+   claiming completed self-update, or manual paths without consent);
+   pre-existing Actors with all expected references receive no message.
 
 .. vc:: Actor summaries are the rendered seeds
    :id: SYSP_VC_SETUP_ACTORS_10
@@ -1099,7 +1154,10 @@ Pristine Syspilot Setup
    copied ontology uses ``docs/<Project name> Ontology/``.
    Registries, root navigation, Actor summaries, handoff and evidence paths,
    and additive navigation proposals shall derive from the same name.
-   Seeded files shall remain byte-identical to their examples with no substitution.
+   Seeded files shall receive no project-name substitution and shall remain
+   byte-identical to their examples, except for the confirmed
+   ``{integration branch}`` and ``{release branch}`` bindings in ``change.md``
+   and ``release.md`` under ``SYSP_REQ_SETUP_BRANCHES``.
    Existing destinations shall follow the retain-identical/approved-integration
    collision rule.
    The name shall become fixed at the first installed-destination write, not
@@ -1138,8 +1196,10 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_NAMING
 
-   Seeded role cards and Contracts remain byte-identical to their examples,
-   without project-name substitution.
+   Seeded role cards and Contracts receive no project-name substitution; all
+   seeded files remain byte-identical to their examples except the confirmed
+   ``{integration branch}`` and ``{release branch}`` bindings in ``change.md``
+   and ``release.md`` (``SYSP_REQ_SETUP_BRANCHES``).
 
 .. vc:: Project-named destinations retain the collision disposition
    :id: SYSP_VC_SETUP_NAMING_5
@@ -1165,6 +1225,64 @@ Pristine Syspilot Setup
    Forbidden characters, leading/trailing dots, dots-only names and reserved
    Windows device names trigger another User choice, not silent sanitization.
 
+.. req:: Setup Discovers And Binds Branch Topology
+   :id: SYSP_REQ_SETUP_BRANCHES
+   :status: approved
+   :implements: SYSP_US_SETUP
+   :specializes: SYSP_REQ_SETUP
+   :realized_by: docs/Syspilot Contracts/setup-admin.md
+
+   Before script generation, Admin Setup shall inspect existing local and
+   remote trunk branches (such as ``main``, ``master``, ``development``,
+   ``develop``) and confirm ``{release branch}`` and ``{integration branch}``
+   with the User.
+   ``{integration branch}`` shall default to ``development``. In two-branch
+   mode, Admin Setup shall distinguish three states for ``{integration branch}``:
+   when a local branch already exists, use it; when it exists only on a remote
+   with no local branch yet, create a local tracking branch from that remote
+   reference to preserve its history rather than creating it from
+   ``{release branch}`` (blocking for User resolution if multiple remotes
+   disagree); and only when it is absent locally and on inspected remotes,
+   create ``{integration branch}`` from ``{release branch}`` before merging the
+   Setup branch into ``{integration branch}``, keeping ``{release branch}``
+   untouched for releases. When the User explicitly selects single-branch mode,
+   ``{integration branch}`` shall equal ``{release branch}``.
+
+   Admin Setup shall record both confirmed branch names in
+   ``.syspilot/setup-admin-contract.md``, persist them in
+   ``.syspilot/project.toml`` as ``release_branch`` and ``integration_branch``,
+   and include both in the Project Manager handoff message
+   (``SYSP_REQ_SETUP_HANDOFF``).
+   When seeding ``change.md`` (and ``release.md`` when selected), Setup shall
+   substitute every ``{integration branch}`` and ``{release branch}``
+   placeholder with the confirmed branch names while leaving every other byte
+   identical to the example source.
+
+.. vc:: Branch topology is discovered, confirmed, created when absent, and persisted
+   :id: SYSP_VC_SETUP_BRANCHES_1
+   :status: approved
+   :verifies: SYSP_REQ_SETUP_BRANCHES
+
+   Local and remote trunk branches are inspected before User confirmation; in
+   default two-branch mode, an existing local ``{integration branch}`` is used,
+   a remote-only ``{integration branch}`` is tracked locally from its remote
+   reference to preserve history (blocking if remotes disagree), and a
+   genuinely absent ``development`` branch is created from ``{release branch}``,
+   with the Setup branch merging into ``{integration branch}`` and leaving
+   ``{release branch}`` untouched; explicit single-branch mode sets both equal;
+   ``.syspilot/project.toml``, ``.syspilot/setup-admin-contract.md`` and the
+   Project Manager handoff all record both branch names.
+
+.. vc:: Seeded Change and Release Contracts bind confirmed branch placeholders only
+   :id: SYSP_VC_SETUP_BRANCHES_2
+   :status: approved
+   :verifies: SYSP_REQ_SETUP_BRANCHES
+
+   Seeded ``change.md`` and (when selected) ``release.md`` replace every
+   ``{integration branch}`` and ``{release branch}`` occurrence with the
+   confirmed branch names and remain otherwise byte-identical to their example
+   sources; all other seeded files remain byte-identical with no substitution.
+
 .. req:: Setup Integration And Project Manager Handoff
    :id: SYSP_REQ_SETUP_HANDOFF
    :status: approved
@@ -1173,9 +1291,12 @@ Pristine Syspilot Setup
    :realized_by: docs/Syspilot Contracts/setup-admin.md
 
    Verified Setup shall obtain User guidance for commit/merge and complete
-   integration into the selected target branch before sending Project Manager
+   integration into the confirmed ``{integration branch}``
+   (``SYSP_REQ_SETUP_BRANCHES``), keeping ``{release branch}`` untouched when
+   distinct, before sending Project Manager
    ``Installation complete, welcome to this project``.
-   The handoff shall include summary, selected ontology/path, installed
+   The handoff shall include summary, confirmed ``{release branch}`` and
+   ``{integration branch}``, selected ontology/path, installed
    Contracts and first-project guidance to explain ontology artifact types,
    statuses and relationships and ask whether they fit.
    Acceptance shall continue normal intake without an ontology Change;
@@ -1188,7 +1309,9 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_HANDOFF
 
-   User-guided commit/merge completes before the completion message.
+   User-guided commit/merge into the confirmed ``{integration branch}``
+   (leaving ``{release branch}`` untouched when distinct) completes before the
+   completion message.
 
 .. vc:: Setup ontology feedback respects Change authority
    :id: SYSP_VC_SETUP_HANDOFF_2
@@ -1203,7 +1326,8 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_HANDOFF
 
-   The completion message carries the installation summary, selected ontology
+   The completion message carries the installation summary, confirmed
+   ``{release branch}`` and ``{integration branch}``, selected ontology
    and path, installed Contracts and first-project guidance.
 
 .. req:: Later Setup Baseline Updates

@@ -95,9 +95,22 @@ continued. If tools are missing, Admin records which ones are blocked and
 tells you how to proceed. It confirms the project name and which example
 Contracts to install, and asks before resolving collisions.
 
-Admin preserves existing Actors and creates the remaining crew with
-role-specific [starter memory](Example%20Actor%20Memory%20Seeds/index.md).
-It keeps your confirmed coding guidelines or installs a navigable, editable
+Admin shows the local and remote branches it found and asks you to confirm
+which branch carries releases and which receives Changes. The integration
+branch defaults to `development`; using the release branch for both requires
+your explicit choice. Setup puts the confirmed names into the installed Change
+Contract and, if selected, the Release Contract. It merges the verified Setup
+branch into the integration branch, leaving a separate release branch untouched.
+
+Admin creates the remaining crew with role-specific
+[starter memory](Example%20Actor%20Memory%20Seeds/index.md). For existing Actors,
+Admin checks their memory without editing it and shows you any missing starter
+references. The existing Admin adds any missing reference to its own memory.
+Other Actors with missing references receive a request to update their own
+memory only with your consent. A queued request does not mean the Actor has
+already updated its memory.
+
+Admin keeps your confirmed coding guidelines or installs a navigable, editable
 copy of the [example guidelines](coding-guidelines.md).
 
 Admin Setup cannot claim success until every mandatory gate has passed. A gate
