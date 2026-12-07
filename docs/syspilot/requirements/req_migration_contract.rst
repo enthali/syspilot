@@ -35,6 +35,21 @@ Migration Contract
      bytes, so that a case with invalid text can be written down, and let
      phase 6 record a limit of the evidence for such an input channel when the
      operating system or the harness cannot send it;
+   - have phase 1 show how enough is measured: a coverage table of each
+     command, each option and each documented value of it, with the scenario
+     that covers it or the reason none does; a record of how the defective
+     variants were chosen (by source file and by class of branch), with each
+     variant that changes no behavior marked equivalent and reasoned; the
+     exception that a divergence row caused by a nondeterminism of the original
+     stays in force during validation and is named in the evidence; the place of
+     the notes on internal-bound tests, of the proposals for new divergences
+     and of a divergence class that the project adds (the description file of
+     the judge, because the rulebook does not exist in phase 1); and that a
+     proposal enters the list only after the User confirms it;
+   - have the gap inventory of phase 2 list each input channel that the source
+     reads (arguments, standard input, files and environment), so that a
+     channel is a row before phase 6 and an unclassified one is an ``UNKNOWN``
+     row;
    - provide a rulebook template, a gap-inventory template with fixed columns,
      a deviation log and an evidence manifest whose results use the values
      ``passed``, ``failed``, ``unsupported`` and ``not verified``;
@@ -367,6 +382,19 @@ Migration Contract
    as text cannot test invalid text. The Phase 6 text states that an input
    that the operating system or the harness cannot send is recorded as a limit
    of the evidence.
+
+.. vc:: Phase 1 states its measures and phase 2 lists input channels
+   :id: SYSP_VC_MIGRATION_CONTRACT_13
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   The Phase 1 procedure asks for the coverage table, the record of how the
+   defective variants were chosen and which are equivalent, the nondeterminism
+   exception of the validation run with its naming in the evidence, the place of
+   notes, proposals and project classes, and the User's confirmation of a
+   proposal. The Phase 2 procedure asks the gap inventory for each input channel
+   of the source. The acceptance tests read the procedure text and fail on the
+   text before this change.
 
 .. vc:: Status counts from disk and mark writes the special manifest rows
    :id: SYSP_VC_MIGRATION_MAP_6

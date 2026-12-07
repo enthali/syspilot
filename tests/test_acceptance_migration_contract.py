@@ -898,6 +898,60 @@ class MigrationContractCommandsAndProfileTest(unittest.TestCase):
         self.assertNotRegex(outside, r"(?:under|below) \d+ (?:files|units)")
 
 
+class MigrationContractProcedureTextTest(unittest.TestCase):
+    """Procedure text of the phases, one test class for the clauses that a trial run asked for."""
+
+    def setUp(self):
+        self.text = read(EXAMPLE / "migration.md")
+
+    def procedure(self, number):
+        section = self.text.split("## Phase Procedures", 1)[1]
+        body = section.split(f"### Phase {number}:", 1)[1].split("\n### ", 1)[0].split("\n## ", 1)[0]
+        return " ".join(body.split())
+
+    def assert_all_in(self, text, needles):
+        for needle in needles:
+            with self.subTest(needle=needle):
+                self.assertIn(needle, text)
+
+
+class JudgeMeasuresAndInputChannelsTest(MigrationContractProcedureTextTest):
+    """SYSP_VC_MIGRATION_CONTRACT_13"""
+
+    def test_phase_1_states_how_enough_is_shown(self):
+        self.assert_all_in(self.procedure(1), (
+            "State the coverage as a table",
+            "each command, each option and each documented value of it",
+            "the scenario that covers it or the reason none does",
+            "Record how the defective variants were chosen (by source file and by class of branch)",
+            "a variant that changes no behavior is marked equivalent with its reason",
+        ))
+
+    def test_phase_1_keeps_nondeterminism_rows_in_validation_and_names_them(self):
+        self.assert_all_in(self.procedure(1), (
+            "Validation runs ignore the divergence list, with one exception",
+            "a nondeterminism of the original stays in force during validation",
+            "the evidence names it",
+        ))
+
+    def test_phase_1_places_notes_and_proposals_and_leaves_the_decision_to_the_user(self):
+        phase_1 = self.procedure(1)
+        self.assert_all_in(phase_1, (
+            "in the description file of the judge",
+            "it enters `divergences.tsv` only after the User confirms it",
+        ))
+        flat = " ".join(self.text.split())
+        self.assertIn("defined in the description file of the judge in phase 1", flat)
+        self.assertIn("ignore the file, except for a row that step 5 of Phase 1 keeps in force", flat)
+
+    def test_phase_2_inventory_lists_each_input_channel_of_the_source(self):
+        self.assert_all_in(self.procedure(2), (
+            "each input channel that the source reads",
+            "arguments, standard input, files and environment",
+            "a channel that nobody has classified is an `UNKNOWN` row",
+        ))
+
+
 class ConfiguredSourceNamesTest(unittest.TestCase):
     """SYSP_VC_MIGRATION_CONTRACT_5."""
 
