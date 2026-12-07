@@ -121,6 +121,21 @@ Migration Contract
      started through it is a block only for those processes, and have the
      ``limits`` field of a proof row say how the commands of the agents are
      routed through the block and whether anything forces that routing;
+   - name in phase 6 who edits the port (the Developer) and who judges and sorts
+     (the Tester, who edits no port file); know only two kinds of difference, a
+     port defect and a difference for the User to decide in class ``hidden``
+     (a quirk of the original or a limit of the target language), and close no
+     difference under another label; end the phase when every judge test passes
+     or is skipped as ``hidden``, the judge reporting ``hidden`` as skipped, and
+     record the judge counts, the count of the original suite on the original,
+     and the count of its portable tests on the port, each with its own total;
+   - define in phase 7 the marker ``BUG(port)`` as a defect of the source that
+     the port repeats, give an expected-divergence entry only for a fix that
+     makes the port differ from the original, require in the phase evidence the
+     review of every marker edit and, for each ``BUG(port)`` that stays, a
+     command that shows the same result of the original and the port, and let
+     the Project Manager check ``Intent and outcome`` and set ``Migration
+     Facts`` to ``complete`` before the final review of Quality;
    - leave the configured source names out of every tracked file except the
      repository notice; and
    - keep the proof of the blocks as text only; it names no tool or settings
@@ -413,6 +428,20 @@ Migration Contract
    block covering only the processes started through it is a block only for
    those processes, and asks the ``limits`` field for the routing; the rule
    names no tool. The acceptance tests fail on the text before this change.
+
+.. vc:: Phase 6 and phase 7 name their owners, classes, counts and evidence
+   :id: SYSP_VC_MIGRATION_CONTRACT_15
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   The Phase 6 procedure names the Developer as the editor of the port and the
+   Tester as the judge, knows the two kinds of difference, reports ``hidden`` as
+   skipped, and keeps the count of the port over the portable tests with its own
+   total; the phase row and the divergence template agree with it. The Phase 7
+   procedure defines ``BUG(port)`` as the template does, asks for the review
+   record and the equal-result command, and names the Project Manager for
+   ``Intent and outcome`` and ``Migration Facts``. The acceptance tests fail on
+   the text before this change.
 
 .. vc:: Status counts from disk and mark writes the special manifest rows
    :id: SYSP_VC_MIGRATION_MAP_6

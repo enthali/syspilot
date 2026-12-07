@@ -975,6 +975,65 @@ class StressTestVerdictsAndBlockLimitsTest(MigrationContractProcedureTextTest):
                 self.assertIn(needle, rule)
 
 
+class RunAndPostParityTextTest(MigrationContractProcedureTextTest):
+    """SYSP_VC_MIGRATION_CONTRACT_15"""
+
+    def test_phase_6_names_who_edits_the_port_and_who_judges(self):
+        self.assert_all_in(self.procedure(6), (
+            "The Developer edits the port, because the Developer owns it",
+            "the Tester runs the judge and sorts the failures, and edits no port file",
+        ))
+
+    def test_phase_6_knows_only_port_defects_and_differences_for_the_user(self):
+        phase_6 = self.procedure(6)
+        self.assert_all_in(phase_6, (
+            "a defect of the port, or a difference for the User to decide",
+            "it is not closed as `platform`, `better` or `more correct`",
+            "a quirk of the original program or a limit of the target language that the port cannot remove is class `hidden`",
+            "A difference that is neither stays a port defect and is fixed",
+        ))
+
+    def test_phase_6_counts_hidden_as_skipped_and_the_port_suite_over_portable_tests(self):
+        text = " ".join(self.text.split())
+        phase_6 = self.procedure(6)
+        self.assert_all_in(phase_6, (
+            "every judge test passes or is skipped as `hidden`",
+            "the judge reports a `hidden` case as skipped",
+            "the judge counts (passed, failed, skipped)",
+            "the count of its portable tests on the port, each with its own total",
+            "the count for the port never uses the total of the whole suite",
+        ))
+        self.assertIn("Every judge test passes or is skipped as `hidden`", text)
+        rows = {r[0]: r for r in table_rows(canonical_template(self.text), "| Artifact or gate")}
+        self.assertIn("pass or are skipped as `hidden`", rows["Phase 6: run and match behavior"][3])
+
+    def test_hidden_class_names_both_causes_in_the_divergence_template(self):
+        self.assertIn(
+            "`hidden` for a quirk of the original or a limit of the target language",
+            " ".join(self.text.split()),
+        )
+
+    def test_phase_7_defines_the_bug_marker_the_way_the_template_does(self):
+        phase_7 = self.procedure(7)
+        self.assertIn("only when the fix of a `BUG(port)` marker makes the port differ from the original", phase_7)
+        self.assertIn("A `BUG(port)` marker that stays means that the port repeats a defect of the source", phase_7)
+        self.assertNotIn("a defect found in the port", phase_7)
+        self.assertIn("`BUG(port):` for a defect of the source that the port repeats", " ".join(self.text.split()))
+
+    def test_phase_7_evidence_holds_the_review_and_the_equal_result_for_a_kept_bug_marker(self):
+        self.assert_all_in(self.procedure(7), (
+            "the review of every marker edit, including an edit that only rewrites a comment",
+            "for each `BUG(port)` marker that stays, one command that shows the same result of the original and the port on its reproduction",
+        ))
+
+    def test_phase_7_names_who_settles_intent_and_migration_facts_before_quality(self):
+        self.assert_all_in(self.procedure(7), (
+            "the Developer hands the Contract to the Project Manager, who checks that `Intent and outcome` is `approved` and sets `Migration Facts` to `complete`",
+            "a licence that nobody has decided is written as open",
+            "before the final review of Quality",
+        ))
+
+
 class ConfiguredSourceNamesTest(unittest.TestCase):
     """SYSP_VC_MIGRATION_CONTRACT_5."""
 

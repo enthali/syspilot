@@ -41,7 +41,7 @@ The eight phases, in order, are: feasibility, judge, map and rules, stress test,
 | 3 Stress test | Prove the rulebook before the bulk work | Two independent translations of one sample (one follows the rulebook, one does not know it exists), their differences, an amendment queue and a second round | The amendment queue is applied. The phase is not applicable for a redesign and may be not applicable in the small-migration profile |
 | 4 Translation | Produce every target file | One file for each manifest unit, translated in manifest order, unresolved cases marked; reviews; an amendment queue | The queue reported by `status` is empty |
 | 5 Compile | Get the target to build | One survey build, an error queue, fixes with review | A clean build. The phase is not applicable when the target has no build step; the reason is recorded |
-| 6 Run and match behavior | Make the port behave like the original | Judge results for both programs, fix loops, the original test suite run again on the original code | Every judge test passes, the original suite has no inherited failure, and both counts are recorded |
+| 6 Run and match behavior | Make the port behave like the original | Judge results for both programs, fix loops, the original test suite run again on the original code | Every judge test passes or is skipped as `hidden`, the original suite has no inherited failure, and the counts are recorded |
 | 7 Post-parity | Settle what translation deferred | The inventory of markers, each classified as fix now, document and close, or obsolete; fixes as single reviewed changes | No marker is open, and open policy rows are closed by a recorded User answer |
 
 Each gate row names its own evidence in the artifact table of the instance. Quality reads the evidence before the Project Manager presents a gate request; the User alone sets the gate.
@@ -129,11 +129,11 @@ Owner: Developer.
 Owner: Tester.
 
 1. Before the first fix loop, the Admin proves the standing rule 5 blocks again, and the proof is recorded as an Evidence Manifest row.
-2. Run the judge on both programs and sort the failures. Cover the input channels of the program, including arguments and input that are not valid text; when the operating system or the harness cannot send one, record it as a limit of the evidence. When all tests, or nearly all, fail, suspect the judge before the port: check how outputs are compared (white space, encoding, number and null forms) and repair the judge under step 3 before any port file is touched.
-3. Fix in loops. Changing the judge in this phase needs a new validation run and a Deviation Log entry. A difference that only a rulebook change can remove goes to the Architect as an amendment request.
-4. A difference whose cause is a quirk of the original program is class `hidden`: it is entered in `divergences.tsv` with its reason and decided by the User.
+2. Run the judge on both programs and sort the failures. Cover the input channels of the program, including arguments and input that are not valid text; when the operating system or the harness cannot send one, record it as a limit of the evidence. When all tests, or nearly all, fail, suspect the judge before the port: check how outputs are compared (white space, encoding, number and null forms) and repair the judge under step 3 before any port file is touched. Sort every failure by its cause: a defect of the port, or a difference for the User to decide (step 4); a difference has no other label, and it is not closed as `platform`, `better` or `more correct`.
+3. Fix in loops. The Developer edits the port, because the Developer owns it; the Tester runs the judge and sorts the failures, and edits no port file. Changing the judge in this phase needs a new validation run and a Deviation Log entry. A difference that only a rulebook change can remove goes to the Architect as an amendment request.
+4. A difference whose cause is a quirk of the original program or a limit of the target language that the port cannot remove is class `hidden`: it is entered in `divergences.tsv` with its reason and decided by the User. A difference that is neither stays a port defect and is fixed.
 5. Run the original test suite again on the original code, so that no failure is inherited unseen.
-6. The phase ends when every judge test passes and the original suite shows no inherited failure; record both counts. A later fix that changes judged behavior needs an expected-divergence entry.
+6. The phase ends when every judge test passes or is skipped as `hidden`, and the original suite shows no inherited failure; the judge reports a `hidden` case as skipped. Record the judge counts (passed, failed, skipped), the count of the original suite on the original code, and the count of its portable tests on the port, each with its own total; the count for the port never uses the total of the whole suite. A later fix that changes judged behavior needs an expected-divergence entry.
 
 ### Phase 7: Post-parity
 
@@ -141,9 +141,10 @@ Owner: Developer.
 
 1. List every marker left by translation (`TODO(port):`, `BUG(port)` and `PERF(port)`).
 2. Classify each marker with one line of reasoning: fix now, document and close, or obsolete. A marker that is closed without a fix is rewritten in place so that `grep` for `TODO(port)`, `BUG(port)` and `PERF(port)` no longer finds it: the line then has the form `NOTE(port): <reason> [ID]`, where `ID` is the Decisions row or the inventory row that settled the case, for example `NOTE(port): refuses non-ASCII digits [D3]`.
-3. Make expected-divergence entries only for markers of a defect found in the port (`BUG(port)`).
-4. Make every fix one reviewed change, a marker that only needs a comment included. When a marker exists because the rulebook said nothing on the case, the fix is an amendment request for the rulebook.
+3. Make an expected-divergence entry only when the fix of a `BUG(port)` marker makes the port differ from the original. A `BUG(port)` marker that stays means that the port repeats a defect of the source; it needs no entry, because the port equals the original there.
+4. Make every fix one reviewed change, a marker that only needs a comment included. When a marker exists because the rulebook said nothing on the case, the fix is an amendment request for the rulebook. The evidence of the phase holds the review of every marker edit, including an edit that only rewrites a comment, and, for each `BUG(port)` marker that stays, one command that shows the same result of the original and the port on its reproduction.
 5. After the User answers an open policy row, the Project Manager adds the answer as a Decisions row, the Architect amends the rulebook and the inventory, and the Developer closes the markers that name that row. When the phase ends, no `UNKNOWN` row stays open without a Decisions row or a Deviation Log entry.
+6. When the last marker is closed, the Developer hands the Contract to the Project Manager, who checks that `Intent and outcome` is `approved` and sets `Migration Facts` to `complete` before the final review of Quality; a licence that nobody has decided is written as open.
 
 ## Evidence Manifest
 
@@ -265,7 +266,7 @@ A row classified `UNKNOWN` is a question for the User. The Project Manager adds 
 
 ## Divergence List Template
 
-`divergences.tsv` lists the differences between the original and the port that the User accepts. It is tab-separated, with the header `case`, `class` and `reason`, and one row for each judge case. The `case` is the name of the judge case; the `class` is `hidden` for a quirk of the original, `stderr-text` for a difference only in the text on standard error, or a class that the project adds, defined in the description file of the judge in phase 1 (the rulebook does not exist yet); the `reason` says why. A row relaxes only what its class names: `stderr-text` skips the comparison of standard error for that case, and everything else stays compared. `hidden` names the whole case: the judge reports it as skipped, because the port is meant to differ from the original on it. A project that wants less relaxation adds its own class. The User confirms each row; validation runs of the judge ignore the file, except for a row that step 5 of Phase 1 keeps in force.
+`divergences.tsv` lists the differences between the original and the port that the User accepts. It is tab-separated, with the header `case`, `class` and `reason`, and one row for each judge case. The `case` is the name of the judge case; the `class` is `hidden` for a quirk of the original or a limit of the target language, `stderr-text` for a difference only in the text on standard error, or a class that the project adds, defined in the description file of the judge in phase 1 (the rulebook does not exist yet); the `reason` says why. A row relaxes only what its class names: `stderr-text` skips the comparison of standard error for that case, and everything else stays compared. `hidden` names the whole case: the judge reports it as skipped, because the port is meant to differ from the original on it. A project that wants less relaxation adds its own class. The User confirms each row; validation runs of the judge ignore the file, except for a row that step 5 of Phase 1 keeps in force.
 
 ## Initialization And Handoffs
 
@@ -355,7 +356,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 | Gate 5: start compile | yes | User | The request shows the `status` count, `missing 0`, the phase 4 review evidence, a Deviation Log reason for every `none` row, and the `check` result | pending / approved / not applicable |
 | Phase 5: compile | yes | Developer | A clean build is recorded, or the reason why no build step exists | pending / complete / not applicable |
 | Gate 6: start run and match behavior | yes | User | The User accepts the build; the request shows the `check` result and the second proof of the blocks as a probe row of Gate 6 | pending / approved / not applicable |
-| Phase 6: run and match behavior | yes | Tester | Judge results on both programs pass, the original suite shows no inherited failure, and both counts are recorded | pending / complete / not applicable |
+| Phase 6: run and match behavior | yes | Tester | Judge results on both programs pass or are skipped as `hidden`, the original suite shows no inherited failure, and the counts are recorded | pending / complete / not applicable |
 | Gate 7: start post-parity | yes | User | The User accepts the behavior match and the list of expected divergences | pending / approved / not applicable |
 | Phase 7: post-parity | yes | Developer | Every marker is classified and closed; open policy rows are closed by a recorded User answer | pending / complete / not applicable |
 | User-facing documentation | yes / not applicable: {reason; delete the corresponding empty section} | Technical Writer | Documentation of the migrated product describes the target and states what changed for its users; factual-owner review is recorded | pending / complete / not applicable |
