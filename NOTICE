@@ -1,0 +1,9 @@
+Syspilot is licensed under the MIT License (see LICENSE).
+
+The Migration Contract (docs/Example Contracts/migration.md and any copy of it)
+and the skill syspilot.migration-map were inspired by the Code Migration Kit by Anthropic PBC,
+which is published under the Apache License, Version 2.0.
+
+This is a note of inspiration only and not a license. The Contract and the skill
+were written from Syspilot's own specification. To the knowledge of the authors,
+they contain no text or code of that kit.

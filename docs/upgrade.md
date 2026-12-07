@@ -65,8 +65,10 @@ leave before new actors arrive, for the reason given under Pitfalls.
    `docs/Syspilot Contracts/` and `docs/Syspilot Actors/` stay its working
    artifacts. Copy the Contracts you use, each under its own file name, and
    start with the Change Process and the Contract Documents method it links to;
-   the others can follow later. Process Maintenance needs the Change Process,
-   Release needs only the method. An upgrade runs no Setup, so write your
+   the others can follow later. Process Maintenance and Migration need the Change
+   Process, Release needs only the method. Migration also uses the skills
+   `syspilot.migration-map` and `syspilot.migration-check` from the release's
+   `.github/skills/`; copy them if your project does not have them. An upgrade runs no Setup, so write your
    project's Contract registry yourself, in the Contracts folder you chose
    (Setup names it `docs/<Project name> Contracts/` after the project): list
    exactly the Contracts you

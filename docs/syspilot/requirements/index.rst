@@ -15,6 +15,7 @@ Requirements
    req_release_contract
    req_release_version
    req_process_maintenance
+   req_migration_contract
    req_examples
    req_research
    req_technical_writer

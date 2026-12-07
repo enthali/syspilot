@@ -30,7 +30,8 @@ SELECTIONS = {
     "change process": ["contract-documents", "change"],
     "release process": ["contract-documents", "release"],
     "process maintenance with its requirement": ["contract-documents", "change", "process-maintenance"],
-    "every Contract": ["contract-documents", "change", "release", "process-maintenance"],
+    "migration with its requirements": ["contract-documents", "change", "migration"],
+    "every Contract": ["contract-documents", "change", "release", "process-maintenance", "migration"],
 }
 
 
