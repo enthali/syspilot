@@ -18,6 +18,7 @@ contract-documents
 change
 release
 process-maintenance
+migration
 ```
 
 ---

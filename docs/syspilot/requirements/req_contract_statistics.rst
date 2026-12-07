@@ -108,8 +108,8 @@ Contract Statistics
    :status: approved
    :verifies: SYSP_REQ_CONTRACT_STATISTICS_CLOSURE
 
-   The Change and Release templates and their Example counterparts each
-   contain the checklist item, and no artifact row or Contract field records
+   The Change and Release templates, their Example counterparts and the
+   Migration Contract example each contain the checklist item, and no artifact row or Contract field records
    statistics.
 
 .. req:: Setup Prepares Contract Statistics

@@ -64,6 +64,13 @@ differently, and a clean result covers the listed peers only. It is not one of
 Syspilot's own processes, and Syspilot's own process
 documents still change through the Change process.
 
+A second optional example, the
+[Migration Process](Example%20Contracts/migration.md), moves a codebase from one
+language to another in eight phases. Each phase has one artifact owner and is
+preceded by a sign-off gate that only the User sets. It adds no Actor: the nine
+existing Actors each hold a role in its artifact table. It replaces the Change
+process only for that one kind of work; everything else stays in Change.
+
 Contract kinds carry that content differently, and they are meant to. A Contract instance is a
 tailored copy: each row offers its own choice and says what that choice obliges.
 A required artifact cannot be dropped; an optional one that does not apply is

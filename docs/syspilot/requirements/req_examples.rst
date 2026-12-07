@@ -12,7 +12,7 @@ Example Actors And Contracts
    - ``docs/Example Actors/`` contains nine persistent role cards and a
      documentation-only ``index.md``;
    - ``docs/Example Contracts/`` is flat and contains ``contract-documents.md``,
-     ``change.md``, ``release.md``, ``process-maintenance.md`` and a
+     ``change.md``, ``release.md``, ``process-maintenance.md``, ``migration.md`` and a
      documentation-only ``index.md``; Setup reuses its pre-``Processes`` preamble;
    - Contract examples install directly under their own file names; neither
      index nor Syspilot's ``setup.md`` is installed;

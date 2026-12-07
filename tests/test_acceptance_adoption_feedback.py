@@ -99,7 +99,7 @@ class SharedContractRulesTests(unittest.TestCase):
     def test_each_kind_presents_the_contract_at_the_user_owned_gate(self):
         for section, path in listed_kinds():
             text = read(path)
-            marker = "Present" if path.stem == "process-maintenance" else "User's editor"
+            marker = "Present" if path.stem in {"process-maintenance", "migration"} else "User's editor"
             with self.subTest(kind=path.stem):
                 self.assertIn(marker, text)
 

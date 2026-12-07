@@ -61,6 +61,7 @@ Before generating the script, ask the User which example Contracts to install, r
 | Change Process | `change.md` | recommended first | Contract Documents |
 | Release Process | `release.md` | optional | Contract Documents |
 | Process Maintenance | `process-maintenance.md` | optional | Contract Documents, Change Process |
+| Migration | `migration.md` | optional | Contract Documents, Change Process |
 
 The nine role cards are installed whichever Contracts are selected, because a role card names no Contract process. An actor whose process is not installed, such as Release without the Release Process, has no assignment from that process until the project adopts it.
 

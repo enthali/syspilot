@@ -19,6 +19,7 @@ ROLE_CARDS = {
 }
 EXAMPLE_CONTRACT_FILES = {
     "index.md", "contract-documents.md", "change.md", "release.md", "process-maintenance.md",
+    "migration.md",
 }
 # Setup's Contract selection table: each installable Contract and what it requires.
 REQUIRES = {
@@ -26,6 +27,7 @@ REQUIRES = {
     "change.md": {"contract-documents.md"},
     "release.md": {"contract-documents.md"},
     "process-maintenance.md": {"contract-documents.md", "change.md"},
+    "migration.md": {"contract-documents.md", "change.md"},
 }
 # Values that only hold for Syspilot's own repository.
 SYSPILOT_SPECIFIC = (
@@ -147,7 +149,8 @@ class GenericContractTests(unittest.TestCase):
             text = read(path)
             for value in SYSPILOT_SPECIFIC:
                 with self.subTest(document=str(path.relative_to(EXAMPLE_CONTRACTS)), value=value):
-                    self.assertNotIn(value, text)
+                    # A file name such as "00b-judge-setup.md" is not Syspilot's own setup.md.
+                    self.assertNotRegex(text, r"(?<![\w-])" + re.escape(value))
 
     def test_the_release_example_leaves_project_values_to_fill_in(self):
         text = read(EXAMPLE_CONTRACTS / "release.md")
@@ -191,7 +194,7 @@ class DocNeedTests(unittest.TestCase):
           "SYSP_REQ_RELEASE_INVENTORY", "SYSP_REQ_RELEASE_PREFLIGHT", "SYSP_REQ_RELEASE_REVALIDATION",
           "SYSP_REQ_RELEASE_RECORD", "SYSP_REQ_RELEASE_RECORD_CONTENT", "SYSP_REQ_RELEASE_RECORD_REVIEW",
           "SYSP_REQ_RELEASE_AUTHORIZATION", "SYSP_REQ_RELEASE_PUBLICATION", "SYSP_REQ_RELEASE_CLOSURE",
-          "SYSP_REQ_RELEASE_VERSION", "SYSP_REQ_PROCESS_MAINTENANCE", "SYSP_REQ_EXAMPLES",
+          "SYSP_REQ_RELEASE_VERSION", "SYSP_REQ_PROCESS_MAINTENANCE", "SYSP_REQ_MIGRATION_CONTRACT", "SYSP_REQ_EXAMPLES",
           "SYSP_REQ_CONTRACT_STATISTICS_CLOSURE"]),
     )
 

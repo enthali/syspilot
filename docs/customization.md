@@ -25,7 +25,9 @@ that the project has never assigned.
 
 The [Process Maintenance example](Example%20Contracts/process-maintenance.md)
 shows one such Contract: how a project maintains its own process documents.
-It is an example to adopt and tailor, not a process Syspilot imposes.
+It is an example to adopt and tailor, not a process Syspilot imposes. The
+[Migration example](Example%20Contracts/migration.md) is a second one, for moving
+a codebase to another language; adopt it only if your project has such work.
 
 ### 2. Design the Project Ontology
 
