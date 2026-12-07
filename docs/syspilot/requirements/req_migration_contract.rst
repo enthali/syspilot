@@ -114,6 +114,13 @@ Migration Contract
      records the result ``failed`` and the phase does not start; the build
      owner's rebuild and a commit at the end of a batch are not inside a
      blocked loop;
+   - list the verdicts of the stress test comparison as rulebook right, native
+     right, native wrong, both defensible and both wrong, and queue an
+     amendment for each gap, each ``both wrong`` and each ``native right``;
+   - state that a block of standing rule 5 that covers only the processes
+     started through it is a block only for those processes, and have the
+     ``limits`` field of a proof row say how the commands of the agents are
+     routed through the block and whether anything forces that routing;
    - leave the configured source names out of every tracked file except the
      repository notice; and
    - keep the proof of the blocks as text only; it names no tool or settings
@@ -395,6 +402,17 @@ Migration Contract
    proposal. The Phase 2 procedure asks the gap inventory for each input channel
    of the source. The acceptance tests read the procedure text and fail on the
    text before this change.
+
+.. vc:: Stress test verdicts are complete and rule 5 states the reach of a block
+   :id: SYSP_VC_MIGRATION_CONTRACT_14
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   The Phase 3 procedure lists the five verdicts and queues an amendment for a
+   gap, a ``both wrong`` and a ``native right``. Standing rule 5 states that a
+   block covering only the processes started through it is a block only for
+   those processes, and asks the ``limits`` field for the routing; the rule
+   names no tool. The acceptance tests fail on the text before this change.
 
 .. vc:: Status counts from disk and mark writes the special manifest rows
    :id: SYSP_VC_MIGRATION_MAP_6

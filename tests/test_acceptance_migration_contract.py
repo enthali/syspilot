@@ -952,6 +952,29 @@ class JudgeMeasuresAndInputChannelsTest(MigrationContractProcedureTextTest):
         ))
 
 
+class StressTestVerdictsAndBlockLimitsTest(MigrationContractProcedureTextTest):
+    """SYSP_VC_MIGRATION_CONTRACT_14"""
+
+    def test_phase_3_lists_native_wrong_among_the_verdicts(self):
+        self.assertIn(
+            "rulebook right, native right, native wrong, both defensible, or both wrong",
+            self.procedure(3),
+        )
+
+    def test_phase_3_queues_an_amendment_for_a_gap_a_both_wrong_and_a_native_right(self):
+        self.assertIn("Each gap, each `both wrong` and each `native right` queues an amendment", self.procedure(3))
+
+    def test_rule_5_says_a_block_holds_only_for_the_commands_it_covers(self):
+        text = " ".join(self.text.split())
+        rule = text.split("5. **Expensive operations run only in their phase.**", 1)[1].split(" 6. **", 1)[0]
+        for needle in (
+            "An arrangement that covers only the processes started through it is a block only for those processes",
+            "the `limits` field says how the commands of the agents are routed through the block and whether anything forces that routing",
+        ):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, rule)
+
+
 class ConfiguredSourceNamesTest(unittest.TestCase):
     """SYSP_VC_MIGRATION_CONTRACT_5."""
 
