@@ -130,7 +130,7 @@ class MigrationContractPhasesTest(unittest.TestCase):
 
 
 class MigrationContractContentTest(unittest.TestCase):
-    """SYSP_VC_MIGRATION_CONTRACT_4 and _5"""
+    """SYSP_VC_MIGRATION_CONTRACT_4, _5 and _12"""
 
     def setUp(self):
         self.text = read(EXAMPLE / "migration.md")
@@ -155,6 +155,17 @@ class MigrationContractContentTest(unittest.TestCase):
     def test_judge_is_validated_against_original_and_defective_variants(self):
         self.assertIn("original code", self.lower)
         self.assertIn("defective variants", self.lower)
+
+    def test_judge_scenarios_carry_arguments_and_input_as_bytes(self):
+        phase_1 = self.text.split("### Phase 1: Judge", 1)[1].split("\n### ", 1)[0].lower()
+        self.assertIn("carry arguments and input as bytes", phase_1)
+        self.assertIn("invalid text", phase_1)
+
+    def test_input_channel_limit_is_recorded_only_when_it_cannot_be_sent(self):
+        phase_6 = self.text.split("### Phase 6:", 1)[1].split("\n### ", 1)[0].lower()
+        self.assertIn("not valid text", phase_6)
+        self.assertIn("when the operating system or the harness cannot send one", phase_6)
+        self.assertIn("limit of the evidence", phase_6)
 
     def test_change_relation_stated(self):
         section = self.text.split("## Relation To Change", 1)[1].split("\n## ", 1)[0]

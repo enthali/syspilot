@@ -31,6 +31,10 @@ Migration Contract
      marker; and an expensive check runs only in its own phase;
    - require a judge validated against the original code and against
      deliberately defective variants before translation starts;
+   - require the scenario format of the judge to carry arguments and input as
+     bytes, so that a case with invalid text can be written down, and let
+     phase 6 record a limit of the evidence for such an input channel when the
+     operating system or the harness cannot send it;
    - provide a rulebook template, a gap-inventory template with fixed columns,
      a deviation log and an evidence manifest whose results use the values
      ``passed``, ``failed``, ``unsupported`` and ``not verified``;
@@ -352,6 +356,17 @@ Migration Contract
    recorded before closure, with the revision it checked; such runs do not count
    against the limit of five runs and are at most three. Quality reads this at
    its review. The example text itself does not state the rule.
+
+.. vc:: Judge scenarios carry arguments and input as bytes
+   :id: SYSP_VC_MIGRATION_CONTRACT_12
+   :status: approved
+   :verifies: SYSP_REQ_MIGRATION_CONTRACT
+
+   The Phase 1 text states that the scenario format carries arguments and
+   input as bytes, for example hex encoded, and that a harness that reads them
+   as text cannot test invalid text. The Phase 6 text states that an input
+   that the operating system or the harness cannot send is recorded as a limit
+   of the evidence.
 
 .. vc:: Status counts from disk and mark writes the special manifest rows
    :id: SYSP_VC_MIGRATION_MAP_6
