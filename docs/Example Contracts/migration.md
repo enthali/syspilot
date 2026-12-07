@@ -79,7 +79,7 @@ Owner: Tester.
 1. Build the judge while the original code still runs and before anything is translated.
 2. Sort the existing tests. A portable test makes an external call that both programs answer. An internal-bound test depends on internals; leave it behind and note the behavior it covered.
 3. List behavior that the external interface cannot observe, each with its reason.
-4. Write the harness: it runs both programs through the same external interface, and the two command lines are settings recorded in the evidence. Write the scenario list and start `divergences.tsv`. The scenarios cover at least: normal input, empty input, every option and every documented value of it, every error exit of the original, and the input classes of each intentional drop; a behavior that the scenarios leave out is listed under the behavior that the interface cannot observe, with its reason.
+4. Write the harness: it runs both programs through the same external interface, and the two command lines are settings recorded in the evidence. Write the scenario list and start `divergences.tsv`. The scenarios cover at least: normal input, empty input, every option and every documented value of it, every error exit of the original, and the input classes of each intentional drop. The scenario format must be able to carry arguments and input as bytes, for example hex encoded, so that a case with invalid text can be written down; a harness that reads them as text cannot test this behavior. A behavior that the scenarios leave out is listed under the behavior that the interface cannot observe, with its reason.
 5. Validate the harness on the original code and on deliberately defective variants of it. A defective variant must make the judge fail; the original must pass. Validation runs ignore the divergence list.
 6. If a judge test fails to complete on the original code, the judge is faulty; that is not a behavior difference.
 
@@ -129,7 +129,7 @@ Owner: Developer.
 Owner: Tester.
 
 1. Before the first fix loop, the Admin proves the standing rule 5 blocks again, and the proof is recorded as an Evidence Manifest row.
-2. Run the judge on both programs and sort the failures. Cover the input channels of the program, including arguments and input that are not valid text; when the harness cannot send one, record it as a limit of the evidence. When all tests, or nearly all, fail, suspect the judge before the port: check how outputs are compared (white space, encoding, number and null forms) and repair the judge under step 3 before any port file is touched.
+2. Run the judge on both programs and sort the failures. Cover the input channels of the program, including arguments and input that are not valid text; when the operating system or the harness cannot send one, record it as a limit of the evidence. When all tests, or nearly all, fail, suspect the judge before the port: check how outputs are compared (white space, encoding, number and null forms) and repair the judge under step 3 before any port file is touched.
 3. Fix in loops. Changing the judge in this phase needs a new validation run and a Deviation Log entry. A difference that only a rulebook change can remove goes to the Architect as an amendment request.
 4. A difference whose cause is a quirk of the original program is class `hidden`: it is entered in `divergences.tsv` with its reason and decided by the User.
 5. Run the original test suite again on the original code, so that no failure is inherited unseen.
