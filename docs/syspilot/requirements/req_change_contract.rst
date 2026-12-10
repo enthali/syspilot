@@ -176,10 +176,12 @@ Change Contract
    branch and integration state: ``active`` during work and ``merged`` after
    squash-integration into ``development``. The branch name shall appear only
    in that row; no-branch cases shall use ``Included``, not a special branch value.
-   This authority shall cover branch creation and squash-integration only,
-   leaving promotion to ``main`` to Release under a Release Contract.
-   Branch creation and integration shall stay with the single actor holding
-   current responsibility at those moments.
+   This authority shall cover branch creation, squash-integration into
+   ``development`` and pushing ``development`` (or ``{integration branch}`` in
+   the example) to its configured remote at Change Closure, leaving promotion
+   to ``main`` to Release under a Release Contract.
+   Branch creation, integration and closure push shall stay with the single
+   actor holding current responsibility at those moments.
 
 .. vc:: Change branch authority ends at development integration
    :id: SYSP_VC_CHANGE_VERSION_CONTROL_1
@@ -187,7 +189,9 @@ Change Contract
    :verifies: SYSP_REQ_CHANGE_VERSION_CONTROL
 
    The sole version-control row has Project Manager ownership and the defined
-   branch/status semantics; it grants no promotion to ``main``.
+   branch/status semantics; it covers feature-branch creation,
+   squash-integration and pushing the integration branch to its configured
+   remote at closure, and grants no promotion to ``main``.
 
 .. req:: Change Documentation And Example Applicability
    :id: SYSP_REQ_CHANGE_DOCUMENTATION
@@ -302,6 +306,14 @@ Change Contract
    reason. The generic example shall use ``{integration branch}`` for the
    corresponding target.
 
+   The Closure checklist shall also require pushing ``development`` (or
+   ``{integration branch}`` in the generic example) to its configured remote
+   after squash-integration and committing the closure record, when a remote is
+   configured. In a local-only repository without a configured remote,
+   recording that no remote is configured satisfies that item; a failed push
+   when a remote is configured leaves the item open and blocks closure. Feature
+   branches remain local.
+
 .. vc:: Change validation has direct decision provenance
    :id: SYSP_VC_CHANGE_CLOSURE_1
    :status: approved
@@ -327,3 +339,15 @@ Change Contract
    the canonical template and ``{integration branch}`` in the example. An
    active, unintegrated branch does not satisfy it; completed squash integration
    or a reasoned ``not applicable`` Version control row does.
+
+.. vc:: Change closure pushes the integration branch when a remote is configured
+   :id: SYSP_VC_CHANGE_INTEGRATION_2
+   :status: approved
+   :verifies: SYSP_REQ_CHANGE_CLOSURE
+
+   Both Closure checklists contain the integration-branch push item after
+   squash-integration and the closure commit: ``development`` in the canonical
+   template and ``{integration branch}`` in the example. A configured remote
+   requires a successful push to satisfy the item (a failed push blocks
+   closure); a local-only repository with no configured remote satisfies the
+   item by recording that no remote is configured.

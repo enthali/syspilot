@@ -244,6 +244,11 @@ have terminal evidence, Quality can proceed, blockers are gone, and the feature
 branch is squash-integrated into the integration branch, unless the Version
 control row is `not applicable` with its reason recorded.
 
+After squash integration and the closure commit, the Project Manager pushes
+only the integration branch to its configured remote, not the feature branch.
+A local-only repository satisfies this step by recording that no remote is
+configured. If the push fails, the checklist item stays open and blocks closure.
+
 At checkout, after validation, the Project Manager runs the
 `syspilot.contract-statistics` skill. It writes the usage record to
 `.syspilot/stats/<contract-name>-stat.md`, outside the Contract and ignored by

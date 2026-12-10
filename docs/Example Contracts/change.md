@@ -87,7 +87,7 @@ The handing-over actor appends one line as the last act before handing over, in 
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | draft / approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate | pending / approved |
-| Version control | yes / not applicable: {reason; delete the corresponding empty section} | Project Manager | Feature branch name and integration state; the branch is squash-integrated into `{integration branch}` at closure | active / merged / not applicable |
+| Version control | yes / not applicable: {reason; delete the corresponding empty section} | Project Manager | Feature branch name and integration state; the branch is squash-integrated into `{integration branch}` at closure and `{integration branch}` is pushed to its configured remote after the closure commit | active / merged / not applicable |
 | Infrastructure impact | yes / not applicable: {reason; delete the corresponding empty section} | Admin | Affected workflow, CI, and packaging artifacts are updated, confirmed by their current owner rather than inferred from a Needs-only impact query | pending / complete / not applicable |
 | Product specification and architecture decisions | yes / not applicable: {reason; delete the corresponding empty section} | Architect | Changed specification and architecture artifacts are linked and checked; Affected Artifacts built from the impact query, every reported ID dispositioned | pending / not applicable |
 | User-facing documentation | yes / not applicable: {reason; delete the corresponding empty section} | Technical Writer | Agreed documentation surface is coherent and user-oriented; factual-owner review is recorded; `doc` Needs and `includes` links are current; documentation builds cleanly | pending / complete / not applicable |
@@ -228,6 +228,7 @@ Set this artifact to `not applicable` only when the User explicitly delegates va
 - [ ] Open Quality Issues contains `None`.
 - [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
 - [ ] The feature branch is squash-integrated into `{integration branch}`, or the `Version control` row is `not applicable` with its recorded reason.
+- [ ] After the closure commit, `{integration branch}` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
 - [ ] Current blocker is `none`.
 - [ ] The observable outcome is demonstrated.
 - [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.

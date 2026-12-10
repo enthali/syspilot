@@ -23,8 +23,12 @@ matter:
   using the change name;
 - the branch and the initialized Contract are committed together, before the
   first responsibility transfer;
-- at closure the branch is squash-integrated into `development`; and
-- that authority stops there. Promoting `development` to `main` is release
+- at closure the feature branch is squash-integrated into `development`.
+  After committing the closure record, the Project Manager pushes
+  `development` to its configured remote so the integrated Change and its
+  closure record travel together. If no remote is configured, the Project
+  Manager records that fact. A failed push blocks closure.
+- Change authority stops there. Promoting `development` to `main` is release
   publication, owned by the Release actor within a Release Contract — not
   something a Change may do on its way past.
 
