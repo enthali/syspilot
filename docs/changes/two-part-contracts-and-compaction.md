@@ -1,6 +1,6 @@
 # Change Contract: two-part-contracts-and-compaction
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none<br>
@@ -62,13 +62,13 @@ Today every initialized Change or Release Contract copies multi-paragraph proces
 **Applicability:** Each artifact owner decides and updates its own row.<br>
 **Scope change:** When the approved intent widens after a row reached a terminal status, `Intent and outcome` returns to `draft` until it is approved again, and each owner whose terminal row the wider intent may affect reassesses it: the owner sets the row back to `pending` or records in the row why its evidence still holds.<br>
 **Ownership:** The `Owner` column of this table is the only statement of artifact and gate ownership in the Contract; section headings name no artifact owner.<br>
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
-| Contract release | yes | User | User authorized overnight unattended start on 2026-12-08 (`USER REVIEW REQUIRED` on Contract wording at User validation) | approved (unattended; USER REVIEW REQUIRED) |
-| Version control | yes | Project Manager | Branch `feature/two-part-contracts-and-compaction` created from `feature/push-integration-branch-at-closure` at `ca824f2` (`USER REVIEW REQUIRED`: integrate after #18 and #17 merge into `development`) | active |
+| Contract release | yes | User | User authorized overnight unattended start on 2026-12-08 (`USER REVIEW REQUIRED` on Contract wording at User validation; accepted on 2026-12-10) | approved (unattended; USER REVIEW REQUIRED) |
+| Version control | yes | Project Manager | Branch `feature/two-part-contracts-and-compaction` created from `feature/push-integration-branch-at-closure` at `ca824f2`; squash-integrated into `development` at `916a9f1` after #18 (`6f85a05`) and #17 (`a2ba59d`) | merged |
 | Infrastructure impact | not applicable: this Change modifies only Syspilot's own instruction file (keeping its filename and `applyTo`), Contract documents, specifications, guides, and tests; no workflow, CI, or packaging artifact changes | Admin | — | not applicable |
 | Product specification and architecture decisions | yes | Architect | Added `SYSP_REQ_CONTRACT_TWO_PART` (`SYSP_VC_CONTRACT_TWO_PART_1..2`) and updated `SYSP_REQ_CONTRACT_INHERITANCE`, `SYSP_REQ_CONTRACT_REFRESH`, and `SYSP_REQ_CONTRACT_HANDLING`; dispositioned all impact candidates; strict build 0 warnings | approved |
 | User-facing documentation | yes | Technical Writer | Updated guides and four `doc` Need links; Architect found no factual issues at `ea004b9`; strict build passed without warnings | complete |
@@ -77,7 +77,7 @@ Today every initialized Change or Release Contract copies multi-paragraph proces
 | Acceptance test design and results | yes | Tester | Requirement tests written and run by the Tester, with their commands and results, and the means for User validation trace to the intended outcome | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; current verification judgment is `proceed` and no open quality issue remains | complete |
 | User validation and approval | yes | User | User reviewed `docs/Syspilot Contracts/change.md` and approved the verified outcome on 2026-12-10 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, checkout statistics run, and squash integration at `916a9f1` recorded | complete |
 
 ## Architecture And Specification
 
@@ -230,16 +230,16 @@ Set this artifact to `not applicable` only when the User explicitly delegates va
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-10 and squash-integrated into `development` at `916a9f1` (`feat: two-part-contracts-and-compaction`). All multi-instance Contract kinds (`change.md`, `release.md`, `process-change.md`) and `contract-documents.md` (Syspilot and Example) now follow the two-part structure (Part 1 durable process + slim Part 2 runtime template with `**Process:**` pointer and read-first instruction), and `.github/instructions/syspilot.contract-handling.instructions.md` is updated for Part 1 refresh. Checkout statistics record generated in `.syspilot/stats/two-part-contracts-and-compaction-stat.md`.
