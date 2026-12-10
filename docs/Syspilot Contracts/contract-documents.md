@@ -4,6 +4,8 @@ A Contract Document is the durable, shared state of a process with a checkable e
 
 Each process defines its canonical Contract Document template, applicability, artifact types, ownership, completion evidence, and closure conditions. A concrete process instance uses a tailored copy of that template.
 
+A process with many instances has two parts. Part 1 is the process definition, which states each rule once. Part 2 is a slim runtime template whose header names the Part 1 document in a `Process` field and tells the reader to read it first. A single-run process stays one document.
+
 ## Process Definition
 
 Every process declares:
@@ -42,13 +44,13 @@ Ownership is durable authority over an artifact type and its content. Responsibi
 
 ## Shared Rules Of Every Contract Kind
 
-Every Contract kind inherits these rules, including a kind added later. A Contract kind is any process or example the registry lists other than this method. Each kind's canonical template carries the rules in its own wording where they apply, and a kind whose structure differs carries a rule in the corresponding form.
+Every Contract kind inherits these rules, including a kind added later. A Contract kind is any process or example the registry lists other than this method. Each kind states the rules once in its Part 1 process definition, or in its single document, in its own wording where they apply; a kind whose structure differs states a rule in the corresponding form. A slim Part 2 template points to Part 1 and does not repeat them.
 
 1. **Handover log.** The template carries an append-only table `Date | Time | From | To | Note`. The handing-over actor appends one line as the last act before handing over, in the same commit that changes `Current responsibility`, taking `Date` as `YYYY-MM-DD` and `Time` as `HH:MM` in 24-hour local time from the system clock at that moment. The note states what the owner did and the facts that change the next owner's situation; evidence stays in the owner's section and remaining work in the open rows. The handover goes to the next actor that follows from the logical flow of the Contract, and the header stays authoritative. A kind whose responsibility moves once carries the table too, and its single transition is its first entry.
 2. **Scope change.** The template carries the scope-change rule of the previous section where the intent and the artifact rows meet.
 3. **Single ownership statement.** The template names each artifact's owner once, in its owner table, and names no artifact owner in a section heading.
 4. **Presenting the Contract for a User-owned gate.** In the step that asks the User to set a User-owned gate, the asking actor presents the Contract document to the User for review within that same step, because the User reviews it before deciding. Syspilot's own processes do so by opening the document in the User's editor; an adopting project names its own way.
-5. **Refresh on acknowledgement.** The receiving actor re-reads its own `context.md`, its role card, and the Contract, then verifies the committed `Current responsibility` before it acknowledges. The shared Contract-handling instruction states this for every kind.
+5. **Refresh on acknowledgement.** The receiving actor re-reads its own `context.md`, its role card, and the Contract, and the Part 1 document named by the instance's `Process` field when present, then verifies the committed `Current responsibility` before it acknowledges. The shared Contract-handling instruction states this for every kind.
 
 ## Tailoring
 

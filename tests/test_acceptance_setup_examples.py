@@ -192,7 +192,7 @@ class DocNeedTests(unittest.TestCase):
           "SYSP_REQ_RELEASE_RECORD", "SYSP_REQ_RELEASE_RECORD_CONTENT", "SYSP_REQ_RELEASE_RECORD_REVIEW",
           "SYSP_REQ_RELEASE_AUTHORIZATION", "SYSP_REQ_RELEASE_PUBLICATION", "SYSP_REQ_RELEASE_CLOSURE",
           "SYSP_REQ_RELEASE_VERSION", "SYSP_REQ_PROCESS_MAINTENANCE", "SYSP_REQ_EXAMPLES",
-          "SYSP_REQ_CONTRACT_STATISTICS_CLOSURE"]),
+          "SYSP_REQ_CONTRACT_STATISTICS_CLOSURE", "SYSP_REQ_CONTRACT_TWO_PART"]),
     )
 
     def test_each_folder_is_a_doc_need_that_includes_the_requirements_it_carries(self):
@@ -251,7 +251,7 @@ class ProcessRuleTests(unittest.TestCase):
     def test_release_notes_cover_only_user_facing_changes_while_the_inventory_archives_all(self):
         text = " ".join(read(CONTRACTS / "release.md").split())
         self.assertIn("user-facing / internal: {reason}", text)
-        self.assertIn("every included Change stays in this inventory and is archived", text.replace("Every", "every"))
+        self.assertIn("every included Change stays in the inventory and is archived", text.replace("Every", "every"))
         self.assertIn("a Process Change Contract and a Change with no user-facing product impact are `internal`", text)
         self.assertIn("gets no entry", text)
         self.assertIn("every `user-facing` Change is represented in the release notes and no `internal` Change is", text)

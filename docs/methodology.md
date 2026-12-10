@@ -35,8 +35,13 @@ process declares its own canonical template, applicability, artifact types,
 ownership, and closure conditions in the
 [process registry](Syspilot%20Contracts/index.md).
 
-Five rules hold for every Contract kind, including kinds added later, and each
-canonical template carries them in its own wording. The handing-over actor
+A recurring Contract has two parts. Part 1 defines the durable process rules
+once. Copy only Part 2 to create an instance: it tracks the current state,
+gates, evidence, and closure. Its `Process` header points to Part 1. Single-run
+Setup Contracts stay whole as runbooks.
+
+Five rules hold for every Contract kind, including kinds added later. The
+process definition or single-run runbook carries them. The handing-over actor
 appends one line to the Handover log in the same commit that changes the
 responsible actor, taking date and time from the system clock. The note says
 what the owner did and the facts that change the next owner's situation;
@@ -48,7 +53,8 @@ its evidence still holds. A Contract names each
 artifact's owner once, in its owner table, and never in a section heading. The
 actor who asks the User to set a User-owned gate presents the Contract to the
 User in that same step, because the User reviews it before deciding. And the
-receiving actor re-reads its own context, its role card, and the Contract, and
+receiving actor re-reads its own context, its role card, the Contract, and the
+Part 1 document named by `Process` when present, and
 verifies the committed header before it acknowledges. A kind with a short fixed
 sequence of transitions, such as Setup, carries the same rules in the form that
 fits: each transition is a Handover log entry.

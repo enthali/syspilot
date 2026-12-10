@@ -18,8 +18,9 @@ Contract Handling
    - names the Contract path and the committed state in the ``HANDOFF`` message
      and nothing else, leaving outcome in the last log line and work in open rows;
    - requires, before starting received work, receiver refresh of its own
-     ``context.md``, role card and
-     Contract, then verification that the named commit's header names itself,
+     ``context.md``, role card, Contract instance and (when named by the
+     instance's ``Process`` header field) governing Part 1 process document,
+     then verification that the named commit's header names itself,
      before ``ACK``; mismatch requires escalation instead;
    - permits ``CONSULT`` and ``CONSULTRESPOND`` between any actors without
      responsibility transfer or consultation writes to Contract/versioned artifacts;

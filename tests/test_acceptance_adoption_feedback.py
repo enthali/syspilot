@@ -46,6 +46,14 @@ def listed_kinds():
     return kinds
 
 
+def log_rule(path):
+    """The handover-log rule: the bullet of a Part 1 process definition, else the Handover log section of the document."""
+    text = read(path)
+    if "- **Handover log.**" in text:
+        return text.split("- **Handover log.**", 1)[1].split("\n- **", 1)[0]
+    return text.split("## Handover log", 1)[1].split("\n## ", 1)[0]
+
+
 class SharedContractRulesTests(unittest.TestCase):
     """Every Contract kind in the registry carries the five shared rules of contract-documents.md."""
 
@@ -65,7 +73,7 @@ class SharedContractRulesTests(unittest.TestCase):
 
     def test_each_handover_log_states_the_date_and_time_formats(self):
         for _, path in listed_kinds():
-            section = read(path).split("## Handover log", 1)[1].split("\n## ", 1)[0]
+            section = log_rule(path)
             with self.subTest(kind=path.stem):
                 self.assertIn("`YYYY-MM-DD`", section)
                 self.assertIn("`HH:MM`", section)
@@ -85,7 +93,7 @@ class SharedContractRulesTests(unittest.TestCase):
             text = read(path)
             with self.subTest(kind=path.stem):
                 self.assertTrue(
-                    "**Scope change:**" in text or "widens the approved scope" in text,
+                    "**Scope change:**" in text or "**Scope change.**" in text or "widens the approved scope" in text,
                     "no scope-change statement",
                 )
 
@@ -96,7 +104,7 @@ class SharedContractRulesTests(unittest.TestCase):
             text = read(path)
             with self.subTest(kind=path.stem):
                 self.assertTrue(
-                    "**Ownership:**" in text or "only statement of who owns" in text,
+                    "**Ownership:**" in text or "**Ownership.**" in text or "only statement of who owns" in text,
                     "no ownership statement",
                 )
 
@@ -111,7 +119,7 @@ class SharedContractRulesTests(unittest.TestCase):
 
     def test_each_handover_log_states_what_a_note_holds(self):
         for _, path in listed_kinds():
-            section = read(path).split("## Handover log", 1)[1].split("\n## ", 1)[0]
+            section = log_rule(path)
             with self.subTest(kind=path.stem):
                 self.assertIn("facts that change the next owner's situation", section)
                 self.assertRegex(section, r"evidence stays in the ")
@@ -359,8 +367,8 @@ class ChangeTemplateTests(unittest.TestCase):
             "## Handover log",
             "## Infrastructure Impact",
             "### Ontology Binding",
-            "**Scope change:**",
-            "**Ownership:**",
+            "**Scope change.**",
+            "**Ownership.**",
             "open the Contract document in the User's editor",
             "system clock",
         ):
@@ -408,7 +416,7 @@ class ReleaseProcessTests(unittest.TestCase):
         order = [
             self.process.index("uv run python -m unittest discover -s tests -v"),
             self.process.index(check),
-            self.process.index("validation-only `workflow_dispatch` run"),
+            self.process.index("| Validation-only run |"),
         ]
         self.assertEqual(order, sorted(order))
 
@@ -451,7 +459,7 @@ class ReleaseProcessTests(unittest.TestCase):
                 self.assertIn("github.event_name == 'push'", block)
 
     def test_trigger_list_excepts_the_release_notes_only_while_heading_parsing_stays_in_two_files(self):
-        row = next(line for line in self.process.splitlines() if line.startswith("| Workflow input changed |"))
+        row = next(line for line in self.process.splitlines() if line.startswith("  1. **Workflow input changed.**"))
         self.assertIn("except `docs/releasenotes.md`", row)
         self.assertIn("only while release-heading parsing stays in `scripts/check_release_version.py` and `docs/conf.py`", row)
         self.assertIn("a file that takes over such parsing joins the list", row)

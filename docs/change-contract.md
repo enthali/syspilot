@@ -32,6 +32,11 @@ is a consultation — it returns findings and moves no responsibility at all.
 
 ## Agree on the Outcome
 
+Start the instance by copying only Part 2 of the
+[Change process](Syspilot%20Contracts/change.md). The instance tracks the
+work and evidence; its `Process` header points to Part 1, where the rules
+live. Read that process as part of taking over a handoff.
+
 The Project Manager creates the Change's feature branch from `development` and a
 tailored Contract at `docs/changes/<change>.md`. The opening section records:
 

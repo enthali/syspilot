@@ -8,12 +8,12 @@ applyTo: "**"
 
 ## Handoff
 
-- **HANDOFF** (via `SEND`) — after completing work, select the next logical included artifact owner whose work can progress the Contract. Update Contract status, artifact evidence, and `Current responsibility`, then commit the Contract and related artifacts as one consistent state before sending HANDOFF. This intentionally prioritizes single-writer, consistent Contract state over uninterrupted communication and accepts the brief notification gap. In the HANDOFF message, name the Contract path and the commit; the completed outcome is the last Handover-log line and the remaining work is in the open rows. Keep notes and messages short and direct: facts and decisions, no recited evidence, no instruction to a receiver who owns the next artifact. Consider updating your context.md according to the memory instructions.
-- **ACK** (via `RESPOND`) — before starting work received through a HANDOFF, re-read your own `context.md`, public role card, and the Contract instance, then verify that the named commit's Contract header actually states `Current responsibility` as yourself. If verified, RESPOND with ACK. If the header differs, escalate the discrepancy in place of an ACK.
+- **HANDOFF** (via `SEND`) — when your work is done, pick the next included artifact owner who can progress the Contract. Update status, artifact evidence and `Current responsibility`, and commit the Contract with its related artifacts as one consistent state before sending. This accepts a brief notification gap to keep a single writer and consistent state. The message names the Contract path and the commit; the completed outcome is the last Handover-log line and the remaining work is in the open rows. Keep notes and messages short: facts and decisions, no recited evidence, no instruction to a receiver who owns the next artifact. Consider updating your context.md per the memory instructions.
+- **ACK** (via `RESPOND`) — before starting work from a HANDOFF, re-read your own `context.md`, public role card and the Contract instance, plus the Part 1 process document named in its `Process` header field when present. Verify that the named commit's Contract header states `Current responsibility` as yourself, then RESPOND with ACK. If it differs, escalate the discrepancy instead.
 
 ## Consultation
 
-- **CONSULT** (via `SEND`) — request advice or review from another actor at any time, explicitly marked as a consultation. Consultation never transfers `Current responsibility`; the consulting actor remains read-only for the Contract and versioned work artifacts.
-- **CONSULTRESPOND** (via `RESPOND`) — return the consulted actor's answer or findings to the asker. Does not transfer `Current responsibility`.
+- **CONSULT** (via `SEND`) — ask another actor for advice or review at any time, marked as a consultation. It never transfers `Current responsibility`; the consulting actor stays read-only for the Contract and versioned work artifacts.
+- **CONSULTRESPOND** (via `RESPOND`) — return your answer or findings to the asker. It does not transfer `Current responsibility`.
 
 Questions and escalation do not transfer `Current responsibility`. When no included artifact owner can progress the Contract, record an actionable blocker and escalate.

@@ -179,7 +179,9 @@ Contract Documents
    :realized_by: docs/Syspilot Contracts/contract-documents.md
 
    Every registered Contract kind, including examples and later kinds, shall
-   carry five shared rules in its template, adapted to its structure:
+   carry five shared rules in its process definition (Part 1 for multi-instance
+   kinds under ``SYSP_REQ_CONTRACT_TWO_PART``, or the materialized runbook for
+   single-run kinds), adapted to its structure:
    ``SYSP_REQ_CONTRACT_LOG``, ``SYSP_REQ_CONTRACT_SCOPE``,
    ``SYSP_REQ_CONTRACT_OWNERSHIP``, ``SYSP_REQ_CONTRACT_PRESENTATION`` and
    ``SYSP_REQ_CONTRACT_REFRESH``. The method shall list these rules once.
@@ -190,8 +192,63 @@ Contract Documents
    :verifies: SYSP_REQ_CONTRACT_INHERITANCE
 
    A registry-based requirement check detects any missing shared rule in a
-   process/example template, including structurally adapted kinds; the method's
+   process/example document, including structurally adapted kinds; the method's
    shared-rule list occurs once.
+
+.. req:: Two-Part Multi-Instance Contracts
+   :id: SYSP_REQ_CONTRACT_TWO_PART
+   :status: approved
+   :implements: SYSP_US_CONTRACT_DOCUMENTS
+   :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
+   :realized_by: docs/Syspilot Contracts/contract-documents.md
+
+   Every multi-instance Contract kind (canonical and Example, including
+   ``change.md``, ``release.md``, ``process-change.md`` and any future
+   multi-instance kind) shall follow a two-part structure:
+
+   - **Part 1 (Process definition)** states the durable process rules once:
+     applicability, ownership, gates, scope-change, handover-log,
+     quality/validation, and closure rules.
+   - **Part 2 (Slim runtime tracking template)** is copied when initializing an
+     instance, carries a ``**Process:**`` header field naming its governing
+     Part 1 document (concrete path in Syspilot's own templates; fill-in path
+     placeholder in Example templates under ``SYSP_REQ_EXAMPLES``) with an
+     explicit read-first instruction for receiving Actors, and holds only
+     runtime tracking state (header, handover log table, intent/objective,
+     artifacts/gates table, owner evidence sections, and closure checklist)
+     without duplicating Part 1's multi-paragraph process prose.
+
+   Single-run materialized Contracts (``setup.md``, ``setup-admin.md``) are
+   not split into Part 1 and copied Part 2. Part 2 of ``release.md`` shall
+   preserve all headings, tables, protected fields and the ``- **Operation Mode``
+   line required by ``scripts/check_release_record.py``.
+   Contract documents and ``.github/instructions/syspilot.contract-handling.instructions.md``
+   shall be written compactly without redundant prose or cross-file duplication
+   while preserving every binding invariant, gate, ownership rule and filename;
+   Jarvis-managed ``.github/instructions/jarvis-*.instructions.md`` shall remain
+   untouched.
+
+.. vc:: Multi-instance Contract templates link Part 1 and omit duplicated prose
+   :id: SYSP_VC_CONTRACT_TWO_PART_1
+   :status: approved
+   :verifies: SYSP_REQ_CONTRACT_TWO_PART
+
+   Each multi-instance canonical and Example Contract (``change.md``,
+   ``release.md``, ``process-change.md``, and any future multi-instance kind)
+   carries Part 1 durable rules once and a Part 2 runtime template with a
+   ``**Process:**`` header pointer and explicit read-first instruction back to
+   Part 1, without duplicating Part 1 multi-paragraph process prose in Part 2;
+   ``release.md`` preserves all ``check_release_record.py`` structure.
+
+.. vc:: Compacted instruction and Contracts preserve invariants and leave Jarvis files untouched
+   :id: SYSP_VC_CONTRACT_TWO_PART_2
+   :status: approved
+   :verifies: SYSP_REQ_CONTRACT_TWO_PART
+
+   ``.github/instructions/syspilot.contract-handling.instructions.md`` retains
+   ``applyTo: "**"`` and every binding handoff, ACK, consultation and blocker
+   invariant in compact form; Jarvis-managed ``jarvis-*.instructions.md`` are
+   unchanged; all Contract filenames remain stable.
 
 .. req:: Contract Composition Boundary
    :id: SYSP_REQ_CONTRACT_COMPOSITION
@@ -253,8 +310,10 @@ Contract Documents
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
    :realized_by: docs/Syspilot Contracts/contract-documents.md
 
-   A receiver shall refresh its context, role card and Contract and verify
-   committed ``Current responsibility`` before acknowledgement.
+   A receiver shall refresh its context, role card, Contract instance and (when
+   named by the instance's ``Process`` header field) governing Part 1 process
+   document, and verify committed ``Current responsibility`` before
+   acknowledgement.
 
 .. vc:: Contract acknowledgement follows refreshed authority
    :id: SYSP_VC_CONTRACT_DOCUMENTS_15
