@@ -166,6 +166,24 @@ Pristine Syspilot Setup
    Instructions and skills shall be copied additively into occupied destinations,
    preserving unrelated content. Ignored generated destinations shall block,
    except the ignored ``.syspilot/stats/`` folder that Setup itself prepares.
+   Setup shall copy the pinned commit's root ``LICENSE`` to
+   ``.syspilot/LICENSE`` as an immutable ``release-owned`` file so the MIT
+   copyright and permission notice accompanies copied Syspilot artifacts, and
+   shall copy the pinned commit's root ``NOTICE`` to ``.syspilot/NOTICE`` as
+   ``release-owned`` when present in that commit (omitting ``.syspilot/NOTICE``
+   cleanly without error when absent). Setup shall never create, modify or
+   overwrite any ``LICENSE`` or ``NOTICE`` at the target project root; an
+   existing ``.syspilot/LICENSE`` or ``.syspilot/NOTICE`` follows the
+   retain-identical/block-on-differing release-owned collision rule.
+   Setup's pre-write ``git check-ignore`` check shall also inspect
+   ``.syspilot/LICENSE`` and (when the pinned commit contains root ``NOTICE``)
+   ``.syspilot/NOTICE``: any existing ignore rule that would exclude them shall
+   block installation and require explicit User approval for an additive
+   ignore-policy adjustment, never silently overriding ``.gitignore`` or
+   force-adding ignored files. After Phase 6 commit and integration on
+   ``{integration branch}``, Setup shall verify committed persistence of
+   ``.syspilot/LICENSE`` (and ``.syspilot/NOTICE`` when present in the pinned
+   commit) in the committed tree rather than relying on disk readback alone.
    The version-controlled ``.syspilot/project.toml`` shall record supplied tag,
    full source commit, confirmed ``release_branch`` and ``integration_branch``
    (``SYSP_REQ_SETUP_BRANCHES``), and approved project baseline.
@@ -233,6 +251,25 @@ Pristine Syspilot Setup
    equals its release source, and the navigation lists ``coding-guidelines``.
    In both cases the path resolves before any summary is composed, and no seed
    file is installed.
+
+.. vc:: Setup installs Syspilot LICENSE and conditional NOTICE under .syspilot/
+   :id: SYSP_VC_SETUP_INSTALLATION_7
+   :status: approved
+   :verifies: SYSP_REQ_SETUP_INSTALLATION
+
+   Setup copies the pinned commit's root ``LICENSE`` to ``.syspilot/LICENSE``
+   as a ``release-owned`` file identical to its source, copies root ``NOTICE``
+   to ``.syspilot/NOTICE`` as ``release-owned`` identical to its source when
+   present in the pinned commit and omits it cleanly without error when absent,
+   follows the retain-identical/block-on-differing collision rule for
+   ``.syspilot/LICENSE`` and ``.syspilot/NOTICE``, and never creates, modifies
+   or overwrites any ``LICENSE`` or ``NOTICE`` at the target project root.
+   Pre-write ``git check-ignore`` inspects ``.syspilot/LICENSE`` and (when
+   present in the pinned commit) ``.syspilot/NOTICE`` and blocks on any
+   excluding ignore rule without silently overriding ``.gitignore`` or
+   force-adding; after Phase 6 integration, committed-tree verification
+   confirms ``.syspilot/LICENSE`` (and ``.syspilot/NOTICE`` when present) exist
+   in the integrated commit on ``{integration branch}``.
 
 .. req:: Setup Script Integrity
    :id: SYSP_REQ_SETUP_SCRIPT

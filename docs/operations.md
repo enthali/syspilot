@@ -65,6 +65,19 @@ pinned revision. Only Admin's committed acknowledgement in
 stay with the project; neither Setup template is installed as a project
 Contract.
 
+Admin Setup copies Syspilot's MIT license from the pinned release to
+`.syspilot/LICENSE`. If that revision contains a root `NOTICE`, Setup also
+copies it to `.syspilot/NOTICE`; otherwise it creates no notice. These are
+release-owned copies, separate from the project's own root `LICENSE` and
+`NOTICE`, which Setup neither creates nor changes.
+
+Setup retains identical files and stops if an applicable destination already
+contains different content. If Git would ignore an applicable destination,
+Setup stops until the User approves an additive change to the ignore rules;
+it never force-adds the file. After merging, Setup checks the integration
+branch's committed tree to verify that each applicable copy matches its
+pinned source.
+
 Admin reports missing chat tools as blockers. It checks Python 3.13 or newer,
 `uv`, and Sphinx-Needs on the execution host, reuses suitable tools, and
 installs missing tools only with authorization. It verifies provisioned tools

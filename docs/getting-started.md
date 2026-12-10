@@ -95,6 +95,12 @@ continued. If tools are missing, Admin records which ones are blocked and
 tells you how to proceed. It confirms the project name and which example
 Contracts to install, and asks before resolving collisions.
 
+Setup keeps Syspilot's MIT license at `.syspilot/LICENSE` and copies a notice
+to `.syspilot/NOTICE` only if the selected release includes one. It leaves
+your project's root `LICENSE` and `NOTICE` untouched. See
+[Operations](operations.md) if Git ignores either
+destination.
+
 Admin shows the local and remote branches it found and asks you to confirm
 which branch carries releases and which receives Changes. The integration
 branch defaults to `development`; using the release branch for both requires
