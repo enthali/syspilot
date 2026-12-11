@@ -35,7 +35,7 @@ leave before new actors arrive, for the reason given under Pitfalls.
    work's Contract; a rule that belongs to a role goes into the role card. An
    item that belongs to neither, such as a backlog entry, a watch item, or a
    deferred finding, goes into the Project Manager's memory.
-2. **Take an inventory.** Map, merge, or drop each old role against the nine
+2. **Take an inventory.** Map, merge, or drop each old role against the eight
    Syspilot roles in the [actor registry](Syspilot%20Actors/index.md). In the
    field migration, a change-manager role was carried by the Contract, a
    setup-engineer role was dropped, and a quality-manager and a
@@ -51,7 +51,7 @@ leave before new actors arrive, for the reason given under Pitfalls.
 4. **Decide where actor memory lives.** Versioned with the project or private is
    a project decision. Keep all actor folders in one place, under one
    decision, and apply it to each generated actor directory as one unit.
-5. **Create the nine actors.** Use the selected release's
+5. **Create missing actors.** Use the selected release's
    [starter texts](Example%20Actor%20Memory%20Seeds/index.md) with your project
    paths. Confirm your coding guidelines first; if you do not have any, use the
    [example](coding-guidelines.md) as a starting point. Each new actor's
@@ -66,7 +66,7 @@ leave before new actors arrive, for the reason given under Pitfalls.
    artifacts. Copy the Contracts you use, each under its own file name, and
    start with the Change Process and the Contract Documents method it links to;
    the others can follow later. Process Change needs the Change Process,
-   Release needs only the method. An upgrade runs no Setup, so write your
+   the Release process needs only the method. An upgrade runs no Setup, so write your
    project's Contract registry yourself, in the Contracts folder you chose
    (Setup names it `docs/<Project name> Contracts/` after the project): list
    exactly the Contracts you

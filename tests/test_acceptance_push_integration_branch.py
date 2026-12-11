@@ -105,7 +105,7 @@ class SpecificationTests(unittest.TestCase):
     def test_the_version_control_requirement_extends_the_authority_but_not_to_main(self):
         block = need_block(self.spec, "SYSP_REQ_CHANGE_VERSION_CONTROL")
         self.assertIn("pushing ``development``", block)
-        self.assertIn("leaving promotion to ``main`` to Release under a Release Contract", block)
+        self.assertIn("leaving promotion to ``main`` to a Release Contract", block)
         self.assertIn("grants no promotion to ``main``", need_block(self.spec, "SYSP_VC_CHANGE_VERSION_CONTROL_1"))
 
     def test_the_criterion_text_names_both_templates(self):

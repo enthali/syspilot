@@ -118,7 +118,7 @@ assumes somebody is watching them.
 
 ### 4. Add Specialist Actors
 
-The nine persistent Syspilot actors are a reusable base roster, not a closed
+The eight persistent Syspilot actors are a reusable base roster, not a closed
 cast. Add a project-owned specialist Actor when work needs durable expertise,
 authority, memory, and a perspective that none of the base roles should pretend
 to have.

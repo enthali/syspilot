@@ -134,8 +134,8 @@ normal Change before modification and uses the existing Ontology skill only as
 technical guidance.
 
 Before the split into two Contracts, one live adopting Setup in a fresh
-project exercised the installed example guidelines, the nine Actor starter
-contexts, and the bootstrap model. The User
+project exercised the installed example guidelines, the starter contexts of
+the then-nine-Actor roster, and the bootstrap model. The User
 confirmed that the first Admin session used Claude Sonnet 5.5. That run did not
 exercise declining Model Considerations or preserving existing guidelines and
 Actor memory. Deferred practical scenarios remain undemonstrated. Automated
@@ -162,17 +162,18 @@ analysis, and the User's authorization.
 
 ## Release Responsibility
 
-The Release actor owns packaging, release delivery, preflight verification, and
-the release notes. The Technical Writer owns the guides and project portal;
-Release checks that owner's completed artifact rather than writing it. A release
-should not move because the calendar is impatient; it moves when its artifacts
-and evidence say it is ready.
+The Project Manager owns the Release process, including scope, inventory,
+version, and closure. The User approves `Release start` before the Project
+Manager hands off to Admin, who owns archiving, infrastructure, preflight, and
+publication. The Technical Writer owns the release notes as well as the guides
+and portal. Quality verifies the release independently. Permission to start
+does not authorize publication; only the User can authorize the push.
 
-Release lists and archives every included Change, including Process Change
-Contracts and purely internal Changes. The release notes cover only included
-user-facing Changes: those that alter what an adopter sees or does. Quality
-checks release-notes coverage against that classification, not against the
-whole inventory.
+The Project Manager lists and classifies every included Change, and Admin
+archives them all, including Process Change Contracts and purely internal
+Changes. The release notes cover only included user-facing Changes: those
+that alter what an adopter sees or does. Quality checks coverage against
+that classification, not against the whole inventory.
 
 Each publication runs under a Release Contract, defined by the
 [Release process](Syspilot%20Contracts/release.md). Its preflight runs on the
@@ -193,9 +194,9 @@ duplicate heading, an older heading, or inconsistent documentation metadata.
 A separate validation-only workflow run is required only when workflow inputs
 changed since the last successful tag run or Admin records an environment change
 since that run; when no successful tag run exists to compare against, both
-triggers count as fired. Release checks Admin's trigger list and environment
-evidence at release start. A triggered run needs a pushed branch and the User's
-explicit authorization. Local checks do not prove execution on the Linux runner
+triggers count as fired. Admin records the trigger list and environment
+evidence at release start; Quality reviews their sufficiency. A triggered run
+needs a pushed branch and the User's explicit authorization. Local checks do not prove execution on the Linux runner
 or publication; platform-specific failures may first appear after the tag exists.
 The User's push authorization acknowledges that trade-off. Failed validation or
 documentation-build prerequisites publish nothing, but publication is not
@@ -208,20 +209,14 @@ commit P and before merging to release commit R. The separate, write-free check
 `uv run python scripts/check_release_record.py P R v{version}` checks the
 ancestor/path rule, protected content, version, P's full SHA and required
 template headings. It does not establish evidence-only changes: Quality and
-Release must review the complete P-to-R diff before publication, including
+Admin must review the complete P-to-R diff before publication, including
 unprotected procedure and failure-rule text. Non-evidence changes are rejected
 or require a new preflight. Evidence unavailable in R is recorded after the tag
-in a later record-only commit, without moving the tag. Release closes only after
-merging the release state on `main` back into `development`, pushing both `main`
-and `development` so both remote branches contain the post-release evidence and
-closure record, and sending the closure outcome to the Project Manager, in that
-order. [Branching](branching.md) explains the sequence and comparison in more
-detail.
-
-Release notes remain release-facing documentation rather than part of the
-Technical Writer's documentation ownership map. The Technical Writer may still
-review linked explanations for clarity when a Change includes user
-documentation.
+in a later record-only commit, without moving the tag. Admin then hands off
+to the Project Manager, who merges the release state on `main` back into
+`development`, pushes both branches with the post-release evidence and closure
+record, and records the outcome. [Branching](branching.md) explains the
+sequence and comparison in more detail.
 
 ## When the Documentation Build Fails
 
@@ -283,9 +278,10 @@ authorize editing another actor's memory or pretending a handoff occurred.
 - The release-bound Setup Contract owns pristine installation behavior while
    its initiating Copilot session or, after a transfer, the Admin executes the
    current instance.
-- Release owns packaging, delivery, and what the release gate checks and
-  publishes. It is the mandatory consultee on every change to a release
-  workflow definition and decides whether a gate change is acceptable.
+- The Project Manager owns what the release gate checks and publishes. Admin
+  consults the Project Manager on every proposed release workflow or gate
+  change; the Project Manager decides whether it is acceptable, and Quality
+  reviews it independently. The User still authorizes actual publication.
 - Admin owns build, test, and documentation tooling, workflow and CI
   definitions, and repository conflicts outside the development flow. That
   includes the wiring of release workflows: jobs, steps, runners, and

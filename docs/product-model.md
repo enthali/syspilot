@@ -60,15 +60,14 @@ The current base roster is deliberately compact:
 
 | Actor | Durable area of authority |
 |---|---|
-| Project Manager | Strategy, intake, portfolio, and Change closure |
+| Project Manager | Strategy, intake, portfolio, Change closure, and Release process ownership |
 | Architect | Architecture, specifications, and design guidance |
 | Developer | Implementation and unit verification |
 | Tester | Adversarial acceptance testing |
 | Quality | Independent judgment, backed by coverage and relationship analysis |
-| Release | Packaging and release delivery |
 | Research | Investigation and technical due diligence |
-| Technical Writer | User-facing product documentation |
-| Admin | Tools, repository infrastructure, process maintenance |
+| Technical Writer | User-facing product documentation and release notes |
+| Admin | Tools, repository infrastructure, process maintenance, release preflight and publication |
 
 The Technical Writer also maintains the dated
 [model considerations](model-considerations.md). Changed recommendations

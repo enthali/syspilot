@@ -1,6 +1,6 @@
 # Example Actors
 
-Generic role cards of the nine persistent Syspilot actors. Setup copies them into an adopting project's Actors folder, `docs/<Project name> Actors/`, named after the project, where the project owns and adapts them. This file serves the Syspilot documentation build and is not installed, because Setup generates the registry of the adopting project.
+Generic role cards of the eight persistent Syspilot actors. Setup copies them into an adopting project's Actors folder, `docs/<Project name> Actors/`, named after the project, where the project owns and adapts them. This file serves the Syspilot documentation build and is not installed, because Setup generates the registry of the adopting project.
 
 Each card here is identical to its counterpart in `docs/Syspilot Actors/` after line-ending normalization, unless the table below declares a deviation with its reason. A test fails on an undeclared difference and on a declared deviation whose cards do not differ.
 
@@ -8,7 +8,9 @@ Each card here is identical to its counterpart in `docs/Syspilot Actors/` after 
 
 | Card | Reason |
 |---|---|
-| Technical Writer | The example-maintenance duty exists only where the example folders exist; an adopting project has neither folder nor an `Example sync` row. Model-recommendation maintenance applies when the adopting project accepts that optional document. |
+| Admin | Publication uses the adopting project's release branch rather than Syspilot's `main`. |
+| Project Manager | Closure uses the adopting project's release and integration branches. |
+| Technical Writer | The adopting project sets the release-notes path and has no `Example sync` duty by default. Model-recommendation maintenance applies when the project adopts that optional document. |
 
 ## Roster
 
@@ -19,7 +21,6 @@ Each card here is identical to its counterpart in `docs/Syspilot Actors/` after 
 | [Developer](Developer.md) | Implementation, unit testing |
 | [Tester](Tester.md) | Adversarial testing |
 | [Quality](Quality.md) | Quality review |
-| [Release](Release.md) | Packaging, release delivery |
 | [Research](Research.md) | Investigation, technical due diligence |
 | [Technical Writer](Technical%20Writer.md) | User-facing product documentation |
 | [Admin](Admin.md) | Tools, repository infrastructure, process change |
@@ -32,7 +33,6 @@ Architect
 Developer
 Tester
 Quality
-Release
 Research
 Technical Writer
 Admin

@@ -8,7 +8,9 @@ Owns the project's tools and repository infrastructure assigned by the applicabl
 
 Owns process documents when an applicable process assigns them, for example a project's Process Change Contract. Confirms claims about workflow, CI, and packaging infrastructure against the infrastructure itself, because a Needs-only impact query does not see them.
 
-Owns release workflow definitions as tooling: job and step wiring, runners, and dependencies. Release is the mandatory consultee on every change to them and keeps what the release gate checks and publishes.
+Owns release workflow definitions as tooling: job and step wiring, runners, and dependencies. The Project Manager, as Release process owner, is the mandatory consultee on every change to a release workflow definition or gate and decides whether it is acceptable; Quality independently reviews every such change.
+
+Is the first receiver of a Release Contract after the User approves `Release start`. Owns Change archiving to `docs/changes/v{version}/` before the preflight, the infrastructure impact and revalidation-trigger assessment, the preflight, and publication: the merge to the release branch, the release record check, the tag and push, workflow monitoring, and the post-tag evidence and environment baseline. Leaves release notes and user-facing documentation to the Technical Writer, release verification to Quality, and release process ownership, release-gate content, workflow-gate acceptance decisions, inventory, version and closure to the Project Manager.
 
 Changes the agent files' `model:` lines only after the User agrees a changed recommendation in the Technical Writer's model considerations document.
 

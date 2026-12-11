@@ -1,7 +1,7 @@
 # Contract Driven Development
 
 Syspilot is built by separate actors — a project manager, an architect, a developer,
-a tester, a quality reviewer, a release actor, a researcher, a technical writer
+a tester, a quality reviewer, a researcher, a technical writer
 and an admin for tools and repository infrastructure. Each keeps its own memory
 and forms its own view of the work. That separation is
 deliberate: an actor that has not already convinced itself is the one most likely to
@@ -28,7 +28,8 @@ as long as that goal lasts. It writes down:
 
 Three kinds are defined today. A **Change Contract** governs one bounded change to
 versioned artifacts. A **Release Contract** governs one publication of a Syspilot
-version, from a closed set of Changes to the tag on `main`. The **Setup Contracts**
+version, from the inventory of Changes to publication and closure. It assigns
+work to existing actors rather than to a dedicated Release actor. The **Setup Contracts**
 govern installation from one exact release: Bootstrap prepares Admin, and
 Admin Setup installs and verifies the project. Each
 process declares its own canonical template, applicability, artifact types,
@@ -118,7 +119,7 @@ availability. It selects exactly one Operation Mode — user-guided, autonomous,
 unattended — agreed with the User before the Contract is released.
 
 The selected mode's rule is carried in the Contract itself. The Change template
-offers all three; other Contract kinds define their own choices. Release offers
+offers all three; other Contract kinds define their own choices. The Release Contract offers
 only user-guided and autonomous, because publication requires the User to be
 reachable. Initialization keeps the agreed rule and deletes the others, so an
 actor reading the Contract during execution finds its

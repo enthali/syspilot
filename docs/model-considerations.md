@@ -6,7 +6,7 @@
 
 Choose a model for the work an actor does, not simply the highest score on a
 leaderboard. This guide explains the trade-offs and offers a dated starting
-choice for the nine Syspilot actors, not a requirement to use these models or
+choice for the eight Syspilot actors, not a requirement to use these models or
 proof that they fit every project task. Availability, prices, reasoning
 settings, and observed cache reuse can change the choice.
 
@@ -65,7 +65,6 @@ on the date above; check the tested effort span when comparing runs.
 | **Technical Writer** | ~54–55 | `Gemini 4 Hydrogen` (**54**) | **Audience-focused documentation and example sync:** Maintains guides, README, and documentation ownership links with strict fidelity to source owners at `CR 7.5, CW 0` (**fallback:** `Claude Sonnet 5.5` [**55**] or `Gemini 4 Carbon` [**60**]). |
 | **Developer** | ~50 | `MAI Code 2` *(n/a, `powerful`)* | **Spec-driven implementation and unit verification:** Realizes settled specifications and unit tests across high file/diff volume at `CR 5, CW 0` (**fallback:** `GPT-6.1 Terra` [**51**]; escalate to `GPT-6.2 Sol` [**57**] or `Gemini 4 Carbon` [**60**] for complex concurrency or subtle stateful bugs). |
 | **Tester** | ~50 | `MAI Code 2` *(n/a, `powerful`)* | **Adversarial requirement-based testing:** Designs and runs black-box tests from the specification to expose loopholes and edge cases; `CR 5, CW 0` keeps iterative test runs cheap (**fallback:** `GPT-6.1 Terra` [**51**]). |
-| **Release** | ~50 | `MAI Code 2` *(n/a, `powerful`)* | **Methodical preflight, packaging, and publication:** Executes multi-step release checklists, archive checks, and release records across large cached contexts at `CR 5, CW 0` (**fallback:** `GPT-6.1 Terra` [**51**]). |
 | *Subagents (`explore` / `task`)* | ~35 | `MAI Code 2 Flash` *(n/a, `lightweight`)* | **Short cold-cache helper runs:** Read-only searches and build/test command runners (1–4 turns), where `CW 0` and no long-context surcharge beat `CW 12.5` (**fallback:** `Claude Haiku 5.5` [**36**]). |
 
 ## Copilot Model Reference and Workload Cost

@@ -337,11 +337,11 @@ class SkillBindingFailureTests(unittest.TestCase):
 
 
 class ActorRosterTests(unittest.TestCase):
-    """Package A: nine role cards, each registered and each required by Setup."""
+    """Package A: eight role cards, each registered and each required by Setup."""
 
-    def test_role_cards_registry_and_setup_agree_on_nine(self):
+    def test_role_cards_registry_and_setup_agree_on_eight(self):
         cards = sorted(path.stem for path in ACTORS.glob("*.md") if path.name != "index.md")
-        self.assertEqual(len(cards), 9)
+        self.assertEqual(len(cards), 8)
         self.assertIn("Admin", cards)
         registry = read(ACTORS / "index.md")
         setup = read(CONTRACTS / "setup-admin.md")
@@ -431,7 +431,7 @@ class ReleaseProcessTests(unittest.TestCase):
         for fragment in ("P is an ancestor of R", "exactly `docs/releases/v{version}.md`",
                          "no change in the protected content", "stops the release",
                          "every second-level heading of the Release Contract template is present at R",
-                         "Quality and Release therefore review the complete difference from P to R before publication",
+                         "Quality and Admin therefore review the complete difference from P to R before publication",
                          "uv run python scripts/check_release_record.py {preflighted commit} {release commit} v{version}",
                          "exits 0 or 1 with the failing condition first on stderr"):
             self.assertIn(fragment, check)

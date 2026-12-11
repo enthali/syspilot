@@ -13,7 +13,6 @@ Architect
 Developer
 Tester
 Quality
-Release
 Research
 Technical Writer
 Admin

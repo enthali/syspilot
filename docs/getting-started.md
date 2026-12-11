@@ -11,7 +11,7 @@ A Syspilot project is not merely an extension installation. Its setup defines:
 - the project ontology: artifact types, statuses, and relationships;
 - the specification and traceability sources that realize that ontology;
 - the documentation matrix for independently maintained user information; and
-- any specialist Actors the project needs beyond Syspilot's nine base roles.
+- any specialist Actors the project needs beyond Syspilot's eight base roles.
 
 The [Customization guide](customization.md) explains these four project-owned
 levels. The [product model](product-model.md) shows how Syspilot applies the
@@ -121,7 +121,7 @@ copy of the [example guidelines](coding-guidelines.md).
 
 Admin Setup cannot claim success until every mandatory gate has passed. A gate
 is either `pending`, `passed`, or `failed`. While any gate is not `passed`,
-including Actor discovery that has not yet listed all nine Actors and a
+including Actor discovery that has not yet listed all eight Actors and a
 documentation build with warnings, the baseline stays unverified and nothing is
 handed to the Project Manager. Git integration follows the passed gates. The
 record then reads `verified` with the Project Manager named and the handoff

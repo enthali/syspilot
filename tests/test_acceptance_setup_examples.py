@@ -15,7 +15,7 @@ DOCUMENTATION = ROOT / "docs" / "syspilot" / "documentation" / "index.rst"
 
 ROLE_CARDS = {
     "Admin", "Architect", "Developer", "Project Manager", "Quality",
-    "Release", "Research", "Technical Writer", "Tester",
+    "Research", "Technical Writer", "Tester",
 }
 EXAMPLE_CONTRACT_FILES = {
     "index.md", "contract-documents.md", "change.md", "release.md", "process-change.md",
@@ -62,10 +62,10 @@ def need_block(rst, need_id):
 
 
 class FolderContentTests(unittest.TestCase):
-    def test_example_actors_hold_exactly_the_nine_cards_and_the_index(self):
+    def test_example_actors_hold_exactly_the_eight_cards_and_the_index(self):
         self.assertEqual(files_below(EXAMPLE_ACTORS), {f"{name}.md" for name in ROLE_CARDS} | {"index.md"})
 
-    def test_the_example_cards_are_the_nine_cards_of_the_actor_folder(self):
+    def test_the_example_cards_are_the_eight_cards_of_the_actor_folder(self):
         self.assertTrue({f"{name}.md" for name in ROLE_CARDS} <= files_below(ACTORS))
 
     def test_example_contracts_hold_exactly_the_listed_files(self):
@@ -177,7 +177,7 @@ class DocNeedTests(unittest.TestCase):
     CASES = (
         ("SYSP_DOC_EXAMPLE_ACTORS", "docs/Example Actors/index.md",
          ["SYSP_REQ_ACTOR_MODEL", "SYSP_REQ_PROJECT_MANAGER", "SYSP_REQ_ARCHITECT", "SYSP_REQ_DEVELOPER",
-          "SYSP_REQ_TESTER", "SYSP_REQ_QUALITY", "SYSP_REQ_RELEASE", "SYSP_REQ_RESEARCH",
+          "SYSP_REQ_TESTER", "SYSP_REQ_QUALITY", "SYSP_REQ_RESEARCH",
           "SYSP_REQ_TECHNICAL_WRITER", "SYSP_REQ_ADMIN", "SYSP_REQ_EXAMPLES"]),
         ("SYSP_DOC_EXAMPLE_CONTRACTS", "docs/Example Contracts/index.md",
          ["SYSP_REQ_CONTRACT_DOCUMENTS", "SYSP_REQ_CHANGE_CONTRACT", "SYSP_REQ_RELEASE_CONTRACT",

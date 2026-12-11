@@ -17,7 +17,7 @@ NOTES = "# Notes\n\n## v1.2.3 - New\nText\n\n## v1.2.2 - Old\nOld\n"
 RECORD_TEXT = """# Release Contract: 1.2.3
 
 **Status:** active<br>
-**Current responsibility:** Release<br>
+**Current responsibility:** Admin<br>
 - **Operation Mode**: user-guided
 
 ## Handover log
@@ -37,8 +37,8 @@ Ship the thing.
 |---|---|---|---|---|
 | Objective and scope | yes | Project Manager | Approved | approved |
 | Release start | yes | User | Authorized on 2026-11-09 | approved |
-| Version | yes | Release | Tag and heading agree | complete |
-| Preflight | yes | Release | Four checks pass | pending |
+| Version | yes | Project Manager | Tag and heading agree | complete |
+| Preflight | yes | Admin | Four checks pass | pending |
 
 ## Change Inventory
 
@@ -154,9 +154,9 @@ class ReleaseRecordTests(unittest.TestCase):
     def test_evidence_only_changes_pass_and_nothing_is_written(self):
         text = (RECORD_TEXT
                 .replace("**Status:** active", "**Status:** published")
-                .replace("**Current responsibility:** Release", "**Current responsibility:** Quality")
-                .replace("|--|--|--|--|--|\n", "|--|--|--|--|--|\n| 2026-11-09 | 21:00 | Release | Quality | note |\n")
-                .replace("| Preflight | yes | Release | Four checks pass | pending |", "| Preflight | yes | Release | Four checks pass; evidence | passed |")
+                .replace("**Current responsibility:** Admin", "**Current responsibility:** Quality")
+                .replace("|--|--|--|--|--|\n", "|--|--|--|--|--|\n| 2026-11-09 | 21:00 | Admin | Quality | note |\n")
+                .replace("| Preflight | yes | Admin | Four checks pass | pending |", "| Preflight | yes | Admin | Four checks pass; evidence | passed |")
                 .replace("| 1 | command @ {P} | pending |", "| 1 | command @ {P} | pass |")
                 .replace("**Status:** pending\n\n**Version and tag", "**Status:** proceed\n\n**Version and tag"))
         r = self.repo.release(text)
@@ -212,7 +212,7 @@ class ReleaseRecordTests(unittest.TestCase):
             "section Objective And Scope": ("Ship the thing.", "Ship another thing."),
             "section Change Inventory": ("| one | abc | yes | complete |", "| two | abc | yes | complete |"),
             "section Version": ("first reason", "second reason"),
-            "artifact table columns": ("| Release start | yes | User |", "| Release start | yes | Release |"),
+            "artifact table columns": ("| Release start | yes | User |", "| Release start | yes | Admin |"),
             "artifact row Release start": ("Authorized on 2026-11-09 | approved", "Authorized on 2026-11-10 | approved"),
             "artifact row Version": ("Tag and heading agree | complete", "Tag and heading agree | pending"),
             "artifact row Objective and scope": ("Approved | approved", "Approved | draft"),
@@ -228,8 +228,8 @@ class ReleaseRecordTests(unittest.TestCase):
 
     def test_an_added_artifact_row_changes_the_protected_columns(self):
         text = RECORD_TEXT.replace(
-            "| Preflight | yes | Release | Four checks pass | pending |",
-            "| Preflight | yes | Release | Four checks pass | pending |\n| Extra | yes | Admin | x | pending |")
+            "| Preflight | yes | Admin | Four checks pass | pending |",
+            "| Preflight | yes | Admin | Four checks pass | pending |\n| Extra | yes | Admin | x | pending |")
         self.assert_fails(self.repo.release(text), "protected content changed: artifact table columns")
 
     def test_record_absent_at_r(self):
@@ -306,7 +306,7 @@ class ReleaseRecordTests(unittest.TestCase):
         steps = [
             "The release state on `main` is merged back into `development`.",
             "`main` and `development` are pushed, and both remote branches contain the post-release evidence and closure record.",
-            "Release sent the closure outcome to the Project Manager.",
+            "The Project Manager recorded the closure outcome.",
         ]
         positions = [closure.find("- [ ] " + step) for step in steps]
         self.assertTrue(all(p >= 0 for p in positions), positions)

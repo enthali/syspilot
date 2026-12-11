@@ -111,7 +111,7 @@ class ReleaseNotesClassificationTests(unittest.TestCase):
     def test_the_guides_state_that_the_archive_keeps_every_change_while_the_notes_do_not(self):
         operations = " ".join(read(DOCS / "operations.md").split())
         branching = " ".join(read(DOCS / "branching.md").split())
-        self.assertIn("lists and archives every included Change, including Process Change Contracts and purely internal Changes", operations)
+        self.assertIn("The Project Manager lists and classifies every included Change, and Admin archives them all, including Process Change Contracts and purely internal Changes", operations)
         self.assertIn("release notes cover only included user-facing Changes", operations)
         self.assertIn("The archive retains every included Change; the release notes cover only user-facing Changes.", branching)
 

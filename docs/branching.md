@@ -29,7 +29,7 @@ matter:
   closure record travel together. If no remote is configured, the Project
   Manager records that fact. A failed push blocks closure.
 - Change authority stops there. Promoting `development` to `main` is release
-  publication, owned by the Release actor within a Release Contract — not
+  publication, executed by Admin under a Release Contract — not
   something a Change may do on its way past.
 
 That last boundary is the reason the others are worth writing down. A Change
@@ -115,7 +115,7 @@ That is why `main` is never a working branch. Its history is meant to read as a
 list of releases and nothing else.
 
 The [Release process](Syspilot%20Contracts/release.md) runs that promotion in a
-Release Contract at `docs/releases/v{version}.md`. Its preflight runs on
+Release Contract at `docs/releases/v{version}.md`. Admin runs preflight on
 the `development` commit to be released, with the release notes, user
 documentation, and content-unchanged moves of shipped Change Contracts into
 `docs/changes/v{version}/` already committed there, before `main` or a tag
@@ -128,9 +128,9 @@ user-facing Changes.
 The validation-only workflow run is conditional: it is required when the files
 Admin lists as inputs of the Linux run changed since the last successful tag
 run, or Admin records an environment change since that run; when no successful
-tag run exists to compare against, both triggers count as fired. Release
-assesses the trigger evidence at release start. That run exercises validation and the
-documentation build, not publication. It needs a pushed branch, which is the
+tag run exists to compare against, both triggers count as fired. Admin records
+the trigger evidence and Quality assesses it during verification. That run
+exercises validation and the documentation build, not publication. It needs a pushed branch, which is the
 exception to keeping feature branches local and needs the User's explicit
 authorization naming the run.
 
@@ -155,7 +155,7 @@ start authorization, preflight commands, and verification version/tag. A failing
 status 1 and names its condition on stderr.
 
 This is bounded automation, not proof that every difference is evidence.
-Quality and Release must review the complete P-to-R diff before publication,
+Quality and Admin must review the complete P-to-R diff before publication,
 including the push authorization and unprotected procedure, failure-rule and
 narrative text. A change to release content, a procedure or a failure rule is
 rejected or requires a new preflight; it cannot inherit the earlier results.
@@ -173,7 +173,6 @@ is recorded after the tag in a later commit changing only the release record.
 That commit does not move the tag. A successful tag run also records its
 environment baseline for the next release.
 
-Release then closes in order: merge the release state on `main` back into
-`development`, push `main` and `development` so both remote branches carry the
-post-release evidence and closure record, and send the closure outcome to the
-Project Manager.
+Admin then hands off to the Project Manager, who closes in order: merge the
+release state on `main` back into `development`, push both branches so they carry the
+post-release evidence and closure record, and record the closure outcome.

@@ -179,7 +179,7 @@ Change Contract
    This authority shall cover branch creation, squash-integration into
    ``development`` and pushing ``development`` (or ``{integration branch}`` in
    the example) to its configured remote at Change Closure, leaving promotion
-   to ``main`` to Release under a Release Contract.
+   to ``main`` to a Release Contract.
    Branch creation, integration and closure push shall stay with the single
    actor holding current responsibility at those moments.
 

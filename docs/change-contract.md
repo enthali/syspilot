@@ -130,10 +130,10 @@ A Needs graph holds no workflow, CI, or packaging files, so no query over it
 can see a change to them. When a Change may affect those, the Contract includes
 an optional `Infrastructure impact` artifact owned by Admin. Admin confirms each
 claim against the infrastructure itself rather than inferring it from a Needs
-result. Packaging and release delivery stay with Release, which owns what the
-release gate checks and publishes. Release is the mandatory consultee on every
-change to a release workflow definition and decides whether a gate change is
-acceptable; the wiring itself remains Admin's edit.
+result. Admin owns the workflow wiring and executes publication under a
+separate Release Contract. For every change to a release workflow definition
+or gate, the Project Manager is the mandatory consultee and decides whether
+the change is acceptable. Quality reviews it independently.
 
 ## Hand Off a Consistent State
 

@@ -9,7 +9,7 @@ Example Actors And Contracts
 
    Syspilot shall ship generic, plain-Markdown examples:
 
-   - ``docs/Example Actors/`` contains nine persistent role cards and a
+   - ``docs/Example Actors/`` contains eight persistent role cards and a
      documentation-only ``index.md``;
    - ``docs/Example Contracts/`` is flat and contains ``contract-documents.md``,
      ``change.md``, ``release.md``, ``process-change.md`` and a
@@ -90,7 +90,7 @@ Example Actors And Contracts
      ``{coding guidelines path}`` for changing code or tests and for writing or
      changing tests; the Quality seed carries ``{coding guidelines path}`` for
      reviewing code and test changes and for citing the applicable rule; the
-     Admin, Architect, Release, Research and Technical Writer seeds carry no
+     Admin, Architect, Research and Technical Writer seeds carry no
      further placeholder;
    - each placeholder stands inside a code span, so that the replaced path is
      a project-root-relative code span;
@@ -110,7 +110,7 @@ Example Actors And Contracts
    :status: approved
    :verifies: SYSP_REQ_ACTOR_SEEDS
 
-   The folder holds nine seeds and the index; each seed is a title and one
+   The folder holds eight seeds and the index; each seed is a title and one
    paragraph on a single physical line, names its role and ``{role card path}``, and contains exactly the
    additional placeholders its role specifies, each inside a code span.
 

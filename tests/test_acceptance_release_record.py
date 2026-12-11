@@ -93,7 +93,7 @@ def evidence_only(record, p):
                             "**Status:** published<br>", 1)
     record = record.replace("**Current responsibility:** Project Manager<br>", "**Current responsibility:** Release<br>", 1)
     record = re.sub(r"\*\*Current blocker:\*\* none \|[^\n]*<br>", "**Current blocker:** none<br>", record, count=1)
-    record = record.replace("|--|--|--|--|--|\n", "|--|--|--|--|--|\n| 2026-11-10 | 09:00 | Release | Quality | Preflight passed. |\n", 1)
+    record = record.replace("|--|--|--|--|--|\n", "|--|--|--|--|--|\n| 2026-11-10 | 09:00 | Admin | Quality | Preflight passed. |\n", 1)
     record = with_cell(record, "Preflight", 3, "Four checks pass on P")
     record = with_cell(record, "Preflight", 4, "complete")
     record = with_cell(record, "Release notes", 4, "complete")
@@ -139,7 +139,7 @@ class ReleaseRecordAcceptanceTests(unittest.TestCase):
         changes = {
             "header status": lambda r: r.replace("**Status:** proposed | approved | active | blocked | published | closed<br>", "**Status:** published<br>", 1),
             "header responsibility": lambda r: r.replace("**Current responsibility:** Project Manager<br>", "**Current responsibility:** Release<br>", 1),
-            "handover log": lambda r: r.replace("|--|--|--|--|--|\n", "|--|--|--|--|--|\n| 2026-11-10 | 09:00 | Release | Quality | Done. |\n", 1),
+            "handover log": lambda r: r.replace("|--|--|--|--|--|\n", "|--|--|--|--|--|\n| 2026-11-10 | 09:00 | Admin | Quality | Done. |\n", 1),
             "preflight row evidence": lambda r: with_cell(r, "Preflight", 3, "Four checks pass on P"),
             "other row status": lambda r: with_cell(r, "Release notes", 4, "complete"),
             "release verification": lambda r: r.replace("**Status:** pending | in progress | proceed | blocked", "**Status:** proceed", 1),

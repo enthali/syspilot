@@ -58,7 +58,7 @@ Pristine Syspilot Setup
    :status: approved
    :validates: SYSP_US_SETUP
 
-   Given a pristine project, possibly with some of the nine Actors present,
+   Given a pristine project, possibly with some of the eight Actors present,
    When Setup completes,
    Then the Actors were created through Jarvis and the pre-existing ones are
    unchanged, each created Actor's context names the installed role card and

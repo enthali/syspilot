@@ -22,7 +22,8 @@ Release Version Consistency
      version heading, and the documentation configuration's ``release`` equals
      the tag's version without the leading ``v``;
    - run that same check, not a copy, in preflight and the tag-triggered
-     workflow, with wiring owned by Admin and Release consulted as gate owner;
+     workflow, with wiring owned by Admin, Project Manager consulted as
+     release-gate owner, and Quality independently reviewing changes;
    - keep the tag-triggered workflow's extraction of the release text for the
      GitHub Release from the same heading;
    - have automated positive and negative checks for all version conditions; and
@@ -67,4 +68,5 @@ Release Version Consistency
    :status: approved
    :verifies: SYSP_REQ_RELEASE_VERSION
 
-   Wiring changes record Admin ownership and mandatory Release consultation.
+   Wiring changes record Admin ownership, mandatory Project Manager consultation
+   as release-gate owner, and independent Quality review.

@@ -353,8 +353,8 @@ class InstallationBoundaryTests(unittest.TestCase):
         self.assertIn("neither Setup Contract is installed as a Contract", row)
 
     def test_the_admin_exists_from_bootstrap_and_only_the_eight_crew_actors_are_created_by_admin_setup(self):
-        self.assertIn("Admin Setup creates the eight crew Actors through Jarvis; the ninth, the Admin, exists from Bootstrap", A)
-        self.assertIn("create the eight crew Actors through Jarvis; the Admin exists from Bootstrap", A)
+        self.assertIn("Admin Setup creates the seven crew Actors through Jarvis; the eighth, the Admin, exists from Bootstrap", A)
+        self.assertIn("create the seven crew Actors through Jarvis; the Admin exists from Bootstrap", A)
 
     def test_admin_setup_writes_no_message_except_the_two_declared_ones(self):
         self.assertIn("Admin Setup opens no Actor session itself", A)
@@ -474,7 +474,8 @@ class AdminRoleCardTests(unittest.TestCase):
     def test_the_admin_cards_are_identical_and_describe_the_two_contract_handoff(self):
         syspilot = read(ROOT / "docs" / "Syspilot Actors" / "Admin.md")
         example = read(ROOT / "docs" / "Example Actors" / "Admin.md")
-        self.assertEqual(syspilot, example)
+        # The only declared deviation is the release branch name.
+        self.assertEqual(syspilot.replace("`main`", "the release branch"), example)
         text = flat(syspilot)
         self.assertIn("Bootstrap Contract hands it off", text)
         self.assertIn("queued request or a manual prompt", text)

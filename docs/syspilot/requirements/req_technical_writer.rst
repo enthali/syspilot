@@ -10,7 +10,9 @@ Technical Writer
 
    The Technical Writer shall:
 
-   - own user-facing documentation assigned by the applicable process;
+   - own user-facing documentation assigned by the applicable process,
+     including user-facing ``Release notes`` in ``docs/releasenotes.md``
+     (covering ``user-facing`` Changes only) under the Release Contract;
    - own one ``doc`` Need for each independently maintained user-facing
      documentation surface, with ``:realized_by:`` pointing to the rendered
      source and ``:includes:`` linking every requirement it contains in

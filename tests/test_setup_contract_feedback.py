@@ -77,7 +77,7 @@ class ActorCreationTests(unittest.TestCase):
         text = SETUP.split("### Syspilot Actor Setup", 1)[1].split("\n## ", 1)[0]
         self.assertIn("Setup writes no `actor.yaml` or `context.md` itself", text)
         self.assertIn("without `initialMessage`", text)
-        self.assertIn("the ninth, the Admin, exists from Bootstrap", text)
+        self.assertIn("the eighth, the Admin, exists from Bootstrap", text)
         self.assertNotIn("Setup writes these files directly", SETUP)
         self.assertNotIn("does not call `jarvis_createActor`", SETUP)
 
@@ -124,9 +124,9 @@ class ActorCreationTests(unittest.TestCase):
         self.assertIn("A pre-existing Admin is not updated", text)
         self.assertIn("an existing Admin is left untouched", text)
 
-    def test_nine_role_cards_are_named(self):
+    def test_eight_role_cards_are_named(self):
         for name in ("Project Manager", "Architect", "Developer", "Tester", "Quality",
-                     "Release", "Research", "Technical Writer", "Admin"):
+                     "Research", "Technical Writer", "Admin"):
             self.assertIn(f"`docs/<Project name> Actors/{name}.md`", SETUP)
 
 

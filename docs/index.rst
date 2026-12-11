@@ -13,7 +13,7 @@ ownership, evidence, and current responsibility visible while work progresses.
     :doc:`getting-started` for installation, and see :doc:`operations` for the
     distinction between reported Setup runs and demonstrated scenario coverage.
 
-Nine persistent actors contribute through distinct areas of authority. They do
+Eight persistent actors contribute through distinct areas of authority. They do
 not follow one fixed relay. The included, open artifacts in a Contract determine
 which owner can make the next useful move, while the Contract always names
 exactly one currently responsible actor.

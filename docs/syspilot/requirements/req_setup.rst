@@ -149,7 +149,7 @@ Pristine Syspilot Setup
    change — and belong to the project after handoff; subsequent project
    adaptation shall not be a release deviation.
 
-   All nine role cards shall be installed from ``docs/Example Actors/`` and
+   All eight role cards shall be installed from ``docs/Example Actors/`` and
    selected Contracts from ``docs/Example Contracts/`` in project-named folders.
    Neither source index nor Syspilot's Setup Contracts (``setup.md``,
    ``setup-admin.md``) shall be copied as installed Contracts; both
@@ -216,7 +216,7 @@ Pristine Syspilot Setup
 
    The final User selection precedes script generation; required additions are
    disclosed and the generated registry lists exactly installed Contracts.
-   All nine role cards are installed regardless of Contract selection.
+   All eight role cards are installed regardless of Contract selection.
 
 .. vc:: Setup preserves unrelated occupied destinations
    :id: SYSP_VC_SETUP_INSTALLATION_3
@@ -436,7 +436,7 @@ Pristine Syspilot Setup
    Bootstrap shall always hand off project and crew setup to Admin via the
    concrete next Contract (``docs/Syspilot Contracts/setup-admin.md``) under
    ``SYSP_REQ_SETUP_ADMIN_TRANSFER``; the initiating session shall not
-   provision the project or the remaining eight Actors and shall not wait for
+   provision the project or the remaining seven Actors and shall not wait for
    Admin's reply.
    Before Admin creation, Bootstrap shall record Jarvis version and
    availability of ``jarvis_createActor`` (and any other inspected Jarvis tools
@@ -823,9 +823,9 @@ Pristine Syspilot Setup
    :specializes: SYSP_REQ_SETUP
    :realized_by: docs/Syspilot Contracts/setup-admin.md
 
-   Bootstrap and Admin Setup together shall establish exactly nine persistent
+   Bootstrap and Admin Setup together shall establish exactly eight persistent
    Actors: Admin in Bootstrap, and Project Manager, Architect, Developer,
-   Tester, Quality, Release, Research and Technical Writer in Admin Setup, with
+   Tester, Quality, Research and Technical Writer in Admin Setup, with
    no Setup actor and unrelated Actors preserved.
    Creation shall use ``jarvis_createActor`` once per non-manually-created
    Actor, with exact name and summary, and no ``initialMessage`` except for
@@ -833,7 +833,7 @@ Pristine Syspilot Setup
    Setup shall write no other Actor's ``actor.yaml`` or ``context.md`` and open
    no Actor session.
 
-   Each of the eight crew Actors' one-paragraph summary shall be its seed
+   Each of the seven crew Actors' one-paragraph summary shall be its seed
    paragraph from ``docs/Example Actor Memory Seeds/`` of the pinned release
    (``SYSP_REQ_ACTOR_SEEDS``), with every placeholder replaced by its resolved
    path and nothing added or removed, so that automatic and manual creation
@@ -850,7 +850,7 @@ Pristine Syspilot Setup
    For every pre-existing target Actor (``created: false`` or present in
    Bootstrap's before scan), once the target paths are resolved, Setup shall
    inspect its ``context.md`` read-only against that role's expected starter
-   references from ``docs/Example Actor Memory Seeds/`` (role card for all nine;
+   references from ``docs/Example Actor Memory Seeds/`` (role card for all eight;
    Contract registry for Project Manager only; coding guidelines for Developer,
    Tester and Quality only), surface any missing references to the User, and
    never directly overwrite or edit another Actor's ``context.md``. For each
@@ -885,7 +885,7 @@ Pristine Syspilot Setup
    seconds allowed. Resumed Setup shall retain its before scan.
 
    Missing creation tools shall offer ACTORS ``+`` with the applicable exact
-   name(s) and summary text (Admin in Bootstrap; the remaining eight Actors and
+   name(s) and summary text (Admin in Bootstrap; the remaining seven Actors and
    their rendered seeds in Admin Setup).
    Manual creation shall count only expected names absent before, every path its
    rendered summary names (in Admin Setup) and explicit name-by-name User
@@ -1010,7 +1010,7 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   Jarvis discovery lists all nine Actors within the allowed 60-second wait,
+   Jarvis discovery lists all eight Actors within the allowed 60-second wait,
    accepting unrelated Actors.
 
 .. vc:: Setup leaves Actor session settings under User control

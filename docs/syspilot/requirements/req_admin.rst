@@ -20,8 +20,16 @@ Admin
      that infrastructure rather than inferring them from Needs-only impact
      results;
    - own release workflow definitions as tooling, meaning job and step wiring,
-     runners, and dependencies, and treat Release as a mandatory consultee on
-     every change to them;
+     runners, and dependencies, treat Project Manager (as Release process
+     owner) as mandatory consultee on every change to them, and preserve
+     independent Quality review of workflow and gate changes;
+   - act as first receiver on a Release Contract after User approval of
+     ``Release start``, owning Change archiving (``git mv`` to
+     ``docs/changes/v{version}/`` before preflight), ``Infrastructure impact``
+     and revalidation trigger assessment, ``Preflight``, and ``Publication``
+     (merge to ``main``, ``scripts/check_release_record.py``, tag and push,
+     workflow monitoring, post-tag evidence and next-release environment
+     baseline);
    - supply workflow/preflight comparison, last successful run evidence and
      stale-evidence paths and environment changes when a release relies on
      workflow runs from a different platform;
@@ -34,9 +42,11 @@ Admin
      header names it as executor, recording its acknowledgement in the record
      rather than by message, and then acting as the Setup executor under the
      Setup Contract; and
-   - leave what the release gate checks and publishes, and whether a change
-     to it is acceptable, with Release, and leave code and unit verification
-     with the Developer.
+   - leave release notes and user-facing documentation with the Technical
+     Writer, release verification and independent review with Quality, release
+     process ownership, release-gate content, workflow-gate acceptance
+     decisions, inventory, version and closure with the Project Manager, and
+     code and unit verification with the Developer.
 
 .. vc:: Admin owns tool and infrastructure state with evidence
    :id: SYSP_VC_ADMIN_1
@@ -62,10 +72,14 @@ Admin
    The role card requires context, role and record refresh, executor-header
    verification and acknowledgement in the Setup record before continuing.
 
-.. vc:: Admin preserves Release workflow-gate authority
+.. vc:: Admin executes release preflight, archiving, and publication while preserving gate authority
    :id: SYSP_VC_ADMIN_4
    :status: approved
    :verifies: SYSP_REQ_ADMIN
 
-   Every workflow change records Release's consultation; gate content remains
-   Release's while Admin owns wiring.
+   Release Contract evidence assigns archiving, infrastructure/revalidation
+   assessment, preflight, publication, and workflow wiring to Admin, while
+   Project Manager owns release-gate content and decides as mandatory consultee
+   whether workflow-gate changes are acceptable, Quality independently reviews
+   release readiness and workflow-gate changes, Technical Writer owns release
+   notes, and User authorizes ``Release start`` and ``Publication``.

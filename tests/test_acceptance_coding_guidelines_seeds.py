@@ -16,7 +16,7 @@ CARDS = DOCS / "Example Actors"
 GUIDELINES = DOCS / "coding-guidelines.md"
 SETUP = (DOCS / "Syspilot Contracts" / "setup-admin.md")
 
-ROLES = ["Admin", "Architect", "Developer", "Project Manager", "Quality", "Release", "Research", "Technical Writer", "Tester"]
+ROLES = ["Admin", "Architect", "Developer", "Project Manager", "Quality", "Research", "Technical Writer", "Tester"]
 EXTRA = {
     "Project Manager": {"contract registry path"},
     "Developer": {"coding guidelines path"},
@@ -45,7 +45,7 @@ def render(role, project="Acme", guidelines="docs/coding-guidelines.md"):
 
 
 class SeedShapeTests(unittest.TestCase):
-    def test_nine_seeds_named_like_the_role_cards_plus_the_index(self):
+    def test_eight_seeds_named_like_the_role_cards_plus_the_index(self):
         seeds = {p.stem for p in SEEDS.glob("*.md")}
         cards = {p.stem for p in CARDS.glob("*.md")}
         self.assertEqual(seeds, cards)
@@ -90,7 +90,7 @@ class SeedShapeTests(unittest.TestCase):
             paragraph("Project Manager"),
             "You are the Project Manager. Read your role card at `{role card path}`. "
             "Find the project's Contract templates in `{contract registry path}` when initializing a Contract.")
-        for role in ("Admin", "Architect", "Release", "Research", "Technical Writer"):
+        for role in ("Admin", "Architect", "Research", "Technical Writer"):
             self.assertRegex(paragraph(role), rf"^You are (the )?{role}\. Read your role card at `\{{role card path\}}`\.$")
         self.assertIn("when changing code or tests", paragraph("Developer"))
         self.assertIn("when writing or changing tests", paragraph("Tester"))

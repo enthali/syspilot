@@ -23,7 +23,7 @@ REQUIREMENTS = ROOT / "docs" / "syspilot" / "requirements"
 IMPACT = ROOT / ".github" / "skills" / "syspilot.impact-python" / "scripts" / "get_need_links.py"
 ROLE_CARDS = (
     "Project Manager", "Architect", "Developer", "Tester", "Quality",
-    "Release", "Research", "Technical Writer", "Admin",
+    "Research", "Technical Writer", "Admin",
 )
 # Setup's Contract selection table: each installable Contract and the Contracts it requires.
 SELECTIONS = {

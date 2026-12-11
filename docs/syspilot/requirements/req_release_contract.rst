@@ -10,7 +10,11 @@ Release Contract
 
    Every publication shall use a Release Contract initialized by Project Manager
    from the canonical template at ``docs/releases/v{version}.md`` and committed
-   before first handoff to Release. Release shall own the process and closure.
+   before first handoff to Admin. Project Manager shall own the process,
+   ``Objective and scope``, ``Change inventory``, ``Version``, ``Closure``,
+   what the release gate checks and publishes, and mandatory-consultee
+   acceptance decisions on release workflow or gate changes (while Admin owns
+   workflow wiring and Quality independently reviews changes).
    The process shall be listed in the registry.
 
    Its template shall offer only ``autonomous | user-guided`` with their complete
@@ -20,10 +24,12 @@ Release Contract
 
    The template shall carry the inherited shared rules, including the Handover
    log with its short note, and one artifact-table ownership/evidence row for
-   objective/scope, inventory, version, preflight, notes, documentation,
-   infrastructure, verification, publication and closure. Release shall be the
-   sole notes writer; Technical Writer's terminal documentation row shall be
-   checked by Release, not written by it.
+   objective/scope (Project Manager), release start (User), inventory (Project
+   Manager), version (Project Manager), preflight (Admin), release notes
+   (Technical Writer), documentation (Technical Writer), infrastructure (Admin),
+   verification (Quality), publication (Admin) and closure (Project Manager).
+   Technical Writer shall be the sole writer of ``docs/releasenotes.md`` and
+   user-facing documentation.
 
 .. vc:: Release initialization establishes an authorized Contract
    :id: SYSP_VC_RELEASE_CONTRACT_1
@@ -31,7 +37,8 @@ Release Contract
    :verifies: SYSP_REQ_RELEASE_CONTRACT
 
    The registered process initializes the record at the stated path with
-   Release as first receiver and closure owner.
+   Admin as first receiver after ``Release start`` approval and Project Manager
+   as process and closure owner.
 
 .. vc:: Release mode requires a reachable User
    :id: SYSP_VC_RELEASE_CONTRACT_2
@@ -63,7 +70,10 @@ Release Contract
    :verifies: SYSP_REQ_RELEASE_CONTRACT
 
    All declared artifacts have one owner/evidence row and inherited shared rules;
-   notes belong to Release, other documentation to Technical Writer.
+   Project Manager owns process, inventory, version and closure, Admin owns
+   archiving, infrastructure, preflight and publication, Technical Writer owns
+   release notes and user-facing documentation, Quality owns verification, and
+   User owns ``Release start`` and ``Publication`` authorization.
 
 .. req:: Release Change Inventory And Archive
    :id: SYSP_REQ_RELEASE_INVENTORY
@@ -72,12 +82,13 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Release shall require each included Change closed or a recorded User decision
-   for its inclusion while open. Its required inventory check verifies the ``Example sync`` row of each
-   included Change that carries one as ``complete`` or reasoned ``not applicable``.
+   Project Manager shall require each included Change closed or a recorded User
+   decision for its inclusion while open. Its required inventory check verifies
+   the ``Example sync`` row of each included Change that carries one as
+   ``complete`` or reasoned ``not applicable``.
    Example updates shall not be deferred to release-time merging.
 
-   Before preflight, Release shall commit content-unchanged moves of all included
+   Before preflight, Admin shall commit content-unchanged moves of all included
    Change Contracts to ``docs/changes/v{version}/`` on ``development``.
    Internal relative links shall not be rewritten. No shipped Contract shall
    remain directly in ``docs/changes/``.
@@ -177,11 +188,11 @@ Release Contract
    only while heading parsing stays in the checker and configuration; a new
    parser file shall join the list.
 
-   At release start, Release shall assess the sufficiency of Admin's workflow
-   facts, path list and environment-change statement as mandatory consultee,
-   and record which triggers fired. Every successful tag run shall record
-   run, commit, runner image and resolved build-tool versions in the release
-   record as the next environment-comparison baseline.
+   Admin shall record workflow facts, the trigger path list, the
+   environment-change statement and which triggers fired, and Quality shall
+   review their sufficiency in Release verification. Every successful tag run
+   shall record run, commit, runner image and resolved build-tool versions in
+   the release record as the next environment-comparison baseline.
 
 .. vc:: Revalidation is conditional on observable staleness
    :id: SYSP_VC_RELEASE_REVALIDATION_1
@@ -200,13 +211,14 @@ Release Contract
    The recorded list contains the required inputs; release notes are excepted
    only under the two-parser condition, with new parser paths included.
 
-.. vc:: Release assesses revalidation evidence at release start
+.. vc:: Revalidation evidence is recorded by Admin and reviewed by Quality
    :id: SYSP_VC_RELEASE_REVALIDATION_3
    :status: approved
    :verifies: SYSP_REQ_RELEASE_REVALIDATION
 
-   At release start, Release records whether Admin's workflow facts, path list
-   and environment-change statement suffice to determine the triggers.
+   Admin records workflow facts, path list, environment-change statement and
+   fired triggers, and Quality reviews their sufficiency in Release
+   verification.
 
 .. vc:: Revalidation branch push has explicit User authorization
    :id: SYSP_VC_RELEASE_REVALIDATION_4
@@ -231,7 +243,7 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: scripts/check_release_record.py
 
-   At publication, Release shall run ``scripts/check_release_record.py`` with
+   At publication, Admin shall run ``scripts/check_release_record.py`` with
    P, release commit R and tag. It shall read committed Git state, not the
    working tree, and write nothing.
    The check shall require P as ancestor of R and exactly one changed path,
@@ -303,7 +315,7 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Quality and Release shall review the complete P-to-R record diff before
+   Quality and Admin shall review the complete P-to-R record diff before
    publication, including authorization and unprotected content. Changed
    release content, procedures or failure rules shall be rejected or require
    new preflight; every other changed path shall also require new preflight.
@@ -319,7 +331,7 @@ Release Contract
    :status: approved
    :verifies: SYSP_REQ_RELEASE_RECORD_REVIEW
 
-   Quality and Release's full-diff dispositions reject non-evidence content
+   Quality and Admin's full-diff dispositions reject non-evidence content
    changes or require fresh preflight; bounded automation is not treated as proof.
 
 .. vc:: Record isolation supports reuse of preflight evidence
@@ -362,7 +374,7 @@ Release Contract
    :realized_by: docs/Syspilot Contracts/release.md
 
    Publication shall require Quality's direct ``proceed`` judgment from recorded
-   commands/results and no open issue. Release shall push ``main`` before the
+   commands/results and no open issue. Admin shall push ``main`` before the
    tag, placing the tag only on R on ``main``.
    The tag shall satisfy ``SYSP_REQ_RELEASE_VERSION``.
 
@@ -415,12 +427,13 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Release shall close only when every included artifact and gate has terminal
-   status and completion evidence, publication evidence is recorded, and, in this
-   order, the release state on `main` is merged back into `development`,
-   `main` and `development` are both pushed so that both remote branches
-   contain the post-release evidence and closure record, and Release has sent
-   the closure outcome to the Project Manager.
+   Project Manager shall close the Release Contract only when every included
+   artifact and gate has terminal status and completion evidence, publication
+   evidence is recorded, and, in this order, the release state on ``main`` is
+   merged back into ``development``, ``main`` and ``development`` are both
+   pushed so that both remote branches contain the post-release evidence and
+   closure record, and ``syspilot.contract-statistics`` has been run at
+   checkout.
 
 .. vc:: Release closure has complete terminal evidence
    :id: SYSP_VC_RELEASE_CLOSURE_1
@@ -428,5 +441,6 @@ Release Contract
    :verifies: SYSP_REQ_RELEASE_CLOSURE
 
    The closure checklist and release record contain terminal artifact/gate
-   evidence, the publication outcome and one item for each of the three closure
-   steps, with Release responsible for closure.
+   evidence, the publication outcome and items for the back-merge, pushing both
+   branches, and running ``syspilot.contract-statistics``, with Project Manager
+   responsible for closure.

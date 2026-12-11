@@ -15,7 +15,6 @@ capability. Every story links back to :doc:`../root` via ``:tracked_by:``.
    us_tester
    us_quality
    us_setup
-   us_release
    us_release_contract
    us_process_maintenance
    us_examples

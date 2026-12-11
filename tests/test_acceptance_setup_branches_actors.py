@@ -17,7 +17,7 @@ CONTRACTS = DOCS / "Syspilot Contracts"
 EXAMPLES = DOCS / "Example Contracts"
 SEEDS = DOCS / "Example Actor Memory Seeds"
 REQ_SETUP = DOCS / "syspilot" / "requirements" / "req_setup.rst"
-ROLES = ("Project Manager", "Architect", "Developer", "Tester", "Quality", "Release", "Research", "Technical Writer", "Admin")
+ROLES = ("Project Manager", "Architect", "Developer", "Tester", "Quality", "Research", "Technical Writer", "Admin")
 INTEGRATION = "{integration branch}"
 RELEASE = "{release branch}"
 
@@ -200,9 +200,9 @@ class PreExistingActorTests(unittest.TestCase):
 
     def test_the_contract_and_the_specification_state_that_mapping(self):
         step = flat(section(ADMIN, "\n7. Inspect every pre-existing target Actor", "\n8. Record the paths"))
-        self.assertIn("the role card path for all nine, the Contract registry path for the Project Manager only, and the guidelines path for the Developer, the Tester and Quality only", step)
+        self.assertIn("the role card path for all eight, the Contract registry path for the Project Manager only, and the guidelines path for the Developer, the Tester and Quality only", step)
         spec = NEEDS["SYSP_REQ_SETUP_ACTORS"]
-        self.assertIn("role card for all nine; Contract registry for Project Manager only; coding guidelines for Developer, Tester and Quality only", spec)
+        self.assertIn("role card for all eight; Contract registry for Project Manager only; coding guidelines for Developer, Tester and Quality only", spec)
         self.assertIn("coding guidelines for Developer, Tester and Quality only", NEEDS["SYSP_VC_SETUP_ACTORS_11"])
 
     def test_the_inspection_covers_both_ways_an_actor_counts_as_pre_existing(self):

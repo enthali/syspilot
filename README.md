@@ -73,7 +73,7 @@ Syspilot connects three kinds of truth:
   responsibility of one piece of work — so nobody has to reconstruct it from
   chat history later.
 
-Nine persistent actors contribute through distinct areas of authority. There is
+Eight persistent actors contribute through distinct areas of authority. There is
 no giant scripted relay race, because a fixed sequence eventually prescribes a
 step some change plainly does not need — and a rule nobody can follow is a rule
 everybody learns to ignore. Instead, the open artifacts in the current Contract
