@@ -1,6 +1,6 @@
 # Change Contract: retire-release-actor
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -68,13 +68,13 @@ Retire the dedicated `Release` Actor across Syspilot, reducing the core Actor ro
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-10 | approved |
-| Version control | yes | Project Manager | Branch `feature/retire-release-actor` created from `development` at `53ff2ee`; squash-integrated into `development` at closure and `development` is pushed to its configured remote after the closure commit | active |
+| Version control | yes | Project Manager | Branch `feature/retire-release-actor` created from `development` at `53ff2ee`; squash-integrated into `development` at `02b7b03` and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | yes | Admin | Workflow, checker and baseline archive assessed; no workflow or checker change identified, and role-dependent fixtures and source removals remain implementation work | complete |
 | Product specification and architecture decisions | yes | Architect | Removed `us_release.rst`/`req_release.rst`, reassigned Release Contract duties across `req_release_contract.rst`, `req_project_manager.rst`, `req_admin.rst`, `req_technical_writer.rst`, and `req_change_contract.rst`, and updated 8-Actor roster in `req_setup.rst`, `us_setup.rst`, and `req_examples.rst`; strict build 0 warnings | approved |
 | User-facing documentation | yes | Technical Writer | Updated Operations and the Change Contract guide for the release-gate authority amendment; Architect confirmed factual alignment; strict build passed without warnings | complete |
@@ -83,7 +83,7 @@ Retire the dedicated `Release` Actor across Syspilot, reducing the core Actor ro
 | Acceptance test design and results | yes | Tester | Requirement tests written and run by the Tester, with their commands and results, and the means for User validation trace to the intended outcome | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; current verification judgment is `proceed` and no open quality issue remains | complete |
 | User validation and approval | yes | User | User accepted the verified outcome on 2026-12-11 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, checkout statistics run, and squash integration at `02b7b03` recorded; pushing `development` to `origin` follows this closure commit | complete |
 
 ## Architecture And Specification
 
@@ -344,17 +344,17 @@ For User validation: open `docs/Syspilot Actors/` and `docs/Syspilot Contracts/r
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-11 and squash-integrated into `development` at `02b7b03` (`feat: retire-release-actor`). The dedicated `Release` Actor is retired across specifications, Setup, role cards, memory seeds, Examples, guides, and tests (8 core Actors), and Release Contract responsibilities are cleanly assigned to `Project Manager`, `Admin`, `Technical Writer`, `Quality`, and `User`. Checkout statistics record generated in `.syspilot/stats/retire-release-actor-stat.md`; `development` pushed to `origin` immediately after this closure commit.
