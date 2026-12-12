@@ -11,8 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "docs" / "Syspilot Contracts"
+ADMIN_SETUP = ROOT / "profiles" / "tool-dev" / "setup-admin.md"
 ACTORS = ROOT / "docs" / "Syspilot Actors"
-EXAMPLE_CONTRACTS = ROOT / "docs" / "Example Contracts"
+EXAMPLE_CONTRACTS = ROOT / "profiles" / "tool-dev" / "contracts"
 CLIS = (
     ("syspilot.impact-python", "get_need_links.py", ["SYSP_REQ_ADMIN", "--flat", "--no-build"]),
     ("syspilot.mece", "analyze_mece.py", ["SYSP_REQ_ADMIN", "--scope", "all-type"]),
@@ -59,7 +60,8 @@ class SharedContractRulesTests(unittest.TestCase):
 
     def test_registry_lists_the_known_kinds(self):
         names = {path.stem for _, path in listed_kinds()}
-        self.assertTrue({"change", "release", "setup", "process-change"} <= names)
+        self.assertTrue({"change", "release", "process-change"} <= names)
+        self.assertNotIn("setup", names)
         for _, path in listed_kinds():
             self.assertTrue(path.exists(), path)
 
@@ -153,7 +155,7 @@ class SharedContractRulesTests(unittest.TestCase):
         self.assertIn("names the Contract path and the committed state in the ``HANDOFF`` message", requirement)
 
     def test_setup_names_the_executor_as_sole_owner_of_the_phase_5_gates(self):
-        setup = read(CONTRACTS / "setup-admin.md")
+        setup = read(ADMIN_SETUP)
         phase = setup.split("## Phase 5: Verify Installed Outcome", 1)[1].split("\n## ", 1)[0]
         self.assertIn("owns every gate", phase)
         self.assertIn("the User owns none", phase)
@@ -344,7 +346,7 @@ class ActorRosterTests(unittest.TestCase):
         self.assertEqual(len(cards), 8)
         self.assertIn("Admin", cards)
         registry = read(ACTORS / "index.md")
-        setup = read(CONTRACTS / "setup-admin.md")
+        setup = read(ADMIN_SETUP)
         for name in cards:
             with self.subTest(actor=name):
                 self.assertIn(f"{name.replace(' ', '%20')}.md", registry)
@@ -394,7 +396,7 @@ class ReleaseProcessTests(unittest.TestCase):
 
     def test_process_is_registered_and_installed_by_setup(self):
         self.assertRegex(read(CONTRACTS / "index.md"), r"(?m)^release$")
-        self.assertIn("Release Process", read(CONTRACTS / "setup-admin.md"))
+        self.assertIn("Release Process", read(ADMIN_SETUP))
 
     def test_preflight_commands_run_in_the_release_workflow_in_the_same_order(self):
         commands = (

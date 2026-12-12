@@ -9,16 +9,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-CARD_DIRS = (DOCS / "Syspilot Actors", DOCS / "Example Actors")
-SEEDS = DOCS / "Example Actor Memory Seeds"
+CARD_DIRS = (DOCS / "Syspilot Actors", ROOT / "profiles" / "tool-dev" / "actors")
+SEEDS = ROOT / "profiles" / "tool-dev" / "seeds"
 ROSTER = {"Admin", "Architect", "Developer", "Project Manager", "Quality", "Research", "Technical Writer", "Tester"}
-RELEASE_CONTRACTS = (DOCS / "Syspilot Contracts" / "release.md", DOCS / "Example Contracts" / "release.md")
+RELEASE_CONTRACTS = (DOCS / "Syspilot Contracts" / "release.md", ROOT / "profiles" / "tool-dev" / "contracts" / "release.md")
 OWNERS = {
     "Objective and scope": "Project Manager", "Release start": "User", "Change inventory": "Project Manager",
     "Version": "Project Manager", "Preflight": "Admin", "Release notes": "Technical Writer",
     "Release verification": "Quality", "Publication": "Admin", "Closure": "Project Manager",
 }
-SETUP = DOCS / "Syspilot Contracts" / "setup-admin.md"
+SETUP = ROOT / "profiles" / "tool-dev" / "setup-admin.md"
 SPEC = DOCS / "syspilot"
 
 

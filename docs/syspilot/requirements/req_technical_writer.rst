@@ -30,13 +30,12 @@ Technical Writer
      with the reasons, and holds the refresh steps; refresh it monthly, agree
      with the User every refresh that changes a recommendation, and only then
      leave the change of the ``model:`` lines of the agent files to the Admin;
-   - maintain ``docs/Example Actors/``, ``docs/Example Contracts/``,
-     ``docs/Example Ontology/`` and ``docs/Example Actor Memory Seeds/`` in
-     every Change through its ``Example sync`` row, deciding for each changed
-     role card, Contract process or ontology type or link whether the change
-     also holds for a general project, and declaring each deliberate deviation
-     of an example role card
-     in the ``Deviations`` table of ``docs/Example Actors/index.md``.
+   - maintain shipped Flight Profiles under ``profiles/``
+     (``profiles/tool-dev/`` and ``profiles/generic/``) in every Syspilot
+     Change through its ``Example sync`` row, deciding for each changed role
+     card, Contract process, or ontology surface whether the change also holds
+     for one or more shipped Flight Profiles under their clone-and-own boundary
+     (``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``).
 
 .. vc:: Technical Writer maintains complete documentation traceability
    :id: SYSP_VC_TECHNICAL_WRITER_1
@@ -55,13 +54,14 @@ Technical Writer
    Documentation evidence records direct factual-owner review of accuracy and
    understandability; consultation transfers neither ownership nor responsibility.
 
-.. vc:: Documentation maintenance includes generic examples
+.. vc:: Documentation maintenance includes shipped Flight Profiles
    :id: SYSP_VC_TECHNICAL_WRITER_3
    :status: approved
    :verifies: SYSP_REQ_TECHNICAL_WRITER
 
-   The role card assigns example maintenance; a closed Change's ``Example
-   sync`` row records its result and declared role-card deviations.
+   Syspilot's role card assigns Flight Profile sync maintenance across
+   ``profiles/`` while shipped profile role cards stay project-neutral; a
+   closed Change's ``Example sync`` row records its profile disposition.
 
 .. vc:: Realized user documentation remains markup-free
    :id: SYSP_VC_TECHNICAL_WRITER_4

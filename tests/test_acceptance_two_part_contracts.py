@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 SYSPILOT = DOCS / "Syspilot Contracts"
-EXAMPLE = DOCS / "Example Contracts"
+EXAMPLE = ROOT / "profiles" / "tool-dev" / "contracts"
 SPEC = DOCS / "syspilot" / "requirements" / "req_contract_documents.rst"
 INDEX = DOCS / "syspilot" / "documentation" / "index.rst"
 INSTRUCTION = ROOT / ".github" / "instructions" / "syspilot.contract-handling.instructions.md"
@@ -197,7 +197,8 @@ class RuntimeStructureTests(unittest.TestCase):
 
     def test_single_run_setup_contracts_stay_whole(self):
         for name in ("setup.md", "setup-admin.md"):
-            text = read(SYSPILOT / name)
+            path = ROOT / "bootstrap" / name if name == "setup.md" else ROOT / "profiles" / "tool-dev" / name
+            text = read(path)
             self.assertNotIn("**Process:**", text)
             self.assertNotIn("\n## Canonical", text)
 
@@ -241,7 +242,12 @@ class SpecificationTests(unittest.TestCase):
 
 
 class DocumentationTests(unittest.TestCase):
-    NEEDS = ("SYSP_DOC_METHODOLOGY", "SYSP_DOC_CHANGE_CONTRACT", "SYSP_DOC_CUSTOMIZATION", "SYSP_DOC_EXAMPLE_CONTRACTS")
+    NEEDS = (
+        "SYSP_DOC_METHODOLOGY",
+        "SYSP_DOC_CHANGE_CONTRACT",
+        "SYSP_DOC_CUSTOMIZATION",
+        "SYSP_DOC_PROFILE_TOOL_DEV",
+    )
     UNTOUCHED = ("SYSP_DOC_PRODUCT_MODEL", "SYSP_DOC_GETTING_STARTED", "SYSP_DOC_PORTAL", "SYSP_DOC_UPGRADE")
 
     def includes(self, need):

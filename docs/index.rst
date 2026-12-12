@@ -8,8 +8,11 @@ ownership, evidence, and current responsibility visible while work progresses.
 
 .. note::
 
-    Pristine Setup uses two Contracts from the release you choose: Bootstrap
-    prepares Admin, and Admin Setup installs and verifies the project. Start with
+    Pristine Setup uses two Contracts from the release you choose: Core
+    Bootstrap (``bootstrap/setup.md``) prepares Admin and lets you select one
+    **Flight Profile** (``tool-dev`` by default for Sphinx-Needs SDD, or
+    ``generic`` for ontology-free Contract-Driven Development), and the
+    profile's Admin Setup installs and verifies the project. Start with
     :doc:`getting-started` for installation, and see :doc:`operations` for the
     distinction between reported Setup runs and demonstrated scenario coverage.
 
@@ -36,10 +39,6 @@ Syspilot Actors & Processes
    Syspilot Actors/index
    Syspilot Contracts/index
    Syspilot Ontology <Syspilot Ontology/ontology>
-   Example Actors/index
-   Example Actor Memory Seeds/index
-   Example Contracts <Example Contracts/index>
-   Example Ontology <Example Ontology/ontology>
 
 
 Traceability

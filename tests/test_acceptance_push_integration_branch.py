@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CANONICAL = DOCS / "Syspilot Contracts" / "change.md"
-EXAMPLE = DOCS / "Example Contracts" / "change.md"
+EXAMPLE = ROOT / "profiles" / "tool-dev" / "contracts" / "change.md"
 SPEC = DOCS / "syspilot" / "requirements" / "req_change_contract.rst"
 BRANCHING = DOCS / "branching.md"
 CHANGE_GUIDE = DOCS / "change-contract.md"

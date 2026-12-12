@@ -1,7 +1,7 @@
 """Acceptance tests for the Change worktree-crew-default-and-simple-setup.
 
 They pin the always-worktree crew topology in Setup, the Assigned crew and Resources runtime items of the Change and
-Release templates (canonical and Example), the Jarvis Core 0.40.0 floor, and the Actors-folder ignore default.
+Release templates (canonical and Example), the Jarvis Core 0.42.0 floor, and the Actors-folder ignore default.
 """
 import re
 import unittest
@@ -10,9 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CANON = DOCS / "Syspilot Contracts"
-EXAMPLE = DOCS / "Example Contracts"
-SETUP = CANON / "setup.md"
-SETUP_ADMIN = CANON / "setup-admin.md"
+EXAMPLE = ROOT / "profiles" / "tool-dev" / "contracts"
+SETUP = ROOT / "bootstrap" / "setup.md"
+SETUP_ADMIN = ROOT / "profiles" / "tool-dev" / "setup-admin.md"
 SPEC = DOCS / "syspilot" / "requirements" / "req_actor_model.rst"
 
 
@@ -88,8 +88,8 @@ class TemplateTests(unittest.TestCase):
 class SetupTests(unittest.TestCase):
     def test_the_jarvis_floor_is_0_40_0_and_no_older_floor_remains(self):
         text = flat(read(SETUP))
-        self.assertIn("Jarvis Core 0.40.0 or newer", text)
-        self.assertIn("older than 0.40.0", text)
+        self.assertIn("Jarvis Core 0.42.0 or newer", text)
+        self.assertIn("older than 0.42.0", text)
         for path in (SETUP, SETUP_ADMIN):
             self.assertNotRegex(read(path), r"0\.32\.0 or newer|older than 0\.32\.0|`?0\.32\.0`? floor", path.name)
 
@@ -116,7 +116,7 @@ class SetupTests(unittest.TestCase):
 
     def test_the_crew_documentation_build_runs_after_the_sync_and_phase_five_checks_the_main_checkout_only(self):
         text = flat(read(SETUP_ADMIN))
-        for part in ("`uv pip install -r` of the pinned release's `docs/requirements.txt`",
+        for part in ("`uv pip install -r` of the recorded profile source's `profiles/tool-dev/scaffold/requirements.txt`",
                      "record the exact Python executable path and the Sphinx-Needs version",
                      "The strict documentation build in `Crew1` runs in Phase 6",
                      "with the prepared crew environment and require zero warnings, using the actual build command recorded for the target in Phase 5",
@@ -130,7 +130,7 @@ class SetupTests(unittest.TestCase):
                      "A preserved shared or external environment that is directly usable from `Crew1` is reused unchanged",
                      "A preserved checkout-local environment, such as the main checkout's `.venv/`, stays untouched",
                      "from the target's own declared dependency source",
-                     "plus the User-approved additive Syspilot requirements",
+                     "plus the User-approved additive profile requirements",
                      "when no reproducible dependency source exists or provisioning fails, record a concrete blocker"):
             self.assertIn(part, text)
         spec = flat(read(DOCS / "syspilot" / "requirements" / "req_setup.rst"))

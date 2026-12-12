@@ -153,17 +153,20 @@ class RecordTests(CliCase):
 
 class DocumentationTests(unittest.TestCase):
     def read(self, rel):
-        return (CONTRACTS / rel).read_text(encoding="utf-8")
+        path = ROOT / rel
+        if not path.is_file():
+            path = CONTRACTS / rel
+        return path.read_text(encoding="utf-8")
 
     def test_setup_installs_skill_and_ignores_stats_idempotently(self):
-        text = self.read("Syspilot Contracts/setup-admin.md")
+        text = self.read("profiles/tool-dev/setup-admin.md")
         self.assertIn("Statistics folder", text)
         self.assertIn(".syspilot/stats/", text)
         self.assertIn("only when no existing rule already ignores that folder", text)
 
     def test_closure_item_in_change_and_release_templates_and_examples(self):
         for rel in ("Syspilot Contracts/change.md", "Syspilot Contracts/release.md",
-                    "Example Contracts/change.md", "Example Contracts/release.md"):
+                    "profiles/tool-dev/contracts/change.md", "profiles/tool-dev/contracts/release.md"):
             with self.subTest(rel=rel):
                 self.assertIn("contract-statistics", self.read(rel))
 

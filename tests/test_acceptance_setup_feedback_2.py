@@ -15,10 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "Acme Widgets"
-BOOTSTRAP = ROOT / "docs" / "Syspilot Contracts" / "setup.md"
-SETUP = ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md"
-EXAMPLE_ACTORS = ROOT / "docs" / "Example Actors"
-EXAMPLE_CONTRACTS = ROOT / "docs" / "Example Contracts"
+BOOTSTRAP = ROOT / "bootstrap" / "setup.md"
+SETUP = ROOT / "profiles" / "tool-dev" / "setup-admin.md"
+EXAMPLE_ACTORS = ROOT / "profiles" / "tool-dev" / "actors"
+EXAMPLE_CONTRACTS = ROOT / "profiles" / "tool-dev" / "contracts"
 REQUIREMENTS = ROOT / "docs" / "syspilot" / "requirements"
 IMPACT = ROOT / ".github" / "skills" / "syspilot.impact-python" / "scripts" / "get_need_links.py"
 ROLE_CARDS = (
@@ -72,7 +72,7 @@ def build_target(folder, installed, hidden_actor_toctree=True, extra_conf=""):
     """Lay out a pristine target as Setup describes it and return the strict build's result."""
     root = Path(folder)
     docs = root / "docs"
-    shutil.copytree(ROOT / "docs" / "Example Ontology", docs / f"{PROJECT} Ontology")
+    shutil.copytree(ROOT / "profiles" / "tool-dev" / "ontology", docs / f"{PROJECT} Ontology")
     (docs / f"{PROJECT} Actors").mkdir(parents=True)
     (docs / f"{PROJECT} Contracts").mkdir(parents=True)
     (docs / "conf.py").write_text(scaffold_conf() + extra_conf, encoding="utf-8")
@@ -213,7 +213,7 @@ class ContractTextCrossChecks(unittest.TestCase):
             with self.subTest(need=need):
                 self.assertRegex(text, rf":verifies: SYSP_REQ_{need}\b")
                 block = re.search(rf"\.\. req::[^\n]*\n\s+:id: SYSP_REQ_{need}\n(.*?)\n\n", text, re.S).group(1)
-                self.assertRegex(block, r":realized_by: docs/Syspilot Contracts/setup(-admin)?\.md")
+                self.assertRegex(block, r":realized_by: (bootstrap/setup\.md|profiles/tool-dev/setup-admin\.md)")
 
     def test_every_gate_requirement_status_word_is_the_one_the_contract_uses(self):
         requirement = read(REQUIREMENTS / "req_setup.rst")
@@ -282,7 +282,7 @@ class SetupJarvisExtensionScenario(unittest.TestCase):
                          "a refusal or a failed installation as a blocker with a manual path"):
             self.assertIn(fragment, criterion)
         requirement = " ".join(read(REQUIREMENTS / "req_setup.rst").split())
-        self.assertIn(":implements: SYSP_US_SETUP :specializes: SYSP_REQ_SETUP :realized_by: docs/Syspilot Contracts/setup.md",
+        self.assertIn(":implements: SYSP_US_SETUP :specializes: SYSP_REQ_SETUP :realized_by: bootstrap/setup.md",
                       requirement.split(":id: SYSP_REQ_SETUP_JARVIS", 1)[1])
         self.assertIn(":verifies: SYSP_REQ_SETUP_JARVIS", requirement)
 

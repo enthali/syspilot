@@ -3,7 +3,7 @@
 This checklist is for a project that already works with actors, Contracts, and
 skills from an earlier Syspilot setup, or from a comparable earlier setup, and
 wants to adopt the Contract-driven actor model described here. The
-[Bootstrap Contract](Syspilot%20Contracts/setup.md) starts installation in pristine projects
+Bootstrap Contract (`bootstrap/setup.md`) starts installation in pristine projects
 only, so there is no automated upgrade path.
 Check the [release notes](releasenotes.md) before starting your upgrade.
 
@@ -48,7 +48,7 @@ leave before new actors arrive, for the reason given under Pitfalls.
    files in which the old setup kept a project's role-specific adaptations; in
    the earlier agent-based setup they were the `syspilot.<name>.tailoring.md`
    files. Do this before creating any of the new actors.
-4. **Prepare the worktree layout.** Use Jarvis Core 0.40.0 or newer. Keep
+4. **Prepare the worktree layout.** Use Jarvis Core 0.42.0 or newer. Keep
    the main checkout on the integration branch and `Crew1` in
    `<repo>.worktrees/Crew1`. Use an existing shared or external documentation
    environment unchanged if `Crew1` can use it directly; otherwise prepare the
@@ -81,50 +81,62 @@ leave before new actors arrive, for the reason given under Pitfalls.
    the main checkout as a fallback. This check does not reproduce Jarvis
    agent discovery; reading the file back verifies its contents, not the
    model a live session used.
-   Both Admin instances use the same role card. Use the selected release's
-   [starter texts](Example%20Actor%20Memory%20Seeds/index.md) with your project
-   paths. Confirm your coding guidelines first; if you do not have any, use the
+   Both Admin instances use the same role card. Use the selected Flight
+   Profile's starter texts (`profiles/tool-dev/seeds/index.md` or
+   `profiles/generic/seeds/index.md`) with your project
+   paths, replacing `{skills relpath}` with `../skills` for root Actors and
+   `../../skills` for crew Actors. Confirm your coding guidelines first; if you
+   do not have any, use the
    [example](coding-guidelines.md) as a starting point. Each new actor's
    `context.md` points to its role card. Only the Project Manager seed points
    to the Contract registry; the Developer, Tester, and Quality seeds point to
    the coding guidelines. Enter each rendered starter paragraph on one line;
    use paths without backticks or control characters. Leave existing actor
    memory to its owner.
-6. **Derive your Contracts and role cards** from the selected release's generic
-   examples in `docs/Example Contracts/` and `docs/Example Actors/`. Syspilot's own
-   `docs/Syspilot Contracts/` and `docs/Syspilot Actors/` stay its working
-   artifacts. Copy the Contracts you use, each under its own file name, and
-   start with the Change Process and the Contract Documents method it links to;
-   the others can follow later. Process Change needs the Change Process,
+6. **Derive your Contracts and role cards** from the selected Flight Profile in
+   `profiles/<id>/contracts/` and `profiles/<id>/actors/` (`profiles/tool-dev/`
+   for Sphinx-Needs SDD, or `profiles/generic/` for ontology-free CDD).
+   Syspilot's own `docs/Syspilot Contracts/` and `docs/Syspilot Actors/` stay
+   its working artifacts. Copy the Contracts you use, each under its own file
+   name, and start with the Change Process and the Contract Documents method it
+   links to; the others can follow later. Process Change needs the Change Process,
    the Release process needs only the method. An upgrade runs no Setup, so write your
    project's Contract registry yourself, in the Contracts folder you chose
    (Setup names it `docs/<Project name> Contracts/` after the project): list
    exactly the Contracts you
-   copied, with the text of `docs/Example Contracts/index.md` above its
+   copied, with the text of `profiles/<id>/contracts/index.md` above its
    `Processes` heading as the preamble, which is what Setup does. Install
    the actors' registry the same way, in the folder you chose for the role cards
    (Setup: `docs/<Project name> Actors/`). Use project-root-relative paths in
    Actor memory, regardless of the folder names you choose. Install
-   `syspilot.contract-handling.instructions.md`, and keep project-specific
+   `syspilot.contract-handling.instructions.md`, record `flight_profile` in
+   `.syspilot/project.toml`, and keep project-specific
    knowledge in actor memory or in the project-owned levels that
    [Customization](customization.md) describes.
-7. **Replace old skills** with the selected release's skills for impact, MECE,
-   trace, the ontology, and Contract statistics. Copy each skill's `SKILL.md` and
-   runtime scripts only. You can copy them before step 8; Impact, MECE and Trace
-   run only once that step's binding exists, or when you pass `--ontology` with
-   a path to an existing TOML file. The
+7. **Replace old skills** with the selected Flight Profile's skills
+   (`profiles/tool-dev/skills/` for impact, MECE, trace, the ontology, and
+   Contract statistics; `profiles/generic/skills/` for Contract statistics
+   alone). Install them under `<jarvis-actors-folder>/skills/` (default
+   `.jarvis/actors/skills/`) so `.github/skills/` stays free of profile skills,
+   and remove any superseded workspace copies from `.github/skills/`. Copy
+   each skill's `SKILL.md` and runtime scripts only. You can copy them before
+   step 8; Impact, MECE and Trace run only once that step's binding exists
+   (resolved from `Path.cwd()` or `--project-root`), or when you pass
+   `--ontology` with a path to an existing TOML file. The
    [statistics skill](contract-statistics.md) instead reads the local Copilot
    session store and Git history; its record goes in the ignored
    `.syspilot/stats/` folder. This upgrade runs no Setup, so include preparation
    of that folder and its additive Git ignore entry in the update Change.
-8. **Move the ontology** out of `conf.py` into its own TOML file that
-   `conf.py` reads through a top-level literal string `needs_from_toml` binding.
+8. **Move the ontology** (when using `tool-dev`) out of `conf.py` into its own
+   TOML file that `conf.py` reads through a top-level literal string
+   `needs_from_toml` binding.
    Each `needs_<name>` setting in `conf.py`, such as `needs_types`,
    `needs_statuses`, `needs_extra_links`, and `needs_extra_options`, becomes the
    matching entry without the prefix under the `[needs]` table, for example
    `[[needs.types]]`. Keeping it in `docs/<Project name> Ontology/` beside your
    specifications matches what Setup does; the selected release's
-   `docs/Example Ontology/` is a ready starting point if you want a `design` level.
+   `profiles/tool-dev/ontology/` is a ready starting point if you want a `design`
+   level.
    The ontology skill describes the format. The Impact, MECE,
    and Trace scripts read `docs/conf.py`, take the ontology path from that
    literal, and resolve a relative path against the directory of `conf.py`. If

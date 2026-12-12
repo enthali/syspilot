@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import setup_record_rules as rules  # noqa: E402
 
-SETUP = ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md"
+SETUP = ROOT / "profiles" / "tool-dev" / "setup-admin.md"
 
 
 def read(path):

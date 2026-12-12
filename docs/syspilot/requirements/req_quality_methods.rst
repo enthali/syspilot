@@ -5,7 +5,7 @@ Quality Review Methods
    :id: SYSP_REQ_MECE_ANALYSIS
    :status: approved
    :implements: SYSP_US_QUALITY_METHODS
-   :realized_by: .github/skills/syspilot.mece/SKILL.md
+   :realized_by: profiles/tool-dev/skills/syspilot.mece/SKILL.md
 
    The MECE skill shall analyze an object recorded as impacted against its
    comparable peers, where a comparable peer is an object of the same type in
@@ -66,7 +66,7 @@ Quality Review Methods
    :id: SYSP_REQ_TRACE_ANALYSIS
    :status: approved
    :implements: SYSP_US_QUALITY_METHODS
-   :realized_by: .github/skills/syspilot.trace/SKILL.md
+   :realized_by: profiles/tool-dev/skills/syspilot.trace/SKILL.md
 
    The Trace skill shall analyze the declared relationships of an object
    recorded as impacted:

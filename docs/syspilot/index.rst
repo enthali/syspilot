@@ -12,4 +12,5 @@ referenced via ``:realized_by:`` on the Requirement (see
    root
    userstories/index
    requirements/index
+   profiles/index
    documentation/index

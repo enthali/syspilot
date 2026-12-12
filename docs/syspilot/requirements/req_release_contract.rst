@@ -97,7 +97,7 @@ Release Contract
    decision for its inclusion while open. Its required inventory check verifies
    the ``Example sync`` row of each included Change that carries one as
    ``complete`` or reasoned ``not applicable``.
-   Example updates shall not be deferred to release-time merging.
+   Flight Profile sync updates shall not be deferred to release-time merging.
 
    Before preflight, ``Admin@<crew>`` shall commit content-unchanged moves of
    all included Change Contracts to ``docs/changes/v{version}/`` on the release
@@ -110,7 +110,7 @@ Release Contract
    user-facing product impact). All included Changes stay in ``Change Inventory``
    and are archived under ``docs/changes/v{version}/``, while user-facing
    release notes (``docs/releasenotes.md`` in Syspilot, ``{release notes file}``
-   in the Example template) cover only user-facing Changes in integration order
+   in Flight Profile templates) cover only user-facing Changes in integration order
    and exclude Process Change contracts and purely internal Changes. Quality's
    independent release verification shall check release-notes coverage only for
    user-facing entries.
@@ -136,8 +136,8 @@ Release Contract
    :status: approved
    :verifies: SYSP_REQ_RELEASE_INVENTORY
 
-   The canonical and Example Release templates distinguish user-facing Changes
-   from Process Change and purely internal Changes in ``Change Inventory``,
+   The canonical and Flight Profile Release templates distinguish user-facing
+   Changes from Process Change and purely internal Changes in ``Change Inventory``,
    archive every included Change under ``docs/changes/v{version}/``, require
    release-notes entries only for user-facing Changes, and instruct Quality to
    check release-notes coverage only for user-facing entries.

@@ -1,0 +1,6 @@
+schema_version = 1
+id = "tool-dev"
+title = "Tool Development"
+summary = "Specification-driven development for developer tools, VS Code extensions, CLI utilities, and libraries."
+entry = "setup-admin.md"
+card = "profile.md"

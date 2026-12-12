@@ -14,8 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 CONTRACTS = DOCS / "Syspilot Contracts"
-EXAMPLES = DOCS / "Example Contracts"
-SEEDS = DOCS / "Example Actor Memory Seeds"
+BOOTSTRAP_PATH = ROOT / "bootstrap" / "setup.md"
+ADMIN_SETUP = ROOT / "profiles" / "tool-dev" / "setup-admin.md"
+EXAMPLES = ROOT / "profiles" / "tool-dev" / "contracts"
+SEEDS = ROOT / "profiles" / "tool-dev" / "seeds"
 REQ_SETUP = DOCS / "syspilot" / "requirements" / "req_setup.rst"
 ROLES = ("Project Manager", "Architect", "Developer", "Tester", "Quality", "Research", "Technical Writer", "Admin")
 INTEGRATION = "{integration branch}"
@@ -43,8 +45,8 @@ def bind(text, release, integration):
     return text.replace(INTEGRATION, integration).replace(RELEASE, release)
 
 
-ADMIN = read(CONTRACTS / "setup-admin.md")
-BOOTSTRAP = read(CONTRACTS / "setup.md")
+ADMIN = read(ADMIN_SETUP)
+BOOTSTRAP = read(BOOTSTRAP_PATH)
 NEEDS = needs()
 
 
@@ -53,8 +55,8 @@ class SpecificationTraceTests(unittest.TestCase):
         need = NEEDS["SYSP_REQ_SETUP_BRANCHES"]
         self.assertIn(":status: approved", need)
         self.assertIn(":implements: SYSP_US_SETUP", need)
-        self.assertIn(":realized_by: docs/Syspilot Contracts/setup-admin.md", need)
-        self.assertTrue((CONTRACTS / "setup-admin.md").is_file())
+        self.assertIn(":realized_by: profiles/tool-dev/setup-admin.md", need)
+        self.assertTrue(ADMIN_SETUP.is_file())
         for vc in ("SYSP_VC_SETUP_BRANCHES_1", "SYSP_VC_SETUP_BRANCHES_2"):
             self.assertIn(":verifies: SYSP_REQ_SETUP_BRANCHES", NEEDS[vc])
             self.assertIn(":status: approved", NEEDS[vc])

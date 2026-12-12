@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-ADMIN = DOCS / "Syspilot Contracts" / "setup-admin.md"
+ADMIN = ROOT / "profiles" / "tool-dev" / "setup-admin.md"
 SPEC = DOCS / "syspilot" / "requirements" / "req_setup.rst"
 GUIDES = [DOCS / "getting-started.md", DOCS / "operations.md"]
 

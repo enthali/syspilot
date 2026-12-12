@@ -67,7 +67,7 @@ class NoGeneratorTests(unittest.TestCase):
         self.assertNotIn("diagram_edges", (FOLDER / "ontology.toml").read_text(encoding="utf-8"))
 
     def test_setup_contract_and_requirements_no_longer_call_the_page_generated(self):
-        setup = (ROOT / "docs" / "Syspilot Contracts" / "setup.md").read_text(encoding="utf-8")
+        setup = (ROOT / "bootstrap" / "setup.md").read_text(encoding="utf-8")
         self.assertNotRegex(setup, r"(?i)syspilot's own generated reference")
         schema = (ROOT / "docs" / "syspilot" / "requirements" / "req_ontology_management.rst").read_text(encoding="utf-8")
         self.assertNotRegex(schema, r"(?i)generated (diagram|reference|page)")

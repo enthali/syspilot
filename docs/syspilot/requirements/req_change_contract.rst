@@ -171,9 +171,9 @@ Change Contract
    :status: approved
    :verifies: SYSP_REQ_CHANGE_ARTIFACTS
 
-   The template and example name the impact skill by purpose, carry an
-   ``Impact query`` line, offer the four dispositions and require the table in
-   the Architect's completion evidence.
+   The canonical template and ``tool-dev`` profile template name the impact
+   skill by purpose, carry an ``Impact query`` line, offer the four
+   dispositions and require the table in the Architect's completion evidence.
 
 .. req:: Change Version Control
    :id: SYSP_REQ_CHANGE_VERSION_CONTROL
@@ -190,7 +190,7 @@ Change Contract
    worktree (keeping the main checkout on ``development`` / ``{integration
    branch}``), squash-integration into ``development`` under the
    ``{integration branch}`` Resource Mutex lock, and pushing ``development``
-   (or ``{integration branch}`` in the example) to its configured remote at
+   (or ``{integration branch}`` in Flight Profile templates) to its configured remote at
    Change Closure, leaving promotion to ``main`` to a Release Contract.
    Branch creation, integration and closure push shall stay with the single
    actor holding current responsibility at those moments.
@@ -205,7 +205,7 @@ Change Contract
    squash-integration and pushing the integration branch to its configured
    remote at closure, and grants no promotion to ``main``.
 
-.. req:: Change Documentation And Example Applicability
+.. req:: Change Documentation And Flight Profile Sync Applicability
    :id: SYSP_REQ_CHANGE_DOCUMENTATION
    :status: approved
    :implements: SYSP_US_CHANGE_CONTRACT
@@ -219,10 +219,11 @@ Change Contract
    Purpose and authority, not path or format, shall distinguish derived
    documentation from authoritative textual artifacts.
 
-   The ``Example sync`` row shall be included by default and owned by Technical
-   Writer. It shall require generic changes in ``docs/Example Actors/``,
-   ``docs/Example Contracts/`` and ``docs/Example Ontology/``, declared
-   role-card deviations and a clean build;
+   In Syspilot's own Change Contract, the ``Example sync`` row shall be
+   included by default and owned by Technical Writer. It shall record which
+   changes also apply to shipped Flight Profiles under ``profiles/``
+   (``profiles/tool-dev/`` and ``profiles/generic/`` under their clone-and-own
+   boundary in ``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``) and verify a clean build;
    ``not applicable`` shall require a reason in the row.
 
 .. vc:: Change documentation evidence covers its declared surfaces
@@ -233,13 +234,14 @@ Change Contract
    Documentation applicability uses incoming impact and authority/purpose;
    the optional row requires complete Technical Writer evidence.
 
-.. vc:: Change examples have an explicit maintenance disposition
+.. vc:: Change Flight Profile sync has an explicit maintenance disposition
    :id: SYSP_VC_CHANGE_DOCUMENTATION_2
    :status: approved
    :verifies: SYSP_REQ_CHANGE_DOCUMENTATION
 
-   Example sync starts included, with Technical Writer ownership; closure
-   records generic updates and deviations or a reasoned not-applicable result.
+   Example sync starts included in Syspilot's Change template, with Technical
+   Writer ownership; closure records shipped Flight Profile updates under
+   ``profiles/`` or a reasoned not-applicable result.
 
 .. req:: Change Verification Evidence
    :id: SYSP_REQ_CHANGE_VERIFICATION
@@ -315,8 +317,8 @@ Change Contract
    The Closure checklist shall explicitly require the feature branch to be
    squash-integrated into ``development`` before closure. A ``Version control``
    row marked ``not applicable`` shall satisfy that item only with its recorded
-   reason. The generic example shall use ``{integration branch}`` for the
-   corresponding target.
+   reason. Shipped Flight Profile templates shall use ``{integration branch}``
+   for the corresponding target.
 
    The Closure checklist shall also require pushing ``development`` (or
    ``{integration branch}`` in the generic example) to its configured remote

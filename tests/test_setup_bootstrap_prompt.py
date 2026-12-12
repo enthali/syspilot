@@ -28,7 +28,7 @@ class SetupBootstrapPromptTests(unittest.TestCase):
     def test_the_prompt_fetches_the_contract_from_the_selected_tag(self):
         for path in PROMPT_FILES:
             with self.subTest(path.name):
-                self.assertIn("Fetch `docs/Syspilot Contracts/setup.md` from that exact tag.", prompt(path))
+                self.assertIn("Fetch `bootstrap/setup.md` from that exact tag.", prompt(path))
 
 
 if __name__ == "__main__":

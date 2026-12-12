@@ -28,7 +28,7 @@ Install Syspilot into this project.
 
 1. Look up the version tags of https://github.com/enthali/syspilot, tell me
    the latest one, and ask me which version to install.
-2. Fetch `docs/Syspilot Contracts/setup.md` from that exact tag.
+2. Fetch `bootstrap/setup.md` from that exact tag.
 3. Save it unchanged as `.syspilot/setup-contract.md` in this repository, and
    make sure it is the only change in the working tree.
 4. Execute that Contract from top to bottom. It owns every further step,
@@ -38,7 +38,9 @@ If the Contract does not describe a step you need, consult me on how to
 proceed.
 ```
 
-That is the entire entry point. It selects a tag and starts Bootstrap.
+That is the entire entry point. It selects a tag, picks a **Flight Profile**
+(`tool-dev` by default for Sphinx-Needs SDD, or `generic` for ontology-free
+Contract-Driven Development), and starts Bootstrap.
 When Bootstrap queues the continuation, switch to the Admin chat and enable
 its Jarvis tools to continue the installation.
 See [Getting started](docs/getting-started.md) for what happens next, and for
@@ -86,26 +88,30 @@ decide who can make the next useful move.
 - VS Code with GitHub Copilot.
 - **[Jarvis](https://github.com/enthali/Jarvis)** — the framework that makes
   persistent actors possible in the first place. It gives each actor an
-  identity, a memory that survives the session, and a way to message the
-  others. Without it, Syspilot is a filing system with strong opinions. Install
-  [`enthali.jarvis-core`](https://marketplace.visualstudio.com/items?itemName=enthali.jarvis-core)
-  and you have actors.
-- Python 3.13 or newer, and `uv`.
-- [Sphinx-Needs](https://sphinx-needs.readthedocs.io/) on top of Sphinx, which
+  identity, a memory that survives the session, a shared Actor-Skills folder
+  (`<jarvis-actors-folder>/skills/`) for profile skills, and a way to message
+  the others. Without it, Syspilot is a filing system with strong opinions.
+  Install [`enthali.jarvis-core`](https://marketplace.visualstudio.com/items?itemName=enthali.jarvis-core)
+  (version 0.42.0 or newer) and you have actors.
+- For the default `tool-dev` Flight Profile: Python 3.13 or newer, `uv`, and
+  [Sphinx-Needs](https://sphinx-needs.readthedocs.io/) on top of Sphinx, which
   turns requirements into a linked, validated graph instead of a folder of
-  hopeful prose.
+  hopeful prose. For ontology-free Contract-Driven Development (`generic`),
+  Git, GitHub Copilot, and Jarvis Core are enough — no Python, `uv`,
+  Sphinx-Needs, or ontology is required.
 
-Sphinx and Sphinx-Needs are the currently supported realization, and the Change
-process expects their ontology and traceability model. Backend neutrality is an
-intended direction rather than a feature you have today; a future Change has to
+Sphinx and Sphinx-Needs are the currently supported specification-graph
+realization for `tool-dev`. Backend neutrality is an intended direction for the
+SDD tooling rather than a feature you have today; a future Change has to
 establish and verify it. Syspilot installs no Python packages behind your back —
 the repository preview uses `docs/requirements.txt`.
 
-The method itself travels, though. **[enthali/zonal-rc-car](https://github.com/enthali/zonal-rc-car)**
+The Contract-driven method itself travels across Flight Profiles and external
+toolchains. **[enthali/zonal-rc-car](https://github.com/enthali/zonal-rc-car)**
 runs the same Contract-driven actor organisation on a SysML v2 model instead of
 Sphinx-Needs — stakeholder intent, architecture, independent review and physical
-evidence, on an actual RC vehicle. What is currently tied to this stack is
-Syspilot's tooling, not the idea behind it.
+evidence, on an actual RC vehicle. What is tied to `tool-dev`'s stack is that
+profile's tooling, not Syspilot's Core Contracts.
 
 ## Optional Extensions
 

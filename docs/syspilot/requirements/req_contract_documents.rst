@@ -202,9 +202,9 @@ Contract Documents
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
    :realized_by: docs/Syspilot Contracts/contract-documents.md
 
-   Every multi-instance Contract kind (canonical and Example, including
-   ``change.md``, ``release.md``, ``process-change.md`` and any future
-   multi-instance kind) shall follow a two-part structure:
+   Every multi-instance Contract kind (canonical and Flight Profile templates,
+   including ``change.md``, ``release.md``, ``process-change.md`` and any
+   future multi-instance kind) shall follow a two-part structure:
 
    - **Part 1 (Process definition)** states the durable process rules once:
      applicability, ownership, gates, scope-change, handover-log,
@@ -212,10 +212,11 @@ Contract Documents
    - **Part 2 (Slim runtime tracking template)** is copied when initializing an
      instance, carries a ``**Process:**`` header field naming its governing
      Part 1 document (concrete path in Syspilot's own templates; fill-in path
-     placeholder in Example templates under ``SYSP_REQ_EXAMPLES``) with an
+     placeholder in Flight Profile templates under
+     ``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``) with an
      explicit read-first instruction for receiving Actors, carries an
      ``**Assigned crew:**`` header field and a ``## Resources`` table in
-     execution Contracts (``change.md``, ``release.md`` and Example
+     execution Contracts (``change.md``, ``release.md`` and Flight Profile
      counterparts) tracking Jarvis Resource Mutex holds, and holds only
      runtime tracking state (header, handover log table, resources table,
      intent/objective, artifacts/gates table, owner evidence sections, and
@@ -237,7 +238,7 @@ Contract Documents
    :status: approved
    :verifies: SYSP_REQ_CONTRACT_TWO_PART
 
-   Each multi-instance canonical and Example Contract (``change.md``,
+   Each multi-instance canonical and Flight Profile Contract (``change.md``,
    ``release.md``, ``process-change.md``, and any future multi-instance kind)
    carries Part 1 durable rules once and a Part 2 runtime template with a
    ``**Process:**`` header pointer and explicit read-first instruction back to

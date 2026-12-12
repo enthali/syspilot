@@ -1,7 +1,7 @@
 """Acceptance of the Change process-change-and-release-notes.
 
 SYSP_REQ_PROCESS_MAINTENANCE (SYSP_VC_PROCESS_MAINTENANCE_1): the optional example is named Process Change, lives at
-docs/Example Contracts/process-change.md and names the instance pattern docs/changes/process-change-{name}.md.
+profiles/tool-dev/contracts/process-change.md and names the instance pattern docs/changes/process-change-{name}.md.
 SYSP_REQ_RELEASE_INVENTORY (SYSP_VC_RELEASE_INVENTORY_3): the inventory classifies every Change, archives all of them,
 and only user-facing Changes belong in the release notes. The classification is protected after P by the release record
 check, which is run through its command line on temporary git repositories.
@@ -15,7 +15,7 @@ from pathlib import Path
 from tests.test_acceptance_release_record import Repo, RELEASE_PROCESS, ROOT, template_record, with_p
 
 DOCS = ROOT / "docs"
-EXAMPLES = DOCS / "Example Contracts"
+EXAMPLES = ROOT / "profiles" / "tool-dev" / "contracts"
 SYSPILOT_CONTRACTS = DOCS / "Syspilot Contracts"
 REQUIREMENTS = DOCS / "syspilot" / "requirements"
 INVENTORY_ROWS = (
@@ -55,26 +55,26 @@ class ProcessChangeNamingTests(unittest.TestCase):
     def test_the_requirement_is_realized_by_an_existing_file_and_names_the_instance_pattern(self):
         text = read(REQUIREMENTS / "req_process_maintenance.rst")
         realized = re.search(r":realized_by: (.+)", text).group(1).strip()
-        self.assertEqual(realized, "docs/Example Contracts/process-change.md")
+        self.assertEqual(realized, "profiles/tool-dev/contracts/process-change.md")
         self.assertTrue((ROOT / realized).is_file())
         flat = " ".join(text.split())
         self.assertIn("``docs/changes/process-change-{name}.md``", flat)
 
     def test_the_examples_requirement_inventory_lists_the_new_file(self):
-        text = read(REQUIREMENTS / "req_examples.rst")
+        text = read(DOCS / "syspilot" / "profiles" / "tool-dev" / "index.rst")
         self.assertIn("process-change.md", text)
         self.assertNotIn("process-maintenance.md", text)
 
     def test_the_setup_selection_table_offers_the_new_file(self):
-        text = read(SYSPILOT_CONTRACTS / "setup-admin.md")
+        text = read(ROOT / "profiles" / "tool-dev" / "setup-admin.md")
         self.assertIn("process-change.md", text)
         self.assertNotIn("process-maintenance", text)
 
     def test_the_admin_cards_name_process_change_as_a_domain(self):
-        for folder in ("Syspilot Actors", "Example Actors"):
-            domain = next(line for line in read(DOCS / folder / "Admin.md").splitlines() if line.startswith("**Domain:**"))
-            self.assertIn("process change", domain, folder)
-            self.assertNotIn("maintenance", domain, folder)
+        for path in (DOCS / "Syspilot Actors" / "Admin.md", EXAMPLES.parent / "actors" / "Admin.md"):
+            domain = next(line for line in read(path).splitlines() if line.startswith("**Domain:**"))
+            self.assertIn("process change", domain, path)
+            self.assertNotIn("maintenance", domain, path)
 
     def test_no_active_document_or_specification_keeps_the_old_process_name(self):
         offenders = []

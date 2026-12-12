@@ -11,9 +11,13 @@ Syspilot Actor Model
 
    - have a public role card that defines its domain, responsibilities,
      character, and perspective;
-   - carry in its starter ``context.md`` the exact role-specific authority
-     paths defined for its role in ``SYSP_REQ_ACTOR_SEEDS`` as
-     project-root-relative code spans that resolve to existing files;
+   - carry in its starter ``context.md`` the role-specific repository authority
+     paths defined for its role by its Flight Profile seeds
+     (``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``) as project-root-relative code spans
+     that resolve to existing files, plus ``context.md``-relative Markdown
+     links (``../skills/`` for root Actors, ``../../skills/`` for crew Actors)
+     to any profile skills installed under ``<jarvis-actors-folder>/skills/``
+     (``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``);
    - obtain artifact ownership and current responsibility from the applicable
      process and Contract Document rather than from a prescribed actor
      sequence;
@@ -39,9 +43,10 @@ Syspilot Actor Model
    :status: approved
    :verifies: SYSP_REQ_ACTOR_MODEL
 
-   Each actor's starter ``context.md`` contains exactly the code-span paths its
-   role carries in ``SYSP_REQ_ACTOR_SEEDS``, each written as a
-   project-root-relative path that resolves to an existing file.
+   Each actor's starter ``context.md`` contains the project-root-relative
+   repository code-span paths defined for its role (and, when installed from a
+   Flight Profile, its role's ``context.md``-relative Markdown skill links to
+   ``<jarvis-actors-folder>/skills/``), each resolving to an existing file.
 
 .. vc:: Actor authority preserves the kernel boundary
    :id: SYSP_VC_ACTOR_MODEL_3

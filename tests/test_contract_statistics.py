@@ -308,7 +308,7 @@ class CrewScopeTests(StatsCase):
 
 class SetupTextTests(unittest.TestCase):
     def test_setup_installs_stats_folder_with_ignore_exception(self):
-        text = (ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md").read_text(encoding="utf-8")
+        text = (ROOT / "profiles" / "tool-dev" / "setup-admin.md").read_text(encoding="utf-8")
         self.assertIn("| Statistics folder |", text)
         self.assertIn("not duplicated", text)
         self.assertIn("`.syspilot/stats/` is meant to be ignored and is not a generated destination", text)

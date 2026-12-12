@@ -6,36 +6,52 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
-   Pristine Setup shall split into two release-bound Contracts fetched from the
-   same pinned commit:
+   Pristine Setup shall split into two Contracts — Core Bootstrap fetched from
+   the pinned Syspilot release commit and Stage 2 Admin Setup fetched from the
+   validated, recorded Flight Profile source (that same pinned Syspilot commit
+   for shipped profiles, or the validated external profile source for external
+   profiles):
 
-   - the Bootstrap Contract (``docs/Syspilot Contracts/setup.md``, materialized
+   - the Core Bootstrap Contract (``bootstrap/setup.md``, materialized
      as ``.syspilot/setup-contract.md``), executed by the initiating session,
-     which establishes target/source identity, Jarvis Core (and optional Jarvis
-     Flow with User consent) and Admin (configuring a newly created Admin
-     before its first session with the newest available Terra model or Haiku
-     5.5 fallback independently of Model Considerations, or blocking if neither
-     is available), records the pinned revision and concrete next Contract
-     (``docs/Syspilot Contracts/setup-admin.md``), queues Admin's continuation
-     request and ends without provisioning the project or remaining crew and
-     without waiting for Admin's reply; and
-   - the Admin Setup Contract (``docs/Syspilot Contracts/setup-admin.md``,
-     materialized as ``.syspilot/setup-admin-contract.md`` from that same
-     pinned commit), executed by root Admin, which verifies its tools, records
-     continuation receipt, checks or provisions Python, ``uv`` and
-     Sphinx-Needs (preparing the ``Crew1`` environment per
-     ``SYSP_REQ_SETUP_ONTOLOGY`` — provisioning ``Crew1/.venv`` when needed or
-     reusing a preserved shared/external environment unchanged), installs and
-     verifies the project, root Actors, default ``Crew1`` worktree crew
-     (detached at the integrated ``{integration branch}`` commit) and Jarvis
-     Resource Mutex declarations using opinionated defaults, seals the baseline
-     and hands off to the Project Manager.
+     which establishes target/Core-source identity, Jarvis Core (``>= 0.42.0``,
+     and optional Jarvis Flow with User consent) and Admin (configuring a newly
+     created Admin before its first session with the newest available Terra
+     model or Haiku 5.5 fallback independently of Model Considerations, or
+     blocking if neither is available), discovers available Flight Profiles
+     from ``profiles/*/profile.toml`` of the pinned commit (or validates an
+     external local directory or repository profile source against the same
+     manifest, Card, and entry interface), presents each profile's
+     ``profile.md`` Flight Profile Card so the User selects exactly one Flight
+     Profile (defaulting to ``tool-dev``), records the pinned Core revision,
+     selected ``flight_profile``, recorded profile source (the pinned Core
+     commit for shipped profiles or the validated external profile source
+     identity), and concrete next Contract (``profiles/<id>/setup-admin.md`` or
+     external profile entry path), queues Admin's continuation request and ends
+     without provisioning the project or remaining crew and without waiting for
+     Admin's reply; and
+   - the selected Flight Profile's Admin Setup Contract
+     (``profiles/<id>/setup-admin.md`` or external profile entry, materialized
+     as ``.syspilot/setup-admin-contract.md`` from the recorded profile source
+     while keeping Core release identity and ``.syspilot/LICENSE`` /
+     ``.syspilot/NOTICE`` pinned to the Core commit), executed by root Admin,
+     which verifies its tools, records continuation receipt, provisions
+     profile-required tooling (for ``tool-dev``: Python, ``uv``, Sphinx-Needs,
+     and the ``Crew1`` environment per ``SYSP_REQ_SETUP_ONTOLOGY``; for
+     ``generic``: lean ontology-free setup per
+     ``SYSP_REQ_PROFILE_GENERIC_SETUP``), installs and verifies the project,
+     root Actors, default ``Crew1`` worktree crew (detached at the integrated
+     ``{integration branch}`` commit) and Jarvis Resource Mutex declarations
+     using opinionated defaults, seals the baseline (recording
+     ``flight_profile`` in ``.syspilot/project.toml``) and hands off to the
+     Project Manager.
 
    The concrete next Contract named in the Bootstrap record and queued request
-   is the modular boundary a future crew mode can use to select a different
-   downstream Contract. One executor shall act on its Contract at a time.
+   is the Flight Profile boundary enabling shipped and external profiles to
+   supply their own Stage 2 Admin Setup without modifying Core Bootstrap. One
+   executor shall act on its Contract at a time.
 
    The two records shall carry the shared rules in executor-appropriate form:
    transfers to Admin and Project Manager in the header-changing commit's
@@ -51,23 +67,32 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP
 
-   Bootstrap (``.syspilot/setup-contract.md``) and Admin Setup
-   (``.syspilot/setup-admin-contract.md``) govern their stages from the same
-   pinned commit with one executor each and the shared rules, including
-   committed transfers, sole gate ownership and same-step presentation of the
-   Bootstrap record for branch approval.
+   Bootstrap (``.syspilot/setup-contract.md``) from the pinned Core commit and
+   Admin Setup (``.syspilot/setup-admin-contract.md``) from the recorded
+   profile source (that same pinned commit for shipped profiles, or the
+   validated external profile source for external profiles) govern their stages
+   with one executor each and the shared rules, including committed transfers,
+   sole gate ownership and same-step presentation of the Bootstrap record for
+   branch approval.
 
 .. req:: Setup Source And Target Identity
    :id: SYSP_REQ_SETUP_SOURCE
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
    Bootstrap shall verify that the exact supplied SemVer tag identifies one
-   full Git commit tree without selecting another version, and Admin Setup
-   shall reuse that exact recorded commit tree and Setup branch from
-   ``.syspilot/setup-contract.md``.
+   full Syspilot Git commit tree without selecting another version, and shall
+   record both that pinned Core commit and the validated profile source (that
+   same pinned commit tree for a shipped profile, or the validated external
+   local directory or repository revision for an external profile) in
+   ``.syspilot/setup-contract.md``. Admin Setup shall reuse the recorded Setup
+   branch, pinned Core commit (for Core release identity and
+   ``.syspilot/LICENSE`` / ``.syspilot/NOTICE``), and recorded profile source
+   (for Stage 2 materialization and profile package assets) from
+   ``.syspilot/setup-contract.md`` without independently resolving another
+   version or source.
    Before its dedicated branch, the target shall be version controlled, the
    materialized ``.syspilot/setup-contract.md`` its only working-tree change,
    and the User shall approve the branch from the selected project state.
@@ -83,8 +108,10 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_SOURCE
 
-   The record and inventory identify the supplied tag and verified full source
-   commit; no independently resolved version replaces them.
+   The record and inventory identify the supplied Core tag, verified full Core
+   commit, and recorded profile source (the pinned Core commit for shipped
+   profiles or the validated external profile source); no independently
+   resolved version or source replaces them.
 
 .. vc:: Setup starts from the materialized-record-only Git state
    :id: SYSP_VC_SETUP_SOURCE_2
@@ -120,8 +147,8 @@ Pristine Syspilot Setup
    The README and Getting Started Setup prompts shall ask the session to look up
    the repository's version tags, tell the User the latest and ask which
    version to install, without requiring a Release page.
-   Both prompts shall have identical wording and fetch the Setup Contract from
-   the User-selected exact tag.
+   Both prompts shall have identical wording and fetch ``bootstrap/setup.md``
+   from the User-selected exact tag.
 
 .. vc:: Setup bootstrap looks up version tags
    :id: SYSP_VC_SETUP_BOOTSTRAP_1
@@ -144,33 +171,39 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Setup shall distinguish immutable release-owned artifacts, seeded copies,
    generated project instances and protected User-owned configuration.
-   Seeded copies shall match example sources at verification — except that
-   seeded ``change.md`` and ``release.md`` substitute ``{integration branch}``
-   and ``{release branch}`` under ``SYSP_REQ_SETUP_BRANCHES`` with no other
-   change — and belong to the project after handoff; subsequent project
-   adaptation shall not be a release deviation.
+   Seeded copies shall match the selected Flight Profile's sources at
+   verification — except that seeded ``change.md`` and ``release.md``
+   substitute ``{integration branch}`` and ``{release branch}`` under
+   ``SYSP_REQ_SETUP_BRANCHES`` with no other change — and belong to the project
+   after handoff; subsequent project adaptation shall not be a release
+   deviation.
 
-   All eight role cards shall be installed from ``docs/Example Actors/`` and
-   selected Contracts from ``docs/Example Contracts/`` in project-named folders.
-   Neither source index nor Syspilot's Setup Contracts (``setup.md``,
+   All eight role cards shall be installed from ``profiles/tool-dev/actors/``
+   and selected Contracts from ``profiles/tool-dev/contracts/`` in
+   project-named folders.
+   Neither source index nor Setup Contracts (``bootstrap/setup.md``,
    ``setup-admin.md``) shall be copied as installed Contracts; both
    materialized Setup records (``.syspilot/setup-contract.md`` and
    ``.syspilot/setup-admin-contract.md``) shall remain available.
-   ``docs/Example Actor Memory Seeds/`` is a release-owned input read at
+   ``profiles/tool-dev/seeds/`` is a release-owned input read at
    summary composition; Setup installs none of it.
    Before script generation, the User shall choose Contracts, with Change
    recommended first and later addition explained. Contract Documents and all
    selected dependencies shall be added, disclosed and recorded.
-   The generated process registry shall reuse the example index's pre-``Processes``
-   preamble and list exactly the installed Contracts.
+   The generated process registry shall reuse the profile contract index's
+   pre-``Processes`` preamble and list exactly the installed Contracts.
 
-   Instructions and skills shall be copied additively into occupied destinations,
-   preserving unrelated content. Ignored generated destinations shall block,
-   except the ignored ``.syspilot/stats/`` folder that Setup itself prepares.
+   Instructions shall be copied additively into ``.github/instructions/`` and
+   profile skills shall be copied additively into
+   ``<jarvis-actors-folder>/skills/`` (per ``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``,
+   leaving ``.github/skills/`` free of profile skills), preserving unrelated
+   content. Ignored generated destinations shall block,
+   except the ignored ``.syspilot/stats/`` folder that Setup itself prepares
+   and the ignored Actor folder holding ``<jarvis-actors-folder>/skills/``.
    Setup shall copy the pinned commit's root ``LICENSE`` to
    ``.syspilot/LICENSE`` as an immutable ``release-owned`` file so the MIT
    copyright and permission notice accompanies copied Syspilot artifacts, and
@@ -190,14 +223,16 @@ Pristine Syspilot Setup
    ``.syspilot/LICENSE`` (and ``.syspilot/NOTICE`` when present in the pinned
    commit) in the committed tree rather than relying on disk readback alone.
    The version-controlled ``.syspilot/project.toml`` shall record supplied tag,
-   full source commit, confirmed ``release_branch`` and ``integration_branch``
+   full source commit, selected ``flight_profile``, confirmed
+   ``release_branch`` and ``integration_branch``
    (``SYSP_REQ_SETUP_BRANCHES``), and approved project baseline.
 
    Before composing Actor summaries, Setup shall ask the User for the project's
    coding guidelines. A confirmed existing project-root-relative file is the
    guidelines path, is used and recorded unchanged and receives no edit.
-   Otherwise Setup installs the seeded copy ``docs/coding-guidelines.md`` of the
-   release (``SYSP_REQ_CODING_GUIDELINES``) at ``docs/coding-guidelines.md``,
+   Otherwise Setup installs the seeded copy
+   ``profiles/tool-dev/scaffold/coding-guidelines.md`` of the release
+   (``SYSP_REQ_CODING_GUIDELINES``) at ``docs/coding-guidelines.md``,
    which becomes the guidelines path; the project owns and adapts that copy
    after handoff. A User decline is not an outcome, because the Actor summaries
    of Developer, Tester and Quality name a path that shall resolve; an occupied
@@ -281,7 +316,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Setup shall generate and audit one platform-appropriate installation script.
    Dry run and execution shall share the declared operation path.
@@ -303,21 +338,21 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Setup shall preserve existing ontology configuration in ``conf.py``,
    ``ubproject.toml`` or another TOML source; when none exists it shall copy
-   the Example Ontology folder to ``docs/<Project name> Ontology/`` and bind
-   its ``ontology.toml``, and it shall copy no Syspilot-owned ontology.
+   ``profiles/tool-dev/ontology/`` to ``docs/<Project name> Ontology/`` and
+   bind its ``ontology.toml``, and it shall copy no Syspilot-owned ontology.
    Independently, it shall preserve an existing Sphinx-Needs environment or
    install a supported project-local one when absent, recording the version
    used. For the ``Crew1`` worktree (``<repo>.worktrees/Crew1``):
 
    - when no project Sphinx-Needs environment exists (pristine target), Setup
      provisions ``<repo>.worktrees/Crew1/.venv`` from the pinned release's
-     ``docs/requirements.txt`` (matching ``uv run`` / ``docs/docs-build.py``
-     default resolution because ignored virtual environments do not propagate
-     via Git);
+     ``profiles/tool-dev/scaffold/requirements.txt`` (matching ``uv run`` /
+     ``docs/docs-build.py`` default resolution because ignored virtual
+     environments do not propagate via Git);
    - when the target preserves an existing documentation build and environment,
      Setup leaves that existing environment untouched: if the preserved
      environment is shared/external and directly usable from
@@ -353,8 +388,9 @@ Pristine Syspilot Setup
 
    Existing ontology/environment cases remain unchanged; absent components
    alone are installed, without overwriting project dependency or documentation files.
-   Without an existing ontology the installed folder equals the Example Ontology
-   under the project-named folder and the generated binding names it.
+   Without an existing ontology the installed folder equals
+   ``profiles/tool-dev/ontology/`` under the project-named folder and the
+   generated binding names it.
 
 .. vc:: Setup does not create an unsupported ontology binding
    :id: SYSP_VC_SETUP_ONTOLOGY_2
@@ -369,12 +405,15 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
-   Setup shall establish ``enthali.jarvis-core`` 0.40.0 or newer in the hosting
+   Setup shall establish ``enthali.jarvis-core`` 0.42.0 or newer in the hosting
    VS Code instance/profile before Jarvis-dependent work, using no Jarvis tool
-   to establish identity or obtain installation consent. Jarvis Core 0.40.0 is
-   the first stable release carrying worktree Actors and native Resource Mutex.
+   to establish identity or obtain installation consent. Jarvis Core 0.42.0 is
+   the first release carrying shared ``<jarvis-actors-folder>/skills/``
+   two-level Actor-Skills support, ``skills`` Actor-name reservation, and
+   ``context.md``-relative ``../skills/`` / ``../../skills/`` links alongside
+   worktree Actors and native Resource Mutex.
    Instance evidence shall identify the shell-host process ancestry,
    installation, profile and command-line ``--user-data-dir``/``--extensions-dir``
    or their platform defaults. Extension versions shall be read only through
@@ -466,10 +505,11 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
    Bootstrap shall always hand off project and crew setup to Admin via the
-   concrete next Contract (``docs/Syspilot Contracts/setup-admin.md``) under
+   selected Flight Profile's concrete next Contract
+   (``profiles/<id>/setup-admin.md`` or external profile entry path) under
    ``SYSP_REQ_SETUP_ADMIN_TRANSFER``; the initiating session shall not
    provision the project, the remaining root Actors or the ``Crew1`` worktree
    crew and shall not wait for
@@ -489,7 +529,7 @@ Pristine Syspilot Setup
 
    Tool/version evidence precedes use; missing ``jarvis_createActor`` when
    Admin is absent blocks writes with both alternatives; Bootstrap establishes
-   Admin, names ``docs/Syspilot Contracts/setup-admin.md`` and queues
+   Admin, names the selected Flight Profile's ``setup-admin.md`` and queues
    continuation without provisioning the project or remaining crew and without
    waiting for Admin.
 
@@ -498,13 +538,15 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP_CONTINUATION
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
    Bootstrap shall show whether Admin exists, preserve existing Admin files and
    stop without transfer if the User declines Admin use.
    Bootstrap shall record the target project root, Setup branch, verified full
-   commit SHA and concrete next Contract
-   (``docs/Syspilot Contracts/setup-admin.md``) in
+   Core commit SHA, selected ``flight_profile``, recorded profile source (the
+   pinned Core commit for shipped profiles or the validated external profile
+   source identity), and concrete next Contract
+   (``profiles/<id>/setup-admin.md`` or external profile entry path) in
    ``.syspilot/setup-contract.md``, and commit ``Current responsibility`` and
    the Handover log to Admin before any request under
    ``SYSP_REQ_SETUP_ADMIN_DELIVERY`` exists.
@@ -519,9 +561,9 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_ADMIN_TRANSFER
 
-   The Bootstrap commit naming Admin, the pinned commit and
-   ``docs/Syspilot Contracts/setup-admin.md`` with its Handover-log entry
-   precedes request creation or append.
+   The Bootstrap commit naming Admin, the pinned Core commit, the selected
+   ``flight_profile``, the recorded profile source, and its ``setup-admin.md``
+   with its Handover-log entry precedes request creation or append.
 
 .. vc:: Setup respects the existing Admin disposition
    :id: SYSP_VC_SETUP_CONTINUATION_6
@@ -546,7 +588,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP_CONTINUATION
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
    Bootstrap shall not write or modify ``.jarvis/messages/autodelivery.json``,
    leaving automatic delivery under User control so the User can switch to
@@ -570,7 +612,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP_CONTINUATION
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
    After the committed Bootstrap record, for a newly created Admin (absent from
    the before scan), Bootstrap shall inspect the models available in the target
@@ -657,7 +699,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP_CONTINUATION
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
    The append authorized by ``SYSP_REQ_SETUP_ADMIN_DELIVERY`` shall update
    ``.jarvis/messages/queue.json`` once by read/add/whole-file write/readback,
@@ -679,24 +721,27 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP_CONTINUATION
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
    Request and manual prompt shall contain only: continuation of Pristine
    Syspilot Setup from Bootstrap; absolute target project root and
-   ``.syspilot/setup-contract.md`` paths; the concrete next Contract path
-   (``docs/Syspilot Contracts/setup-admin.md``) and pinned commit SHA to fetch
-   it from; instruction to read its own ``context.md`` and
-   ``.syspilot/setup-contract.md``, verify that ``.syspilot/setup-contract.md``
-   names Admin and that next Contract, materialize
-   ``.syspilot/setup-admin-contract.md`` from that pinned commit and record its
-   continuation acknowledgement in ``.syspilot/setup-admin-contract.md`` (not
-   as a message, because Bootstrap is not an Actor) before executing it; and,
-   when ``Admin`` already existed before Bootstrap, the instruction that
-   ``Admin`` pre-existed and must inspect its own ``context.md`` once Admin
-   Setup confirms ``<Project name>`` and installs
-   ``docs/<Project name> Actors/Admin.md``, adding that resolved role-card path
-   if missing while preserving existing memory (deferring the actual path
-   comparison until the role-card path is resolved).
+   ``.syspilot/setup-contract.md`` paths; the selected ``flight_profile``,
+   concrete next Contract path (``profiles/<id>/setup-admin.md`` or external
+   profile entry path), pinned Core commit SHA, and recorded profile source
+   (the pinned Core commit for shipped profiles or the validated external
+   profile source identity) to fetch Stage 2 from; instruction to read its own
+   ``context.md`` and ``.syspilot/setup-contract.md``, verify that
+   ``.syspilot/setup-contract.md`` names Admin, that next Contract, and that
+   recorded profile source, materialize ``.syspilot/setup-admin-contract.md``
+   from the recorded profile source and record its continuation acknowledgement
+   in ``.syspilot/setup-admin-contract.md`` (not as a message, because
+   Bootstrap is not an Actor) before executing it; and, when ``Admin`` already
+   existed before Bootstrap, the instruction that ``Admin`` pre-existed and
+   must inspect its own ``context.md`` once Admin Setup confirms
+   ``<Project name>`` and installs ``docs/<Project name> Actors/Admin.md``,
+   adding that resolved role-card path if missing while preserving existing
+   memory (deferring the actual path comparison until the role-card path is
+   resolved).
 
 .. vc:: Setup continuation prompts contain only the required context
    :id: SYSP_VC_SETUP_CONTINUATION_4
@@ -704,16 +749,17 @@ Pristine Syspilot Setup
    :verifies: SYSP_REQ_SETUP_CONTINUATION_REQUEST
 
    Request/manual text has the declared purpose, project and Bootstrap-record
-   paths, concrete next Contract and pinned commit, verification/materialization
-   and acknowledgement instructions, plus the deferred self-check/self-update
-   instruction only when ``Admin`` pre-existed, with no extra instruction.
+   paths, concrete next Contract, pinned Core commit and recorded profile
+   source, verification/materialization and acknowledgement instructions, plus
+   the deferred self-check/self-update instruction only when ``Admin``
+   pre-existed, with no extra instruction.
 
 .. req:: Setup Continuation Language
    :id: SYSP_REQ_SETUP_CONTINUATION_LANGUAGE
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP_CONTINUATION
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
    Request/manual text shall use the User's language, or English if ambiguous,
    preserving paths/tool/file names and recording the language and reason.
@@ -731,7 +777,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP_CONTINUATION
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Bootstrap shall report only the queued request and shall not wait for
    Admin's acknowledgement; a queued request shall not constitute evidence of
@@ -772,7 +818,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP_CONTINUATION
-   :realized_by: docs/Syspilot Contracts/setup.md
+   :realized_by: bootstrap/setup.md
 
    When queueing succeeds, Bootstrap shall tell the User to switch to Admin,
    enable the required tools and continue from the queued request (via
@@ -800,7 +846,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    At the start of Admin Setup, Admin shall check its own required session
    tools (Jarvis Actor/messaging tools and host file/terminal tools needed for
@@ -857,7 +903,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Bootstrap and Admin Setup together shall establish the always-worktree crew
    topology (``SYSP_REQ_ACTOR_WORKTREES``) across the eight persistent roles,
@@ -873,7 +919,7 @@ Pristine Syspilot Setup
      ``Quality@Crew1``. Admin Setup creates ``Crew1``, declares the Resource
      Mutex resources, prepares the ``Crew1`` environment per
      ``SYSP_REQ_SETUP_ONTOLOGY`` (from the pinned release's
-     ``docs/requirements.txt`` in a pristine target, or by reusing a shared
+     ``profiles/tool-dev/scaffold/requirements.txt`` in a pristine target, or by reusing a shared
      preserved environment / provisioning ``<repo>.worktrees/Crew1/.venv`` from
      the target's declared dependency source without modifying the preserved
      main-checkout environment, blocking if no reproducible source exists), and
@@ -909,8 +955,11 @@ Pristine Syspilot Setup
    no Actor session.
 
    Each newly created Actor's one-paragraph summary in Admin Setup shall be its
-   role's seed paragraph from ``docs/Example Actor Memory Seeds/`` of the
-   pinned release (``SYSP_REQ_ACTOR_SEEDS``), with every placeholder replaced
+   role's seed paragraph from ``profiles/tool-dev/seeds/`` of the
+   pinned release (``SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE``), with every
+   placeholder (including ``{skills relpath}`` — ``../skills`` for root Actors
+   and ``../../skills`` for crew Actors — for roles that use profile
+   skills per ``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``) replaced
    by its resolved path and nothing added or removed, so that automatic and
    manual creation show equivalent text. Once Admin Setup has installed
    ``docs/<Project name> Actors/Admin.md``, if Admin was newly created in
@@ -925,9 +974,12 @@ Pristine Syspilot Setup
    For every pre-existing target Actor (``created: false`` or present in
    Bootstrap's before scan), once the target paths are resolved, Setup shall
    inspect its ``context.md`` read-only against that role's expected starter
-   references from ``docs/Example Actor Memory Seeds/`` (role card for all eight;
+   references from ``profiles/tool-dev/seeds/`` (role card for all eight;
    Contract registry for Project Manager only; coding guidelines for Developer,
-   Tester and Quality only), surface any missing references to the User, and
+   Tester and Quality only; and ``context.md``-relative Markdown skill links
+   ``[<name>]({skills relpath}/<name>/SKILL.md)`` for Project Manager,
+   Architect and Quality), surface any missing references to
+   the User, and
    never directly overwrite or edit another Actor's ``context.md``. For each
    pre-existing crew Actor missing one or more expected starter references,
    Admin Setup shall ask the User for consent to send an onboarding message
@@ -939,15 +991,19 @@ Pristine Syspilot Setup
    nothing (or record the failure) and provide the missing starter paths to the
    User for manual paste. Pre-existing Actors already carrying all expected
    starter references shall receive no onboarding message.
-   The replaced paths shall be explicitly project-root-relative code spans
-   resolving to installed or confirmed files: the installed role card, the
-   installed ``docs/<Project name> Contracts/index.md`` and the confirmed
-   coding guidelines path of ``SYSP_REQ_SETUP_INSTALLATION``. Only the Project Manager seed
-   names the Contract registry; no seed instructs another Actor to read it.
+   The replaced repository-resident paths shall be explicitly
+   project-root-relative code spans resolving to installed or confirmed files:
+   the installed role card, the installed ``docs/<Project name> Contracts/index.md``
+   and the confirmed coding guidelines path of ``SYSP_REQ_SETUP_INSTALLATION``,
+   while profile skill references use ``context.md``-relative Markdown links
+   (``../skills/<name>/SKILL.md`` for root Actors and
+   ``../../skills/<name>/SKILL.md`` for crew Actors) resolving to installed
+   ``<jarvis-actors-folder>/skills/<name>/SKILL.md``. Only the Project Manager
+   seed names the Contract registry; no seed instructs another Actor to read it.
    A substituted path shall contain no control character, line break included,
-   and no backtick, because a line break is not preserved in ``actor.yaml`` and
-   a backtick ends the code span; Setup shall reject such a confirmed path by
-   asking again and never alter it. Existing Actors shall be shown before creation; ``created: false`` shall
+   double quote, backslash, or backtick, because a line break is not preserved
+   in ``actor.yaml`` and a backtick ends the code span; Setup shall reject such
+   a confirmed path by asking again and never alter it. Existing Actors shall be shown before creation; ``created: false`` shall
    be recorded as pre-existing and left unchanged, not claimed as configured.
    Created/pre-existing disposition, Actor metadata path, and registered
    worktree evidence shall be recorded per Actor. As an opinionated Setup
@@ -1054,8 +1110,11 @@ Pristine Syspilot Setup
    :verifies: SYSP_REQ_SETUP_ACTORS
 
    Every new context contains its rendered seed: the role, the resolvable
-   root-relative role-card path and the further paths its role's seed names; the
-   paths name installed or confirmed authority sources, and no placeholder is left.
+   root-relative role-card code span, any role-specific repository code spans,
+   and any role-specific ``context.md``-relative Markdown skill links
+   (``../skills/`` for root Actors, ``../../skills/`` for crew Actors); every
+   reference resolves to an installed or confirmed source, and no placeholder
+   is left.
 
 .. vc:: Actor observations distinguish scanning from discovery
    :id: SYSP_VC_SETUP_ACTORS_3
@@ -1095,7 +1154,9 @@ Pristine Syspilot Setup
    Every pre-existing (``created: false``) target Actor's ``context.md`` is
    inspected read-only once target paths are resolved against its role-specific
    starter references (role card for all; Contract registry for Project Manager
-   only; coding guidelines for Developer, Tester and Quality only) and is never
+   only; coding guidelines for Developer, Tester and Quality only; and
+   ``context.md``-relative Markdown skill links for Project Manager, Architect
+   and Quality) and is never
    directly overwritten by Setup. Missing references are surfaced to the User;
    a pre-existing Admin receives the deferred self-check instruction in the
    Bootstrap continuation request and updates only its own ``context.md`` once
@@ -1110,18 +1171,21 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   The summary of each crew Actor created in Admin Setup equals its seed
+   The summary of each Actor created in Admin Setup equals its seed
    paragraph from the pinned release with the placeholders replaced and no
    other change, and the manual path shows the same text. The summary is one
    physical line, and reading the written ``actor.yaml`` ``summary`` field and
-   ``context.md`` back returns that exact string, with each code span holding
-   exactly the resolved path. For an Admin newly created in Bootstrap, its
-   ``context.md`` equals its rendered Admin seed once Admin Setup installs
-   ``docs/<Project name> Actors/Admin.md``. A confirmed
-   path with a control character or backtick is rejected and asked for again.
-   Only the Project Manager summary names the Contract
-   registry; Developer, Tester and Quality summaries name the guidelines path
-   they resolved. Pre-existing Actors receive no seed and keep their context.
+   ``context.md`` back returns that exact string, with each repository code
+   span and ``context.md``-relative skill link holding the exact resolved
+   target. For an Admin newly created in Bootstrap, its ``context.md`` equals
+   its rendered Admin seed once Admin Setup installs
+   ``docs/<Project name> Actors/Admin.md``. A confirmed path with a control
+   character, double quote, backslash, or backtick is rejected and asked for
+   again. Only the Project Manager summary names the Contract registry;
+   Developer, Tester and Quality summaries name the guidelines path they
+   resolved; Project Manager, Architect and Quality summaries carry their
+   ``../skills/`` or ``../../skills/`` Markdown skill links. Pre-existing
+   Actors receive no seed and keep their context.
 
 .. vc:: Setup probes the enclosing Git worktree for every Actor folder and preserves external policies
    :id: SYSP_VC_SETUP_ACTORS_6
@@ -1161,7 +1225,7 @@ Pristine Syspilot Setup
    with ``worktree: "Crew1"`` and ``createWorktree: true`` at
    ``<repo>.worktrees/Crew1``, prepares the ``Crew1`` environment per
    ``SYSP_REQ_SETUP_ONTOLOGY`` (from the pinned release's
-   ``docs/requirements.txt`` for a pristine target, or preserving an existing
+   ``profiles/tool-dev/scaffold/requirements.txt`` for a pristine target, or preserving an existing
    environment by reusing a shared one or provisioning
    ``<repo>.worktrees/Crew1/.venv`` from the target's declared dependency
    source, blocking if no reproducible source exists) and verifies its Python
@@ -1212,7 +1276,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Mandatory gates shall be exactly the verification-table rows of
    ``.syspilot/setup-admin-contract.md``; ``Project preservation`` shall
@@ -1278,7 +1342,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Missing documentation configuration/root shall be generated from the
    Contract's definitions using the confirmed project name, shown again during
@@ -1296,7 +1360,7 @@ Pristine Syspilot Setup
    installed them the guides ``model-considerations`` and ``coding-guidelines``;
    each registry shall carry a hidden toctree of exactly installed pages.
    Syspilot's own ontology page is neither installed nor generated; Setup
-   installs only the Example Ontology's page.
+   installs only ``profiles/tool-dev/ontology/ontology.md``.
    Existing documentation shall be preserved; navigation integration shall be
    User-approved and additive. Target documentation shall build with zero warnings.
 
@@ -1347,7 +1411,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Admin Setup shall propose the target-folder name and obtain User
    confirmation before destination verification/writes and before composing
@@ -1438,7 +1502,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Before script generation, Admin Setup shall inspect existing local and
    remote trunk branches (such as ``main``, ``master``, ``development``,
@@ -1500,7 +1564,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    Verified Setup shall obtain User guidance for commit/merge and complete
    integration into the confirmed ``{integration branch}``
@@ -1547,7 +1611,7 @@ Pristine Syspilot Setup
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
    A later technical update shall require a separate project-specific Change
    recording old/proposed baselines, impact, revalidation scope, authorization

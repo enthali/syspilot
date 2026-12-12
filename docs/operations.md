@@ -14,7 +14,7 @@ agent files. Prices and cache reuse need checking in the project's own environme
 For local development and documentation builds, use:
 
 - VS Code with GitHub Copilot;
-- the `enthali.jarvis-core` extension, version 0.40.0 or newer, for worktree Actors, resource locks, actor identity
+- the `enthali.jarvis-core` extension, version 0.42.0 or newer, for worktree Actors, resource locks, actor identity
   and messaging;
 - `uv` available on your `PATH`;
 - Python 3.13 or newer; and
@@ -37,13 +37,16 @@ python docs/test_docs_build.py -v
 
 ## Pristine Installation
 
-The [Bootstrap Contract](Syspilot%20Contracts/setup.md) runs in the initiating
+The Bootstrap Contract (`bootstrap/setup.md`) runs in the initiating
 Copilot chat and records its work in `.syspilot/setup-contract.md`. It pins the
-release, opens the record for Setup branch approval, checks Jarvis Core in
-the hosting VS Code instance, and offers optional Jarvis Flow. It then
-establishes Admin and queues the continuation without waiting for a reply.
-For an existing Admin, a direct queue append requires consent and can lose
-concurrent writes. Bootstrap never changes automatic delivery.
+release, opens the record for Setup branch approval, checks Jarvis Core 0.42.0
+or newer in the hosting VS Code instance, offers optional Jarvis Flow, and
+discovers available Flight Profiles from `profiles/*/profile.toml` (or accepts
+an external profile path) so the User can select one profile (`tool-dev` by
+default, or `generic` for ontology-free CDD). It then establishes Admin and
+queues the continuation without waiting for a reply. For an existing Admin, a
+direct queue append requires consent and can lose concurrent writes. Bootstrap
+never changes automatic delivery.
 
 Before creating a new Admin, Bootstrap selects the newest Copilot Terra
 offered by the target host by numeric version, or Haiku 5.5 if no Terra
@@ -59,14 +62,17 @@ actually used in the first Admin session. An existing Admin's model is
 unchanged.
 
 The User switches to Admin and enables the Jarvis tools there. Admin loads
-the [Admin Setup Contract](Syspilot%20Contracts/setup-admin.md) from the same
-pinned revision. Only Admin's committed acknowledgement in
+the recorded next Contract (`profiles/<selected-id>/setup-admin.md` or an
+external profile's entry path) from the validated profile source recorded in
+Bootstrap — the pinned Core commit for shipped profiles, or the recorded
+external source for an external profile — while Core release identity stays
+pinned to the Core commit. Only Admin's committed acknowledgement in
 `.syspilot/setup-admin-contract.md` demonstrates continuation. Both records
 stay with the project; neither Setup template is installed as a project
-Contract.
+Contract. Setup records `flight_profile` in `.syspilot/project.toml`.
 
-Admin Setup copies Syspilot's MIT license from the pinned release to
-`.syspilot/LICENSE`. If that revision contains a root `NOTICE`, Setup also
+Admin Setup copies Syspilot's MIT license from the pinned Core commit to
+`.syspilot/LICENSE`. If that Core commit contains a root `NOTICE`, Setup also
 copies it to `.syspilot/NOTICE`; otherwise it creates no notice. These are
 release-owned copies, separate from the project's own root `LICENSE` and
 `NOTICE`, which Setup neither creates nor changes.
@@ -76,16 +82,26 @@ contains different content. If Git would ignore an applicable destination,
 Setup stops until the User approves an additive change to the ignore rules;
 it never force-adds the file. After merging, Setup checks the integration
 branch's committed tree to verify that each applicable copy matches its
-pinned source.
+pinned Core or recorded profile source.
 
-Admin reports missing chat tools as blockers. It checks Python 3.13 or newer,
-`uv`, and Sphinx-Needs on the execution host, reuses suitable tools, and
-installs missing tools only with authorization. It verifies provisioned tools
-in a fresh process or via a verified absolute executable. Admin audits a dry
-run, preserves project-owned configuration, provisions the remaining crew,
-validates the target build, and completes User-guided Git integration before
-handoff. Every mandatory gate must pass. If approved scope widens after a
-gate passes, Admin reopens and reruns the affected gates.
+Admin reports missing chat tools as blockers. Under `tool-dev`, it checks
+Python 3.13 or newer, `uv`, and Sphinx-Needs on the execution host, reuses
+suitable tools, and installs missing tools only with authorization. It verifies
+provisioned tools in a fresh process or via a verified absolute executable.
+Admin audits a dry run, preserves project-owned configuration, provisions the
+remaining crew, validates the target build, and completes User-guided Git
+integration before handoff. Every mandatory gate must pass. If approved scope
+widens after a gate passes, Admin reopens and reruns the affected gates. Under
+`generic`, Admin runs a lean Stage 2 Setup with no Python, `uv`, Sphinx-Needs,
+`.venv`, or ontology build gate, and hands off after integration without an
+ontology-fit prompt.
+
+Setup installs profile skills once into `<jarvis-actors-folder>/skills/<name>/`
+(leaving `.github/skills/` free of profile skills). Starter seeds link only
+the skills used by each role via `context.md`-relative Markdown links
+(`../skills/...` for root Actors, `../../skills/...` for crew Actors), and
+profile Python scripts resolve the project root from `Path.cwd()` or
+`--project-root`.
 
 Admin Setup confirms the release and integration branches with the User and
 records both in the Admin Setup record, `.syspilot/project.toml` (as
@@ -98,8 +114,9 @@ and, if selected, `release.md`. The release tag and commit in
 Before preparing Actor starter text, Setup confirms the project's coding
 guidelines path. It preserves a confirmed existing document or installs the
 [example guidelines](coding-guidelines.md) and adds the installed copy to the target
-navigation. Setup reads the [starter texts](Example%20Actor%20Memory%20Seeds/index.md)
-from the pinned release rather than installing the source folder.
+navigation. Setup reads the starter texts (`seeds/index.md` in the recorded
+profile source, such as `profiles/<selected-id>/seeds/index.md`) rather than
+installing the source folder.
 
 Once the target paths resolve, Admin Setup compares each pre-existing target
 Actor's memory with its role's starter references: the role card for every
@@ -185,7 +202,7 @@ Setup prepares and checks the `Crew1` documentation environment before the
 mandatory gates:
 
 - If no project Sphinx-Needs environment exists, Setup creates `Crew1/.venv`
-  from the pinned release's `docs/requirements.txt`.
+  from the recorded profile source's `profiles/tool-dev/scaffold/requirements.txt`.
 - If `Crew1` can directly use a preserved shared or external environment,
   Setup reuses it unchanged.
 - If the preserved environment is local to the main checkout, Setup leaves
@@ -305,7 +322,8 @@ and rebuild.
 
 ### Missing or Mistyped Mandatory Links
 
-Syspilot's ontology and the Example Ontology use `[needs.warnings]` filters for
+Syspilot's ontology and the `tool-dev` starting ontology (`profiles/tool-dev/ontology/`)
+use `[needs.warnings]` filters for
 minimum link presence and `[[needs.schema_definitions.schemas]]` rules for the
 source and target types of mandatory links. Both kinds of violation fail the
 strict build. The non-quiet output names the offending Need and a rule key or
@@ -314,24 +332,25 @@ For a missing-link filter, if a quiet run shows only
 `warnings were raised [needs.warnings]`, rerun without `-q` to see the details.
 
 Stories need incoming `validates` and `implements`; requirements need incoming
-`verifies` and outgoing `implements`. In the Example Ontology, detailed designs
-also need incoming `verifies` and outgoing `details`. Each needs at least one
-link of each named kind; `includes` and `specializes` remain optional.
+`verifies` and outgoing `implements`. In the `tool-dev` starting ontology,
+detailed designs also need incoming `verifies` and outgoing `details`. Each
+needs at least one link of each named kind; `includes` and `specializes`
+remain optional.
 
 For an incoming-link warning, edit the linking Need, not a generated backlink.
 For example, a requirement missing incoming `verifies` needs a `vc` whose
 `verifies` points to that requirement. Restore meaningful traceability and rerun
 the strict build rather than adding a placeholder link to silence the warning.
 For a type violation, check both the linking Need and its target against the
-[Example Ontology's link table](Example%20Ontology/ontology.md): `validates` runs
+starting ontology's link table (`profiles/tool-dev/ontology/ontology.md`): `validates` runs
 from `ac` to `story`, `implements` from `req` to `story`, `verifies` from `vc` to
-`req` (or `design` in the Example Ontology), and `details` from `design` to `req`.
+`req` (or `design` in `tool-dev`), and `details` from `design` to `req`.
 The checks establish presence and permitted endpoint types, not semantic
 correctness. An existing project ontology gains none of these checks from Setup.
 
 ## When Actor Messaging Fails
 
-Check that Jarvis Core 0.40.0 or newer is installed in the VS Code instance and
+Check that Jarvis Core 0.42.0 or newer is installed in the VS Code instance and
 profile that host the session; an extension list read through another `code`
 command is not evidence. An installed extension does not guarantee that the
 session offers its tools; a window reload may be needed. An ordinary chat session

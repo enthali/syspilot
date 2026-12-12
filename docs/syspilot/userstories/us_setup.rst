@@ -22,10 +22,13 @@ Pristine Syspilot Setup
    Given a supported project with no confirmed Syspilot installation and the
    exact release tag supplied by the bootstrap prompt,
    When Bootstrap runs from the initiating Copilot session on a User-approved
-   dedicated branch to establish Jarvis and Admin and queue the Admin Setup
-   Contract, and Admin continues from the same pinned revision to verify or
-   provision tools, install and verify the project, root Actors, default
-   ``Crew1`` worktree crew and Resource Mutex declarations,
+   dedicated branch to establish Jarvis and Admin, select a Flight Profile, and
+   queue the Admin Setup Contract, and Admin continues from the recorded
+   profile source (that same pinned Core revision for shipped profiles, or the
+   validated external profile source while keeping Core release identity pinned
+   to that revision) to verify or provision tools, install and verify the
+   project, root Actors, default ``Crew1`` worktree crew and Resource Mutex
+   declarations,
    Then the installed project records and verifies the supplied release and
    commit, preserves existing project work and documentation infrastructure,
    and receives User-guided commit and merge before the Project Manager
@@ -44,15 +47,15 @@ Pristine Syspilot Setup
    session with the newest Terra model available in the target Copilot host or
    Haiku 5.5 fallback independently of Model Considerations (blocking if
    neither is available instead of starting on the host default, while keeping
-   an existing Admin's model unchanged), recorded the target, pinned source
-   revision and concrete next Contract, and queued Admin's continuation request
-   without provisioning the project or remaining crew and without waiting for
-   Admin's reply (or recorded a queueing blocker with a manual prompt in the
-   User's language without claiming delivery); and when the User switches to
-   Admin and enables the required tools, Admin continues from the queued
-   request without recreating the prompt, surfaces any missing tool as a
-   concrete blocker, and records actual continuation separately from the queued
-   request.
+   an existing Admin's model unchanged), recorded the target, pinned Core
+   source revision, selected Flight Profile, recorded profile source, and
+   concrete next Contract, and queued Admin's continuation request without
+   provisioning the project or remaining crew and without waiting for Admin's
+   reply (or recorded a queueing blocker with a manual prompt in the User's
+   language without claiming delivery); and when the User switches to Admin and
+   enables the required tools, Admin continues from the queued request without
+   recreating the prompt, surfaces any missing tool as a concrete blocker, and
+   records actual continuation separately from the queued request.
 
 .. ac:: Setup creates usable Actors and a building documentation
    :id: SYSP_AC_SETUP_3
@@ -70,10 +73,13 @@ Pristine Syspilot Setup
    nested-repository or other-worktree directories verified for ignore state
    without silently changing another repository's policy; non-Git locations
    recorded with no entry), each created Actor's ``context.md`` carries the
-   exact starter paths defined for its role in ``SYSP_REQ_ACTOR_SEEDS`` as
-   project-root-relative code spans resolving to installed or confirmed target
-   files, and the project's documentation builds with zero warnings without any
-   page or asset of the source project.
+   exact starter references defined for its role in the selected Flight
+   Profile's seeds (``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``) — project-root-relative
+   code spans resolving to installed or confirmed repository files plus
+   ``context.md``-relative Markdown links (``../skills/`` for root Actors and
+   ``../../skills/`` for crew Actors) resolving to installed profile skills —
+   and the project's documentation builds with zero warnings without any page
+   or asset of the source project.
 
 .. ac:: Setup claims only what its gates show
    :id: SYSP_AC_SETUP_4

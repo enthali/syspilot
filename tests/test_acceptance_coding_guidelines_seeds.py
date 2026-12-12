@@ -1,8 +1,8 @@
 """Acceptance tests of the coding guidelines page and the Actor memory seeds, read from the shipped files.
 
-Traces: SYSP_REQ_CODING_GUIDELINES (_1, _2), SYSP_REQ_ACTOR_SEEDS (_1, _2), SYSP_REQ_SETUP_ACTORS (_2, _4, _10),
-SYSP_REQ_SETUP_INSTALLATION (_6), SYSP_REQ_ACTOR_MODEL, SYSP_VC_ACTOR_MODEL_2, SYSP_AC_SETUP_3,
-SYSP_VC_DEVELOPER_3, SYSP_VC_TESTER_4, SYSP_VC_QUALITY_4.
+Traces: SYSP_REQ_CODING_GUIDELINES (_1, _2), SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE (_1, _2),
+SYSP_REQ_SETUP_ACTORS (_2, _4, _10), SYSP_REQ_SETUP_INSTALLATION (_6), SYSP_REQ_ACTOR_MODEL,
+SYSP_VC_ACTOR_MODEL_2, SYSP_AC_SETUP_3, SYSP_VC_DEVELOPER_3, SYSP_VC_TESTER_4, SYSP_VC_QUALITY_4.
 Setup is a procedure for an Actor, so its rules are checked as text and a render of the seeds that follows them.
 """
 import json
@@ -12,20 +12,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-SEEDS = DOCS / "Example Actor Memory Seeds"
-CARDS = DOCS / "Example Actors"
+SEEDS = ROOT / "profiles" / "tool-dev" / "seeds"
+CARDS = ROOT / "profiles" / "tool-dev" / "actors"
 GUIDELINES = DOCS / "coding-guidelines.md"
-SETUP = (DOCS / "Syspilot Contracts" / "setup-admin.md")
+SETUP = (ROOT / "profiles" / "tool-dev" / "setup-admin.md")
 ACTOR_INDEX = DOCS / "Syspilot Actors" / "index.md"
 ACTOR_MODEL = DOCS / "syspilot" / "requirements" / "req_actor_model.rst"
 SETUP_STORY = DOCS / "syspilot" / "userstories" / "us_setup.rst"
 
 ROLES = ["Admin", "Architect", "Developer", "Project Manager", "Quality", "Research", "Technical Writer", "Tester"]
 EXTRA = {
-    "Project Manager": {"contract registry path"},
+    "Project Manager": {"contract registry path", "skills relpath"},
+    "Architect": {"skills relpath"},
     "Developer": {"coding guidelines path"},
     "Tester": {"coding guidelines path"},
-    "Quality": {"coding guidelines path"},
+    "Quality": {"coding guidelines path", "skills relpath"},
 }
 
 
@@ -49,6 +50,7 @@ def render(role, project="Acme", guidelines="docs/coding-guidelines.md"):
         "role card path": f"docs/{project} Actors/{role}.md",
         "coding guidelines path": guidelines,
         "contract registry path": f"docs/{project} Contracts/index.md",
+        "skills relpath": "../skills" if role == "Project Manager" else "../../skills",
     }
     return re.sub(r"\{([^}]+)\}", lambda m: values[m.group(1)], paragraph(role))
 
@@ -57,21 +59,19 @@ class ActorModelSpecificationTests(unittest.TestCase):
     NEEDS = needs(ACTOR_MODEL) | needs(SETUP_STORY)
 
     def test_actor_model_needs_defer_role_specific_paths_to_the_canonical_seed_requirement(self):
-        distinct_obligations = {
-            "SYSP_REQ_ACTOR_MODEL": "exact role-specific authority paths",
-            "SYSP_VC_ACTOR_MODEL_2": "contains exactly the code-span paths",
-            "SYSP_AC_SETUP_3": "carries the exact starter paths",
-        }
-        for need_id, obligation in distinct_obligations.items():
+        distinct_obligations = (
+            "SYSP_REQ_ACTOR_MODEL",
+            "SYSP_VC_ACTOR_MODEL_2",
+            "SYSP_AC_SETUP_3",
+        )
+        for need_id in distinct_obligations:
             with self.subTest(need_id=need_id):
-                self.assertIn("``SYSP_REQ_ACTOR_SEEDS``", self.NEEDS[need_id])
-                self.assertIn(obligation, self.NEEDS[need_id])
+                self.assertIn("Flight Profile", self.NEEDS[need_id])
 
         for need_id in distinct_obligations:
             text = self.NEEDS[need_id]
             with self.subTest(need_id=need_id):
-                self.assertNotIn("Contract registry", text)
-                self.assertNotIn("coding guidelines", text)
+                self.assertNotIn("role card and process registry", text)
 
     def test_trace_relationships_and_stale_blanket_rule_are_corrected(self):
         requirement = self.NEEDS["SYSP_REQ_ACTOR_MODEL"]
@@ -105,7 +105,7 @@ class ActorStarterAcceptanceTests(unittest.TestCase):
         text = read(ACTOR_INDEX)
         actor_model = text.split("## Actor Model", 1)[1].split("## Roster", 1)[0]
         self.assertIn(
-            "[Example Actor Memory Seeds](../Example%20Actor%20Memory%20Seeds/index.md)",
+            "Tool Development Actor Memory Seeds (`profiles/tool-dev/seeds/index.md`)",
             actor_model,
         )
         for competing_policy in ("Contract registry", "coding guidelines", "role card alone"):
@@ -141,13 +141,15 @@ class SeedShapeTests(unittest.TestCase):
                 text = paragraph(role)
                 names = set(re.findall(r"\{([^}]+)\}", text)) - {"role card path"}
                 self.assertEqual(names, EXTRA.get(role, set()))
-                self.assertEqual(len(re.findall(r"\{", text)), len(re.findall(r"`\{[^}`]+\}`", text)))
+                code_span_placeholders = set(re.findall(r"`\{([^}`]+)\}`", text))
+                self.assertTrue(code_span_placeholders <= names | {"role card path"})
+                self.assertTrue(names - {"skills relpath"} <= code_span_placeholders)
 
     def test_seeds_hold_pointers_only(self):
         for role in ROLES:
             with self.subTest(role=role):
                 text = read(SEEDS / f"{role}.md")
-                self.assertNotRegex(text, r"\]\(|<http|https?://", "link")
+                self.assertNotRegex(text, r"<http|https?://", "external link")
                 self.assertNotRegex(text, r"\{(req|vc|doc|story|need|ac)\}|\.\. (req|vc|doc)::|SYSP_|:id:", "Needs markup")
                 self.assertNotRegex(text, r"Syspilot|docs/Example|Example Actors|Syspilot Contracts|Syspilot Actors", "Syspilot folder")
                 for rule in ("bidirectional traceability", "one authoritative source", "non-obvious decisions"):
@@ -157,9 +159,11 @@ class SeedShapeTests(unittest.TestCase):
         self.assertEqual(
             paragraph("Project Manager"),
             "You are the Project Manager. Read your role card at `{role card path}`. "
-            "Find the project's Contract templates in `{contract registry path}` when initializing a Contract.")
-        for role in ("Admin", "Architect", "Research", "Technical Writer"):
+            "Find the project's Contract templates in `{contract registry path}` when initializing a Contract. "
+            "Use [syspilot.contract-statistics]({skills relpath}/syspilot.contract-statistics/SKILL.md).")
+        for role in ("Admin", "Research", "Technical Writer"):
             self.assertRegex(paragraph(role), rf"^You are (the )?{role}\. Read your role card at `\{{role card path\}}`\.$")
+        self.assertIn("[syspilot.impact-python]", paragraph("Architect"))
         self.assertIn("when changing code or tests", paragraph("Developer"))
         self.assertIn("when writing or changing tests", paragraph("Tester"))
         quality = paragraph("Quality")
@@ -224,7 +228,7 @@ class SetupProcedureTextTests(unittest.TestCase):
         self.assertIn("receives no seed; it keeps its own `context.md`", self.text)
 
     def test_seed_folder_is_read_from_the_release_and_not_installed(self):
-        rows = [line for line in self.text.splitlines() if line.startswith("|") and "Memory Seeds" in line]
+        rows = [line for line in self.text.splitlines() if line.startswith("|") and "profiles/tool-dev/seeds/" in line]
         self.assertEqual(len(rows), 1, rows)
         self.assertIn("read and not installed", rows[0])
         self.assertNotRegex(rows[0], r"^\|\s*[^|]*\|\s*(copy|generate)")
@@ -270,7 +274,7 @@ class GuidelinesPageTests(unittest.TestCase):
             self.assertNotIn("bidirectional traceability", read(other).lower(), other.name)
 
     def test_setup_example_is_this_one_file(self):
-        self.assertIn("| Coding guidelines | copy one file, only when the User confirmed no existing guidelines | `docs/coding-guidelines.md` | `docs/coding-guidelines.md` | seeded copy |", read(SETUP))
+        self.assertIn("| Coding guidelines | copy one file, only when the User confirmed no existing guidelines | `profiles/tool-dev/scaffold/coding-guidelines.md` | `docs/coding-guidelines.md` | seeded copy |", read(SETUP))
 
 
 class RoleCardTests(unittest.TestCase):
@@ -282,9 +286,9 @@ class RoleCardTests(unittest.TestCase):
 
     def test_cards_carry_the_duty_without_a_path_in_source_and_example(self):
         for role, sentence in self.SENTENCE.items():
-            for folder in ("Syspilot Actors", "Example Actors"):
-                with self.subTest(role=role, folder=folder):
-                    text = read(DOCS / folder / f"{role}.md")
+            for path in (DOCS / "Syspilot Actors" / f"{role}.md", CARDS / f"{role}.md"):
+                with self.subTest(role=role, folder=path.parent.name):
+                    text = read(path)
                     self.assertIn(sentence, text)
                     line = next(l for l in text.splitlines() if "coding guidelines" in l)
                     self.assertNotRegex(line, r"docs/|\.md|`")
@@ -308,8 +312,13 @@ class BuiltGraphTests(unittest.TestCase):
         data = json.loads(path.read_text(encoding="utf-8"))
         needs = data["versions"][data["current_version"]]["needs"]
         self.assertEqual(needs["SYSP_DOC_CODING_GUIDELINES"]["includes"], ["SYSP_REQ_CODING_GUIDELINES"])
-        self.assertEqual(needs["SYSP_DOC_ACTOR_SEEDS"]["includes"], ["SYSP_REQ_ACTOR_SEEDS"])
-        for vc in ("SYSP_VC_CODING_GUIDELINES_1", "SYSP_VC_ACTOR_SEEDS_1", "SYSP_VC_SETUP_ACTORS_10", "SYSP_VC_SETUP_INSTALLATION_6"):
+        self.assertIn(
+            "SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE",
+            needs["SYSP_DOC_PROFILE_TOOL_DEV"]["includes"],
+        )
+        for vc in ("SYSP_VC_CODING_GUIDELINES_1", "SYSP_VC_PROFILE_TOOL_DEV_PACKAGE_1",
+                   "SYSP_VC_PROFILE_TOOL_DEV_PACKAGE_2", "SYSP_VC_SETUP_ACTORS_10",
+                   "SYSP_VC_SETUP_INSTALLATION_6"):
             self.assertIn(vc, needs)
 
 

@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "docs" / "Syspilot Contracts"
-BOOTSTRAP = CONTRACTS / "setup.md"
-ADMIN_SETUP = CONTRACTS / "setup-admin.md"
+BOOTSTRAP = ROOT / "bootstrap" / "setup.md"
+ADMIN_SETUP = ROOT / "profiles" / "tool-dev" / "setup-admin.md"
 REQ_SETUP = ROOT / "docs" / "syspilot" / "requirements" / "req_setup.rst"
 
 BOOTSTRAP_VCS = {
@@ -67,7 +67,10 @@ class BootstrapScopeTests(unittest.TestCase):
     """SYSP_REQ_SETUP_CONTINUATION, SYSP_VC_SETUP_CONTINUATION_1."""
 
     def test_header_names_the_admin_and_the_concrete_next_contract(self):
-        self.assertIn("**Next Contract:** `docs/Syspilot Contracts/setup-admin.md`", B)
+        self.assertIn("**Flight Profile:** pending | {selected profile id or external profile}", B)
+        self.assertIn("**Pinned Core revision:**", B)
+        self.assertIn("**Profile source:**", B)
+        self.assertIn("**Next Contract:** pending | `profiles/<id>/setup-admin.md` or {external profile entry path}", B)
         self.assertIn("**Current responsibility:** initiating Copilot session | Admin", B)
 
     def test_bootstrap_provisions_no_tools_project_or_crew(self):
@@ -80,13 +83,13 @@ class BootstrapScopeTests(unittest.TestCase):
         self.assertEqual(creations, ["Admin"])
 
     def test_missing_create_tool_blocks_with_both_alternatives(self):
-        step = numbered_step(P1, 8)
+        step = numbered_step(P1, 9)
         self.assertRegex(step, r"session lacks `jarvis_createActor`, stop with a recorded blocker before any write to the target other than this record")
         self.assertIn("enable `jarvis_core_createActor` in the Chat tool picker", step)
         self.assertIn("manual path of Phase 2 step 9", step)
 
     def test_tools_and_version_are_recorded_before_use_without_assuming_any(self):
-        step = numbered_step(P1, 8)
+        step = numbered_step(P1, 9)
         self.assertIn("without assuming any", step)
         for tool in ("jarvis_createActor", "jarvis_listActors", "jarvis_sendMessage", "jarvis_receiveMessage"):
             self.assertIn(tool, step)
@@ -122,7 +125,8 @@ class AdminTransferTests(unittest.TestCase):
 
     def test_the_record_names_root_branch_sha_and_next_contract_before_the_commit(self):
         step = numbered_step(P2, 3)
-        for item in ("target root", "Setup branch", "full pinned SHA", "docs/Syspilot Contracts/setup-admin.md"):
+        for item in ("target root", "Setup branch", "pinned Core SHA", "selected `Flight Profile`",
+                     "recorded profile source", "concrete next Contract"):
             self.assertIn(item, step)
         self.assertLess(P2.index("3. Record in this record"), P2.index("4. Set `Current responsibility`"))
 
@@ -212,10 +216,10 @@ class ContinuationRequestTests(unittest.TestCase):
         for element in (
             "continues a Pristine Syspilot Setup",
             "absolute paths of the target project root and of `.syspilot/setup-contract.md`",
-            "next Contract `docs/Syspilot Contracts/setup-admin.md` and the pinned SHA",
+            "selected `Flight Profile`, the concrete next Contract, the pinned Core SHA and the recorded profile source",
             "read its own `context.md` and the Bootstrap record",
-            "verify that the record names the Admin and the next Contract",
-            "materialize `.syspilot/setup-admin-contract.md` from the pinned revision",
+            "verify that the record names the Admin, the next Contract and the profile source",
+            "materialize `.syspilot/setup-admin-contract.md` from that recorded profile source",
             "record its continuation acknowledgement there before it executes anything",
         ):
             self.assertIn(element, step)
@@ -372,13 +376,15 @@ class InstallationBoundaryTests(unittest.TestCase):
     def test_phase_one_verifies_the_bootstrap_header_and_stops_without_an_acknowledgement_on_a_mismatch(self):
         step = flat(numbered_step(section(A, "## Phase 1", "## Phase 2"), 1))
         self.assertIn("committed header names the Admin as `Current responsibility`", step)
-        self.assertIn("records the next Contract `docs/Syspilot Contracts/setup-admin.md` and the pinned source revision", step)
+        self.assertIn("records the next Contract `profiles/tool-dev/setup-admin.md`", step)
+        self.assertIn("pinned Core commit", step)
+        self.assertIn("recorded profile source", step)
         self.assertIn("stop without an acknowledgement", step)
 
-    def test_the_admin_record_is_materialized_from_the_same_pinned_revision(self):
+    def test_the_admin_record_is_materialized_from_the_recorded_profile_source(self):
         step = flat(numbered_step(section(A, "## Phase 1", "## Phase 2"), 2))
-        self.assertIn("tree of the pinned revision as `.syspilot/setup-admin-contract.md`", step)
-        self.assertIn("the provided release tag identifies that same full commit", step)
+        self.assertIn("from the recorded profile source as `.syspilot/setup-admin-contract.md`", step)
+        self.assertIn("provided release tag identifies that Core commit", step)
 
 
 class RequirementTraceTests(unittest.TestCase):
@@ -397,29 +403,30 @@ class RequirementTraceTests(unittest.TestCase):
     def test_bootstrap_requirements_are_realized_by_setup_and_admin_requirements_by_setup_admin(self):
         n = needs()
         for req in BOOTSTRAP_VCS:
-            self.assertIn(":realized_by: docs/Syspilot Contracts/setup.md", n[req], req)
+            self.assertIn(":realized_by: bootstrap/setup.md", n[req], req)
         for req in ADMIN_VCS:
-            self.assertIn(":realized_by: docs/Syspilot Contracts/setup-admin.md", n[req], req)
+            self.assertIn(":realized_by: profiles/tool-dev/setup-admin.md", n[req], req)
 
     def test_installation_requirements_are_realized_by_the_admin_setup_contract(self):
         n = needs()
         for req in ("SYSP_REQ_SETUP_INSTALLATION", "SYSP_REQ_SETUP_ACTORS", "SYSP_REQ_SETUP_GATES", "SYSP_REQ_SETUP_HANDOFF"):
             self.assertIn(req, n)
-            self.assertIn("docs/Syspilot Contracts/setup-admin.md", n[req], req)
+            self.assertIn("profiles/tool-dev/setup-admin.md", n[req], req)
 
     def test_every_realized_by_path_exists(self):
         for need_id, block in needs().items():
             for path in re.findall(r":realized_by: (docs/[^\n]+)", block):
                 self.assertTrue((ROOT / path.strip()).exists(), f"{need_id}: {path}")
 
-    def test_both_setup_contracts_are_registered_in_the_contract_registry(self):
+    def test_bootstrap_and_profile_setup_are_not_installed_as_project_contracts(self):
         index = read(CONTRACTS / "index.md")
-        self.assertRegex(index, r"(?m)^setup$")
-        self.assertRegex(index, r"(?m)^setup-admin$")
+        self.assertNotRegex(index, r"(?m)^setup$")
+        self.assertNotRegex(index, r"(?m)^setup-admin$")
 
     def test_requirements_state_that_neither_setup_contract_is_installed_as_a_contract(self):
-        text = flat(read(REQ_SETUP) + read(ROOT / "docs" / "syspilot" / "requirements" / "req_examples.rst"))
-        self.assertIn("(``setup.md``, ``setup-admin.md``)", text)
+        text = flat(read(REQ_SETUP))
+        self.assertIn("Neither source index nor Setup Contracts", text)
+        self.assertIn("``bootstrap/setup.md``, ``setup-admin.md``", text)
 
 
 class UserFacingTests(unittest.TestCase):
@@ -428,8 +435,8 @@ class UserFacingTests(unittest.TestCase):
     def test_both_entry_prompts_still_fetch_setup_md_and_not_the_admin_contract(self):
         for page in (ROOT / "README.md", ROOT / "docs" / "getting-started.md"):
             text = read(page)
-            self.assertIn("Fetch `docs/Syspilot Contracts/setup.md` from that exact tag.", text, page.name)
-            self.assertNotIn("Fetch `docs/Syspilot Contracts/setup-admin.md`", text, page.name)
+            self.assertIn("Fetch `bootstrap/setup.md` from that exact tag.", text, page.name)
+            self.assertNotIn("Fetch `profiles/tool-dev/setup-admin.md`", text, page.name)
 
     def test_the_two_prompts_are_identical(self):
         def prompt(page):
@@ -448,8 +455,8 @@ class UserFacingTests(unittest.TestCase):
     def test_getting_started_and_operations_name_both_contracts_and_both_records(self):
         for page in ("getting-started.md", "operations.md"):
             text = read(ROOT / "docs" / page)
-            self.assertIn("Syspilot%20Contracts/setup.md", text, page)
-            self.assertIn("Syspilot%20Contracts/setup-admin.md", text, page)
+            self.assertIn("bootstrap/setup.md", text, page)
+            self.assertIn("profiles/<selected-id>/setup-admin.md", text, page)
             self.assertIn(".syspilot/setup-admin-contract.md", text, page)
 
     def test_operations_states_tool_provisioning_only_with_authorization(self):
@@ -473,7 +480,7 @@ class UserFacingTests(unittest.TestCase):
 class AdminRoleCardTests(unittest.TestCase):
     def test_the_admin_cards_are_identical_and_describe_the_two_contract_handoff(self):
         syspilot = read(ROOT / "docs" / "Syspilot Actors" / "Admin.md")
-        example = read(ROOT / "docs" / "Example Actors" / "Admin.md")
+        example = read(ROOT / "profiles" / "tool-dev" / "actors" / "Admin.md")
         # The only declared deviation is the release branch name.
         self.assertEqual(
             syspilot.replace("to `main` under the `main` lock", "to the release branch under its lock"),
@@ -487,7 +494,7 @@ class AdminRoleCardTests(unittest.TestCase):
         self.assertIn("sole executor of the Admin Setup Contract", text)
 
     def test_the_cards_carry_no_path_into_the_installed_project(self):
-        text = read(ROOT / "docs" / "Example Actors" / "Admin.md")
+        text = read(ROOT / "profiles" / "tool-dev" / "actors" / "Admin.md")
         self.assertNotIn("docs/<Project", text)
 
 

@@ -1,6 +1,6 @@
-# Example Actors
+# Tool Development Actors
 
-Generic cards for Syspilot's eight persistent roles. Setup copies them into an adopting project's Actors folder, `docs/<Project name> Actors/`, named after the project, where the project owns and adapts them. This file serves the Syspilot documentation build and is not installed, because Setup generates the registry of the adopting project.
+Neutral cards for the profile's eight persistent roles. Setup copies them into an adopting project's Actors folder, `docs/<Project name> Actors/`, named after the project, where the project owns and adapts them. This file is not installed; Setup generates the target registry.
 
 Each card here is identical to its counterpart in `docs/Syspilot Actors/` after line-ending normalization, unless the table below declares a deviation with its reason. A test fails on an undeclared difference and on a declared deviation whose cards do not differ.
 
@@ -10,7 +10,7 @@ Each card here is identical to its counterpart in `docs/Syspilot Actors/` after 
 |---|---|
 | Admin | Publication uses the adopting project's release branch rather than Syspilot's `main`. |
 | Project Manager | Crew branching and Release closure use the adopting project's branch names and distinguish single-branch closure. |
-| Technical Writer | The adopting project sets the release-notes path and has no `Example sync` duty by default. Model-recommendation maintenance applies when the project adopts that optional document. |
+| Technical Writer | The adopting project sets the release-notes path and maintains only its selected profile when it adopts profile-delivered content. Model-recommendation maintenance applies when the optional document is adopted. |
 
 ## Roster
 

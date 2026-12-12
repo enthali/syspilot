@@ -5,7 +5,7 @@ Impact Analysis
    :id: SYSP_REQ_IMPACT_QUERY
    :status: approved
    :implements: SYSP_US_IMPACT_QUERY
-   :realized_by: .github/skills/syspilot.impact-python/scripts/get_need_links.py
+   :realized_by: profiles/tool-dev/skills/syspilot.impact-python/scripts/get_need_links.py
 
     The Impact Python skill shall query built Sphinx-Needs data through link
     options declared by the project's active ontology:

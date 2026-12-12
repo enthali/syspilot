@@ -85,7 +85,7 @@ turns out to be wrong months later. The branch keeps them available for
 
 ## Setup Uses Its Own Branch
 
-[Pristine Setup](Syspilot%20Contracts/setup.md) brings stricter branch rules,
+Pristine Setup (`bootstrap/setup.md`) brings stricter branch rules,
 because it writes into a project that does not know Syspilot yet:
 
 - Setup asks the User to approve a dedicated Setup branch and creates it from

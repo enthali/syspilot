@@ -1,5 +1,7 @@
-"""Requirement tests for the ontology-example Change, written from SYSP_REQ_EXAMPLE_ONTOLOGY, SYSP_REQ_ONTOLOGY_LOCATION,
-SYSP_REQ_SETUP_ONTOLOGY and the Change's observable outcome."""
+"""Acceptance tests for the Tool Development profile ontology and installed analysis skills.
+
+Traces: SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY, SYSP_REQ_ONTOLOGY_LOCATION, and SYSP_REQ_SETUP_ONTOLOGY.
+"""
 
 import json
 import re
@@ -13,13 +15,13 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLE = ROOT / "docs" / "Example Ontology"
+EXAMPLE = ROOT / "profiles" / "tool-dev" / "ontology"
 OWN = ROOT / "docs" / "Syspilot Ontology"
 SKILLS = ROOT / ".github" / "skills"
 TRACE = SKILLS / "syspilot.trace" / "scripts" / "analyze_trace.py"
 MECE = SKILLS / "syspilot.mece" / "scripts" / "analyze_mece.py"
 IMPACT = SKILLS / "syspilot.impact-python" / "scripts" / "get_need_links.py"
-SETUP = ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md"
+SETUP = ROOT / "profiles" / "tool-dev" / "setup-admin.md"
 
 TYPES = {"root", "story", "req", "design", "ac", "vc", "doc"}
 LINKS = {"tracked_by", "implements", "specializes", "details", "validates", "verifies", "includes"}
@@ -113,7 +115,7 @@ def skill(script, *args, cwd):
 
 
 class ExampleOntologyDefinitionTests(unittest.TestCase):
-    """SYSP_VC_EXAMPLE_ONTOLOGY_1."""
+    """SYSP_VC_PROFILE_TOOL_DEV_ONTOLOGY_1."""
 
     def test_exactly_the_seven_types_and_seven_links(self):
         data = load(EXAMPLE / "ontology.toml")["needs"]
@@ -146,7 +148,7 @@ class ExampleOntologyDefinitionTests(unittest.TestCase):
         self.assertNotIn("Syspilot", page.replace("Syspilot's", ""))
 
     def test_the_diagram_is_a_mermaid_directive_with_every_type_and_one_edge_per_endpoint_pair(self):
-        # SYSP_VC_EXAMPLE_ONTOLOGY_3: one node per type, so a node id is its type and `req -->|specializes| req` draws specialization.
+        # One node per type; `req -->|specializes| req` draws specialization.
         page = (EXAMPLE / "ontology.md").read_text(encoding="utf-8")
         block = re.search(r"```\{mermaid\}\n(.*?)```", page, re.S)
         self.assertIsNotNone(block, "the diagram must be a {mermaid} directive block")
@@ -164,7 +166,7 @@ class ExampleOntologyDefinitionTests(unittest.TestCase):
 
 
 class SampleProjectTests(unittest.TestCase):
-    """SYSP_VC_EXAMPLE_ONTOLOGY_2: every type and link builds strictly; Impact, MECE and Trace run on the result."""
+    """SYSP_VC_PROFILE_TOOL_DEV_ONTOLOGY_2 and _3."""
 
     @classmethod
     def setUpClass(cls):
@@ -427,7 +429,7 @@ class SetupOntologyTests(unittest.TestCase):
         self.text = SETUP.read_text(encoding="utf-8").replace("\r\n", "\n")
 
     def test_fallback_copies_the_example_folder_and_never_a_syspilot_ontology(self):
-        self.assertIn("copy `docs/Example Ontology/` of the verified commit to `docs/<Project name> Ontology/`", self.text)
+        self.assertIn("copy `profiles/tool-dev/ontology/` of the verified commit to `docs/<Project name> Ontology/`", self.text)
         self.assertIn("copy no Syspilot-owned ontology", self.text)
         self.assertIn("Install no `docs/Syspilot Ontology/ontology.md`", self.text)
         self.assertNotIn(".syspilot/ontology.toml", self.text)

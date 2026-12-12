@@ -6,8 +6,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOTSTRAP = (ROOT / "docs" / "Syspilot Contracts" / "setup.md").read_text(encoding="utf-8")
-SETUP = (ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md").read_text(encoding="utf-8")
+BOOTSTRAP = (ROOT / "bootstrap" / "setup.md").read_text(encoding="utf-8")
+SETUP = (ROOT / "profiles" / "tool-dev" / "setup-admin.md").read_text(encoding="utf-8")
 
 
 def section(heading, text=SETUP):
@@ -16,7 +16,7 @@ def section(heading, text=SETUP):
 
 class ToolsAndVersionTests(unittest.TestCase):
     def test_minimum_jarvis_version_and_no_removed_tool_as_instruction(self):
-        self.assertIn("Jarvis Core 0.40.0 or newer", BOOTSTRAP)
+        self.assertIn("Jarvis Core 0.42.0 or newer", BOOTSTRAP)
         self.assertNotIn("0.25", BOOTSTRAP + SETUP)
         for line in (BOOTSTRAP + SETUP).splitlines():
             if "jarvis_listChatSessions" in line:
@@ -37,7 +37,7 @@ class ToolsAndVersionTests(unittest.TestCase):
     def test_before_state_is_a_scan_recorded_before_the_tool_check(self):
         phase = section("## Phase 1", BOOTSTRAP)
         self.assertIn("This is a scan and not a listing", phase)
-        self.assertLess(phase.index("7. Record the Actors folder scan"), phase.index("8. Record, per tool name"))
+        self.assertLess(phase.index("7. Record the Actors folder scan"), phase.index("9. Record, per tool name"))
         self.assertIn("A resumed Setup keeps this recorded scan", phase)
 
 
@@ -81,11 +81,12 @@ class ActorCreationTests(unittest.TestCase):
         self.assertNotIn("Setup writes these files directly", SETUP)
         self.assertNotIn("does not call `jarvis_createActor`", SETUP)
 
-    def test_references_are_root_relative_code_spans_not_links(self):
+    def test_repository_references_are_code_spans_and_skills_are_relative_links(self):
         text = SETUP.split("### Syspilot Actor Setup", 1)[1].split("\n## ", 1)[0]
         self.assertIn("project-root-relative", text)
-        self.assertIn("never as relative links", text)
-        self.assertNotIn("../", text)
+        self.assertIn("context.md`-relative Markdown links", text)
+        self.assertIn("`../skills` for root Actors", text)
+        self.assertIn("`../../skills` for crew Actors", text)
 
     def test_pre_existing_actors_and_manual_path(self):
         text = SETUP.split("### Syspilot Actor Setup", 1)[1].split("\n## ", 1)[0]
@@ -163,12 +164,13 @@ class BootstrapHandoffTests(unittest.TestCase):
         self.assertIn("never as absence", self.text)
         self.assertIn("No case is reported as delivered", self.text)
         self.assertIn("manual prompt", self.text)
-        self.assertIn("docs/Syspilot Contracts/setup-admin.md", self.text)
+        self.assertIn("concrete next Contract", self.text)
 
     def test_header_names_the_next_contract_and_the_responsibility_moves_to_the_admin(self):
         header = BOOTSTRAP.split("## Handover log", 1)[0]
-        self.assertIn("**Pinned source revision:**", header)
-        self.assertIn("**Next Contract:** `docs/Syspilot Contracts/setup-admin.md`", header)
+        self.assertIn("**Pinned Core revision:**", header)
+        self.assertIn("**Profile source:**", header)
+        self.assertIn("**Next Contract:** pending | `profiles/<id>/setup-admin.md`", header)
         self.assertRegex(header, r"\*\*Current responsibility:\*\*[^\n]*Admin")
 
     def test_bootstrap_provisions_nothing_else(self):
@@ -275,7 +277,7 @@ class ProjectNameTests(unittest.TestCase):
 
 class ActorSeedAndGuidelinesTests(unittest.TestCase):
     def test_summary_is_the_rendered_seed_and_only_the_project_manager_names_the_registry(self):
-        for text in ("the paragraph of its seed in `docs/Example Actor Memory Seeds/`",
+        for text in ("the paragraph of its seed in `profiles/tool-dev/seeds/`",
                      "`{coding guidelines path}`", "`{contract registry path}`",
                      "Only the Project Manager seed names the registry",
                      "receives no seed", "equal the rendered seed as one physical line"):

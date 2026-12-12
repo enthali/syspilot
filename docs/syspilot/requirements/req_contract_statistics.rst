@@ -5,7 +5,7 @@ Contract Statistics
    :id: SYSP_REQ_CONTRACT_STATISTICS_SKILL
    :status: approved
    :implements: SYSP_US_CONTRACT_STATISTICS
-   :realized_by: .github/skills/syspilot.contract-statistics/scripts/contract_stats.py
+   :realized_by: profiles/tool-dev/skills/syspilot.contract-statistics/scripts/contract_stats.py
 
    The skill ``syspilot.contract-statistics`` shall take a Contract name and
    write the Contract's usage record, for any Contract kind. It shall read the
@@ -129,7 +129,7 @@ Contract Statistics
    :id: SYSP_REQ_CONTRACT_STATISTICS_RECORD
    :status: approved
    :implements: SYSP_US_CONTRACT_STATISTICS
-   :realized_by: .github/skills/syspilot.contract-statistics/SKILL.md
+   :realized_by: profiles/tool-dev/skills/syspilot.contract-statistics/SKILL.md
 
    The record shall be ``.syspilot/stats/<contract>-stat.md`` and contain:
 
@@ -171,31 +171,33 @@ Contract Statistics
    :id: SYSP_REQ_CONTRACT_STATISTICS_CLOSURE
    :status: approved
    :implements: SYSP_US_CONTRACT_STATISTICS
-   :realized_by: docs/Syspilot Contracts/change.md
+   :realized_by: profiles/tool-dev/contracts/change.md
 
-   The Closure checklist of the canonical Change and Release Contracts, and of
-   their Example counterparts that carry such a checklist, shall contain an
-   item for running the statistics skill at checkout, by the Project Manager,
-   after validation. It is a checkout step, not an artifact or gate row, and
-   the Contract shall hold no statistics evidence.
+   The Closure checklist of the Change and Release Contracts in each shipped
+   Flight Profile shall contain an item for running the statistics skill at
+   checkout, by the Project Manager, after validation. It is a checkout step,
+   not an artifact or gate row, and the Contract shall hold no statistics
+   evidence.
 
 .. vc:: Closure checklists name the statistics step
    :id: SYSP_VC_CONTRACT_STATISTICS_CLOSURE_1
    :status: approved
    :verifies: SYSP_REQ_CONTRACT_STATISTICS_CLOSURE
 
-   The Change and Release templates and their Example counterparts each
-   contain the checklist item, and no artifact row or Contract field records
-   statistics.
+   The Change and Release Contracts in ``profiles/tool-dev/contracts/`` and
+   ``profiles/generic/contracts/`` each contain the checklist item, and no
+   artifact row or Contract field records statistics.
 
 .. req:: Setup Prepares Contract Statistics
    :id: SYSP_REQ_SETUP_STATISTICS
    :status: approved
    :implements: SYSP_US_CONTRACT_STATISTICS
-   :realized_by: docs/Syspilot Contracts/setup-admin.md
+   :realized_by: profiles/tool-dev/setup-admin.md
 
-   Setup shall install the skill with the other release skills, create
-   ``.syspilot/stats/``, and add that folder to the project's ``.gitignore``.
+   Setup shall install ``syspilot.contract-statistics`` under
+   ``<jarvis-actors-folder>/skills/`` (per ``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``),
+   create ``.syspilot/stats/``, and add that folder to the project's
+   ``.gitignore``.
    The ignore entry is an additive edit under Setup's rule for such edits: it
    never overwrites the file and never duplicates an existing entry. The
    ignored folder is Setup's own and does not trigger the blocker for ignored

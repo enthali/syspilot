@@ -66,8 +66,9 @@ verifies the committed header before it acknowledges. A kind with a short fixed
 sequence of transitions, such as Setup, carries the same rules in the form that
 fits: each transition is a Handover log entry.
 
-Syspilot also ships an adopter example in `docs/Example Contracts/`, the
-[Process Change Contract](Example%20Contracts/process-change.md).
+Syspilot also ships an adopter example in its Flight Profiles
+(`profiles/<selected-id>/contracts/`), the Process Change Contract
+(`profiles/<selected-id>/contracts/process-change.md`).
 It shows how a project can maintain its own Contract templates, process
 registry, role cards, and the instructions and skills that govern them: the
 Admin changes the documents, and Quality compares each one with its peers of the
@@ -201,8 +202,8 @@ supported path rather than an incidental detail.
 |---|---|
 | The roles | [docs/Syspilot Actors/](Syspilot%20Actors/index.md) |
 | The processes and their canonical templates | [docs/Syspilot Contracts/](Syspilot%20Contracts/index.md) |
-| Generic role cards, processes, and starting ontology that Setup copies into a project | [docs/Example Actors/](Example%20Actors/index.md), [docs/Example Contracts/](Example%20Contracts/index.md), [docs/Example Ontology/](Example%20Ontology/ontology.md) |
+| Self-contained Flight Profile packages that Setup installs into a project | `profiles/tool-dev/` (Sphinx-Needs SDD default) and `profiles/generic/` (ontology-free CDD), with `actors/`, `contracts/`, `skills/`, and optional `ontology/` |
 | What a Contract Document must contain | [Contract Documents](Syspilot%20Contracts/contract-documents.md) |
 | One bounded change | [The Change process](Syspilot%20Contracts/change.md) |
-| Installing Syspilot into a project | [Pristine Setup](Syspilot%20Contracts/setup.md) |
+| Installing Syspilot into a project | Pristine Setup (`bootstrap/setup.md`) |
 | The method in motion | [The Change Contract](change-contract.md) |

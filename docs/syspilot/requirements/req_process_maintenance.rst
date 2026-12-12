@@ -6,7 +6,7 @@ Process Change Example
    :status: approved
    :implements: SYSP_US_PROCESS_MAINTENANCE
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
-   :realized_by: docs/Example Contracts/process-change.md
+   :realized_by: profiles/tool-dev/contracts/process-change.md
 
    Syspilot shall provide an optional Process Change example that:
 
@@ -33,10 +33,12 @@ Process Change Example
    - names the Project Manager as the actor that presents the verified outcome
      after Quality's direct ``proceed`` judgment and evidence.
 
-   The example shall live at ``docs/Example Contracts/process-change.md``, its
-   concrete instances shall use ``docs/changes/process-change-{name}.md``
-   unless the adopting project explicitly selects another location, and it
-   shall be listed in that folder's documentation registry. Syspilot's own
+   The template shall live at ``profiles/tool-dev/contracts/process-change.md``
+   (with its ontology-free counterpart at
+   ``profiles/generic/contracts/process-change.md``), its concrete instances
+   shall use ``docs/changes/process-change-{name}.md`` unless the adopting
+   project explicitly selects another location, and Setup shall list it in the
+   adopting project's contract registry when selected. Syspilot's own
    process changes shall continue through Change; its Needs graph covers
    specification and realization links, while Quality's review verifies
    Markdown content.
@@ -46,8 +48,8 @@ Process Change Example
    :status: approved
    :verifies: SYSP_REQ_PROCESS_MAINTENANCE
 
-   The example has the inherited process fields and shared rules at the stated
-   flat-folder path (``docs/Example Contracts/process-change.md``) with
+   The template has the inherited process fields and shared rules at the stated
+   profile path (``profiles/tool-dev/contracts/process-change.md``) with
    instance pattern ``docs/changes/process-change-{name}.md``; links target
    only Contract Documents and Change. Adopter registries list it only when
    installed, while Syspilot still uses Change.

@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ADMIN = (ROOT / "docs" / "Syspilot Contracts" / "setup-admin.md").read_text(encoding="utf-8")
+ADMIN = (ROOT / "profiles" / "tool-dev" / "setup-admin.md").read_text(encoding="utf-8")
 SPEC = (ROOT / "docs" / "syspilot" / "requirements" / "req_setup.rst").read_text(encoding="utf-8")
 
 

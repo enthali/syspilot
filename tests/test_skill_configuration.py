@@ -20,11 +20,8 @@ class AdoptedProjectConfigurationTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp_dir.cleanup)
         self.root = Path(self.temp_dir.name)
-        for skill, script, _ in COMMANDS:
-            relative = Path(".github") / "skills" / skill / "scripts" / script
-            destination = self.root / relative
-            destination.parent.mkdir(parents=True)
-            shutil.copyfile(PROJECT_ROOT / relative, destination)
+        self.runtime = self.root.parent / "actor-skills"
+        shutil.copytree(PROJECT_ROOT / "profiles" / "tool-dev" / "skills", self.runtime, dirs_exist_ok=True)
         self.conf = self.root / "docs" / "conf.py"
         self.conf.parent.mkdir()
         self.conf.write_text(
@@ -47,13 +44,16 @@ class AdoptedProjectConfigurationTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-    def run_cli(self, skill, script, args):
+    def run_cli(self, skill, script, args, *, cwd=None, project_root=None):
+        command = [sys.executable, str(self.runtime / skill / "scripts" / script), *args]
+        if project_root is not None:
+            command.extend(["--project-root", str(project_root)])
         return subprocess.run(
-            [sys.executable, str(self.root / ".github" / "skills" / skill / "scripts" / script), *args],
-            cwd=self.root.parent, capture_output=True, text=True,
+            command,
+            cwd=cwd or self.root, capture_output=True, text=True,
         )
 
-    def test_all_default_clis_use_project_binding_from_any_working_directory(self):
+    def test_all_default_clis_use_project_binding_from_working_directory(self):
         for skill, script, args in COMMANDS:
             with self.subTest(skill=skill):
                 result = self.run_cli(skill, script, args)
@@ -65,6 +65,12 @@ class AdoptedProjectConfigurationTests(unittest.TestCase):
                     self.assertEqual(payload["peers"], ["PEER"])
                 else:
                     self.assertEqual(payload["edges"][0]["option"], "customer_rel")
+
+    def test_all_clis_accept_project_root_override_from_elsewhere(self):
+        for skill, script, args in COMMANDS:
+            with self.subTest(skill=skill):
+                    result = self.run_cli(skill, script, args, cwd=self.runtime, project_root=self.root)
+                    self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_missing_binding_fails_without_silent_fallback(self):
         self.conf.write_text("", encoding="utf-8")
@@ -78,7 +84,7 @@ class AdoptedProjectConfigurationTests(unittest.TestCase):
     def test_shipped_script_folders_contain_runtime_only(self):
         for skill, script, _ in COMMANDS:
             with self.subTest(skill=skill):
-                scripts_dir = PROJECT_ROOT / ".github" / "skills" / skill / "scripts"
+                scripts_dir = PROJECT_ROOT / "profiles" / "tool-dev" / "skills" / skill / "scripts"
                 self.assertEqual({path.name for path in scripts_dir.glob("*.py")}, {script})
 
     def test_explicit_override_bypasses_missing_configuration(self):
