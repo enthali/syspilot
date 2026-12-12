@@ -1,6 +1,6 @@
 # Change Contract: retro-skill
 
-**Status:** review<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -31,8 +31,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent And Outcome
 
@@ -77,7 +77,7 @@ Additions the skill makes around the prompt, drawn from the 2026-12-12 run: addr
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-12 (`autonomous`) | approved |
-| Version control | yes | Project Manager | Branch `retro-skill` created from `development` at `22efc5d` in `Crew2`; squash-integrated into `development` at closure and `development` pushed to `origin` after the closure commit | active |
+| Version control | yes | Project Manager | Branch `retro-skill` created from `development` at `22efc5d` in `Crew2`; squash-integrated into `development` at `daa8771` and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | not applicable: the skill is Markdown only; no workflow, CI, or packaging artifact changes | Admin | — | not applicable |
 | Product specification and architecture decisions | yes | Architect | Added and refined `SYSP_REQ_PROFILE_TOOL_DEV_RETRO`, `SYSP_VC_PROFILE_TOOL_DEV_RETRO_1`, `SYSP_REQ_PROFILE_GENERIC_RETRO`, and `SYSP_VC_PROFILE_GENERIC_RETRO_1` (three reference Retro prompt steps, single-call `jarvis_sendMessage` dispatch across participating `<Crews>`, post-step-`(1)` `K - 1` counterpart message exchange + non-polling completion gate before step `(3)` for `K >= 2` crews, single-crew step-`(2)` omission, `git add -- "<own Actor directory>"` + `git commit --only -- "<own Actor directory>"` shared-Git persistence vs. local Actor folders, outcome locations, and PM consolidation + Process Change boundary), updated `SYSP_US_PROFILE_TOOL_DEV`, `SYSP_AC_PROFILE_TOOL_DEV_1`, `SYSP_AC_PROFILE_TOOL_DEV_3` (5 -> 6 skills), `SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE`, `SYSP_VC_PROFILE_TOOL_DEV_PACKAGE_1..2`, `SYSP_AC_PROFILE_GENERIC_1`, `SYSP_REQ_PROFILE_GENERIC_PACKAGE`, and `SYSP_VC_PROFILE_GENERIC_PACKAGE_1`; dispositioned all 33 Impact IDs plus realizing paths; `docs-build.py clean` (0 warnings), MECE, and Trace passed | complete |
 | User-facing documentation | yes | Technical Writer | Updated `profiles/{tool-dev,generic}/profile.md`, `docs/syspilot/documentation/index.rst` (`SYSP_DOC_PROFILE_{TOOL_DEV,GENERIC}`), `docs/customization.md`, and `docs/upgrade.md` to describe `syspilot.retro`; `Architect@Crew2` factual review recorded (`CONSULTRESPOND`); `.venv\Scripts\python.exe docs/docs-build.py clean` passed with 0 warnings | complete |
@@ -86,7 +86,7 @@ Additions the skill makes around the prompt, drawn from the 2026-12-12 run: addr
 | Acceptance test design and results | yes | Tester | Cold-read single-crew and two-crew adversarial walkthroughs plus 22 focused and 64 full-suite tests recorded | complete |
 | Quality review | yes | Quality | Confirmed peer reconciliation and owned-file persistence; reviewed passing verification and found no open quality issues | complete |
 | User validation and approval | yes | User | User approved the verified outcome on 2026-12-12 | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, statistics run, and squash integration at `daa8771` recorded; pushing `development` to `origin` and detaching/releasing `Crew2` and `development` follow this closure commit | complete |
 
 ## Architecture And Specification
 
@@ -230,17 +230,17 @@ Impact query: `SYSP_US_PROFILE_TOOL_DEV`, `SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE`, `
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-12 and squash-integrated into `development` at `daa8771` (`feat: retro-skill`). Adds the Markdown-only `syspilot.retro` Project Manager Actor-Skill (reference Retro prompt, single-call dispatch, peer sync with a K-1 handshake, path-limited Git persistence) as separate copies to the `tool-dev` and `generic` Flight Profiles, linked from both Project Manager seeds and covered by both Setup procedures and specifications; 64/64 suite and strict docs at 0 warnings. Statistics generated in `.syspilot/stats/retro-skill-stat.md` (1088.2 AIU, 7 actors, 53 minutes); `development` pushed to `origin` and `Crew2`/`development` locks released immediately after this closure commit.
