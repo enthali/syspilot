@@ -69,9 +69,11 @@ Pristine Syspilot Setup
    Git worktree (main-checkout directories ignored additively in ``.gitignore``;
    nested-repository or other-worktree directories verified for ignore state
    without silently changing another repository's policy; non-Git locations
-   recorded with no entry), each created Actor's context names its resolved
-   role-specific starter paths, and the project's documentation builds with
-   zero warnings without any page or asset of the source project.
+   recorded with no entry), each created Actor's ``context.md`` carries the
+   exact starter paths defined for its role in ``SYSP_REQ_ACTOR_SEEDS`` as
+   project-root-relative code spans resolving to installed or confirmed target
+   files, and the project's documentation builds with zero warnings without any
+   page or asset of the source project.
 
 .. ac:: Setup claims only what its gates show
    :id: SYSP_AC_SETUP_4

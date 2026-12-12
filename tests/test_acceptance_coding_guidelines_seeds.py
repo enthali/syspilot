@@ -1,7 +1,8 @@
 """Acceptance tests of the coding guidelines page and the Actor memory seeds, read from the shipped files.
 
 Traces: SYSP_REQ_CODING_GUIDELINES (_1, _2), SYSP_REQ_ACTOR_SEEDS (_1, _2), SYSP_REQ_SETUP_ACTORS (_2, _4, _10),
-SYSP_REQ_SETUP_INSTALLATION (_6), SYSP_VC_DEVELOPER_3, SYSP_VC_TESTER_4, SYSP_VC_QUALITY_4.
+SYSP_REQ_SETUP_INSTALLATION (_6), SYSP_REQ_ACTOR_MODEL, SYSP_VC_ACTOR_MODEL_2, SYSP_AC_SETUP_3,
+SYSP_VC_DEVELOPER_3, SYSP_VC_TESTER_4, SYSP_VC_QUALITY_4.
 Setup is a procedure for an Actor, so its rules are checked as text and a render of the seeds that follows them.
 """
 import json
@@ -15,6 +16,9 @@ SEEDS = DOCS / "Example Actor Memory Seeds"
 CARDS = DOCS / "Example Actors"
 GUIDELINES = DOCS / "coding-guidelines.md"
 SETUP = (DOCS / "Syspilot Contracts" / "setup-admin.md")
+ACTOR_INDEX = DOCS / "Syspilot Actors" / "index.md"
+ACTOR_MODEL = DOCS / "syspilot" / "requirements" / "req_actor_model.rst"
+SETUP_STORY = DOCS / "syspilot" / "userstories" / "us_setup.rst"
 
 ROLES = ["Admin", "Architect", "Developer", "Project Manager", "Quality", "Research", "Technical Writer", "Tester"]
 EXTRA = {
@@ -27,6 +31,11 @@ EXTRA = {
 
 def read(path):
     return Path(path).read_text(encoding="utf-8")
+
+
+def needs(path):
+    blocks = re.split(r"(?m)^\.\. (?=(?:req|vc|ac)::)", read(path))[1:]
+    return {re.search(r":id: (\S+)", block).group(1): " ".join(block.split()) for block in blocks}
 
 
 def paragraph(role):
@@ -42,6 +51,65 @@ def render(role, project="Acme", guidelines="docs/coding-guidelines.md"):
         "contract registry path": f"docs/{project} Contracts/index.md",
     }
     return re.sub(r"\{([^}]+)\}", lambda m: values[m.group(1)], paragraph(role))
+
+
+class ActorModelSpecificationTests(unittest.TestCase):
+    NEEDS = needs(ACTOR_MODEL) | needs(SETUP_STORY)
+
+    def test_actor_model_needs_defer_role_specific_paths_to_the_canonical_seed_requirement(self):
+        distinct_obligations = {
+            "SYSP_REQ_ACTOR_MODEL": "exact role-specific authority paths",
+            "SYSP_VC_ACTOR_MODEL_2": "contains exactly the code-span paths",
+            "SYSP_AC_SETUP_3": "carries the exact starter paths",
+        }
+        for need_id, obligation in distinct_obligations.items():
+            with self.subTest(need_id=need_id):
+                self.assertIn("``SYSP_REQ_ACTOR_SEEDS``", self.NEEDS[need_id])
+                self.assertIn(obligation, self.NEEDS[need_id])
+
+        for need_id in distinct_obligations:
+            text = self.NEEDS[need_id]
+            with self.subTest(need_id=need_id):
+                self.assertNotIn("Contract registry", text)
+                self.assertNotIn("coding guidelines", text)
+
+    def test_trace_relationships_and_stale_blanket_rule_are_corrected(self):
+        requirement = self.NEEDS["SYSP_REQ_ACTOR_MODEL"]
+        verification = self.NEEDS["SYSP_VC_ACTOR_MODEL_2"]
+        acceptance = self.NEEDS["SYSP_AC_SETUP_3"]
+        self.assertIn(":verifies: SYSP_REQ_ACTOR_MODEL", verification)
+        self.assertIn(":validates: SYSP_US_SETUP", acceptance)
+        for text in (requirement, verification, acceptance):
+            self.assertNotIn("role card and process registry", text)
+
+
+class ActorStarterAcceptanceTests(unittest.TestCase):
+    def test_rendered_starter_paths_are_exact_resolving_per_role_paths(self):
+        expected_extra = {
+            "Project Manager": "docs/Syspilot Contracts/index.md",
+            "Developer": "docs/coding-guidelines.md",
+            "Tester": "docs/coding-guidelines.md",
+            "Quality": "docs/coding-guidelines.md",
+        }
+        for role in ROLES:
+            with self.subTest(role=role):
+                paths = set(re.findall(r"`([^`]+)`", render(role, project="Syspilot")))
+                expected = {f"docs/Syspilot Actors/{role}.md"}
+                if role in expected_extra:
+                    expected.add(expected_extra[role])
+                self.assertEqual(paths, expected)
+                for path in paths:
+                    self.assertTrue((ROOT / path).is_file(), path)
+
+    def test_actor_guide_defers_to_the_canonical_starter_authority(self):
+        text = read(ACTOR_INDEX)
+        actor_model = text.split("## Actor Model", 1)[1].split("## Roster", 1)[0]
+        self.assertIn(
+            "[Example Actor Memory Seeds](../Example%20Actor%20Memory%20Seeds/index.md)",
+            actor_model,
+        )
+        for competing_policy in ("Contract registry", "coding guidelines", "role card alone"):
+            self.assertNotIn(competing_policy, actor_model)
 
 
 class SeedShapeTests(unittest.TestCase):

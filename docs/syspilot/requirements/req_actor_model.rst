@@ -11,8 +11,9 @@ Syspilot Actor Model
 
    - have a public role card that defines its domain, responsibilities,
      character, and perspective;
-   - name its role card and process registry in ``context.md`` as
-     project-root-relative paths in code spans that resolve to existing files;
+   - carry in its starter ``context.md`` the exact role-specific authority
+     paths defined for its role in ``SYSP_REQ_ACTOR_SEEDS`` as
+     project-root-relative code spans that resolve to existing files;
    - obtain artifact ownership and current responsibility from the applicable
      process and Contract Document rather than from a prescribed actor
      sequence;
@@ -33,13 +34,14 @@ Syspilot Actor Model
    perspective. Its instructions are project-neutral and express required
    behavior positively.
 
-.. vc:: Actor context resolves its authority sources
+.. vc:: Actor starter context resolves its canonical authority paths
    :id: SYSP_VC_ACTOR_MODEL_2
    :status: approved
    :verifies: SYSP_REQ_ACTOR_MODEL
 
-   Every actor's ``context.md`` contains code-span, project-root-relative paths
-   to an existing role card and process registry.
+   Each actor's starter ``context.md`` contains exactly the code-span paths its
+   role carries in ``SYSP_REQ_ACTOR_SEEDS``, each written as a
+   project-root-relative path that resolves to an existing file.
 
 .. vc:: Actor authority preserves the kernel boundary
    :id: SYSP_VC_ACTOR_MODEL_3
