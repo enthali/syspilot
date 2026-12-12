@@ -1,6 +1,6 @@
 # Change Contract: generic-migration-contract
 
-**Status:** review<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -33,8 +33,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent And Outcome
 
@@ -81,13 +81,13 @@ Projects adopting the ontology-free **Generic Flight Profile** gain a clean, idi
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-12 (`autonomous`, with initial interactive clarification with `Architect@Crew2`) | approved |
-| Version control | yes | Project Manager | Branch `feature/generic-migration-contract` created from `development` at `2856a8d` in `Crew2`; squash-integrated into `development` at closure (with `Co-authored-by: Dr. Hubertus Becker <hubertus@hubertusbecker.com>`) and `development` pushed to `origin` after the closure commit | active |
+| Version control | yes | Project Manager | Branch `feature/generic-migration-contract` created from `development` at `2856a8d` in `Crew2`; squash-integrated into `development` at `effcb68` (with `Co-authored-by: Dr. Hubertus Becker <hubertus@hubertusbecker.com>`) and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | not applicable: adds a self-contained Contract and pure-Python stdlib skill inside `profiles/generic/` under existing MIT License; no workflow, CI, or Core packaging artifact changes | Admin | — | not applicable |
 | Product specification and architecture decisions | yes | Architect | Updated `SYSP_US_PROFILE_GENERIC`, `SYSP_AC_PROFILE_GENERIC_1`, `SYSP_REQ_PROFILE_GENERIC_PACKAGE`, `SYSP_VC_PROFILE_GENERIC_PACKAGE_1`, `SYSP_REQ_PROFILE_GENERIC_SETUP`, and `SYSP_VC_PROFILE_GENERIC_SETUP_2`, and added `SYSP_AC_PROFILE_GENERIC_4`, `SYSP_REQ_PROFILE_GENERIC_MIGRATION`, `SYSP_VC_PROFILE_GENERIC_MIGRATION_1`, `SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP`, and `SYSP_VC_PROFILE_GENERIC_MIGRATION_MAP_1` in `docs/syspilot/profiles/generic/index.rst`; all 16 Impact IDs plus realizing paths dispositioned; strict `docs-build.py clean` (0 warnings), MECE, and Trace passed | complete |
 | User-facing documentation | yes | Technical Writer | Updated `profiles/generic/profile.md` (`SYSP_DOC_PROFILE_GENERIC`) to describe the optional Migration Contract and `syspilot.migration-map` Actor-Skill; `Architect@Crew2` factual review recorded (`CONSULTRESPOND`); `.venv\Scripts\python.exe docs/docs-build.py clean` passed with 0 warnings | complete |
@@ -96,7 +96,7 @@ Projects adopting the ontology-free **Generic Flight Profile** gain a clean, idi
 | Acceptance test design and results | yes | Tester | 14 focused executable/structure tests, installed Actor-Skill invocation, binary/deep-graph/Markdown behavior, strict docs, MECE/Trace, distinct oracle-qualification plus defective-port acceptance evidence, and the single 63-test full-suite gate verified and recorded | complete |
 | Quality review | yes | Quality | Confirmed local remediation and consolidated 63/63 suite evidence on the reconciled base; strict docs passed and no quality issue remains | complete |
 | User validation and approval | yes | User | User accepted the verified outcome on 2026-12-12 (`Approved`) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, statistics run, and squash integration at `effcb68` recorded; pushing `development` to `origin` and detaching/releasing `Crew2` and `development` follow this closure commit | complete |
 
 ## Architecture And Specification
 
@@ -243,17 +243,17 @@ Impact query: `SYSP_US_PROFILE_GENERIC, SYSP_REQ_PROFILE_GENERIC_PACKAGE, SYSP_R
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-12 and squash-integrated into `development` at `effcb68` (`feat: generic-migration-contract`, co-authored by Dr. Hubertus Becker). Adds the clean-room two-part Migration Contract and the `syspilot.migration-map` Actor-Skill to the generic Flight Profile; consolidated 63/63 suite passed in 23.435 s with strict docs at 0 warnings. Checkout statistics generated in `.syspilot/stats/generic-migration-contract-stat.md`; `development` pushed to `origin` and `Crew2`/`development` locks released immediately after this closure commit.
