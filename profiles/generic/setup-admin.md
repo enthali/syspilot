@@ -52,8 +52,8 @@ Append one line as the last act before handoff, in the same commit that changes
 7. Ask whether to install `scaffold/model-considerations.md`. Install nothing
    for a no answer.
 8. Confirm the Contract selection. Contract Documents and Change are mandatory;
-   Release and Process Change are optional. Resolve all dependencies, disclose
-   added selections, and record the final list.
+   Release, Process Change, and Migration are optional. Resolve all dependencies,
+   disclose added selections, and record the final list.
 
 ## Phase 2: Verify Installation Inventory
 
@@ -64,12 +64,12 @@ the User approves an additive integration.
 | Job | Mode | Source | Destination | Required verification |
 |---|---|---|---|---|
 | Role cards | copy eight files | `actors/` | `docs/<Project name> Actors/` | exactly eight cards plus generated `index.md` |
-| Contracts | copy selected files | `contracts/` | `docs/<Project name> Contracts/` | required Contracts and selected optional Contracts, with branch placeholders substituted only in `change.md` and `release.md` |
+| Contracts | copy selected files | `contracts/` | `docs/<Project name> Contracts/` | required Contracts and selected optional Contracts, with `{integration branch}` substituted in `change.md`, `release.md`, and `migration.md`, and `{release branch}` in `release.md` only |
 | Contract registry | generate | `contracts/index.md` preamble and selection | `docs/<Project name> Contracts/index.md` | links exactly the installed Contracts |
 | Coding guidelines | preserve or copy | confirmed path or `scaffold/coding-guidelines.md` | confirmed path or `docs/coding-guidelines.md` | existing content unchanged, or source-identical seeded copy |
 | Model guide | optional copy | `scaffold/model-considerations.md` | `docs/model-considerations.md` | source-identical only on approval |
 | Instruction | additive copy | `instructions/syspilot.contract-handling.instructions.md` | `.github/instructions/syspilot.contract-handling.instructions.md` | instruction exists and unrelated files remain |
-| Statistics skill | additive copy | `skills/syspilot.contract-statistics/` | `<jarvis-actors-folder>/skills/syspilot.contract-statistics/` | the only profile skill is Actor-scoped; zero profile skills are installed into `.github/skills/` |
+| Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | all profile skills, including `syspilot.contract-statistics` and `syspilot.migration-map`, are Actor-scoped; zero profile skills are installed into `.github/skills/` |
 | Statistics output | create and ignore | target root | `.syspilot/stats/` plus `.gitignore` entry | folder ignored; existing ignore entries unchanged |
 | License | copy | root `LICENSE` at the pinned commit | `.syspilot/LICENSE` | identical retained copy; target-root `LICENSE` untouched |
 | Notice | conditional copy | root `NOTICE` at the pinned commit | `.syspilot/NOTICE` | copy only when present; target-root `NOTICE` untouched |
@@ -107,6 +107,8 @@ code spans from the confirmed project name and replace `{skills relpath}` with
 `../skills` for the root Project Manager and `../../skills` for crew Actors. The
 Project Manager seed alone links
 `[syspilot.contract-statistics](../skills/syspilot.contract-statistics/SKILL.md)`.
+The Architect, Developer, and Quality seeds link
+`[syspilot.migration-map]({skills relpath}/syspilot.migration-map/SKILL.md)`.
 Create each Actor through `jarvis_createActor` with no `initialMessage`, passing
 the rendered seed as its summary. Verify `actor.yaml` and `context.md` read back
 as that one line with every referenced repository path resolving.

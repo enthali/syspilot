@@ -28,6 +28,12 @@ CONTRACTS = {
     "release.md",
     "process-change.md",
 }
+MIGRATION_CONTRACT = "migration.md"
+GENERIC_MIGRATION_SKILL = "syspilot.migration-map"
+GENERIC = PROFILES / "generic"
+MIGRATION_SCRIPT = GENERIC / "skills" / GENERIC_MIGRATION_SKILL / "scripts" / "migration_map.py"
+GENERIC_SETUP = GENERIC / "setup-admin.md"
+GENERIC_MIGRATION = GENERIC / "contracts" / MIGRATION_CONTRACT
 SHARED = (
     "contracts/contract-documents.md",
     "instructions/syspilot.contract-handling.instructions.md",
@@ -41,6 +47,21 @@ def files(path):
 
 def text(path):
     return path.read_text(encoding="utf-8")
+
+
+def unescaped_pipes(value):
+    count = 0
+    for index, character in enumerate(value):
+        if character != "|":
+            continue
+        preceding = 0
+        cursor = index - 1
+        while cursor >= 0 and value[cursor] == "\\":
+            preceding += 1
+            cursor -= 1
+        if preceding % 2 == 0:
+            count += 1
+    return count
 
 
 class ProfilePackageTests(unittest.TestCase):
@@ -58,7 +79,7 @@ class ProfilePackageTests(unittest.TestCase):
             },
             "generic": {
                 "scaffold": {"coding-guidelines.md", "model-considerations.md"},
-                "skills": {"syspilot.contract-statistics"},
+                "skills": {"syspilot.contract-statistics", GENERIC_MIGRATION_SKILL},
             },
         }
         for name, layout in expected.items():
@@ -78,7 +99,8 @@ class ProfilePackageTests(unittest.TestCase):
             self.assertTrue((folder / manifest["entry"]).is_file())
             self.assertEqual(files(folder / "actors") - {"index.md"}, {f"{role}.md" for role in ROLES})
             self.assertEqual(files(folder / "seeds") - {"index.md"}, {f"{role}.md" for role in ROLES})
-            self.assertEqual(files(folder / "contracts"), CONTRACTS)
+            expected_contracts = CONTRACTS | {MIGRATION_CONTRACT} if name == "generic" else CONTRACTS
+            self.assertEqual(files(folder / "contracts"), expected_contracts)
             self.assertEqual({item.name for item in (folder / "scaffold").iterdir()}, layout["scaffold"])
             self.assertEqual({item.name for item in (folder / "skills").iterdir()}, layout["skills"])
         self.assertTrue((PROFILES / "tool-dev" / "ontology" / "ontology.toml").is_file())
@@ -130,6 +152,9 @@ class ProfilePackageTests(unittest.TestCase):
             },
             "generic": {
                 "Project Manager": ("../skills", {"syspilot.contract-statistics"}),
+                "Architect": ("../../skills", {GENERIC_MIGRATION_SKILL}),
+                "Developer": ("../../skills", {GENERIC_MIGRATION_SKILL}),
+                "Quality": ("../../skills", {GENERIC_MIGRATION_SKILL}),
             },
         }
         for profile, role_expectations in expected.items():
@@ -247,6 +272,294 @@ class InstalledSkillTests(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class GenericMigrationMapCliTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write(self, relative, content=b"content"):
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if isinstance(content, str):
+            content = content.encode("utf-8")
+        path.write_bytes(content)
+        return path
+
+    def run_map(self, data, *args, project_root=None, cwd=None):
+        map_path = self.write("map.json", json.dumps(data).encode("utf-8"))
+        command = [sys.executable, str(MIGRATION_SCRIPT), str(map_path)]
+        if project_root is not None:
+            command.extend(["--project-root", str(project_root)])
+        command.extend(args)
+        return subprocess.run(
+            command,
+            cwd=cwd or self.root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+
+    def test_dag_waves_lexical_ties_status_and_ready_are_deterministic(self):
+        self.write("src/a.c")
+        self.write("src/b.c")
+        self.write("src/c.c")
+        self.write("target/a.c", b"\xff\x00")
+        self.write("target/b.c", b"")
+        self.write("target/c.c", b" \n")
+        data = {
+            "units": [
+                {"id": "c", "source": "src/c.c", "target": "target/c.c", "deps": ["a"]},
+                {"id": "b", "source": "src/b.c", "target": "target/b.c", "deps": ["a"]},
+                {"id": "a", "source": "src/a.c", "target": "target/a.c"},
+            ]
+        }
+        result = self.run_map(data, "--format", "json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["batches"], [
+            {"cyclic": False, "units": ["a"], "wave": 0},
+            {"cyclic": False, "units": ["b"], "wave": 1},
+            {"cyclic": False, "units": ["c"], "wave": 1},
+        ])
+        self.assertEqual(
+            [(item["id"], item["wave"], item["status"], item["ready"]) for item in report["manifest"]],
+            [("a", 0, "done", False), ("b", 1, "empty", True), ("c", 1, "empty", True)],
+        )
+        self.assertEqual(report["summary"]["done"], 1)
+        self.assertEqual(report["summary"]["ready"], 2)
+
+    def test_cycles_are_tarjan_components_and_external_dependencies_gate_ready(self):
+        for name in ("root", "left", "right"):
+            self.write(f"src/{name}.c")
+        self.write("target/root.c")
+        units = {
+            "units": [
+                {"id": "right", "source": "src/right.c", "target": "target/right.c", "deps": ["left"]},
+                {"id": "left", "source": "src/left.c", "target": "target/left.c", "deps": ["right", "root"]},
+                {"id": "root", "source": "src/root.c", "target": "target/root.c"},
+            ]
+        }
+        first = self.run_map(units, "--format", "json")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        report = json.loads(first.stdout)
+        self.assertEqual(report["batches"][1], {"cyclic": True, "units": ["left", "right"], "wave": 1})
+        self.assertEqual([item["cyclic"] for item in report["manifest"][:2]], [True, True])
+        self.assertEqual([item["ready"] for item in report["manifest"][:2]], [True, True])
+        second = self.run_map(units, "--format", "json")
+        self.assertEqual(first.stdout, second.stdout)
+        (self.root / "target" / "root.c").unlink()
+        blocked = self.run_map(units, "--format", "json")
+        self.assertEqual([item["ready"] for item in json.loads(blocked.stdout)["manifest"][:2]], [False, False])
+
+    def test_status_uses_all_targets_and_reports_missing_empty_and_done(self):
+        for unit in ("done", "empty", "missing"):
+            self.write(f"src/{unit}.c")
+        self.write("out/done-a", b"\x80")
+        self.write("out/done-b", b"ok")
+        self.write("out/empty-a", b"ok")
+        self.write("out/empty-b", b"\t\n")
+        data = {
+            "units": [
+                {"id": "done", "source": "src/done.c", "target": ["out/done-a", "out/done-b"]},
+                {"id": "empty", "source": "src/empty.c", "target": ["out/empty-a", "out/empty-b"]},
+                {"id": "missing", "source": "src/missing.c", "target": "out/missing"},
+            ]
+        }
+        result = self.run_map(data, "--format", "json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        manifest = {item["id"]: item for item in json.loads(result.stdout)["manifest"]}
+        self.assertEqual({key: item["status"] for key, item in manifest.items()}, {
+            "done": "done",
+            "empty": "empty",
+            "missing": "missing",
+        })
+
+    def test_markdown_and_require_done_contract(self):
+        self.write("src/a.c")
+        data = {"units": [{"id": "a", "source": "src/a.c", "target": "out/a.c"}]}
+        markdown = self.run_map(data)
+        self.assertEqual(markdown.returncode, 0, markdown.stderr)
+        self.assertIn("| Wave | Units | Cyclic |", markdown.stdout)
+        self.assertIn("| a | src/a.c | out/a.c |", markdown.stdout)
+        incomplete = self.run_map(data, "--require-done")
+        self.assertEqual(incomplete.returncode, 1)
+        self.write("out/a.c")
+        complete = self.run_map(data, "--require-done", "--format", "json")
+        self.assertEqual(complete.returncode, 0, complete.stderr)
+
+    def test_markdown_escapes_supported_table_delimiters_without_extra_cells(self):
+        unit_id = "module|adapter\nversion"
+        source = "src/module.c"
+        target = r"out\module.c"
+        self.write(source)
+        result = self.run_map(
+            {"units": [{"id": unit_id, "source": source, "target": target}]},
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        manifest_line = next(
+            line for line in result.stdout.splitlines()
+            if line.startswith("| module\\|adapter<br>version |")
+        )
+        batch_line = next(line for line in result.stdout.splitlines() if line.endswith("| no |"))
+        self.assertEqual(unescaped_pipes(manifest_line), 8)
+        self.assertEqual(unescaped_pipes(batch_line), 4)
+        self.assertIn("module\\|adapter<br>version", manifest_line)
+        self.assertIn("src/module.c", manifest_line)
+        self.assertIn(r"out\\module.c", manifest_line)
+
+    def test_deep_valid_dependency_chain_does_not_recurse(self):
+        count = 1100
+        units = []
+        for index in range(count):
+            self.write(f"src/{index}.c")
+            unit = {"id": f"u{index:04d}", "source": f"src/{index}.c", "target": f"out/{index}.c"}
+            if index:
+                unit["deps"] = [f"u{index - 1:04d}"]
+            units.append(unit)
+        result = self.run_map({"units": units}, "--format", "json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["manifest"][-1]["wave"], count - 1)
+        self.assertEqual(report["summary"]["batches"], count)
+
+    def test_project_root_defaults_to_cwd_and_can_be_overridden(self):
+        other = self.root / "other"
+        other.mkdir()
+        self.write("src/from-cwd.c")
+        (other / "src").mkdir()
+        (other / "src" / "from-option.c").write_text("source", encoding="utf-8")
+        cwd_result = self.run_map(
+            {"units": [{"id": "cwd", "source": "src/from-cwd.c", "target": "out/cwd"}]},
+            "--format", "json",
+        )
+        option_result = self.run_map(
+            {"units": [{"id": "option", "source": "src/from-option.c", "target": "out/option"}]},
+            "--format", "json", project_root=other,
+        )
+        self.assertEqual(json.loads(cwd_result.stdout)["project_root"], str(self.root.resolve()))
+        self.assertEqual(json.loads(option_result.stdout)["project_root"], str(other.resolve()))
+
+    def test_invalid_inputs_fail_with_stderr(self):
+        self.write("src/a.c")
+        valid = {"id": "a", "source": "src/a.c", "target": "out/a.c"}
+        cases = [
+            ("malformed", "{", None),
+            ("empty units", {"units": []}, None),
+            ("duplicate id", {"units": [valid, valid]}, "duplicate unit id"),
+            ("unknown dependency", {"units": [{**valid, "deps": ["missing"]}]}, "unknown dependency"),
+            ("self dependency", {"units": [{**valid, "deps": ["a"]}]}, "itself"),
+            ("missing source", {"units": [{**valid, "source": "missing.c"}]}, "source file does not exist"),
+            ("absolute path", {"units": [{**valid, "target": str(self.root / "out")}]}, "absolute path"),
+            ("escaping path", {"units": [{**valid, "target": "../out"}]}, "escapes project root"),
+        ]
+        for label, data, diagnostic in cases:
+            with self.subTest(label=label):
+                if label == "malformed":
+                    map_path = self.write("map.json", data)
+                    result = subprocess.run(
+                        [sys.executable, str(MIGRATION_SCRIPT), str(map_path), "--project-root", str(self.root)],
+                        capture_output=True, text=True, encoding="utf-8",
+                    )
+                else:
+                    result = self.run_map(data, "--format", "json")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertTrue(result.stderr.strip())
+                if diagnostic:
+                    self.assertIn(diagnostic, result.stderr)
+
+
+class GenericMigrationStructureTests(unittest.TestCase):
+    def test_skill_frontmatter_and_script_exist(self):
+        skill = GENERIC / "skills" / GENERIC_MIGRATION_SKILL / "SKILL.md"
+        self.assertTrue(skill.is_file())
+        self.assertTrue(MIGRATION_SCRIPT.is_file())
+        value = text(skill)
+        self.assertIn("name: syspilot.migration-map", value)
+        self.assertIn("requirements: [SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP]", value)
+
+    def test_profile_has_five_contracts_and_both_actor_skills(self):
+        contracts = {path.name for path in (GENERIC / "contracts").glob("*.md")}
+        self.assertEqual(contracts, {
+            "change.md", "contract-documents.md", "index.md", "migration.md",
+            "process-change.md", "release.md",
+        })
+        skills = {path.name for path in (GENERIC / "skills").iterdir() if path.is_dir()}
+        self.assertEqual(skills, {"syspilot.contract-statistics", GENERIC_MIGRATION_SKILL})
+        self.assertEqual(sorted(path.stem for path in (GENERIC / "seeds").glob("*.md")), [
+            "Admin", "Architect", "Developer", "Project Manager", "Quality",
+            "Research", "Technical Writer", "Tester", "index",
+        ])
+
+    def test_setup_wires_optional_migration_and_all_actor_scoped_skills(self):
+        value = text(GENERIC_SETUP)
+        rows = {
+            cells[0]: cells
+            for line in value.splitlines()
+            if line.startswith("| ")
+            for cells in [[cell.strip() for cell in line.strip("|").split("|")]]
+            if len(cells) == 5
+        }
+        contract_row = rows["Contracts"]
+        self.assertIn(MIGRATION_CONTRACT, contract_row[4])
+        self.assertIn("`{integration branch}`", contract_row[4])
+        self.assertIn("`{release branch}`", contract_row[4])
+        skills_row = rows["Profile skills"]
+        self.assertEqual(skills_row[2], "`skills/`")
+        self.assertEqual(skills_row[3], "`<jarvis-actors-folder>/skills/`")
+        self.assertIn("zero profile skills", skills_row[4])
+        selection = re.search(r"(?ms)^8\. Confirm the Contract selection\.(.*?)(?=^## )", value)
+        self.assertIsNotNone(selection)
+        self.assertRegex(selection.group(1), r"Release.*Process Change.*Migration.*optional")
+
+    def test_migration_contract_has_two_parts_and_required_structural_anchors(self):
+        value = text(GENERIC_MIGRATION)
+        part1, part2 = value.split("# Migration Contract: {NAME}", 1)
+        self.assertIn("# Migration Process", part1)
+        for anchor in (
+            "**Process:**",
+            "**Assigned crew:**",
+            "## Handover log",
+            "## Resources",
+            "{integration branch}",
+            "| Contract release |",
+            "| User validation and approval |",
+            "syspilot.contract-statistics",
+        ):
+            self.assertIn(anchor, part2, anchor)
+        headings = re.findall(r"(?m)^#{2,6}\s+(.+)$", part2)
+        for role in ("Project Manager", "Research", "Tester", "Architect", "Developer",
+                     "Technical Writer", "Quality", "User", "Admin"):
+            self.assertNotIn(role, headings)
+            self.assertFalse(any(re.match(rf"^{role}(?:@|:| - )", heading) for heading in headings))
+        forbidden = (
+            "sphinx-needs", "ontology.toml", "needs_from_toml", "syspilot.impact-python",
+            "syspilot.ontology", "syspilot.mece", "syspilot.trace",
+        )
+        for term in forbidden:
+            self.assertNotIn(term, value.lower())
+
+    def test_setup_remains_free_of_runtime_and_sphinx_tooling_terms(self):
+        value = text(GENERIC_SETUP).lower()
+        for forbidden in (
+            "python", " uv ", "sphinx-needs", "sphinx-build", "docs-build.py",
+            ".venv", "docs/conf.py",
+        ):
+            self.assertNotIn(forbidden, value)
+
+    def test_profile_toml_keeps_the_six_key_schema(self):
+        lines = [
+            line for line in text(GENERIC / "profile.toml").splitlines()
+            if line and not line.startswith("#")
+        ]
+        self.assertEqual(len(lines), 6)
+        self.assertEqual({line.split("=", 1)[0].strip() for line in lines}, {
+            "schema_version", "id", "title", "summary", "entry", "card",
+        })
 
 
 if __name__ == "__main__":
