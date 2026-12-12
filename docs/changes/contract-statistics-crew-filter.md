@@ -1,6 +1,6 @@
 # Change Contract: contract-statistics-crew-filter
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -31,8 +31,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent And Outcome
 
@@ -64,13 +64,13 @@ With Syspilot running parallel worktree crews (`Crew1` and `Crew2`), overlapping
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-12 | approved |
-| Version control | yes | Project Manager | Branch `feature/contract-statistics-crew-filter` created from `development` at `8988baf` in `Crew1`; squash-integrated into `development` at closure and `development` pushed to `origin` after the closure commit | active |
+| Version control | yes | Project Manager | Branch `feature/contract-statistics-crew-filter` created from `development` at `8988baf` in `Crew1`; squash-integrated into `development` at `c28a2d6` and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | not applicable: this Change modifies only the `syspilot.contract-statistics` skill script, its specification, user-facing guide, and tests; no workflow, CI, or packaging artifact is affected | Admin | — | not applicable |
 | Product specification and architecture decisions | yes | Architect | Updated `SYSP_REQ_CONTRACT_STATISTICS_SKILL` (added `SYSP_VC_CONTRACT_STATISTICS_SKILL_5`) and `SYSP_REQ_CONTRACT_STATISTICS_RECORD` (updated `SYSP_VC_CONTRACT_STATISTICS_RECORD_1`) in `docs/syspilot/requirements/req_contract_statistics.rst`; dispositioned all 12 impact IDs individually plus downstream artifacts; strict build 0 warnings | complete |
 | User-facing documentation | yes | Technical Writer | Updated `docs/contract-statistics.md` (`SYSP_DOC_CONTRACT_STATISTICS`) and confirmed `docs/upgrade.md` (`SYSP_DOC_UPGRADE`) needs no change; `Architect@Crew1` factual review recorded; `SpecificationAndGuideTests` (4 OK) and strict build (0 warnings) pass | complete |
@@ -79,7 +79,7 @@ With Syspilot running parallel worktree crews (`Crew1` and `Crew2`), overlapping
 | Acceptance test design and results | yes | Tester | Ten black-box scenarios in `tests/test_acceptance_contract_statistics_worktrees.py`; 56 targeted tests and 588 full-suite tests pass, with strict docs, MECE/Trace, and mutation evidence recorded below | complete |
 | Quality review | yes | Quality | `proceed`: automation covers crew scope and output; the deletion, body-only field, and newest-version read failure findings are resolved | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-12 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, live crew-filtered checkout statistics run, and squash integration at `c28a2d6` recorded; pushing `development` to `origin` and detaching/releasing `Crew1` follow this closure commit | complete |
 
 ## Architecture And Specification
 
@@ -214,17 +214,17 @@ Impact queries:
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
 - [x] Quality has recorded a `proceed` judgment.
 - [x] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-12 and squash-integrated into `development` at `c28a2d6` (`feat: contract-statistics-crew-filter`). `syspilot.contract-statistics` now supports automatic `**Assigned crew:**` filtering, `--crew <name>`, and `--all-crews`, excluding concurrent other-crew sessions while retaining root-checkout sessions and reporting scope in header/Limits. Live crew-filtered checkout statistics generated in `.syspilot/stats/contract-statistics-crew-filter-stat.md`; `development` pushed to `origin` and `Crew1` detached/released immediately after this closure commit.
