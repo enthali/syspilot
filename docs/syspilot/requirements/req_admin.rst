@@ -12,7 +12,10 @@ Admin
 
    - own the tools and repository infrastructure assigned by the applicable
      process, including build, test, and documentation tooling, workflow and
-     CI definitions, and repository conflicts;
+     CI definitions, and repository conflicts, with root ``Admin`` owning
+     repo-wide infrastructure, crew worktree creation/decommissioning and the
+     Jarvis Resource Mutex pool, and crew ``Admin@<crew>`` owning
+     worktree-scoped tools, environment and execution infrastructure;
    - troubleshoot tool and repository problems that arise outside the
      development flow and return the project to a working state;
    - own process documents when an applicable process assigns them;

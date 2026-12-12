@@ -16,7 +16,7 @@ def section(heading, text=SETUP):
 
 class ToolsAndVersionTests(unittest.TestCase):
     def test_minimum_jarvis_version_and_no_removed_tool_as_instruction(self):
-        self.assertIn("Jarvis Core 0.32.0 or newer", BOOTSTRAP)
+        self.assertIn("Jarvis Core 0.40.0 or newer", BOOTSTRAP)
         self.assertNotIn("0.25", BOOTSTRAP + SETUP)
         for line in (BOOTSTRAP + SETUP).splitlines():
             if "jarvis_listChatSessions" in line:
@@ -77,7 +77,7 @@ class ActorCreationTests(unittest.TestCase):
         text = SETUP.split("### Syspilot Actor Setup", 1)[1].split("\n## ", 1)[0]
         self.assertIn("Setup writes no `actor.yaml` or `context.md` itself", text)
         self.assertIn("without `initialMessage`", text)
-        self.assertIn("the eighth, the Admin, exists from Bootstrap", text)
+        self.assertIn("the ninth, the root Admin, exists from Bootstrap", text)
         self.assertNotIn("Setup writes these files directly", SETUP)
         self.assertNotIn("does not call `jarvis_createActor`", SETUP)
 
@@ -97,8 +97,8 @@ class ActorCreationTests(unittest.TestCase):
 
     def test_model_lines_are_set_only_on_adoption_for_the_two_actors(self):
         text = SETUP.split("### Syspilot Actor Setup", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("`model: Claude Sonnet 5.5` immediately before creating that Actor", text)
-        self.assertIn("`.github/agents/Technical Writer.agent.md`", text)
+        self.assertIn("immediately before creating `Technical Writer@Crew1`", text)
+        self.assertIn("`<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md`", text)
         self.assertNotIn(".github/agents/Admin.agent.md", text)
         self.assertIn("Set no other `model:` line while creating Actors", text)
         self.assertIn("Leave the agent file of the Admin unchanged", text)

@@ -37,8 +37,12 @@ Start the instance by copying only Part 2 of the
 work and evidence; its `Process` header points to Part 1, where the rules
 live. Read that process as part of taking over a handoff.
 
-The Project Manager creates the Change's feature branch from `development` and a
-tailored Contract at `docs/changes/<change>.md`. The opening section records:
+The Project Manager reserves an idle crew through the Jarvis Resource Mutex,
+then creates the Change's feature branch from `development` in that crew's
+worktree. The main checkout stays on `development`. The tailored Contract
+at `docs/changes/<change>.md` records `Assigned crew` and `Resources`. The
+Project Manager keeps the crew lock through closure and hands off first to
+`Architect@<crew>`. The opening section records:
 
 - the goal;
 - who benefits and why;
@@ -251,6 +255,8 @@ control row is `not applicable` with its reason recorded.
 
 After squash integration and the closure commit, the Project Manager pushes
 only the integration branch to its configured remote, not the feature branch.
+The Project Manager holds the integration-branch lock through this operation
+and releases the branch and crew locks at closure.
 A local-only repository satisfies this step by recording that no remote is
 configured. If the push fails, the checklist item stays open and blocks closure.
 

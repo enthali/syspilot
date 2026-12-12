@@ -19,11 +19,13 @@ other artifact that does not apply. There is no special branch value meaning
 The [Change process](Syspilot%20Contracts/change.md) fixes the branch rules that
 matter:
 
-- the Project Manager creates the Change's feature branch from `development`,
-  using the change name;
+- the Project Manager acquires the assigned crew lock and creates the
+  Change's feature branch from `development` in the crew worktree, using
+  the change name. The main checkout stays on `development`;
 - the branch and the initialized Contract are committed together, before the
   first responsibility transfer;
-- at closure the feature branch is squash-integrated into `development`.
+- at closure the Project Manager takes the `development` lock and
+  squash-integrates the feature branch into `development`.
   After committing the closure record, the Project Manager pushes
   `development` to its configured remote so the integrated Change and its
   closure record travel together. If no remote is configured, the Project
@@ -115,8 +117,10 @@ That is why `main` is never a working branch. Its history is meant to read as a
 list of releases and nothing else.
 
 The [Release process](Syspilot%20Contracts/release.md) runs that promotion in a
-Release Contract at `docs/releases/v{version}.md`. Admin runs preflight on
-the `development` commit to be released, with the release notes, user
+Release Contract at `docs/releases/v{version}.md`. The Project Manager holds
+the crew lock and `release-slot` until closure and prepares `release/v{version}`
+from `development` inside the assigned worktree. `Admin@<crew>` runs preflight
+on the preparation commit P, with the release notes, user
 documentation, and content-unchanged moves of shipped Change Contracts into
 `docs/changes/v{version}/` already committed there, before `main` or a tag
 moves: the documentation tests, the strict documentation build, the release QA
@@ -135,13 +139,16 @@ exception to keeping feature branches local and needs the User's explicit
 authorization naming the run.
 
 Before the merge, commit the User's explicit authorization to push `main` and
-the tag on `development`, after the preflighted commit P, changing only that
+the tag on `release/v{version}`, after the preflighted commit P, changing only that
 release's `docs/releases/v{version}.md`. This authorization is separate
 from permission to start the release and acknowledges the local evidence
 limits and any triggered validation-only run.
 
-Publication then merges `development` into `main` as release commit R, so R
-contains the authorization. Run
+In a two-branch project, `Admin@<crew>` locks `main`, checks it out in the
+crew worktree, and merges `release/v{version}` into it as R. In a single-branch
+project, root Admin takes the shared branch lock and performs the merge in
+the main checkout. A dirty main checkout blocks publication; do not stash
+or discard changes. In both cases R contains the authorization. Run
 `uv run python scripts/check_release_record.py P R v{version}` with the two
 commit references. It reads committed state and writes nothing. P must be an
 ancestor of R, with exactly that record changed and no rename, mode change or
@@ -173,6 +180,8 @@ is recorded after the tag in a later commit changing only the release record.
 That commit does not move the tag. A successful tag run also records its
 environment baseline for the next release.
 
-Admin then hands off to the Project Manager, who closes in order: merge the
-release state on `main` back into `development`, push both branches so they carry the
-post-release evidence and closure record, and record the closure outcome.
+In either mode, the publishing Admin holds the branch lock through the
+post-tag evidence commit, then releases it before handing off. The Project
+Manager back-merges under the integration-branch lock in two-branch mode and
+pushes both branches with the record. Single-branch mode needs no
+back-merge and pushes the shared branch once at closure.

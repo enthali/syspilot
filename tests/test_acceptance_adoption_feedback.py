@@ -425,7 +425,7 @@ class ReleaseProcessTests(unittest.TestCase):
         auth = publication.split("\n1. ", 1)[1].split("\n2. ", 1)[0]
         check = publication.split("\n2. ", 1)[1].split("\n3. ", 1)[0]
         later = publication.split("\n6. ", 1)[1].split("\n\n", 1)[0]
-        for fragment in ("commit it on `development` as a commit that changes only this record",
+        for fragment in ("commit it on `release/v{version}` as a commit that changes only this record",
                          "after P and before the merge", "so that R contains it"):
             self.assertIn(fragment, auth)
         for fragment in ("P is an ancestor of R", "exactly `docs/releases/v{version}.md`",
@@ -438,7 +438,7 @@ class ReleaseProcessTests(unittest.TestCase):
         self.assertIn("a later commit that changes only this record", later)
         self.assertIn("It does not move the tag", later)
         self.assertNotIn("git diff --quiet", publication)
-        self.assertLess(publication.index("Record the User's explicit authorization"), publication.index("Merge `development` into `main`"))
+        self.assertLess(publication.index("Record the User's explicit authorization"), publication.index("merges `release/v{version}` into it"))
         self.assertLess(publication.index("P is an ancestor of R"), publication.index("Push `main` first"))
 
     def test_the_failure_guarantee_is_limited_to_prerequisites_and_a_partial_publication_is_named(self):

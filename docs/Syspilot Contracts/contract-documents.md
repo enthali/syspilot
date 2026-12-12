@@ -4,7 +4,7 @@ A Contract Document is the durable, shared state of a process with a checkable e
 
 Each process defines its canonical Contract Document template, applicability, artifact types, ownership, completion evidence, and closure conditions. A concrete process instance uses a tailored copy of that template.
 
-A process with many instances has two parts. Part 1 is the process definition, which states each rule once. Part 2 is a slim runtime template whose header names the Part 1 document in a `Process` field and tells the reader to read it first. A single-run process stays one document.
+A process with many instances has two parts. Part 1 is the process definition, which states each rule once. Part 2 is a slim runtime template whose header names the Part 1 document in a `Process` field and tells the reader to read it first. A single-run process stays one document. An execution Contract (a Change or Release) carries in its Part 2 template an `**Assigned crew:**` header field and a `## Resources` table that tracks the Jarvis Resource Mutex holds of the Project Manager; both are runtime state and not Part 1 prose.
 
 ## Process Definition
 

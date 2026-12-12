@@ -14,10 +14,17 @@ Project Manager
    - establish and prioritize outcome-oriented work with the user;
    - own the intent, user-decision, and closure artifacts assigned by the
      applicable process;
-   - initialize Change Contracts with the Architect as first receiver, and
-     initialize Release Contracts (owning the Release process, ``Objective and
-     scope``, ``Change inventory``, ``Version``, and ``Closure``) with Admin as
-     first receiver after User approval of ``Release start``;
+   - initialize Change Contracts with ``Architect@<crew>`` as first receiver
+     and initialize Release Contracts (owning the Release process, ``Objective
+     and scope``, ``Change inventory``, ``Version``, and ``Closure``) with
+     ``Admin@<crew>`` as first receiver after User approval of ``Release
+     start``, acquiring and holding the assigned crew lock (and
+     ``release-slot`` for Release) via the Jarvis Resource Mutex for the full
+     Contract, recording ``**Assigned crew:**`` and ``## Resources``, creating
+     feature/release branches inside the assigned crew worktree without
+     switching the main checkout off ``development`` / ``{integration branch}``,
+     and releasing locks after closure (crew Actors never acquire their own
+     crew lock);
    - own what the release gate checks and publishes (preflight content, the
      release run, and tag-authorization rules) as Release process owner, and
      decide as mandatory consultee whether a change to a release workflow

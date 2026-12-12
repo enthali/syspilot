@@ -23,10 +23,15 @@ Pristine Syspilot Setup
      without waiting for Admin's reply; and
    - the Admin Setup Contract (``docs/Syspilot Contracts/setup-admin.md``,
      materialized as ``.syspilot/setup-admin-contract.md`` from that same
-     pinned commit), executed by Admin, which verifies its tools, records
+     pinned commit), executed by root Admin, which verifies its tools, records
      continuation receipt, checks or provisions Python, ``uv`` and
-     Sphinx-Needs, installs and verifies the project and current single crew,
-     seals the baseline and hands off to the Project Manager.
+     Sphinx-Needs (preparing the ``Crew1`` environment per
+     ``SYSP_REQ_SETUP_ONTOLOGY`` — provisioning ``Crew1/.venv`` when needed or
+     reusing a preserved shared/external environment unchanged), installs and
+     verifies the project, root Actors, default ``Crew1`` worktree crew
+     (detached at the integrated ``{integration branch}`` commit) and Jarvis
+     Resource Mutex declarations using opinionated defaults, seals the baseline
+     and hands off to the Project Manager.
 
    The concrete next Contract named in the Bootstrap record and queued request
    is the modular boundary a future crew mode can use to select a different
@@ -305,7 +310,36 @@ Pristine Syspilot Setup
    the Example Ontology folder to ``docs/<Project name> Ontology/`` and bind
    its ``ontology.toml``, and it shall copy no Syspilot-owned ontology.
    Independently, it shall preserve an existing Sphinx-Needs environment or
-   install a supported project-local one when absent, recording the version used.
+   install a supported project-local one when absent, recording the version
+   used. For the ``Crew1`` worktree (``<repo>.worktrees/Crew1``):
+
+   - when no project Sphinx-Needs environment exists (pristine target), Setup
+     provisions ``<repo>.worktrees/Crew1/.venv`` from the pinned release's
+     ``docs/requirements.txt`` (matching ``uv run`` / ``docs/docs-build.py``
+     default resolution because ignored virtual environments do not propagate
+     via Git);
+   - when the target preserves an existing documentation build and environment,
+     Setup leaves that existing environment untouched: if the preserved
+     environment is shared/external and directly usable from
+     ``<repo>.worktrees/Crew1``, ``Crew1`` reuses it unchanged; if the
+     preserved environment is checkout-local (such as main-checkout ``.venv/``),
+     Setup provisions ``<repo>.worktrees/Crew1/.venv`` from the target
+     project's own declared dependency source (e.g. ``pyproject.toml`` /
+     ``uv.lock`` or ``requirements.txt`` / ``docs/requirements.txt``, plus any
+     User-approved additive Syspilot requirements), and stops with a concrete
+     blocker for User guidance if no reproducible dependency source exists or
+     provisioning fails.
+
+   In Phase 4 (before Phase 5 gates, while generated target documentation is
+   still uncommitted in the main checkout), Setup shall verify the crew
+   environment directly (recording its exact Python executable path and
+   Sphinx-Needs version without requiring uncommitted target docs in
+   ``Crew1``); the Phase 5 ``Documentation`` gate verifies the strict
+   zero-warning build in the main checkout; and in Phase 6, after advancing
+   ``Crew1``'s detached HEAD to the integrated ``{integration branch}`` commit
+   (and before Phase 7 handoff), Setup shall run the actual recorded target
+   documentation build command inside ``<repo>.worktrees/Crew1`` and require
+   zero warnings.
    A Setup-created ``needs_from_toml`` binding shall require Sphinx-Needs 4.1.0
    or newer; an older version shall block with User guidance before binding.
    Existing configured ontology/environment shall remain untouched regardless
@@ -337,9 +371,10 @@ Pristine Syspilot Setup
    :specializes: SYSP_REQ_SETUP
    :realized_by: docs/Syspilot Contracts/setup.md
 
-   Setup shall establish ``enthali.jarvis-core`` 0.32.0 or newer in the hosting
+   Setup shall establish ``enthali.jarvis-core`` 0.40.0 or newer in the hosting
    VS Code instance/profile before Jarvis-dependent work, using no Jarvis tool
-   to establish identity or obtain installation consent.
+   to establish identity or obtain installation consent. Jarvis Core 0.40.0 is
+   the first stable release carrying worktree Actors and native Resource Mutex.
    Instance evidence shall identify the shell-host process ancestry,
    installation, profile and command-line ``--user-data-dir``/``--extensions-dir``
    or their platform defaults. Extension versions shall be read only through
@@ -436,7 +471,8 @@ Pristine Syspilot Setup
    Bootstrap shall always hand off project and crew setup to Admin via the
    concrete next Contract (``docs/Syspilot Contracts/setup-admin.md``) under
    ``SYSP_REQ_SETUP_ADMIN_TRANSFER``; the initiating session shall not
-   provision the project or the remaining seven Actors and shall not wait for
+   provision the project, the remaining root Actors or the ``Crew1`` worktree
+   crew and shall not wait for
    Admin's reply.
    Before Admin creation, Bootstrap shall record Jarvis version and
    availability of ``jarvis_createActor`` (and any other inspected Jarvis tools
@@ -823,21 +859,60 @@ Pristine Syspilot Setup
    :specializes: SYSP_REQ_SETUP
    :realized_by: docs/Syspilot Contracts/setup-admin.md
 
-   Bootstrap and Admin Setup together shall establish exactly eight persistent
-   Actors: Admin in Bootstrap, and Project Manager, Architect, Developer,
-   Tester, Quality, Research and Technical Writer in Admin Setup, with
-   no Setup actor and unrelated Actors preserved.
+   Bootstrap and Admin Setup together shall establish the always-worktree crew
+   topology (``SYSP_REQ_ACTOR_WORKTREES``) across the eight persistent roles,
+   with no Setup actor and unrelated Actors preserved:
+
+   - three root Actors on the main repository checkout: root ``Admin`` in
+     Bootstrap, plus ``Project Manager`` and ``Research`` in Admin Setup; and
+   - six execution Actors in the default ``Crew1`` Git worktree at
+     ``<repo>.worktrees/Crew1`` (created in Phase 4 via ``jarvis_createActor``
+     with ``worktree: "Crew1"`` and ``createWorktree: true``; adding ``Crew2``+
+     later uses identical mechanics): ``Architect@Crew1``, ``Admin@Crew1``,
+     ``Developer@Crew1``, ``Technical Writer@Crew1``, ``Tester@Crew1`` and
+     ``Quality@Crew1``. Admin Setup creates ``Crew1``, declares the Resource
+     Mutex resources, prepares the ``Crew1`` environment per
+     ``SYSP_REQ_SETUP_ONTOLOGY`` (from the pinned release's
+     ``docs/requirements.txt`` in a pristine target, or by reusing a shared
+     preserved environment / provisioning ``<repo>.worktrees/Crew1/.venv`` from
+     the target's declared dependency source without modifying the preserved
+     main-checkout environment, blocking if no reproducible source exists), and
+     verifies its Python and Sphinx-Needs versions in Phase 4 (requiring no
+     uncommitted target docs in ``Crew1``) so all Phase 5 mandatory gates
+     (``Jarvis actor discovery``, ``Actor files``, ``Documentation`` in the
+     main checkout) pass before Phase 6 seals ``verified`` and merges into
+     ``{integration branch}``. After Phase 6 merges into
+     ``{integration branch}`` and before Phase 7 PM handoff, Admin Setup
+     advances ``Crew1``'s detached HEAD (``git checkout --detach <sha>``) to
+     the integrated ``{integration branch}`` commit — never checking out
+     ``{integration branch}`` inside ``Crew1`` — and runs the actual recorded
+     target documentation build command inside ``<repo>.worktrees/Crew1`` with
+     zero warnings (blocking handoff on failure, without creating a
+     post-integration Phase 5 gate).
+
+   Admin Setup shall also inspect existing resources via
+   ``jarvis_listResources`` and declare the required Jarvis Resource Mutex
+   resources via ``jarvis_createResource``: ``Crew1``, ``{integration branch}``,
+   ``{release branch}`` and ``release-slot`` (deduplicating the branch name in
+   single-branch mode where ``{integration branch}`` equals ``{release
+   branch}``; reusing compatible existing resources and stopping with a
+   concrete blocker on unrelated or reserved-name collisions). If
+   ``jarvis_createResource`` or ``jarvis_listResources`` is unavailable (for
+   example because ``jarvis.resources.enabled`` is disabled), Setup shall stop
+   with a concrete blocker instructing the User to enable the setting without
+   editing User or project settings, and never silently skip Resource Mutex
+   setup.
    Creation shall use ``jarvis_createActor`` once per non-manually-created
    Actor, with exact name and summary, and no ``initialMessage`` except for
-   Admin in Bootstrap under ``SYSP_REQ_SETUP_ADMIN_DELIVERY``.
+   root ``Admin`` in Bootstrap under ``SYSP_REQ_SETUP_ADMIN_DELIVERY``.
    Setup shall write no other Actor's ``actor.yaml`` or ``context.md`` and open
    no Actor session.
 
-   Each of the seven crew Actors' one-paragraph summary shall be its seed
-   paragraph from ``docs/Example Actor Memory Seeds/`` of the pinned release
-   (``SYSP_REQ_ACTOR_SEEDS``), with every placeholder replaced by its resolved
-   path and nothing added or removed, so that automatic and manual creation
-   show equivalent text. Once Admin Setup has installed
+   Each newly created Actor's one-paragraph summary in Admin Setup shall be its
+   role's seed paragraph from ``docs/Example Actor Memory Seeds/`` of the
+   pinned release (``SYSP_REQ_ACTOR_SEEDS``), with every placeholder replaced
+   by its resolved path and nothing added or removed, so that automatic and
+   manual creation show equivalent text. Once Admin Setup has installed
    ``docs/<Project name> Actors/Admin.md``, if Admin was newly created in
    Bootstrap (absent from Bootstrap's before scan), Admin shall update its own
    ``context.md`` to its rendered Admin seed; if Admin existed before Bootstrap,
@@ -874,24 +949,62 @@ Pristine Syspilot Setup
    a backtick ends the code span; Setup shall reject such a confirmed path by
    asking again and never alter it. Existing Actors shall be shown before creation; ``created: false`` shall
    be recorded as pre-existing and left unchanged, not claimed as configured.
-   Created/pre-existing disposition and returned or scanned path shall be
-   recorded per Actor and used for persistence decisions and ignore checks.
+   Created/pre-existing disposition, Actor metadata path, and registered
+   worktree evidence shall be recorded per Actor. As an opinionated Setup
+   default (without prompting for versioned-vs-private Actor directories), Admin
+   Setup shall probe the actual enclosing Git worktree
+   (``git -C <dir> rev-parse --show-toplevel``) for **every** recorded Actor
+   directory — including paths physically inside the main checkout, which may
+   belong to a nested Git repository:
+
+   - when the enclosing Git toplevel equals the target main checkout, Setup
+     shall ensure the directory is ignored in the target main checkout's
+     ``.gitignore`` via an additive edit that preserves existing content and
+     does not duplicate an existing rule, blocking for User resolution if the
+     path cannot be ignored cleanly (for example due to tracked files, a
+     conflicting negation rule or an unreadable ``.gitignore``);
+   - when the directory is not inside any Git worktree, Setup shall record that
+     it is outside Git version control and write no ``.gitignore`` entry; and
+   - when the enclosing Git toplevel differs from the target main checkout
+     (including a nested Git repository inside the main checkout, another
+     worktree such as ``Crew1``, or a separate external repository), Setup
+     shall check its actual ignore state via ``git check-ignore`` in that
+     enclosing worktree, recording it if ignored and stopping with a concrete
+     blocker for User resolution if not ignored, without ever silently
+     modifying another repository's or worktree's ignore policy.
 
    The before observation shall scan configured ``jarvis.actors.folder``
    (default ``.jarvis/actors``), listing every actor.yaml folder/name before
    the tool check in Bootstrap and carried into Admin Setup. It shall not claim
    equivalence to Jarvis listing.
    Discovery in Admin Setup shall use ``jarvis_listActors`` with up to 60
-   seconds allowed. Resumed Setup shall retain its before scan.
+   seconds allowed to verify registered Actor addresses (``Role`` vs
+   ``Role@Crew1``) and metadata paths under configured ``jarvis.actors.folder``
+   (without assuming crew Actor metadata directories sit inside
+   ``<repo>.worktrees/Crew1``), and shall independently verify via
+   ``git worktree list --porcelain`` that ``<repo>.worktrees/Crew1`` exists as
+   a registered Git worktree of the repository (including when crew Actors were
+   pre-existing). Setup shall state as an evidence limit that creation return
+   values and ``jarvis_listActors`` confirm metadata and registration only and
+   do not establish an observed live session working directory until an Actor
+   session runs. Resumed Setup shall retain its before scan.
 
-   Missing creation tools shall offer ACTORS ``+`` with the applicable exact
-   name(s) and summary text (Admin in Bootstrap; the remaining seven Actors and
-   their rendered seeds in Admin Setup).
-   Manual creation shall count only expected names absent before, every path its
-   rendered summary names (in Admin Setup) and explicit name-by-name User
-   confirmation. Ambiguous/colliding state shall block; missing context paths
-   shall fail the Actor gate with correction left to the User. Resumption shall
-   scan for actual Actor paths, not write them.
+   When ``jarvis_createActor`` is missing: for root Actors (root ``Admin`` in
+   Bootstrap; root ``Project Manager`` and ``Research`` in Admin Setup), Setup
+   shall offer ACTORS ``+`` with the exact name and rendered summary text as a
+   manual fallback. For ``Crew1`` worktree Actors (``Role@Crew1``), because
+   ACTORS ``+`` in Jarvis Core 0.40.0 invokes ``jarvis.newActor`` without a
+   worktree parameter and rejects ``@`` in names, Setup shall not offer ACTORS
+   ``+`` for ``Crew1`` Actors; instead, missing ``jarvis_createActor`` shall
+   stop with a concrete blocker instructing the User to enable
+   ``jarvis_core_createActor`` in the Admin chat tool picker and resume so
+   ``Crew1`` Actors are created through ``jarvis_createActor`` with
+   ``worktree: "Crew1"`` and ``createWorktree: true``.
+   Manual creation of root Actors shall count only expected root names absent
+   before, every path its rendered summary names (in Admin Setup) and explicit
+   name-by-name User confirmation. Ambiguous/colliding state shall block;
+   missing context paths shall fail the Actor gate with correction left to the
+   User. Resumption shall scan for actual Actor paths, not write them.
    Actor creation shall send no messages except Bootstrap's Admin continuation
    request under ``SYSP_REQ_SETUP_CONTINUATION`` and Admin Setup's
    User-consented onboarding messages to pre-existing target Actors missing
@@ -901,21 +1014,30 @@ Pristine Syspilot Setup
    A newly created Admin's bootstrap model is configured by Bootstrap under
    ``SYSP_REQ_SETUP_ADMIN_DELIVERY`` independently of Model Considerations and
    is preserved by Admin Setup. Only when the User adopted the Model
-   Considerations guide in Admin Setup, so that the Technical Writer can carry
-   it out, Admin shall write the line ``model: Claude Sonnet 5.5`` into
-   ``.github/agents/Technical Writer.agent.md`` immediately before creating
-   Technical Writer (when absent from the before scan), because Jarvis keeps
-   the front matter of an agent file that exists and the first session then
-   starts on that model. If Technical Writer's agent file lacks the line after
-   creation (by Jarvis or manually, including an agent file that existed
-   without the Actor), Admin shall add ``model: Claude Sonnet 5.5`` before the
-   Technical Writer receives its task and record that it applies from the next
-   session start.
+   Considerations guide in Admin Setup, so that ``Technical Writer@Crew1`` can
+   carry it out, Admin shall first ensure ``<repo>.worktrees/Crew1`` exists
+   (for example by creating another ``Crew1`` Actor first with
+   ``createWorktree: true``) and check only the canonical path
+   ``<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md``
+   immediately before creating ``Technical Writer@Crew1`` (when absent from the
+   before scan): if absent, write it with ``name: "Technical Writer@Crew1"``
+   and ``model: Claude Sonnet 5.5``; if present without ``model:``, add only
+   the missing ``model: Claude Sonnet 5.5`` line; if present with a ``model:``
+   line, leave it unchanged. Setup shall never fall back to writing the main
+   checkout's agent file, shall not replicate Jarvis Core's internal agent
+   discovery heuristics (non-canonical filenames, filename fallbacks, or
+   ``user-invocable: false`` scanning remain a known limit under the
+   2026-12-11 User KISS decision), and shall read back the canonical crew agent
+   file after creation (adding a missing ``model: Claude Sonnet 5.5`` line
+   before ``Technical Writer@Crew1`` receives its task and recording
+   next-session-start effect).
    Admin Setup shall set no other ``model:`` line, leave the agent file of an
    Actor that existed before Bootstrap unchanged, and never replace a
    ``model:`` line that an agent file already carries (including the
-   Bootstrap-configured Admin model). Each line and its result shall be
-   recorded as evidence. Setup pre-approves no later model change.
+   Bootstrap-configured Admin model). Each line, file path and disk readback
+   shall be recorded as evidence without claiming that disk readback alone
+   proves live first-session model selection. Setup pre-approves no later model
+   change.
 
 .. vc:: Jarvis creation preserves existing Actors
    :id: SYSP_VC_SETUP_ACTORS_1
@@ -943,13 +1065,17 @@ Pristine Syspilot Setup
    The configured-folder before scan precedes tool checks and survives resume;
    it is not claimed as an equivalent Jarvis listing.
 
-.. vc:: Manual Actor creation has explicit provenance
+.. vc:: Manual Actor creation applies only to root Actors and blocks missing Crew1 creation tools
    :id: SYSP_VC_SETUP_ACTORS_4
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   User confirmation, before-scan absence and every path of the rendered summary establish each manual
-   creation. Ambiguity or missing paths blocks without Setup writing Actor files.
+   Manual ACTORS ``+`` fallback applies only to root Actors (``Admin``,
+   ``Project Manager``, ``Research``) with User confirmation, before-scan
+   absence and every path of the rendered summary; ambiguity or missing paths
+   blocks without Setup writing Actor files. Missing ``jarvis_createActor`` for
+   ``Crew1`` worktree Actors does not offer ACTORS ``+`` and blocks with
+   guidance to enable ``jarvis_core_createActor`` and resume.
 
 .. vc:: Actor creation sends only declared continuation and consented onboarding messages
    :id: SYSP_VC_SETUP_ACTORS_5
@@ -997,21 +1123,59 @@ Pristine Syspilot Setup
    registry; Developer, Tester and Quality summaries name the guidelines path
    they resolved. Pre-existing Actors receive no seed and keep their context.
 
-.. vc:: Actor persistence uses observed locations
+.. vc:: Setup probes the enclosing Git worktree for every Actor folder and preserves external policies
    :id: SYSP_VC_SETUP_ACTORS_6
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   Persistence decisions and ignore checks use returned/scanned Actor paths,
-   not an assumed folder depth.
+   Admin Setup probes the actual enclosing Git worktree
+   (``git -C <dir> rev-parse --show-toplevel``) for every recorded Actor
+   directory, including paths physically inside the main checkout. Directories
+   whose enclosing toplevel is the target main checkout are ignored additively
+   in ``.gitignore`` without overwriting rules, duplicating entries or
+   prompting (blocking on tracked/unignorable paths); directories outside all
+   Git worktrees write no ``.gitignore`` entry; directories whose enclosing
+   toplevel differs from the target main checkout (including nested Git
+   repositories inside the main checkout, ``Crew1``, or external repositories)
+   are checked via ``git check-ignore`` in that enclosing worktree and block if
+   unignored without silently modifying another repository's or worktree's
+   policy.
 
 .. vc:: Jarvis discovery observes all expected Actors
    :id: SYSP_VC_SETUP_ACTORS_7
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   Jarvis discovery lists all eight Actors within the allowed 60-second wait,
-   accepting unrelated Actors.
+   Jarvis discovery lists all nine installed Actors (three root Actors:
+   ``Project Manager``, ``Research``, ``Admin``; and six ``Crew1`` Actors:
+   ``Architect@Crew1``, ``Admin@Crew1``, ``Developer@Crew1``,
+   ``Technical Writer@Crew1``, ``Tester@Crew1``, ``Quality@Crew1``) within the
+   allowed 60-second wait, accepting unrelated Actors.
+
+.. vc:: Setup creates the Crew1 worktree crew and declares Resource Mutex resources
+   :id: SYSP_VC_SETUP_ACTORS_12
+   :status: approved
+   :verifies: SYSP_REQ_SETUP_ACTORS
+
+   Admin Setup creates the six ``Role@Crew1`` Actors via ``jarvis_createActor``
+   with ``worktree: "Crew1"`` and ``createWorktree: true`` at
+   ``<repo>.worktrees/Crew1``, prepares the ``Crew1`` environment per
+   ``SYSP_REQ_SETUP_ONTOLOGY`` (from the pinned release's
+   ``docs/requirements.txt`` for a pristine target, or preserving an existing
+   environment by reusing a shared one or provisioning
+   ``<repo>.worktrees/Crew1/.venv`` from the target's declared dependency
+   source, blocking if no reproducible source exists) and verifies its Python
+   and Sphinx-Needs versions in Phase 4 (without requiring uncommitted target
+   docs in ``Crew1``), inspects existing resources via
+   ``jarvis_listResources``, declares ``Crew1``, ``{integration branch}``,
+   ``{release branch}`` (deduplicated in single-branch mode) and
+   ``release-slot`` via ``jarvis_createResource`` (reusing compatible existing
+   entries and blocking on collisions), blocks with User guidance if resource
+   tools are unavailable (``jarvis.resources.enabled`` disabled), and after
+   Phase 6 integration advances ``Crew1``'s detached HEAD to the integrated
+   ``{integration branch}`` commit and verifies the actual recorded target
+   documentation build command succeeds with zero warnings inside
+   ``<repo>.worktrees/Crew1`` before Phase 7 handoff.
 
 .. vc:: Setup leaves Actor session settings under User control
    :id: SYSP_VC_SETUP_ACTORS_8
@@ -1027,14 +1191,21 @@ Pristine Syspilot Setup
    :verifies: SYSP_REQ_SETUP_ACTORS
 
    After an adopting Setup in an empty project, ``.github/agents/Admin.agent.md``
-   carries its Bootstrap-selected model, ``.github/agents/Technical Writer.agent.md``
-   carries ``model: Claude Sonnet 5.5``, and no other agent file carries a
-   ``model:`` line; after a declining Setup in an empty project, only
-   ``.github/agents/Admin.agent.md`` carries its Bootstrap-selected model and
-   Admin Setup writes no ``model:`` line. The agent file of a pre-existing
-   Actor is unchanged, an agent file that exists without its Actor receives a
-   missing line unless it carries a ``model:`` line already, and the evidence
-   records each line with its result.
+   carries its Bootstrap-selected model,
+   ``<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md``
+   carries ``name: "Technical Writer@Crew1"`` and ``model: Claude Sonnet 5.5``,
+   and no other agent file carries a ``model:`` line; after a declining Setup
+   in an empty project, only ``.github/agents/Admin.agent.md`` carries its
+   Bootstrap-selected model and Admin Setup writes no ``model:`` line. Setup
+   checks only the canonical path
+   ``<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md``
+   (creating it if absent, adding only a missing ``model:`` line if present
+   without one, leaving it unchanged if it already carries ``model:``), never
+   falls back to the main checkout, leaves pre-existing Actors' agent files
+   unchanged, and records each line, file path and disk readback without
+   claiming that disk readback alone proves live first-session model selection;
+   non-canonical or disabled agent-file edge cases are a recorded limit, not a
+   Setup blocker.
 
 .. req:: Setup Verifies Before It Claims
    :id: SYSP_REQ_SETUP_GATES
@@ -1272,7 +1443,11 @@ Pristine Syspilot Setup
    Before script generation, Admin Setup shall inspect existing local and
    remote trunk branches (such as ``main``, ``master``, ``development``,
    ``develop``) and confirm ``{release branch}`` and ``{integration branch}``
-   with the User.
+   using opinionated defaults (proposing the existing trunk as
+   ``{release branch}``, ``development`` as ``{integration branch}``, and
+   ``Crew1`` as the default execution crew; single-branch mode remains
+   available on explicit User choice). The main repository checkout stays on
+   ``{integration branch}`` once Setup completes.
    ``{integration branch}`` shall default to ``development``. In two-branch
    mode, Admin Setup shall distinguish three states for ``{integration branch}``:
    when a local branch already exists, use it; when it exists only on a remote

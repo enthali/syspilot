@@ -118,10 +118,15 @@ assumes somebody is watching them.
 
 ### 4. Add Specialist Actors
 
-The eight persistent Syspilot actors are a reusable base roster, not a closed
+The eight Syspilot roles are a reusable base roster, not a closed
 cast. Add a project-owned specialist Actor when work needs durable expertise,
 authority, memory, and a perspective that none of the base roles should pretend
 to have.
+
+`Crew1` is the default execution crew, not a separate set of roles. Add a
+worktree crew such as `Crew2` when parallel work needs its own checkout and
+resource lock. Root Admin manages the crew and resource pool; the Project
+Manager reserves a crew before assigning a Change or Release to it.
 
 For example, a Test Hardware Actor could own safe operation of a rig and the
 evidence it produces. Project Contracts can then include that artifact and

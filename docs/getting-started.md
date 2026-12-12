@@ -24,7 +24,7 @@ intended direction that a future Change must establish and verify. The current
 stack is:
 
 - VS Code with GitHub Copilot for AI-assisted work;
-- `enthali.jarvis-core` 0.32.0 or newer for persistent actors and messaging;
+- `enthali.jarvis-core` 0.40.0 or newer for worktree Actors, messaging, and resource locks;
   Setup can install it for you, with your consent;
 - Python 3.13 or newer and `uv`;
 - Sphinx for the rendered information space; and
@@ -67,7 +67,7 @@ Syspilot would have to be updated in lockstep with it forever.
 ### Switch to Admin After Bootstrap
 
 The [Bootstrap Contract](Syspilot%20Contracts/setup.md) pins the selected
-release and prepares Admin. It checks for Jarvis Core 0.32.0 or newer in the
+release and prepares Admin. It checks for Jarvis Core 0.40.0 or newer in the
 VS Code instance hosting your session and asks before installing it or the
 optional Jarvis Flow extension for visualizing Actor messages. Skipping
 Jarvis Flow does not block Setup. If Core needs a window reload, Bootstrap
@@ -105,13 +105,40 @@ Admin shows the local and remote branches it found and asks you to confirm
 which branch carries releases and which receives Changes. The integration
 branch defaults to `development`; using the release branch for both requires
 your explicit choice. Setup puts the confirmed names into the installed Change
-Contract and, if selected, the Release Contract. It merges the verified Setup
-branch into the integration branch, leaving a separate release branch untouched.
+Contract and, if selected, the Release Contract. The main checkout runs Setup
+on the dedicated Setup branch. In Phase 6, Setup merges that branch into the
+confirmed integration branch and leaves the main checkout there. A separate
+release branch is untouched.
 
-Admin creates the remaining crew with role-specific
-[starter memory](Example%20Actor%20Memory%20Seeds/index.md). For existing Actors,
-Admin checks their memory without editing it and shows you any missing starter
-references. The existing Admin adds any missing reference to its own memory.
+Admin Setup creates root Project Manager and Research alongside the root Admin
+from Bootstrap. It creates six execution Actors in `<repo>.worktrees/Crew1`,
+addressed as `Role@Crew1`. The same eight role cards and
+[starter texts](Example%20Actor%20Memory%20Seeds/index.md) serve nine instances
+because Admin runs in both locations. There is no shared-checkout
+crew option. Keep all Actor chats in the main VS Code window; a separate
+worktree window does not share Jarvis messaging or locks.
+
+If the creation tool is unavailable, the **ACTORS** `+` fallback is for root
+Actors only. To create the crew Actors, enable `jarvis_core_createActor` in
+the Admin chat tool picker and resume Setup.
+
+Setup checks which Git worktree, if any, actually contains each Actor
+directory. A folder inside the main checkout can belong to a nested Git
+repository, and a folder outside it can belong to another worktree. See
+"Worktree Crew and Resource Locks" in [Operations](operations.md). Setup declares
+resource locks for the crew, the distinct branch names, and `release-slot`.
+If your project has no
+Sphinx-Needs environment, Setup creates `Crew1/.venv` from the pinned
+Syspilot release's dependencies. If you already have a shared or external
+documentation environment that `Crew1` can use directly, Setup reuses it
+unchanged. If your environment is local to the main checkout, Setup leaves it
+untouched and creates `Crew1/.venv` from your project's declared dependencies.
+After integration, Setup advances the detached `Crew1` worktree and verifies
+the recorded documentation build there.
+
+For existing Actors, Admin checks their memory without editing it and shows
+you any missing starter references. The existing Admin adds any missing
+reference to its own memory.
 Other Actors with missing references receive a request to update their own
 memory only with your consent. A queued request does not mean the Actor has
 already updated its memory.
@@ -121,10 +148,11 @@ copy of the [example guidelines](coding-guidelines.md).
 
 Admin Setup cannot claim success until every mandatory gate has passed. A gate
 is either `pending`, `passed`, or `failed`. While any gate is not `passed`,
-including Actor discovery that has not yet listed all eight Actors and a
-documentation build with warnings, the baseline stays unverified and nothing is
-handed to the Project Manager. Git integration follows the passed gates. The
-record then reads `verified` with the Project Manager named and the handoff
+the baseline stays unverified and nothing is handed to the Project Manager.
+This includes missing registration evidence for any expected Actor instance
+or for `Crew1`, or a documentation build with warnings. Registration does not
+verify a live Actor session's working directory. Git integration follows the
+passed gates. The record then reads `verified` with the Project Manager named and the handoff
 pending; it reads `handed off` only after the Project Manager has acknowledged
 it, and Setup reports completion only then. If the message cannot be sent, the
 record stays unchanged and Setup tells you to give the Project Manager's chat the
@@ -154,9 +182,11 @@ Project Manager starts a normal Change before anyone modifies the ontology;
 the existing Ontology skill supplies technical guidance inside that Change.
 
 If you adopt [Model Considerations](model-considerations.md), Admin Setup
-installs the guide, configures the Technical Writer's initial model where
-applicable, and gives the Technical Writer a follow-up task. It does not
-change Admin's model.
+installs the guide, prepares the agent file for a new `Technical Writer@Crew1`
+at the canonical path in the crew worktree, and gives the Technical Writer
+a follow-up task. Setup leaves any existing model line unchanged.
+It does not change Admin's model. Reading the crew file confirms its
+contents, not the model a live session used.
 
 ## Read the Reference Implementation
 

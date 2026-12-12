@@ -353,8 +353,8 @@ class InstallationBoundaryTests(unittest.TestCase):
         self.assertIn("neither Setup Contract is installed as a Contract", row)
 
     def test_the_admin_exists_from_bootstrap_and_only_the_eight_crew_actors_are_created_by_admin_setup(self):
-        self.assertIn("Admin Setup creates the seven crew Actors through Jarvis; the eighth, the Admin, exists from Bootstrap", A)
-        self.assertIn("create the seven crew Actors through Jarvis; the Admin exists from Bootstrap", A)
+        self.assertIn("Admin Setup creates eight Actors through Jarvis and the ninth, the root Admin, exists from Bootstrap", A)
+        self.assertIn("create eight Actors through Jarvis, two root Actors and six in the worktree crew `Crew1`; the root Admin exists from Bootstrap", A)
 
     def test_admin_setup_writes_no_message_except_the_two_declared_ones(self):
         self.assertIn("Admin Setup opens no Actor session itself", A)
@@ -475,7 +475,10 @@ class AdminRoleCardTests(unittest.TestCase):
         syspilot = read(ROOT / "docs" / "Syspilot Actors" / "Admin.md")
         example = read(ROOT / "docs" / "Example Actors" / "Admin.md")
         # The only declared deviation is the release branch name.
-        self.assertEqual(syspilot.replace("`main`", "the release branch"), example)
+        self.assertEqual(
+            syspilot.replace("to `main` under the `main` lock", "to the release branch under its lock"),
+            example)
+        self.assertNotIn("`main`", example)
         text = flat(syspilot)
         self.assertIn("Bootstrap Contract hands it off", text)
         self.assertIn("queued request or a manual prompt", text)
@@ -556,8 +559,8 @@ class AdminBootstrapModelTests(unittest.TestCase):
         self.assertIn("is preserved by Admin Setup", t)
         self.assertIn("including the Bootstrap-configured Admin model", t)
         vc = flat(next(b for b in needs().values() if "Setup sets the Technical Writer model only on adoption" in flat(b)))
-        self.assertIn("Admin.agent.md`` carries its Bootstrap-selected model, ``.github/agents/Technical Writer.agent.md`` carries ``model: Claude Sonnet 5.5``", vc)
-        self.assertIn("Technical Writer.agent.md", vc)
+        self.assertIn("Admin.agent.md`` carries its Bootstrap-selected model, ``<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md`` carries ``name: \"Technical Writer@Crew1\"`` and ``model: Claude Sonnet 5.5``", vc)
+        self.assertIn("Technical Writer@Crew1.agent.md", vc)
 
     def test_guides_describe_the_bootstrap_model_and_the_unchanged_admin(self):
         gs = flat(read(ROOT / "docs" / "getting-started.md"))

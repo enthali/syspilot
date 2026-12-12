@@ -62,7 +62,7 @@ class SetupTests(unittest.TestCase):
     def test_setup_installs_eight_cards_and_creates_seven_crew_actors(self):
         text = flat(read(SETUP))
         self.assertIn("copy eight files", text)
-        self.assertIn("creates the seven crew Actors through Jarvis; the eighth, the Admin, exists from Bootstrap", text)
+        self.assertIn("creates eight Actors through Jarvis and the ninth, the root Admin, exists from Bootstrap", text)
         self.assertNotRegex(text, r"\b[Nn]ine\b")
         self.assertNotRegex(text, r"\| Release \|")
 
@@ -93,9 +93,9 @@ class ReleaseOwnershipTests(unittest.TestCase):
     def test_the_process_owner_first_receiver_and_closure_owner(self):
         text = read(RELEASE_CONTRACTS[0])
         self.assertIn("**Process owner:** Project Manager", text)
-        self.assertIn("- **First handoff:** Admin.", text)
+        self.assertIn("- **First handoff:** `Admin@<crew>`, the Admin of the assigned crew.", text)
         self.assertIn("- **Closure responsibility:** Project Manager.", text)
-        self.assertIn("5. Transfer current responsibility to Admin.", text)
+        self.assertIn("6. Transfer current responsibility to `Admin@<crew>`.", text)
         self.assertIn("Transfer current responsibility to the Project Manager, who completes Closure in order", text)
 
     def test_workflow_and_gate_changes_split_decision_wiring_and_review(self):
@@ -110,7 +110,7 @@ class ReleaseOwnershipTests(unittest.TestCase):
             self.assertNotRegex(text, r"\| Release \|", path.parent.name)
         text = flat(read(RELEASE_CONTRACTS[0]))
         self.assertIn("The Technical Writer is the only writer of `docs/releasenotes.md`", text)
-        self.assertIn("Admin moves the Change Contract of every Change in the inventory", text)
+        self.assertIn("`Admin@<crew>` moves the Change Contract of every Change in the inventory", text)
         self.assertIn("Quality and Admin reviewed the complete difference from P to R", text)
         self.assertIn("The Project Manager recorded the closure outcome", text)
         example = flat(read(RELEASE_CONTRACTS[1]))
@@ -129,7 +129,7 @@ class RoleCardTests(unittest.TestCase):
             self.assertRegex(flat(read(folder / "Technical Writer.md")), r"release notes (in `docs/releasenotes.md` )?under a Release Contract", folder.name)
             pm = flat(read(folder / "Project Manager.md"))
             self.assertIn("Owns the Release process", pm, folder.name)
-            self.assertIn("Admin as first receiver", pm, folder.name)
+            self.assertIn("`Admin@<crew>` as first receiver", pm, folder.name)
             self.assertIn("Owns what the release gate checks and publishes", pm, folder.name)
             self.assertIn("as mandatory consultee, decides whether a change to a release workflow definition or gate is acceptable; workflow wiring stays with Admin and independent review with Quality", pm, folder.name)
             for card in folder.glob("*.md"):

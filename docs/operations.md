@@ -14,7 +14,7 @@ agent files. Prices and cache reuse need checking in the project's own environme
 For local development and documentation builds, use:
 
 - VS Code with GitHub Copilot;
-- the `enthali.jarvis-core` extension, version 0.32.0 or newer, for actor identity
+- the `enthali.jarvis-core` extension, version 0.40.0 or newer, for worktree Actors, resource locks, actor identity
   and messaging;
 - `uv` available on your `PATH`;
 - Python 3.13 or newer; and
@@ -122,9 +122,11 @@ see [Contract Statistics](contract-statistics.md) for running it and interpretin
 the local record.
 
 Admin Setup offers the [Model Considerations guide](model-considerations.md).
-Adoption can set the initial model only for a newly created Technical Writer;
-it never changes Admin's model. Admin records the decision, model changes,
-and Technical Writer follow-up in the Admin Setup record.
+If adopted, Setup prepares the agent file for a new `Technical Writer@Crew1`
+at the canonical path in `Crew1`, not in the main checkout. It preserves any
+existing model line and does not scan for alternative definitions. Setup records the file readback,
+which does not prove which model a live session used; it never changes Admin's model.
+See the guide for the creation order and the limits of this check.
 
 The successful handoff identifies the selected ontology and its configured
 path. The Project Manager explains its artifact types, statuses, and
@@ -143,6 +145,68 @@ text, scaffold, and fixture checks are not end-to-end runtime proof, and a
 reported Setup run does not establish which individual scenarios passed.
 Keep those evidence limits separate from the supported installation steps in
 [Getting Started](getting-started.md).
+
+## Worktree Crew and Resource Locks
+
+The main checkout runs Setup on a dedicated branch and stays on the confirmed
+integration branch after Phase 6 merges Setup into it. It hosts root Project
+Manager, Research, and Admin. Setup creates `Crew1` at
+`<repo>.worktrees/Crew1`. Use `Role@Crew1` for the six crew Actors;
+`Admin` and `Admin@Crew1` share a role card but have different scopes.
+Root Admin manages repo-wide infrastructure, worktrees, and the resource
+pool; crew Admin manages its worktree and starts Release execution.
+
+Jarvis stores Actor metadata under `jarvis.actors.folder` (`.jarvis/actors/`
+by default). Setup checks registered addresses and metadata with
+`jarvis_listActors` and independently confirms that `Crew1` is registered
+with `git worktree list --porcelain`, even for pre-existing crew Actors.
+These checks do not show where a live Actor session is running.
+
+Setup identifies the actual enclosing Git worktree for every recorded Actor
+directory, including paths physically inside the main checkout that belong
+to nested repositories. If the enclosing worktree is the main checkout,
+Setup adds an ignore entry only if needed and verifies the directory is
+ignored. If there is no enclosing worktree, Setup records that the directory
+is outside Git and adds no entry. In any other worktree, including a nested
+repository or `Crew1`, Setup checks the ignore state without changing the
+rules. Setup blocks if a main-checkout path cannot be ignored or a path in
+another worktree is not ignored.
+
+If only the Actor creation tool is missing, **ACTORS** `+` is a fallback
+for root Actors only. Crew creation blocks until you enable
+`jarvis_core_createActor` in the Admin chat tool picker and resume Setup.
+
+Setup declares `Crew1`,
+the branch names (one if shared), and `release-slot`, reusing compatible
+entries. An incompatible collision or disabled Resource Mutex blocks Setup.
+Setup reports what the User must resolve rather than changing User settings.
+
+Setup prepares and checks the `Crew1` documentation environment before the
+mandatory gates:
+
+- If no project Sphinx-Needs environment exists, Setup creates `Crew1/.venv`
+  from the pinned release's `docs/requirements.txt`.
+- If `Crew1` can directly use a preserved shared or external environment,
+  Setup reuses it unchanged.
+- If the preserved environment is local to the main checkout, Setup leaves
+  it untouched and creates `Crew1/.venv` from the project's declared
+  dependencies plus any User-approved Syspilot additions. Setup blocks and
+  asks for guidance if there is no reproducible dependency source or
+  provisioning fails.
+
+The Documentation gate checks the build in the main checkout. After
+integration, Setup advances the detached `Crew1` worktree to the integrated
+commit and runs the project's recorded documentation build there with the
+prepared environment. A build failure or warning blocks the handoff.
+
+Keep all Actors in one main VS Code window. A separate worktree window does
+not share messaging or locks. Before editing after a crew commit, check the
+file's checkout path and reload a stale main-checkout buffer.
+
+The Project Manager holds the crew lock for the full execution Contract and
+also holds `release-slot` for a Release. Crew Actors never acquire their own
+crew lock. Record holds in `Resources`; if a request is queued, end the turn
+and wait for the Jarvis wake-up rather than polling.
 
 ## Updates Are Separate Changes
 
@@ -164,8 +228,10 @@ analysis, and the User's authorization.
 
 The Project Manager owns the Release process, including scope, inventory,
 version, and closure. The User approves `Release start` before the Project
-Manager hands off to Admin, who owns archiving, infrastructure, preflight, and
-publication. The Technical Writer owns the release notes as well as the guides
+Manager hands off to `Admin@<crew>`, who owns archiving, infrastructure, and
+preflight, and publishes in two-branch mode. In single-branch mode root Admin
+publishes from the clean main checkout under the shared branch lock. The
+Technical Writer owns the release notes as well as the guides
 and portal. Quality verifies the release independently. Permission to start
 does not authorize publication; only the User can authorize the push.
 
@@ -176,8 +242,8 @@ that alter what an adopter sees or does. Quality checks coverage against
 that classification, not against the whole inventory.
 
 Each publication runs under a Release Contract, defined by the
-[Release process](Syspilot%20Contracts/release.md). Its preflight runs on the
-`development` commit to be released, with release notes, user documentation, and
+[Release process](Syspilot%20Contracts/release.md). Its preflight runs on
+`release/v{version}` in the assigned crew worktree, with release notes, user documentation, and
 the content-unchanged archive moves of shipped Change Contracts to
 `docs/changes/v{version}/` already committed. Four local checks run in order:
 documentation tests, the strict clean documentation build, release QA suites,
@@ -204,8 +270,8 @@ atomic: Pages may already be deployed when GitHub Release creation fails. Any
 failure after the tag, including partial publication, stops the release, becomes
 a recorded blocker and is escalated to the User; the tag stays in place.
 
-Commit the push authorization in the release record after the preflighted
-commit P and before merging to release commit R. The separate, write-free check
+Commit the push authorization in the release record on `release/v{version}`
+after the preflighted commit P and before merging to release commit R. The separate, write-free check
 `uv run python scripts/check_release_record.py P R v{version}` checks the
 ancestor/path rule, protected content, version, P's full SHA and required
 template headings. It does not establish evidence-only changes: Quality and
@@ -214,8 +280,10 @@ unprotected procedure and failure-rule text. Non-evidence changes are rejected
 or require a new preflight. Evidence unavailable in R is recorded after the tag
 in a later record-only commit, without moving the tag. Admin then hands off
 to the Project Manager, who merges the release state on `main` back into
-`development`, pushes both branches with the post-release evidence and closure
-record, and records the outcome. [Branching](branching.md) explains the
+`development` under the integration lock in two-branch mode, pushes both
+branches with the post-release evidence and closure record, and records the
+outcome. Single-branch mode skips the back-merge and pushes the shared branch
+once at closure. [Branching](branching.md) explains the
 sequence and comparison in more detail.
 
 ## When the Documentation Build Fails
@@ -263,7 +331,7 @@ correctness. An existing project ontology gains none of these checks from Setup.
 
 ## When Actor Messaging Fails
 
-Check that Jarvis Core 0.32.0 or newer is installed in the VS Code instance and
+Check that Jarvis Core 0.40.0 or newer is installed in the VS Code instance and
 profile that host the session; an extension list read through another `code`
 command is not evidence. An installed extension does not guarantee that the
 session offers its tools; a window reload may be needed. An ordinary chat session

@@ -41,6 +41,12 @@ once. Copy only Part 2 to create an instance: it tracks the current state,
 gates, evidence, and closure. Its `Process` header points to Part 1. Single-run
 Setup Contracts stay whole as runbooks.
 
+Change and Release also record `Assigned crew` and `Resources`. The Project
+Manager reserves the crew worktree for the full execution Contract through
+the Jarvis Resource Mutex. The table records the holds; it does not acquire
+them. Crew Actors use their qualified addresses and do not acquire their own
+crew lock.
+
 Five rules hold for every Contract kind, including kinds added later. The
 process definition or single-run runbook carries them. The handing-over actor
 appends one line to the Handover log in the same commit that changes the

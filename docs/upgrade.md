@@ -48,10 +48,40 @@ leave before new actors arrive, for the reason given under Pitfalls.
    files in which the old setup kept a project's role-specific adaptations; in
    the earlier agent-based setup they were the `syspilot.<name>.tailoring.md`
    files. Do this before creating any of the new actors.
-4. **Decide where actor memory lives.** Versioned with the project or private is
-   a project decision. Keep all actor folders in one place, under one
-   decision, and apply it to each generated actor directory as one unit.
-5. **Create missing actors.** Use the selected release's
+4. **Prepare the worktree layout.** Use Jarvis Core 0.40.0 or newer. Keep
+   the main checkout on the integration branch and `Crew1` in
+   `<repo>.worktrees/Crew1`. Use an existing shared or external documentation
+   environment unchanged if `Crew1` can use it directly; otherwise prepare the
+   crew environment as described under "Worktree Crew and Resource Locks" in
+   [Operations](operations.md).
+   Check each Actor directory under `jarvis.actors.folder` (`.jarvis/actors/`
+   by default) in its actual enclosing Git worktree, even if it is physically
+   inside the main checkout. If the enclosing worktree is the main checkout,
+   add an ignore entry only if needed and verify the directory is ignored.
+   If it is outside all Git worktrees, add no entry. If it is inside another
+   worktree, including a nested repository or `Crew1`, verify it is already
+   ignored there. Stop and resolve any
+   unignored path before continuing; do not silently change another
+   worktree's ignore policy. Verify the
+   Resource Mutex entries for `Crew1`, the distinct branch names, and
+   `release-slot`; use the main VS Code window for all Actors.
+5. **Create missing Actors in the right checkout.** Keep root Project Manager,
+   Research, and Admin in the main checkout. Put the six execution Actors in
+   `Crew1`, addressed as `Role@Crew1`. If the creation tool is unavailable,
+   **ACTORS** `+` can create only root Actors. Enable
+   `jarvis_core_createActor` in the tool picker before creating crew Actors.
+   Check registered Actor addresses and metadata separately from
+   `Crew1`'s registration in `git worktree list --porcelain`. Neither
+   listing shows a live session's working directory. If configuring the
+   Technical Writer's model after `Crew1` exists, check only the canonical path
+   `<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md`.
+   If absent, create it with `name: "Technical Writer@Crew1"` and the model
+   agreed for the upgrade. If present without a `model:` line, add only that
+   line. If it already has a `model:` line, leave it unchanged. Do not use
+   the main checkout as a fallback. This check does not reproduce Jarvis
+   agent discovery; reading the file back verifies its contents, not the
+   model a live session used.
+   Both Admin instances use the same role card. Use the selected release's
    [starter texts](Example%20Actor%20Memory%20Seeds/index.md) with your project
    paths. Confirm your coding guidelines first; if you do not have any, use the
    [example](coding-guidelines.md) as a starting point. Each new actor's

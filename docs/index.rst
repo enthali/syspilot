@@ -13,7 +13,9 @@ ownership, evidence, and current responsibility visible while work progresses.
     :doc:`getting-started` for installation, and see :doc:`operations` for the
     distinction between reported Setup runs and demonstrated scenario coverage.
 
-Eight persistent actors contribute through distinct areas of authority. They do
+Eight roles contribute through distinct areas of authority. Setup puts root
+Actors in the main checkout and an execution crew in the ``Crew1`` worktree.
+They do
 not follow one fixed relay. The included, open artifacts in a Contract determine
 which owner can make the next useful move, while the Contract always names
 exactly one currently responsible actor.

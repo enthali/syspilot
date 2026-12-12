@@ -213,10 +213,14 @@ Contract Documents
      instance, carries a ``**Process:**`` header field naming its governing
      Part 1 document (concrete path in Syspilot's own templates; fill-in path
      placeholder in Example templates under ``SYSP_REQ_EXAMPLES``) with an
-     explicit read-first instruction for receiving Actors, and holds only
-     runtime tracking state (header, handover log table, intent/objective,
-     artifacts/gates table, owner evidence sections, and closure checklist)
-     without duplicating Part 1's multi-paragraph process prose.
+     explicit read-first instruction for receiving Actors, carries an
+     ``**Assigned crew:**`` header field and a ``## Resources`` table in
+     execution Contracts (``change.md``, ``release.md`` and Example
+     counterparts) tracking Jarvis Resource Mutex holds, and holds only
+     runtime tracking state (header, handover log table, resources table,
+     intent/objective, artifacts/gates table, owner evidence sections, and
+     closure checklist) without duplicating Part 1's multi-paragraph process
+     prose.
 
    Single-run materialized Contracts (``setup.md``, ``setup-admin.md``) are
    not split into Part 1 and copied Part 2. Part 2 of ``release.md`` shall
@@ -238,7 +242,9 @@ Contract Documents
    carries Part 1 durable rules once and a Part 2 runtime template with a
    ``**Process:**`` header pointer and explicit read-first instruction back to
    Part 1, without duplicating Part 1 multi-paragraph process prose in Part 2;
-   ``release.md`` preserves all ``check_release_record.py`` structure.
+   execution Contracts (``change.md``, ``release.md``) carry ``**Assigned
+   crew:**`` and a ``## Resources`` table; ``release.md`` preserves all
+   ``check_release_record.py`` structure.
 
 .. vc:: Compacted instruction and Contracts preserve invariants and leave Jarvis files untouched
    :id: SYSP_VC_CONTRACT_TWO_PART_2

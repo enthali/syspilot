@@ -9,8 +9,15 @@ Change Contract
    :realized_by: docs/Syspilot Contracts/change.md
 
    Every modification to versioned source code or documentation shall use a
-   tailored Change Contract, initialized by Project Manager on a feature branch
-   named from the Change, committed before first handoff to Architect.
+   tailored Change Contract, initialized by Project Manager after acquiring an
+   available crew lock (e.g. ``Crew1``) via the Jarvis Resource Mutex, with the
+   feature branch created and checked out inside ``<repo>.worktrees/<crew>``
+   (keeping the main checkout on ``development`` / ``{integration branch}``),
+   recording ``**Assigned crew:**`` and ``## Resources``, and committed before
+   first handoff to ``Architect@<crew>``.
+   Project Manager shall hold the crew lock for the full Change Contract and
+   release it after closure; crew Actors (``Role@<crew>``) shall never acquire
+   their own crew lock.
 
    The template shall carry the inherited Contract rules, including a Project
    Manager-owned Handover log. Its note states the completed work and facts
@@ -23,8 +30,11 @@ Change Contract
    :status: approved
    :verifies: SYSP_REQ_CHANGE_CONTRACT
 
-   The process applies to versioned code/document changes and initializes a
-   committed tailored Contract with Architect as first receiver.
+   The process applies to versioned code/document changes, acquires the
+   assigned crew lock, creates the feature branch in the crew worktree without
+   switching the main checkout, and initializes a committed tailored Contract
+   with ``**Assigned crew:**``, ``## Resources``, and ``Architect@<crew>`` as
+   first receiver.
 
 .. vc:: Change reuses the shared handling contract
    :id: SYSP_VC_CHANGE_CONTRACT_2
@@ -176,10 +186,12 @@ Change Contract
    branch and integration state: ``active`` during work and ``merged`` after
    squash-integration into ``development``. The branch name shall appear only
    in that row; no-branch cases shall use ``Included``, not a special branch value.
-   This authority shall cover branch creation, squash-integration into
-   ``development`` and pushing ``development`` (or ``{integration branch}`` in
-   the example) to its configured remote at Change Closure, leaving promotion
-   to ``main`` to a Release Contract.
+   This authority shall cover feature-branch creation inside the assigned crew
+   worktree (keeping the main checkout on ``development`` / ``{integration
+   branch}``), squash-integration into ``development`` under the
+   ``{integration branch}`` Resource Mutex lock, and pushing ``development``
+   (or ``{integration branch}`` in the example) to its configured remote at
+   Change Closure, leaving promotion to ``main`` to a Release Contract.
    Branch creation, integration and closure push shall stay with the single
    actor holding current responsibility at those moments.
 

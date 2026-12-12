@@ -160,10 +160,21 @@ unchanged. This choice is independent of adopting this guide.
 
 Admin Setup asks whether to adopt this guide. If you say yes, it installs
 the guide and asks the Technical Writer to run steps 1 to 3 and set a monthly
-heartbeat. For a new Technical Writer, Admin adds `model: Claude Sonnet 5.5`
-before creating the Actor if the line is missing. If the line is still
-missing after creation, including manual creation, Admin adds it before
-sending the follow-up task. It then applies from the next session start.
+heartbeat. For a new `Technical Writer@Crew1`, Admin creates the other five
+crew Actors first so that `Crew1` exists. Before creating the Technical Writer,
+Admin checks only `<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md`.
+If the file is absent, Admin creates it with `name: "Technical Writer@Crew1"`
+and `model: Claude Sonnet 5.5`. If it exists without a `model:` line, Admin
+adds only that line. If it already has a `model:` line, Admin leaves it
+unchanged, even if it names a different model.
+
+Setup never falls back to the main checkout or tries to reproduce Jarvis
+agent discovery. Non-canonical filenames, filename-based matching, and
+`user-invocable: false` can affect what Jarvis selects; Setup does not check
+for them or block on them. After creation, Admin reads back the canonical
+file. If the model line is still missing, Admin adds it before sending the
+follow-up task; it applies from the next session start. Readback verifies
+the configuration on disk, not the model used in the first session.
 
 Admin Setup leaves pre-existing Actors' files and existing `model:` lines
 unchanged. If you decline or do not answer, it does not install this guide,

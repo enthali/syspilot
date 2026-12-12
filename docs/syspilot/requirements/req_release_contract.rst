@@ -9,8 +9,18 @@ Release Contract
    :realized_by: docs/Syspilot Contracts/release.md
 
    Every publication shall use a Release Contract initialized by Project Manager
-   from the canonical template at ``docs/releases/v{version}.md`` and committed
-   before first handoff to Admin. Project Manager shall own the process,
+   from the canonical template at ``docs/releases/v{version}.md`` after
+   acquiring ``release-slot`` and an assigned crew lock via the Jarvis Resource
+   Mutex, creating and checking out a distinct release preparation branch
+   ``release/v{version}`` from ``development`` / ``{integration branch}``
+   inside ``<repo>.worktrees/<crew>``, recording ``**Assigned crew:**`` and
+   ``## Resources`` (covering ``release-slot``, the assigned crew,
+   ``{integration branch}`` and ``{release branch}``, deduplicated in
+   single-branch mode), and committing before first handoff to
+   ``Admin@<crew>``. Release preparation work shall execute on
+   ``release/v{version}`` inside the assigned crew worktree without switching
+   the main checkout off ``development`` / ``{integration branch}``.
+   Project Manager shall own the process,
    ``Objective and scope``, ``Change inventory``, ``Version``, ``Closure``,
    what the release gate checks and publishes, and mandatory-consultee
    acceptance decisions on release workflow or gate changes (while Admin owns
@@ -37,8 +47,9 @@ Release Contract
    :verifies: SYSP_REQ_RELEASE_CONTRACT
 
    The registered process initializes the record at the stated path with
-   Admin as first receiver after ``Release start`` approval and Project Manager
-   as process and closure owner.
+   ``**Assigned crew:**``, ``## Resources``, ``Admin@<crew>`` as first receiver
+   after ``Release start`` approval and Project Manager as process and closure
+   owner.
 
 .. vc:: Release mode requires a reachable User
    :id: SYSP_VC_RELEASE_CONTRACT_2
@@ -88,8 +99,9 @@ Release Contract
    ``complete`` or reasoned ``not applicable``.
    Example updates shall not be deferred to release-time merging.
 
-   Before preflight, Admin shall commit content-unchanged moves of all included
-   Change Contracts to ``docs/changes/v{version}/`` on ``development``.
+   Before preflight, ``Admin@<crew>`` shall commit content-unchanged moves of
+   all included Change Contracts to ``docs/changes/v{version}/`` on the release
+   preparation branch ``release/v{version}`` inside the assigned crew worktree.
    Internal relative links shall not be rewritten. No shipped Contract shall
    remain directly in ``docs/changes/``.
 
@@ -137,7 +149,9 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Preflight shall run on the intended ``development`` commit P after notes,
+   Preflight shall run on the intended commit P on the release preparation
+   branch ``release/v{version}`` (branched from ``development`` /
+   ``{integration branch}`` inside the assigned crew worktree) after notes,
    version heading, documentation and archived Changes are committed.
    It shall record commands, commit and results for exactly four local checks:
    build-runner tests, strict clean documentation build, release QA suites and
@@ -355,8 +369,9 @@ Release Contract
    The authorization shall acknowledge local-only tests, runner execution first
    proven by the tag run, a new-version fix without moving the tag after failure,
    and any triggered validation-only run before push.
-   It shall be committed in the record on ``development`` after P and before
-   the merge to R, and reviewed by Quality; no append-only mechanism shall be claimed.
+   It shall be committed in the record on ``release/v{version}`` after P and
+   before the merge to R, and reviewed by Quality; no append-only mechanism
+   shall be claimed.
 
 .. vc:: Tagged state already contains the reviewed push authorization
    :id: SYSP_VC_RELEASE_AUTHORIZATION_1
@@ -374,8 +389,23 @@ Release Contract
    :realized_by: docs/Syspilot Contracts/release.md
 
    Publication shall require Quality's direct ``proceed`` judgment from recorded
-   commands/results and no open issue. Admin shall push ``main`` before the
-   tag, placing the tag only on R on ``main``.
+   commands/results and no open issue. In two-branch mode (``{release branch}``
+   distinct from ``{integration branch}``), ``Admin@<crew>`` shall acquire the
+   ``{release branch}`` Resource Mutex lock, check out ``{release branch}``
+   inside the assigned crew worktree, merge ``release/v{version}`` to form R,
+   run ``scripts/check_release_record.py``, push ``main`` / ``{release branch}``
+   before the tag, place the tag only on R on ``main`` / ``{release branch}``,
+   and release the lock. In single-branch mode (``{release branch}`` equals
+   ``{integration branch}``, which remains checked out in the main checkout),
+   ``Admin@<crew>`` shall hand off Publication to root ``Admin`` (so no crew
+   Actor mutates the main checkout): root ``Admin`` shall acquire the shared
+   branch Resource Mutex lock, verify the main checkout is clean (stopping with
+   a concrete blocker if dirty, never stashing or discarding), merge
+   ``release/v{version}`` into ``{release branch}`` on the main checkout to
+   form R, run ``scripts/check_release_record.py``, push ``{release branch}``
+   before the tag, record post-tag evidence on ``{release branch}``, release
+   the branch lock, and hand back to root Project Manager for Closure (with no
+   separate back-merge needed).
    The tag shall satisfy ``SYSP_REQ_RELEASE_VERSION``.
 
    The record shall contain P and push authorization before R.

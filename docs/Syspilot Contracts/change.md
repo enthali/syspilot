@@ -10,7 +10,7 @@ This process applies the [Contract Documents](contract-documents.md) method and 
 - **Canonical template:** The `Canonical Change Contract Template` section in this document.
 - **Concrete instances:** `docs/changes/<change>.md`.
 - **Initial responsibility:** Project Manager, who creates the Change Contract, completes its intent and required fields, and prepares it for the User-owned `Contract release` gate.
-- **First handoff:** Architect, who determines the required architecture and specification work before further artifact owners proceed.
+- **First handoff:** `Architect@<crew>`, the Architect of the assigned crew, who determines the required architecture and specification work before further artifact owners proceed.
 - **Closure responsibility:** Project Manager.
 - **Closure conditions:** The checklist in the template's `Closure` section.
 
@@ -34,13 +34,16 @@ These rules govern every Change Contract instance; the instance does not repeat 
 The Project Manager initializes a change as one consistent version-controlled state:
 
 1. Choose a lowercase, hyphenated change name.
-2. Create the Change's feature branch from `development` using that change name.
-3. Copy the canonical template from `# Change Contract: {NAME}` through the end of this file to `docs/changes/<change>.md`.
-4. Select the agreed Operation Mode, remove the template note and the two non-applicable mode rules, replace the remaining placeholders, tailor the artifact set, and complete the header and `Intent And Outcome` section.
-5. Record evidence that the intent and outcome text is settled, and set its status to `approved`.
-6. Ask the User to set the User-owned `Contract release` gate to `approved`, and in that same step open the Contract document in the User's editor, because the User reviews it before deciding; no other actor may set the gate, and artifact work remains blocked until it reads `approved`.
-7. Commit the branch and initialized Change Contract.
-8. Transfer current responsibility to the Architect as the first artifact owner.
+2. Acquire the `Crew1` resource lock (or the lock of another idle crew) with `jarvis_acquireResource`; when it is queued, end the turn and wait for the wake-up. The Project Manager holds the crew lock for the full Contract, and no Crew Actor acquires its own crew.
+3. Create the Change's feature branch from `development` using that change name inside the crew worktree `<repo>.worktrees/<crew>`, with `git switch -c <change> development` run there. The main checkout stays on `development` and is never switched.
+4. Copy the canonical template from `# Change Contract: {NAME}` through the end of this file to `docs/changes/<change>.md`.
+5. Select the agreed Operation Mode, remove the template note and the two non-applicable mode rules, replace the remaining placeholders, tailor the artifact set, and complete the header and `Intent And Outcome` section.
+6. Record evidence that the intent and outcome text is settled, and set its status to `approved`.
+7. Ask the User to set the User-owned `Contract release` gate to `approved`, and in that same step open the Contract document in the User's editor, because the User reviews it before deciding; no other actor may set the gate, and artifact work remains blocked until it reads `approved`.
+8. Record the assigned crew in the header field `Assigned crew` and the held resources in the `Resources` table, then commit the branch and initialized Change Contract from the crew worktree.
+9. Transfer current responsibility to `Architect@<crew>` as the first artifact owner.
+
+At closure the Project Manager takes the `development` resource lock for the squash integration, pushes, releases the `development` lock and then the crew lock, and marks both rows of the `Resources` table released. `Assigned crew` and `Resources` are Part 2 runtime items of this Contract. Run all Actors from the one main VS Code window and never open a crew worktree as a separate window, because that window shares neither messaging nor locks; a file buffer opened from the main checkout can be stale after a crew Actor commits.
 
 ## Canonical Change Contract Template
 
@@ -52,6 +55,7 @@ The Project Manager initializes a change as one consistent version-controlled st
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none | {decision or action currently needed}<br>
 **Created:** {DATE}<br>
+**Assigned crew:** {crew, e.g. Crew1}<br>
 - **Operation Mode**: user-guided (default) | autonomous | unattended; select one with the User before Contract release
 
 *(Template note - delete this line and the two non-applicable mode bullets once the mode is picked.)*
@@ -64,6 +68,13 @@ The Project Manager initializes a change as one consistent version-controlled st
 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
+
+## Resources
+
+| Resource | Held by | Status |
+|---|---|---|
+| {crew, e.g. Crew1} | Project Manager | held / released |
+| development | Project Manager | not held / held at closure / released |
 
 ## Intent And Outcome
 

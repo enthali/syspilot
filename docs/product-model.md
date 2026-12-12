@@ -56,7 +56,13 @@ Every actor combines four pieces:
   knowledge. Other actors may read it as contextual evidence, but only its
   owner may modify it.
 
-The current base roster is deliberately compact:
+After Setup, the main checkout stays on the integration branch and hosts root
+Project Manager, Research, and Admin. The default `Crew1` worktree hosts Architect,
+Admin, Developer, Technical Writer, Tester, and Quality, addressed as
+`Role@Crew1`. Eight roles serve nine initial Actor instances because root
+Admin manages shared infrastructure and crew Admin manages its worktree.
+
+The base roles are:
 
 | Actor | Durable area of authority |
 |---|---|

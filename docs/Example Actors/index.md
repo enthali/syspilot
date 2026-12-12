@@ -1,6 +1,6 @@
 # Example Actors
 
-Generic role cards of the eight persistent Syspilot actors. Setup copies them into an adopting project's Actors folder, `docs/<Project name> Actors/`, named after the project, where the project owns and adapts them. This file serves the Syspilot documentation build and is not installed, because Setup generates the registry of the adopting project.
+Generic cards for Syspilot's eight persistent roles. Setup copies them into an adopting project's Actors folder, `docs/<Project name> Actors/`, named after the project, where the project owns and adapts them. This file serves the Syspilot documentation build and is not installed, because Setup generates the registry of the adopting project.
 
 Each card here is identical to its counterpart in `docs/Syspilot Actors/` after line-ending normalization, unless the table below declares a deviation with its reason. A test fails on an undeclared difference and on a declared deviation whose cards do not differ.
 
@@ -9,10 +9,14 @@ Each card here is identical to its counterpart in `docs/Syspilot Actors/` after 
 | Card | Reason |
 |---|---|
 | Admin | Publication uses the adopting project's release branch rather than Syspilot's `main`. |
-| Project Manager | Closure uses the adopting project's release and integration branches. |
+| Project Manager | Crew branching and Release closure use the adopting project's branch names and distinguish single-branch closure. |
 | Technical Writer | The adopting project sets the release-notes path and has no `Example sync` duty by default. Model-recommendation maintenance applies when the project adopts that optional document. |
 
 ## Roster
+
+The eight cards serve nine instances at Setup: root `Project Manager`,
+`Research`, and `Admin`, plus `Architect@Crew1`, `Admin@Crew1`,
+`Developer@Crew1`, `Technical Writer@Crew1`, `Tester@Crew1`, and `Quality@Crew1`.
 
 | Actor | Domain |
 |---|---|

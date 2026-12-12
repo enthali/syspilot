@@ -40,13 +40,16 @@ These rules apply to each instance and stay in Part 1.
 The Project Manager initializes a change as one consistent version-controlled state:
 
 1. Choose a lowercase, hyphenated change name.
-2. Create the Change's feature branch from `{integration branch}` using that change name.
-3. Copy the canonical template from `# Change Contract: {NAME}` through the end of this file to `docs/changes/<change>.md`.
-4. Fill `Process` with the project-root-relative path to this adopted document. Select the agreed Operation Mode, remove the template note and the two non-applicable mode rules, replace the remaining placeholders, tailor the artifact set, and complete the header and `Intent And Outcome` section.
-5. Record evidence that the intent and outcome text is settled, and set its status to `approved`.
-6. Ask the User to set the User-owned `Contract release` gate to `approved`, and in that same step open the Contract document in the User's editor, because the User reviews it before deciding; no other actor may set the gate, and artifact work remains blocked until it reads `approved`.
-7. Commit the branch and initialized Change Contract.
-8. Transfer current responsibility to the Architect as the first artifact owner.
+2. The Project Manager acquires the `Crew1` lock or another idle crew lock through the Jarvis Resource Mutex and holds it for the full Contract. If queued, end the turn and wait for the wake-up. Crew Actors never acquire their own crew lock.
+3. Create the Change's feature branch from `{integration branch}` inside `<repo>.worktrees/<crew>`. Leave the main checkout on `{integration branch}`.
+4. Copy the canonical template from `# Change Contract: {NAME}` through the end of this file to `docs/changes/<change>.md`.
+5. Fill `Process` with the project-root-relative path to this adopted document. Select the agreed Operation Mode, remove the template note and the two non-applicable mode rules, replace the remaining placeholders, tailor the artifact set, and complete the header and `Intent And Outcome` section.
+6. Record evidence that the intent and outcome text is settled, and set its status to `approved`.
+7. Ask the User to set the User-owned `Contract release` gate to `approved`, and in that same step open the Contract document in the User's editor, because the User reviews it before deciding; no other actor may set the gate, and artifact work remains blocked until it reads `approved`.
+8. Record `Assigned crew` and `Resources`, then commit the branch and initialized Change Contract from the crew worktree.
+9. Transfer current responsibility to `Architect@<crew>` as the first artifact owner.
+
+At closure the Project Manager takes the `{integration branch}` lock for squash integration and the push, releases it and then the crew lock, and records the resource states. Run all Actors from the main VS Code window, not a separate crew window: separate windows do not share messaging or locks. A buffer from the main checkout can be stale after a crew commit; verify the path and refresh before editing.
 
 ## Canonical Change Contract Template
 
@@ -54,6 +57,7 @@ The Project Manager initializes a change as one consistent version-controlled st
 
 **Status:** proposed | approved | active | blocked | review | accepted | closed<br>
 **Process:** {project-root-relative path to the adopted Change process document}. Read it first; its rules apply to this Contract.<br>
+**Assigned crew:** {crew, e.g. Crew1}<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none | {decision or action currently needed}<br>
@@ -70,6 +74,13 @@ The Project Manager initializes a change as one consistent version-controlled st
 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
+
+## Resources
+
+| Resource | Held by | Status |
+|---|---|---|
+| {crew, e.g. Crew1} | Project Manager | held / released |
+| `{integration branch}` | Project Manager | not held / held at closure / released |
 
 ## Intent And Outcome
 

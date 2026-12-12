@@ -6,6 +6,8 @@ Each process defines its template, applicability, artifacts, ownership, evidence
 
 A multi-instance Contract has two parts: **Part 1** defines the durable rules once; **Part 2** is the runtime template, holding the header, Handover log, intent or objective, artifact and gate table, evidence, and closure checklist. Copy only Part 2 and fill in its `Process` field with the project-root-relative path to Part 1. Receivers read Part 1 before acting on the instance. Single-run processes such as Setup keep their rules in the materialized runbook.
 
+Change and Release instances also record `Assigned crew` in the header and current Jarvis Resource Mutex holds under `Resources`. These are runtime state, not copies of process rules.
+
 ## Process Definition
 
 Every process declares:

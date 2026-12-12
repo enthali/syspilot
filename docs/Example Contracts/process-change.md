@@ -17,6 +17,12 @@ Part 1 defines the rules below. Part 2 is the runtime template under `Canonical 
 - **Closure responsibility:** Project Manager.
 - **Closure conditions:** The template's Closure checklist.
 
+Use the root `Admin` for repository-wide process maintenance and address crew
+reviewers by their qualified Actor name, such as `Quality@Crew1`. If the
+adopting project uses a crew worktree for this Contract, the Project Manager
+reserves it through the Jarvis Resource Mutex before use; no crew Actor
+acquires its own crew lock. Use the main VS Code window for all Actors.
+
 ## Initialization And Handoffs
 
 1. Copy Part 2 to the agreed instance path; fill `Process` with the project-root-relative path to this adopted document and record intent, affected documents, applicable checks, and the agreed Operation Mode definition.

@@ -18,12 +18,20 @@ RECORD_TEXT = """# Release Contract: 1.2.3
 
 **Status:** active<br>
 **Current responsibility:** Admin<br>
+**Assigned crew:** Crew1<br>
 - **Operation Mode**: user-guided
 
 ## Handover log
 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
+
+## Resources
+
+| Resource | Held by | Status |
+|---|---|---|
+| release-slot | Project Manager | held |
+| Crew1 | Project Manager | held |
 
 ## Objective And Scope
 
@@ -165,6 +173,14 @@ class ReleaseRecordTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(git(self.repo.root, "status", "--porcelain"), before)
 
+    def test_resources_and_assigned_crew_are_runtime_state_and_the_resources_heading_is_required(self):
+        released = (RECORD_TEXT.replace("| release-slot | Project Manager | held |", "| release-slot | Project Manager | released |")
+                    .replace("| Crew1 | Project Manager | held |", "| Crew1 | Project Manager | released |")
+                    .replace("**Assigned crew:** Crew1", "**Assigned crew:** Crew2"))
+        self.assertEqual(self.repo.run(self.repo.release(released)).returncode, 0)
+        self.assert_fails(self.repo.release(RECORD_TEXT.replace("## Resources\n", "## Gone\n")),
+                          "template heading missing at R: '## Resources'")
+
     def test_p_not_an_ancestor_of_r(self):
         git(self.repo.root, "checkout", "-q", "--orphan", "other")
         r = self.repo.commit("unrelated")
@@ -269,7 +285,7 @@ class ReleaseRecordTests(unittest.TestCase):
 
     def test_each_missing_template_heading_fails_and_names_itself(self):
         headings = re.findall(r"^## (.+)$", RECORD_TEXT, flags=re.M)
-        self.assertEqual(len(headings), 12)
+        self.assertEqual(len(headings), 13)
         for heading in headings:
             with self.subTest(heading):
                 text = RECORD_TEXT.replace(f"## {heading}\n", "")
@@ -296,7 +312,8 @@ class ReleaseRecordTests(unittest.TestCase):
 
     def test_the_canonical_template_headings_are_all_found(self):
         headings = MODULE["template_headings"](ROOT, "HEAD")
-        self.assertEqual(len(headings), 12)
+        self.assertEqual(len(headings), 13)
+        self.assertIn("Resources", headings)
         self.assertIn("Publication", headings)
         self.assertEqual(headings[-1], "Closure")
 

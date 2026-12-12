@@ -73,7 +73,9 @@ Syspilot connects three kinds of truth:
   responsibility of one piece of work — so nobody has to reconstruct it from
   chat history later.
 
-Eight persistent actors contribute through distinct areas of authority. There is
+Eight roles contribute through distinct areas of authority. Setup runs the
+root Actors in the main checkout and the execution crew in a `Crew1` worktree;
+the Admin role serves both locations. There is
 no giant scripted relay race, because a fixed sequence eventually prescribes a
 step some change plainly does not need — and a rule nobody can follow is a rule
 everybody learns to ignore. Instead, the open artifacts in the current Contract

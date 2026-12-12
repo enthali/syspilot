@@ -28,17 +28,17 @@ KINDS = {
 }
 
 PART2_HEADINGS = {
-    "canonical change": ["Canonical Change Contract Template", "Handover log", "Intent And Outcome",
+    "canonical change": ["Canonical Change Contract Template", "Handover log", "Resources", "Intent And Outcome",
                          "Artifacts, Ownership And Process Gates", "Architecture And Specification",
                          "Infrastructure Impact", "User-Facing Documentation", "Example Sync",
                          "Implementation And Unit Verification", "Acceptance Testing", "Quality Review",
                          "User Validation And Approval", "Closure"],
-    "example change": ["Canonical Change Contract Template", "Handover log", "Intent And Outcome",
+    "example change": ["Canonical Change Contract Template", "Handover log", "Resources", "Intent And Outcome",
                        "Artifacts, Ownership And Process Gates", "Architecture And Specification",
                        "Infrastructure Impact", "User-Facing Documentation",
                        "Implementation And Unit Verification", "Acceptance Testing", "Quality Review",
                        "User Validation And Approval", "Closure"],
-    "canonical release": ["Canonical Release Contract Template", "Handover log", "Objective And Scope",
+    "canonical release": ["Canonical Release Contract Template", "Handover log", "Resources", "Objective And Scope",
                           "Artifacts, Ownership And Process Gates", "Change Inventory", "Version", "Preflight",
                           "Release Notes", "User-Facing Documentation", "Infrastructure Impact",
                           "Release Verification", "Publication", "Closure"],
@@ -52,8 +52,8 @@ CLOSURE_ITEMS = {"canonical change": 10, "canonical release": 10, "example chang
                  "example release": 10, "example process-change": 9}
 
 # Part 2 word ceilings: the measured size plus about three percent.
-PART2_WORDS = {"canonical change": 1600, "canonical release": 1260, "example change": 1470,
-               "example release": 1270, "example process-change": 740}
+PART2_WORDS = {"canonical change": 1680, "canonical release": 1340, "example change": 1550,
+               "example release": 1310, "example process-change": 740}
 
 # Prose that moved into Part 1, with the kinds whose Part 1 carries it.
 MOVED_PROSE = {

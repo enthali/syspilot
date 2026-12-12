@@ -24,7 +24,8 @@ Pristine Syspilot Setup
    When Bootstrap runs from the initiating Copilot session on a User-approved
    dedicated branch to establish Jarvis and Admin and queue the Admin Setup
    Contract, and Admin continues from the same pinned revision to verify or
-   provision tools, install and verify the project and single crew,
+   provision tools, install and verify the project, root Actors, default
+   ``Crew1`` worktree crew and Resource Mutex declarations,
    Then the installed project records and verifies the supplied release and
    commit, preserves existing project work and documentation infrastructure,
    and receives User-guided commit and merge before the Project Manager
@@ -58,12 +59,19 @@ Pristine Syspilot Setup
    :status: approved
    :validates: SYSP_US_SETUP
 
-   Given a pristine project, possibly with some of the eight Actors present,
+   Given a pristine project, possibly with some of the target Actors present,
    When Setup completes,
-   Then the Actors were created through Jarvis and the pre-existing ones are
-   unchanged, each created Actor's context names the installed role card and
-   Contract registry by paths that resolve, and the project's documentation
-   builds with zero warnings without any page or asset of the source project.
+   Then the root Actors (``Project Manager``, ``Research``, ``Admin``) and the
+   default ``Crew1`` worktree crew (six ``Role@Crew1`` Actors with
+   ``<repo>.worktrees/Crew1`` registered as a Git worktree) were created
+   through Jarvis with Resource Mutex declarations and pre-existing Actors
+   unchanged, every recorded Actor directory is probed for its actual enclosing
+   Git worktree (main-checkout directories ignored additively in ``.gitignore``;
+   nested-repository or other-worktree directories verified for ignore state
+   without silently changing another repository's policy; non-Git locations
+   recorded with no entry), each created Actor's context names its resolved
+   role-specific starter paths, and the project's documentation builds with
+   zero warnings without any page or asset of the source project.
 
 .. ac:: Setup claims only what its gates show
    :id: SYSP_AC_SETUP_4

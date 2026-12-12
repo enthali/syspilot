@@ -10,9 +10,9 @@ This process applies the [Contract Documents](contract-documents.md) method. Par
 - **Canonical template:** The `Canonical Release Contract Template` section in this document.
 - **Concrete instances:** `docs/releases/v{version}.md`.
 - **Initial responsibility:** Project Manager, who creates the Release Contract, completes its objective and scope, and prepares it for the User-owned `Release start` gate.
-- **First handoff:** Admin.
+- **First handoff:** `Admin@<crew>`.
 - **Closure responsibility:** Project Manager.
-- **Closure conditions:** The checklist in the template's `Closure` section, including the required order after publication: merge the release state on `{release branch}` back into `{integration branch}`, push both branches so both remotes contain the post-release evidence and closure record, then record the closure outcome.
+- **Closure conditions:** The checklist in the template's `Closure` section, including the required order after publication: in two-branch mode, back-merge under the integration-branch lock and push both branches with the post-release evidence and closure record. In single-branch mode, push the shared branch once with no back-merge. Record the closure outcome.
 
 Release work starts only after the User sets the `Release start` gate to `approved`. The preflight is the final check before publication: when it passes and Quality has recorded `proceed`, Admin publishes with the User's separate authorization. When the preflight fails, Admin records the failure as an open quality issue and transfers responsibility to the owner of the affected artifact; the release continues once the issue is resolved.
 
@@ -26,11 +26,11 @@ These rules apply to each instance and stay in Part 1.
 - **Workflow and gate changes.** The Project Manager owns what the release gate checks and publishes and is the mandatory consultee who decides whether a change to a release workflow definition or gate is acceptable; Admin owns the workflow wiring and Quality independently reviews the change.
 - **Scope change.** If the approved objective or included Changes widen after a row is terminal, return `Objective and scope` to `draft` for renewed approval. Each affected owner reopens its terminal row or records why its evidence still holds.
 
-- **Change inventory.** A Change must be closed or have the User's inclusion decision recorded in the inventory. The Project Manager classifies each included Change. A Change is `user-facing` if it alters what an adopter sees or does; every Process Change and other Change without user-facing impact is `internal` and carries the reason. Keep both classifications in the inventory. Before preflight, Admin moves every listed Contract unchanged to `docs/changes/v{version}/` in a commit on `{integration branch}`. Do not rewrite relative links in historical records. P then carries the archive layout, leaving only this record to differ between P and R.
+- **Change inventory.** A Change must be closed or have the User's inclusion decision recorded in the inventory. The Project Manager classifies each included Change. A Change is `user-facing` if it alters what an adopter sees or does; every Process Change and other Change without user-facing impact is `internal` and carries the reason. Keep both classifications in the inventory. Before preflight, `Admin@<crew>` moves every listed Contract unchanged to `docs/changes/v{version}/` in a commit on `release/v{version}`. Do not rewrite relative links in historical records. P then carries the archive layout, leaving only this record to differ between P and R.
 
 - **Version.** Use semantic versioning unless the project adopts another scheme. The tag supplies the version and must match `{tag form}` or `{publication workflow}` rejects it. The matching version heading in `{release notes file}` must be unique and newest. `{documentation configuration}` takes its metadata from that heading. The same checker verifies all three in preflight and in the tag run, which publishes the matching entry. The instance's `Version`, `Change Inventory`, and `Objective And Scope` sections are final before preflight and protected by the record comparison.
 
-- **Preflight.** Commit the release notes with version heading, user documentation, and archive on `{integration branch}` before testing P. Run the instance's protected command list in order on P, the `{integration branch}` commit to be released, before moving `{release branch}` or a tag. Stop at the first failure, record it in Open Quality Issues, and hand off to the affected owner. Any difference between P and R beyond this record requires a new preflight.
+- **Preflight.** Put the release notes with version heading, user documentation, and archive in the crew preparation branch `release/v{version}` before testing P. Run the instance's protected command list in order on P, the preparation commit to be released, before moving `{release branch}` or a tag. Stop at the first failure, record it in Open Quality Issues, and hand off to the affected owner. Any difference between P and R beyond this record requires a new preflight.
 - **Build-time network requirements.** {External inventories or other build resources, or none.} Record unavailable resources as environment failures, not content failures.
 
 - **Release notes.** The Technical Writer is the only writer of `{release notes file}`. Add one entry per included `user-facing` Change, in integration order, stating what changed and why it matters to a user. A Change classified `internal` in the `Change Inventory`, including every Process Change, gets no entry.
@@ -61,25 +61,27 @@ When no successful tag run exists to compare against, triggers 1 and 2 count as 
 
 Publish only when `Release verification` is `proceed` and Open Quality Issues is `None`.
 
-1. Record the User's explicit authorization to push `{release branch}` and the tag in the table below, separately from `Release start`, which does not authorize a push. Commit it on `{integration branch}` after P and before the merge, changing only this record, so R contains it and the review in step 2 covers it. The authorization states that tests ran locally on the preparing platform only, that execution on the workflow's platform is first proven by the tag run, that a failed tag run is corrected by a new version and the tag is not moved, and, when a trigger fired, the validation-only run that precedes the push. This acknowledgement must be present in the record at R and is reviewed by Quality; it is not an append-only mechanism.
-2. Merge `{integration branch}` into `{release branch}` as the release commit R, then verify the record rule with `{release-record check command} P R {tag form}`. The project-tailored checker reads committed state with `git`, writes nothing, exits 0 on success or 1 on failure, and begins its stderr diagnostic with the failing condition. P is an ancestor of R, and the difference from P to R is exactly `docs/releases/v{version}.md`, with no other file, rename, mode change, or deletion. The automated comparison of this record at P and R rejects changes to protected content: Operation Mode; the sections `Objective And Scope`, `Version`, and `Change Inventory`; the columns `Artifact or gate`, `Included`, and `Owner` of every artifact-table row; every cell of the rows `Objective and scope`, `Release start`, and `Version`; the list of preflight commands; and the version/tag text of `Release Verification`. The checker also fails if the record is absent at P or R, the full SHA of P is missing from an evidence row at R, the `**Version:**` line of its Version section disagrees with the tag's version or the newest release-notes heading, any second-level heading of the project's Release Contract template at R is missing (presence only, not order or content), or expected headings and rows read by the check are missing; it names a missing heading or changed protected block. Any failure stops the release. Header status, responsibility and blocker, Handover log, preflight results, Release Verification and Open Quality Issues, publication evidence, Closure, status/evidence cells of other rows, and narrative in unprotected sections may differ at R. This is bounded automation: it cannot detect changed procedures, failure rules or narrative in unprotected text, and does not prove evidence-only differences. Quality and Admin must review the complete P-to-R diff before publication. A change that alters release content, a procedure or a failure rule is rejected or requires a new preflight and cannot inherit the earlier results.
-3. Push `{release branch}` first, then tag R with the version in `{tag form}` and push the tag. The tag sits only on the release commit on `{release branch}`, because `{publication workflow}` publishes any pushed tag of the form `{tag form}`. The workflow's own validation and build then run on the tagged commit, after the push, and do not replace the preflight.
+1. Record the User's explicit authorization to push `{release branch}` and the tag in the table below, separately from `Release start`, which does not authorize a push. Commit it on `release/v{version}` after P and before the merge, changing only this record, so R contains it and the review in step 2 covers it. The authorization states that tests ran locally on the preparing platform only, that execution on the workflow's platform is first proven by the tag run, that a failed tag run is corrected by a new version and the tag is not moved, and, when a trigger fired, the validation-only run that precedes the push. This acknowledgement must be present in the record at R and is reviewed by Quality; it is not an append-only mechanism.
+2. In two-branch mode, `Admin@<crew>` takes the `{release branch}` lock, checks out that branch in the crew worktree, and merges `release/v{version}` into it as R. In single-branch mode, hand off to root `Admin`, who acquires the shared branch lock and verifies the main checkout is clean before merging `release/v{version}` as R. If dirty, record a blocker; never stash or discard existing changes. Then verify the record rule with `{release-record check command} P R {tag form}`. The project-tailored checker reads committed state with `git`, writes nothing, exits 0 on success or 1 on failure, and begins its stderr diagnostic with the failing condition. P is an ancestor of R, and the difference from P to R is exactly `docs/releases/v{version}.md`, with no other file, rename, mode change, or deletion. The automated comparison of this record at P and R rejects changes to protected content: Operation Mode; the sections `Objective And Scope`, `Version`, and `Change Inventory`; the columns `Artifact or gate`, `Included`, and `Owner` of every artifact-table row; every cell of the rows `Objective and scope`, `Release start`, and `Version`; the list of preflight commands; and the version/tag text of `Release Verification`. The checker also fails if the record is absent at P or R, the full SHA of P is missing from an evidence row at R, the `**Version:**` line of its Version section disagrees with the tag's version or the newest release-notes heading, any second-level heading of the project's Release Contract template at R is missing (presence only, not order or content), or expected headings and rows read by the check are missing; it names a missing heading or changed protected block. Any failure stops the release. Header status, responsibility and blocker, Handover log, preflight results, Release Verification and Open Quality Issues, publication evidence, Closure, status/evidence cells of other rows, and narrative in unprotected sections may differ at R. This is bounded automation: it cannot detect changed procedures, failure rules or narrative in unprotected text, and does not prove evidence-only differences. Quality and Admin must review the complete P-to-R diff before publication. A change that alters release content, a procedure or a failure rule is rejected or requires a new preflight and cannot inherit the earlier results.
+3. Keep the branch lock held. Push `{release branch}` first, then tag R with the version in `{tag form}` and push the tag. The tag sits only on the release commit on `{release branch}`, because `{publication workflow}` publishes any pushed tag of the form `{tag form}`. The workflow's own validation and build then run on the tagged commit, after the push, and do not replace the preflight.
 4. Watch `{publication workflow}` to completion.
 5. Verify that the published release text is the version's release-notes entry and that `{publication target}` shows the version.
 6. After the tag run, record evidence that cannot exist in R (R's commit, the tag, workflow run, published release, publication target and outcome) in a later commit changing only this record. It does not move the tag. After a successful tag run, also record its baseline below: run id, commit, runner image version, resolved dependency list, and language/build-tool versions. Admin's environment comparison for the next release reads this record rather than relying on an old run log remaining available.
-7. Transfer current responsibility to the Project Manager, who completes Closure in order: merge the release state from `{release branch}` back into `{integration branch}`, push `{release branch}` and `{integration branch}` so both remote branches contain the post-release evidence and closure record, and then record the closure outcome.
+7. After committing the post-tag evidence, the publishing Admin releases the branch lock and transfers responsibility to the Project Manager for Closure. The Project Manager holds `release-slot` and the crew lock through closure and releases both then.
 
 If `{publication workflow}` fails after the tag is pushed, stop, record the failure as the Contract's blocker, and escalate to the User. This includes a partial publication in which a publication target was updated and a later job failed. The tag stays where it is; moving or deleting it and any force-push need the User's explicit decision, and the usual fix is a new patch version.
 
 ## Release Contract Initialization
 
-The Project Manager initializes a release as one consistent version-controlled state on `{integration branch}`:
+The Project Manager acquires `release-slot` and an idle crew lock (`Crew1` by default) through the Jarvis Resource Mutex. If queued, end the turn and wait for the wake-up. In `<repo>.worktrees/<crew>`, create `release/v{version}` from `{integration branch}` without switching the main checkout. Record the assigned crew and all resource states; use one branch row when both branch names match.
 
 1. Copy the canonical template from `# Release Contract: {VERSION}` through the end of this file to `docs/releases/v{version}.md`, using the intended version.
 2. Fill `Process` with the project-root-relative path to this adopted document. Select the agreed Operation Mode, remove the template note and the non-applicable mode rule, and complete the header, `Objective And Scope`, and the list of included Changes.
 3. Ask the User to set the User-owned `Release start` gate to `approved`, and in that same step open the Contract document in the User's editor, because the User reviews it before deciding; no other actor may set the gate, and release work remains blocked until it reads `approved`.
-4. Commit the initialized Release Contract.
-5. Transfer current responsibility to Admin.
+4. Commit the initialized Release Contract on `release/v{version}`.
+5. Transfer current responsibility to `Admin@<crew>`.
+
+Run all Actors from the main VS Code window; a separate crew window does not share messaging or locks. Verify paths and refresh buffers opened from the main checkout after crew commits.
 
 ## Canonical Release Contract Template
 
@@ -87,6 +89,7 @@ The Project Manager initializes a release as one consistent version-controlled s
 
 **Status:** proposed | approved | active | blocked | published | closed<br>
 **Process:** {project-root-relative path to the adopted Release process document}. Read it first; its rules apply to this Contract.<br>
+**Assigned crew:** {crew, e.g. Crew1}<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none | {decision or action currently needed}<br>
@@ -103,22 +106,31 @@ The Project Manager initializes a release as one consistent version-controlled s
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
 
+## Resources
+
+| Resource | Held by | Status |
+|---|---|---|
+| release-slot | Project Manager | held / released |
+| {crew, e.g. Crew1} | Project Manager | held / released |
+| `{integration branch}` | Project Manager at two-branch closure / root Admin at single-branch publication | not held / held / released |
+| `{release branch}` (omit if shared) | `Admin@<crew>` at two-branch publication | not held / held / released |
+
 ## Objective And Scope
 
 **Status:** draft | approved<br>
-**Approval evidence:** pending | {evidence that the objective and scope are settled}
+**Approval evidence:** pending | {reference}
 
 ### Objective
 
-{Why this release exists and what it makes available to users.}
+{Purpose and user outcome.}
 
 ### Included Changes
 
-{The closed Change Contracts this release ships, in integration order.}
+{Included Change Contracts in integration order.}
 
 ### Known Limitations
 
-{Constraints that remain true in this release.}
+{Remaining constraints.}
 
 ## Artifacts, Ownership And Process Gates
 
@@ -247,8 +259,8 @@ Recorded after the tag, in the record-only commit of step 6:
 - [ ] Publication evidence is recorded after the tag, including the tag-run baseline.
 - [ ] Current blocker is `none`.
 - [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
-- [ ] The release state on `{release branch}` is merged back into `{integration branch}`.
-- [ ] `{release branch}` and `{integration branch}` are pushed, and both remote branches contain the post-release evidence and closure record.
+- [ ] Two-branch releases are back-merged under the integration lock.
+- [ ] Applicable branches carry the pushed evidence and closure record.
 - [ ] The Project Manager recorded the closure outcome.
 
 **Final outcome:** {published version and workflow run}
