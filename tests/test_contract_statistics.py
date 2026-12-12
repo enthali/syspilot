@@ -4,6 +4,7 @@ import sqlite3
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +73,7 @@ class StatsCase(unittest.TestCase):
 
     def args(self, contract="demo", **kw):
         values = dict(contract=contract, repo=str(self.repo), start=None, end="2026-01-03T00:00:00Z",
-                      contract_file=None, store=str(self.store))
+                      contract_file=None, store=str(self.store), crew=None, all_crews=False)
         values.update(kw)
         return type("A", (), values)
 
@@ -177,6 +178,132 @@ class WorktreeSessionTests(StatsCase):
                 self.assertRegex(text, rf"(?m)^\| {actor} \|")
         self.assertNotIn("Sibling", text)
         self.assertNotIn("Other", text)
+
+
+class CrewScopeTests(StatsCase):
+    def setUp(self):
+        super().setUp()
+        commit(
+            self.repo,
+            "docs/changes/demo.md",
+            GATE_APPROVED
+            + "**Assigned crew:** Crew1<br>\n"
+            + "**Current responsibility:** Quality@Crew1<br>\n",
+            "2026-01-02T09:00:00Z",
+        )
+        make_store(self.store, self.repo, n_calls=2)
+        self.base = self.repo.parent
+
+    def add_session(self, sid, cwd, actor):
+        con = sqlite3.connect(self.store)
+        con.execute("INSERT INTO sessions VALUES(?, ?, ?)", (sid, str(cwd), f'Actor "{actor}"'))
+        con.execute(
+            "INSERT INTO assistant_usage_events VALUES(?, ?, 1000, 1000000000, 1, 1, 1, 1, 1, 1, "
+            "'user', NULL, 'm', 'high')",
+            (sid, "2026-01-02T10:00:30Z"),
+        )
+        con.commit()
+        con.close()
+
+    def add_crew_worktree(self, crew):
+        worktree = self.base / crew
+        git(self.repo, "worktree", "add", "-q", str(worktree), "-b", crew)
+        return worktree
+
+    def text(self):
+        return self.record().read_text(encoding="utf-8")
+
+    def test_assigned_crew_keeps_root_and_only_matching_active_and_historical_worktrees(self):
+        crew1 = self.add_crew_worktree("Crew1")
+        self.add_crew_worktree("Crew2")
+        self.add_session("root-admin", self.repo, "Admin")
+        self.add_session("active-1", crew1, "Developer@Crew1")
+        self.add_session("active-2", self.base / "Crew2", "Developer@Crew2")
+        self.add_session("historical-1", self.base / "repo.worktrees" / "Crew1" / "docs", "Tester@Crew1")
+        self.add_session("prefix", self.base / "repo.worktrees" / "Crew10", "Tester@Crew10")
+
+        cs.run(self.args())
+        text = self.text()
+
+        self.assertIn("| Developer | 2 |", text)
+        self.assertIn("| Admin | 1 |", text)
+        self.assertIn("| Developer@Crew1 | 1 |", text)
+        self.assertIn("| Tester@Crew1 | 1 |", text)
+        self.assertNotIn("Developer@Crew2", text)
+        self.assertNotIn("Tester@Crew10", text)
+        self.assertIn("**Crew filter:** Crew1 (from Assigned crew;", text)
+        self.assertIn("restricted to the main repository checkout and crew `Crew1`", text)
+        self.assertIn("From first handover to Quality", text)
+
+    def test_explicit_crew_overrides_assigned_crew(self):
+        self.add_crew_worktree("Crew2")
+        self.add_session("crew-2", self.base / "Crew2", "Developer@Crew2")
+        self.add_session("crew-1", self.base / "repo.worktrees" / "Crew1", "Developer@Crew1")
+
+        cs.run(self.args(crew="Crew2"))
+
+        self.assertIn("Developer@Crew2", self.text())
+        self.assertNotIn("Developer@Crew1", self.text())
+        self.assertIn("**Crew filter:** Crew2 (from --crew;", self.text())
+
+    def test_all_crews_overrides_assigned_crew_and_preserves_unfiltered_scope(self):
+        self.add_session("crew-1", self.base / "repo.worktrees" / "Crew1", "Developer@Crew1")
+        self.add_session("crew-2", self.base / "repo.worktrees" / "Crew2", "Developer@Crew2")
+
+        cs.run(self.args(all_crews=True))
+
+        self.assertIn("Developer@Crew1", self.text())
+        self.assertIn("Developer@Crew2", self.text())
+        self.assertIn("**Crew filter:** none (from --all-crews;", self.text())
+        self.assertIn("Session selection is unfiltered", self.text())
+
+    def test_invalid_and_conflicting_crew_options_fail_without_record(self):
+        for values in (
+            {"crew": "Crew1", "all_crews": True},
+            {"crew": ""},
+            {"crew": "../Crew1"},
+            {"crew": "Crew 1"},
+            {"crew": "Crew@1"},
+            {"crew": "Crew..1"},
+        ):
+            with self.subTest(values=values):
+                with self.assertRaises(cs.StatsError):
+                    cs.run(self.args(**values))
+                self.assertFalse(self.record().exists())
+
+    def test_assigned_crew_placeholder_and_none_are_unfiltered(self):
+        for value in ("{crew}", "none"):
+            with self.subTest(value=value):
+                self.assertIsNone(cs.assigned_crew(f"**Assigned crew:** {value}<br>\n"))
+
+        self.assertEqual(cs.assigned_crew("**Assigned crew:** Crew1<br>\n"), "Crew1")
+
+    def test_newest_existing_version_read_failure_does_not_use_older_assignment(self):
+        path = "docs/changes/demo.md"
+        history = [
+            ("old123", cs.parse_ts("2026-01-02T08:00:00Z"), path),
+            ("new456", cs.parse_ts("2026-01-02T09:00:00Z"), path),
+        ]
+        responses = [
+            subprocess.CompletedProcess([], 0, "100644 blob abc\\t" + path, ""),
+            subprocess.CompletedProcess([], 128, "", "fatal: bad object"),
+            subprocess.CompletedProcess([], 0, "100644 blob def\\t" + path, ""),
+            subprocess.CompletedProcess([], 0, "**Assigned crew:** Crew1<br>\n", ""),
+        ]
+        with mock.patch.object(cs, "file_history", return_value=history), \
+                mock.patch.object(cs, "_run_git", side_effect=responses) as run_git:
+            with self.assertRaisesRegex(cs.StatsError, "Cannot read.*new456.*bad object"):
+                cs.crew_filter(self.repo, self.args(), path)
+            self.assertEqual(run_git.call_count, 2)
+
+    def test_deletion_entries_are_skipped_but_absent_history_fails(self):
+        path = "docs/changes/demo.md"
+        history = [("delete123", cs.parse_ts("2026-01-02T09:00:00Z"), path)]
+        absent = subprocess.CompletedProcess([], 0, "", "")
+        with mock.patch.object(cs, "file_history", return_value=history), \
+                mock.patch.object(cs, "_run_git", return_value=absent):
+            with self.assertRaisesRegex(cs.StatsError, "No committed version.*could be read"):
+                cs.crew_filter(self.repo, self.args(), path)
 
 
 class SetupTextTests(unittest.TestCase):

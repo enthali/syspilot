@@ -24,11 +24,12 @@ python .github/skills/syspilot.contract-statistics/scripts/contract_stats.py <co
 - **End:** the time the skill runs.
 - `--start` and `--end` (ISO timestamps) override either. `--contract-file` names the Contract path when the name does not locate it.
 - Sessions count when they ran in the repository checkout, in an active Git worktree reported by `git worktree list --porcelain`, or below `<repo>.worktrees/` next to the repository, which also holds removed Jarvis worktrees. Sibling repositories whose names merely share a prefix do not count. The actor name is taken from `Actor "<name>"` in the session summary, so a worktree Actor appears as its own row, for example `Developer@<worktree>`.
+- `--crew <name>` restricts selection to the main checkout and that named crew; `--all-crews` disables crew filtering. Without either option, the newest committed version of the located Contract supplies `**Assigned crew:** <name>`; absence of that header preserves unfiltered selection. Crew names must be plain worktree names, and the two options are mutually exclusive.
 
 ## Record
 
-Header (window, start source, commits), usage table per actor with totals, activity table with totals, AIU by phase, a one-line `**Summary:**` under each table, and Limits. The phase split is at the first commit of the Contract that shows `Current responsibility: Quality`: before and from the first handover to Quality. With an explicit `--start`, or when Quality never held the Contract, the window is one phase.
+Header (window, start source, crew filter and source, commits), usage table per actor with totals, activity table with totals, AIU by phase, a one-line `**Summary:**` under each table, and Limits. The phase split is at the first commit of the Contract that shows `Current responsibility: Quality` or `Quality@<crew>`: before and from the first handover to Quality. With an explicit `--start`, or when Quality never held the Contract, the window is one phase.
 
 ## Failure
 
-The skill exits non-zero with a message and writes no record when the session store `~/.copilot/session-store.db` is missing, no commit shows the gate as approved and no `--start` is given, or the window holds no usage.
+The skill exits non-zero with a message and writes no record when the session store `~/.copilot/session-store.db` is missing, no commit shows the gate as approved and no `--start` is given, crew options conflict or a crew name is unsafe, or the active selection's window holds no usage.

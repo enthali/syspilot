@@ -16,7 +16,8 @@ Contract Statistics
 
    A session shall match the target repository when its normalized ``cwd`` is:
 
-   - the main repository checkout;
+   - the main repository checkout (the primary worktree reported first by
+     ``git worktree list --porcelain``, falling back to ``--repo``);
    - any active Git worktree reported for the repository by
      ``git worktree list --porcelain``; or
    - inside the repository's Jarvis worktree namespace
@@ -24,6 +25,27 @@ Contract Statistics
      ``<repo>.worktrees/``), so decommissioned worktrees still match historical
      runs without matching unrelated sibling repositories whose names merely
      share a prefix (such as ``<repo>-other`` or ``<repo>.worktrees-other``).
+
+   Session selection shall support crew-scoped filtering for parallel worktree
+   crews:
+
+   - ``--crew <name>`` explicitly filters to crew ``<name>``, and ``--all-crews``
+     explicitly disables crew filtering across all repository worktrees;
+   - when neither flag is given, the skill shall inspect the newest committed
+     version of the located Contract file across all branches (when a Contract
+     file is located or given via ``--contract-file``) for an
+     ``**Assigned crew:** <name>`` header field (ignoring unreplaced ``{...}``
+     placeholders and ``none``), filtering to ``<name>`` when present and
+     falling back to all repository worktrees when absent or when ``--start``
+     is given without a located Contract file; and
+   - when filtered to crew ``<name>``, a session matches only when its
+     normalized ``cwd`` is the main repository checkout (retaining root Actors
+     such as ``Project Manager``, ``Research`` and root ``Admin``), an active
+     linked Git worktree from ``git worktree list --porcelain`` whose directory
+     name matches ``<name>`` case-insensitively, or inside
+     ``<repo>.worktrees/<name>`` matched by path-segment boundary (including
+     removed ``<name>`` worktrees while excluding other crews such as ``Crew2``
+     and prefix-sharing worktree names such as ``<name>0``).
 
    The window shall start at the first commit, in the history of the Contract's
    file across all branches and following renames, whose version of the file
@@ -35,12 +57,16 @@ Contract Statistics
 
    The Contract name shall be a plain file name; a name with a path separator
    or a parent reference is rejected, so the record cannot leave
-   ``.syspilot/stats/``.
+   ``.syspilot/stats/``. A crew name (from ``--crew`` or ``Assigned crew``)
+   shall likewise be a plain worktree name without path separators, ``@``,
+   whitespace, or ``..``, and ``--crew`` and ``--all-crews`` shall be mutually
+   exclusive.
 
    The skill shall fail explicitly, producing no record, when the session
-   store is missing, when no start gate is found and no start time is given, or
-   when the window holds no usage. For a Release Contract the figures cover the
-   release Contract itself, not the Changes the release contains.
+   store is missing, when conflicting or invalid crew arguments are given, when
+   no start gate is found and no start time is given, or when the window holds
+   no usage (after any active crew filter). For a Release Contract the figures
+   cover the release Contract itself, not the Changes the release contains.
 
 .. vc:: The window start is found from the gate, not from a message
    :id: SYSP_VC_CONTRACT_STATISTICS_SKILL_1
@@ -84,6 +110,21 @@ Contract Statistics
    names) to the usage and activity tables and excludes all unrelated sibling
    sessions.
 
+.. vc:: Crew filtering isolates the assigned crew while retaining root Actors and historical fallback
+   :id: SYSP_VC_CONTRACT_STATISTICS_SKILL_5
+   :status: approved
+   :verifies: SYSP_REQ_CONTRACT_STATISTICS_SKILL
+
+   For parallel worktree sessions (such as ``Crew1`` and ``Crew2``) and
+   main-checkout root Actor sessions within the same window: automatic
+   detection of ``**Assigned crew:** Crew1`` and explicit ``--crew Crew1`` each
+   include main-checkout sessions and ``Crew1`` sessions (active Git worktree
+   named ``Crew1`` and ``<repo>.worktrees/Crew1``, including removed ``Crew1``
+   worktrees) while excluding ``Crew2`` and prefix-sharing ``Crew10`` sessions;
+   ``--all-crews`` and Contracts without ``Assigned crew`` include all
+   repository worktrees; and ``--crew`` combined with ``--all-crews`` or a
+   non-plain crew name exits non-zero without writing a record.
+
 .. req:: Contract Statistics Record
    :id: SYSP_REQ_CONTRACT_STATISTICS_RECORD
    :status: approved
@@ -92,7 +133,10 @@ Contract Statistics
 
    The record shall be ``.syspilot/stats/<contract>-stat.md`` and contain:
 
-   - a header with the window and how its start was found, the commits in the
+   - a header with the window and how its start was found, the crew filter
+     (naming the filtered crew and whether it came from ``Assigned crew`` or
+     ``--crew``, or ``none`` when unfiltered via ``--all-crews`` or absence of
+     ``Assigned crew``, noting main-checkout inclusion), the commits in the
      window, the extraction time and the definition of the credit;
    - a usage table with one row per Actor and a total row: calls, model time,
      active time, AIU, premium requests, input tokens, cached share, cache
@@ -101,10 +145,13 @@ Contract Statistics
    - an activity table with one row per Actor and a total row: turns, files
      changed and sub-agent calls;
    - an AIU split by phase, before and from the first commit whose Contract
-     file shows Quality as ``Current responsibility`` (one phase when Quality
-     never held it or the start is explicit), and one generated summary line
-     under each table; and
-   - the limits of the figures.
+     file shows Quality (including ``Quality@<crew>``) as ``Current
+     responsibility`` (one phase when Quality never held it or the start is
+     explicit), and one generated summary line under each table; and
+   - the limits of the figures, stating the active session-selection scope
+     (restricted to the named crew plus the main checkout with other worktrees
+     excluded, or unfiltered across all repository worktrees) and that
+     concurrent in-scope sessions inside the window still count.
 
    AIU is the credit. The record shall state that per-Actor commit counts,
    tool calls and tool durations are not available from the session store, and
@@ -115,8 +162,10 @@ Contract Statistics
    :status: approved
    :verifies: SYSP_REQ_CONTRACT_STATISTICS_RECORD
 
-   A generated record has the header fields, both tables with total rows, the
-   phase split, a summary line under each table, and the stated limits.
+   A generated record has the header fields (including the crew filter and its
+   source), both tables with total rows, the phase split (including
+   ``Quality@<crew>``), a summary line under each table, and the stated limits
+   reflecting filtered or unfiltered worktree scope.
 
 .. req:: Contract Statistics At Closure
    :id: SYSP_REQ_CONTRACT_STATISTICS_CLOSURE

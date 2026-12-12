@@ -1,15 +1,17 @@
-"""Acceptance tests of the worktree session matching of the contract-statistics skill, black box through its command
-line with real Git worktrees.
+"""Acceptance tests of the contract-statistics skill, black box through its command line with real Git worktrees.
 
-Traces: SYSP_REQ_CONTRACT_STATISTICS_SKILL, SYSP_VC_CONTRACT_STATISTICS_SKILL_4. The tests do not read a real Copilot
-session store: the store is a fixture, and the Jarvis worktree layout is imitated with temporary directories."""
+Traces: SYSP_REQ_CONTRACT_STATISTICS_SKILL, SYSP_REQ_CONTRACT_STATISTICS_RECORD,
+SYSP_VC_CONTRACT_STATISTICS_SKILL_4, SYSP_VC_CONTRACT_STATISTICS_SKILL_5,
+SYSP_VC_CONTRACT_STATISTICS_RECORD_1. The tests do not read a real Copilot session store: the store is a fixture, and
+the Jarvis worktree layout is imitated with temporary directories.
+"""
 import re
 import sqlite3
 import unittest
 from pathlib import Path
 
 from tests.test_acceptance_contract_statistics import CliCase
-from tests.test_contract_statistics import git, commit, make_store
+from tests.test_contract_statistics import GATE_APPROVED, git, commit, make_store
 
 ROOT = Path(__file__).resolve().parents[1]
 REQ = ROOT / "docs" / "syspilot" / "requirements" / "req_contract_statistics.rst"
@@ -132,6 +134,235 @@ class WindowAndTotalsTests(WorktreeCase):
     def test_the_record_limits_line_names_worktrees(self):
         text = self.text()
         self.assertRegex(text, r"(?i)worktree")
+
+
+class CrewFilterCase(WorktreeCase):
+    def add_contract(self, assigned="Crew1", *, path="docs/changes/demo.md",
+                     when="2026-01-02T09:00:00Z", responsibility=None):
+        text = GATE_APPROVED
+        if assigned is not None:
+            text += f"**Assigned crew:** {assigned}<br>\n"
+        if responsibility is not None:
+            text += f"**Current responsibility:** {responsibility}<br>\n"
+        commit(self.repo, path, text, when)
+
+    def crew_worktree(self, crew, branch):
+        return self.worktree(self.base / crew, branch)
+
+    def crew_record(self, *extra, contract="demo"):
+        result = self.run_cli(contract, *extra)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        return self.record(contract).read_text(encoding="utf-8")
+
+    def assert_no_record(self, result):
+        self.assertNotEqual(result.returncode, 0)
+        self.assertTrue(result.stderr.strip() or result.stdout.strip())
+        self.assertFalse(self.record().exists())
+
+
+class CrewFilteringTests(CrewFilterCase):
+    """SYSP_VC_CONTRACT_STATISTICS_SKILL_5: crew precedence and exact session scope."""
+
+    def test_assigned_crew_keeps_root_active_and_removed_matching_worktrees_only(self):
+        self.add_contract("Crew1")
+        crew1 = self.crew_worktree("Crew1", "active-crew1")
+        self.crew_worktree("Crew2", "active-crew2")
+        self.crew_worktree("Crew10", "active-crew10")
+
+        namespace = self.base / "repo.worktrees"
+        historical = namespace / "Crew1"
+        namespace.mkdir(exist_ok=True)
+        self.worktree(historical, "historical-crew1")
+
+        self.add_session("root-pm", self.repo, "Project Manager", calls=2)
+        self.add_session("active-1", crew1, "Developer@Crew1", calls=3)
+        self.add_session("historical-1", historical / "docs", "Tester@Crew1", calls=4)
+        self.add_session("active-2", self.base / "Crew2", "Developer@Crew2", calls=8)
+        self.add_session("prefix-active", self.base / "Crew10", "Developer@Crew10", calls=9)
+        self.add_session("prefix-historical", namespace / "Crew10", "Tester@Crew10", calls=10)
+        git(self.repo, "worktree", "remove", "--force", str(historical))
+
+        text = self.crew_record()
+
+        for actor, calls in (
+            ("Developer", 2),
+            ("Project Manager", 2),
+            ("Developer@Crew1", 3),
+            ("Tester@Crew1", 4),
+        ):
+            with self.subTest(actor=actor):
+                self.assertIn(f"| {actor} | {calls} |", text)
+                self.assertEqual(len(self.rows(text, actor)), 2, "usage and activity tables")
+        self.assertNotIn("Crew2", text)
+        self.assertNotIn("Crew10", text)
+        self.assertIn("| **Total** | 11 |", text)
+        self.assertIn("**Crew filter:** Crew1 (from Assigned crew;", text)
+        self.assertIn("Session selection is restricted", text)
+        self.assertIn("crew `Crew1`", text)
+        self.assertIn("other worktrees are excluded", text)
+
+    def test_explicit_crew_overrides_assignment_and_matches_active_path_case_insensitively(self):
+        self.add_contract("Crew2")
+        crew1 = self.crew_worktree("cReW1", "mixed-case-crew1")
+        self.add_session("active-1", str(crew1).replace("\\", "/").upper(), "Developer@Crew1")
+        self.add_session("historical-2", self.base / "repo.worktrees" / "Crew2", "Developer@Crew2")
+
+        text = self.crew_record("--crew", "Crew1")
+
+        self.assertIn("| Developer@Crew1 | 1 |", text)
+        self.assertNotIn("Developer@Crew2", text)
+        self.assertIn("**Crew filter:** Crew1 (from --crew;", text)
+
+    def test_all_crews_overrides_assignment_and_records_unfiltered_scope(self):
+        self.add_contract("Crew1")
+        self.add_session("historical-1", self.base / "repo.worktrees" / "Crew1", "Developer@Crew1")
+        self.add_session("historical-2", self.base / "repo.worktrees" / "Crew2", "Developer@Crew2")
+
+        text = self.crew_record("--all-crews")
+
+        self.assertIn("| Developer@Crew1 | 1 |", text)
+        self.assertIn("| Developer@Crew2 | 1 |", text)
+        self.assertIn("**Crew filter:** none (from --all-crews;", text)
+        self.assertIn("Session selection is unfiltered", text)
+        self.assertIn("all active Git worktrees", text)
+
+    def test_newest_committed_assignment_is_read_across_branches(self):
+        self.add_contract("Crew1")
+        self.add_session("crew-1", self.base / "repo.worktrees" / "Crew1", "Developer@Crew1")
+        self.add_session("crew-2", self.base / "repo.worktrees" / "Crew2", "Developer@Crew2")
+        git(self.repo, "switch", "-q", "-c", "newer-contract")
+        self.add_contract("Crew2", when="2026-01-02T09:30:00Z")
+        git(self.repo, "switch", "-q", "-")
+
+        text = self.crew_record()
+
+        self.assertIn("Developer@Crew2", text)
+        self.assertNotIn("Developer@Crew1", text)
+        self.assertIn("**Crew filter:** Crew2 (from Assigned crew;", text)
+
+    def test_newest_existing_contract_version_survives_a_delete_on_another_branch(self):
+        self.add_contract("Crew1")
+        self.add_session("crew-1", self.base / "repo.worktrees" / "Crew1", "Developer@Crew1")
+        self.add_session("crew-2", self.base / "repo.worktrees" / "Crew2", "Developer@Crew2")
+        git(self.repo, "switch", "-q", "-c", "archive-delete")
+        (self.repo / "docs" / "archive").mkdir()
+        git(
+            self.repo,
+            "mv",
+            "docs/changes/demo.md",
+            "docs/archive/demo.md",
+        )
+        git(self.repo, "commit", "-q", "-m", "archive Contract")
+        git(self.repo, "rm", "-q", "docs/archive/demo.md")
+        git(self.repo, "commit", "-q", "-m", "delete archived Contract")
+        git(self.repo, "switch", "-q", "-")
+
+        text = self.crew_record()
+
+        self.assertIn("Developer@Crew1", text)
+        self.assertNotIn("Developer@Crew2", text)
+        self.assertIn("**Crew filter:** Crew1 (from Assigned crew;", text)
+
+    def test_body_only_assigned_crew_does_not_filter_sessions(self):
+        commit(
+            self.repo,
+            "docs/changes/demo.md",
+            GATE_APPROVED + "## Notes\n\n**Assigned crew:** Crew1<br>\n",
+            "2026-01-02T09:00:00Z",
+        )
+        self.add_session("crew-1", self.base / "repo.worktrees" / "Crew1", "Developer@Crew1")
+        self.add_session("crew-2", self.base / "repo.worktrees" / "Crew2", "Developer@Crew2")
+
+        text = self.crew_record()
+
+        self.assertIn("Developer@Crew1", text)
+        self.assertIn("Developer@Crew2", text)
+        self.assertIn("**Crew filter:** none (from no Assigned crew;", text)
+
+    def test_contract_file_argument_supplies_the_assignment(self):
+        self.add_contract("Crew1", path="docs/contracts/source.md")
+        self.add_session("crew-1", self.base / "repo.worktrees" / "Crew1", "Developer@Crew1")
+        self.add_session("crew-2", self.base / "repo.worktrees" / "Crew2", "Developer@Crew2")
+
+        text = self.crew_record(
+            "--start", START, "--contract-file", "docs/contracts/source.md"
+        )
+
+        self.assertIn("Developer@Crew1", text)
+        self.assertNotIn("Developer@Crew2", text)
+        self.assertIn("**Crew filter:** Crew1 (from Assigned crew;", text)
+
+    def test_missing_placeholder_and_none_assignments_are_unfiltered(self):
+        self.add_session("crew-1", self.base / "repo.worktrees" / "Crew1", "Developer@Crew1")
+        self.add_session("crew-2", self.base / "repo.worktrees" / "Crew2", "Developer@Crew2")
+
+        for assigned, minute in ((None, 0), ("{crew}", 1), ("none", 2)):
+            with self.subTest(assigned=assigned):
+                self.add_contract(
+                    assigned,
+                    when=f"2026-01-02T09:{minute:02d}:00Z",
+                )
+                text = self.crew_record()
+                self.assertIn("Developer@Crew1", text)
+                self.assertIn("Developer@Crew2", text)
+                self.assertIn("**Crew filter:** none (from no Assigned crew;", text)
+                self.assertIn("Session selection is unfiltered", text)
+
+    def test_explicit_start_without_a_contract_file_is_unfiltered(self):
+        self.add_session("crew-1", self.base / "repo.worktrees" / "Crew1", "Developer@Crew1")
+        self.add_session("crew-2", self.base / "repo.worktrees" / "Crew2", "Developer@Crew2")
+
+        text = self.crew_record("--start", START)
+
+        self.assertIn("Developer@Crew1", text)
+        self.assertIn("Developer@Crew2", text)
+        self.assertIn("**Crew filter:** none (from no Contract file;", text)
+
+    def test_conflicting_and_unsafe_explicit_crews_fail_without_record(self):
+        self.add_contract("Crew1")
+
+        for name in ("", "../Crew1", "Crew/1", "Crew\\1", "Crew 1", "Crew@1", "Crew..1"):
+            with self.subTest(name=name):
+                self.record().unlink(missing_ok=True)
+                result = self.run_cli("demo", "--crew", name)
+                self.assert_no_record(result)
+
+        self.record().unlink(missing_ok=True)
+        result = self.run_cli("demo", "--crew", "Crew1", "--all-crews")
+        self.assert_no_record(result)
+
+    def test_unsafe_assigned_crew_fails_without_record(self):
+        self.add_contract("Crew/1")
+
+        result = self.run_cli("demo")
+
+        self.assert_no_record(result)
+        self.assertIn("crew name", (result.stderr + result.stdout).lower())
+
+
+class CrewRecordTests(CrewFilterCase):
+    """SYSP_VC_CONTRACT_STATISTICS_RECORD_1: crew-aware record content."""
+
+    def test_quality_at_crew_phase_marker_splits_the_window(self):
+        self.add_contract("Crew1", responsibility="Tester@Crew1")
+        self.add_session(
+            "after-quality",
+            self.base / "repo.worktrees" / "Crew1",
+            "Quality@Crew1",
+            at="2026-01-02T10:02:00Z",
+        )
+        self.add_contract(
+            "Crew1",
+            when="2026-01-02T10:01:30Z",
+            responsibility="Quality@Crew1",
+        )
+
+        text = self.crew_record()
+
+        self.assertIn("| Before first handover to Quality | 2 |", text)
+        self.assertIn("| From first handover to Quality | 1 |", text)
+        self.assertIn("**Crew filter:** Crew1 (from Assigned crew;", text)
+        self.assertIn("`Current responsibility` is `Quality` or `Quality@<crew>`", text)
 
 
 class SpecificationAndGuideTests(unittest.TestCase):
