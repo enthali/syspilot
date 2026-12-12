@@ -251,33 +251,44 @@ Change Contract
    :realized_by: docs/Syspilot Contracts/change.md
 
    A Change shall record durable architecture/implementation decisions and
-   evidence, changed artifacts, unit verification and applicable acceptance results.
-   Artifact rows shall assign unit-test writing/execution to Developer,
-   requirement tests and User-validation means to Tester, and recorded-result
-   review to Quality, with commands and results. Quality's own check execution
-   shall require a recorded insufficiency reason.
+   evidence, changed artifacts, applicable targeted unit verification, and
+   applicable acceptance results. Artifact rows shall assign targeted unit
+   verification (or reasoned non-applicability) to Developer
+   (``SYSP_REQ_DEVELOPER``), domain-organized requirement tests, adversarial
+   scenario walkthroughs for unautomated behavior, the Change's single
+   full-suite gate, and User-validation means to Tester (``SYSP_REQ_TESTER``),
+   and recorded-result review to Quality, with commands and results. Actors
+   iterating before Tester shall run targeted checks for their changed
+   surface; Quality's own check execution shall require a recorded
+   insufficiency reason.
 
-   Verification shall be automated; missing automation shall remain an open
-   quality issue with task, owner and completion evidence. Markdown content
-   without an automated check shall receive Quality's recorded review.
-   Quality evidence shall record a current judgment, applied methods with scope,
-   evidence, findings and limits, and only open issues returned to affected owners.
+   Executable and machine-checkable structural verification (per
+   ``SYSP_REQ_CODING_GUIDELINES``) shall be automated; missing applicable
+   automation shall remain an open quality issue with task, owner and
+   completion evidence. Unautomated Markdown behavior and content shall
+   receive Tester's recorded scenario walkthrough where acceptance testing
+   applies and Quality's recorded review. Quality evidence shall record a
+   current judgment, applied methods with scope, evidence, findings and
+   limits, and only open issues returned to affected owners.
 
 .. vc:: Change test evidence identifies the responsible producer
    :id: SYSP_VC_CHANGE_VERIFICATION_1
    :status: approved
    :verifies: SYSP_REQ_CHANGE_VERIFICATION
 
-   Decision and test records identify artifacts, commands, results and the
-   assigned Developer/Tester duties.
+   Decision and test records identify artifacts, Developer's targeted checks
+   (or reasoned non-applicability), Tester's domain requirement checks,
+   adversarial walkthroughs and single full-suite gate run, and recorded
+   results.
 
 .. vc:: Change verification gaps remain actionable
    :id: SYSP_VC_CHANGE_VERIFICATION_2
    :status: approved
    :verifies: SYSP_REQ_CHANGE_VERIFICATION
 
-   Missing automation has an open issue with task, owner and completion evidence;
-   unautomated Markdown content has a recorded Quality review.
+   Missing applicable automation has an open issue with task, owner and
+   completion evidence; unautomated Markdown behavior and content have
+   Tester's applicable walkthrough and Quality's recorded review.
 
 .. vc:: Change Quality state remains current
    :id: SYSP_VC_CHANGE_VERIFICATION_3

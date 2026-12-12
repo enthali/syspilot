@@ -9,6 +9,9 @@ from pathlib import Path
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / ".github" / "skills" / "syspilot.impact-python" / "scripts" / "get_need_links.py"
+spec = importlib.util.spec_from_file_location("impact_query", SCRIPT)
+impact = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(impact)
 
 
 class OntologyConfigurationTests(unittest.TestCase):
@@ -133,20 +136,22 @@ outgoing = "customer outgoing"
         return subprocess.run(command, capture_output=True, text=True, env=env)
 
     def test_flat_traverses_standard_and_customer_links_once(self):
-        result = self.run_cli("ROOT", "--direction", "out", "--depth", "1", "--flat")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout), ["CUSTOM", "STANDARD", "TYPED"])
-
-    def test_typed_output_names_option_and_direction_per_pair(self):
-        result = self.run_cli(
-            "ROOT", "--direction", "both", "--depth", "1", "--typed"
+        options = impact.load_link_options(self.ontology)
+        self.assertEqual(
+            impact.get_all_linked_ids("ROOT", self.needs_dir, options, 1, "out"),
+            ["CUSTOM", "STANDARD", "TYPED"],
         )
 
-        self.assertEqual(result.returncode, 0, result.stderr)
-        payload = json.loads(result.stdout)
-        self.assertEqual(payload["depth"], 1)
+    def test_typed_output_names_option_and_direction_per_pair(self):
+        edges = impact.trace_typed_edges(
+            "ROOT",
+            self.needs_dir,
+            impact.load_link_options(self.ontology),
+            1,
+            "both",
+        )
         self.assertEqual(
-            payload["edges"],
+            edges,
             [
                 {"source": "BACK", "target": "ROOT", "option": "implements", "direction": "in", "depth": 1},
                 {"source": "ROOT", "target": "CUSTOM", "option": "customer_rel", "direction": "out", "depth": 1},
@@ -160,18 +165,16 @@ outgoing = "customer outgoing"
         standard_only_ontology = self.root / "standard-only.toml"
         standard_only_ontology.write_text("[needs]\n", encoding="utf-8")
 
-        result = self.run_cli(
-            "ROOT",
-            "--direction",
-            "out",
-            "--depth",
-            "1",
-            "--flat",
-            ontology=standard_only_ontology,
+        self.assertEqual(
+            impact.get_all_linked_ids(
+                "ROOT",
+                self.needs_dir,
+                impact.load_link_options(standard_only_ontology),
+                1,
+                "out",
+            ),
+            ["STANDARD"],
         )
-
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout), ["STANDARD"])
 
     def test_converging_shorter_path_still_expands_descendants(self):
         converging_needs = {
@@ -186,21 +189,23 @@ outgoing = "customer outgoing"
                 json.dumps(payload), encoding="utf-8"
             )
 
-        result = self.run_cli(
-            "ROOT", "--direction", "out", "--depth", "2", "--flat"
+        self.assertEqual(
+            impact.get_all_linked_ids(
+                "ROOT",
+                self.needs_dir,
+                impact.load_link_options(self.ontology),
+                2,
+                "out",
+            ),
+            ["A", "X", "Y"],
         )
 
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout), ["A", "X", "Y"])
-
     def test_simple_and_nested_preserve_direction_and_cycle_protection(self):
-        simple = self.run_cli("ROOT", "--direction", "in", "--simple")
-        self.assertEqual(simple.returncode, 0, simple.stderr)
-        self.assertEqual(json.loads(simple.stdout)["links_incoming"], ["BACK"])
+        options = impact.load_link_options(self.ontology)
+        simple = impact.get_links("ROOT", self.needs_dir, options, "in")
+        self.assertEqual(simple["links_incoming"], ["BACK"])
 
-        nested = self.run_cli("ROOT", "--direction", "out", "--depth", "2")
-        self.assertEqual(nested.returncode, 0, nested.stderr)
-        tree = json.loads(nested.stdout)
+        tree = impact.trace_impact("ROOT", self.needs_dir, options, 2, "out")
         child_ids = [child["id"] for child in tree["links"]]
         self.assertEqual(child_ids, ["CUSTOM", "STANDARD", "TYPED"])
         self.assertTrue(

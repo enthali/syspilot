@@ -21,5 +21,7 @@ Developer
 
    Given an applicable approved specification,
    When implementation work is completed,
-   Then the changed artifacts realize that specification and focused automated
-   verification demonstrates the intended behavior.
+   Then the changed artifacts realize that specification, with targeted
+   automated verification for changed executable or machine-checkable behavior
+   or a reasoned non-applicability record when only explanatory or process
+   prose changed.

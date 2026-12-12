@@ -205,15 +205,20 @@ limits — including what they could not check. A method that reports nothing
 because its data was missing is not the same as a method that looked and found
 nothing, and a reviewer has to be able to tell those two apart.
 
-Quality does not re-run everything. Verification is automated, and each owner
-records what was run. The Developer writes and runs the unit tests. The Tester
-writes and runs the requirement tests and provides the means for the User's
-validation. Quality reviews those recorded commands and results, and runs a
-check itself only when a recorded result cannot support its judgment, recording
-why. A missing automation is an open quality issue whose row names the task that
-closes it, the owner of that task, and the completion evidence. A Markdown
-process artifact has no automated check of its content, so Quality's recorded
-review is its verification.
+Quality does not re-run everything. Automated checks follow Rule 3 of the
+[Coding Guidelines](coding-guidelines.md). While iterating, the Developer runs
+targeted checks for changed executable or structural behavior (or records
+reasoned non-applicability when only explanatory or process prose changed). The
+Tester maintains durable domain-organized requirement checks, records
+adversarial scenario walkthroughs for unautomated process or document behavior,
+runs the Change's single full-suite gate, and provides the means for User
+validation. Quality reviews those recorded commands, results, and walkthroughs
+first, and runs another check itself only when the record cannot support its
+judgment, recording why. A missing applicable executable or structural check is
+an open quality issue whose row names the task that closes it, the owner of
+that task, and the completion evidence; unautomated Markdown behavior uses the
+Tester's applicable walkthrough and Quality's recorded review rather than
+fabricated prose-wording tests.
 
 When Quality can proceed, it sends that judgment and its supporting evidence
 directly to the Project Manager. A forwarded summary from another actor does
