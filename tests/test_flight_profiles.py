@@ -30,6 +30,7 @@ CONTRACTS = {
 }
 MIGRATION_CONTRACT = "migration.md"
 GENERIC_MIGRATION_SKILL = "syspilot.migration-map"
+RETRO_SKILL = "syspilot.retro"
 GENERIC = PROFILES / "generic"
 MIGRATION_SCRIPT = GENERIC / "skills" / GENERIC_MIGRATION_SKILL / "scripts" / "migration_map.py"
 GENERIC_SETUP = GENERIC / "setup-admin.md"
@@ -74,12 +75,13 @@ class ProfilePackageTests(unittest.TestCase):
                     "syspilot.impact-python",
                     "syspilot.mece",
                     "syspilot.ontology",
+                    RETRO_SKILL,
                     "syspilot.trace",
                 },
             },
             "generic": {
                 "scaffold": {"coding-guidelines.md", "model-considerations.md"},
-                "skills": {"syspilot.contract-statistics", GENERIC_MIGRATION_SKILL},
+                "skills": {"syspilot.contract-statistics", GENERIC_MIGRATION_SKILL, RETRO_SKILL},
             },
         }
         for name, layout in expected.items():
@@ -143,7 +145,7 @@ class ProfilePackageTests(unittest.TestCase):
     def test_seed_skill_links_are_role_scoped_and_resolvable(self):
         expected = {
             "tool-dev": {
-                "Project Manager": ("../skills", {"syspilot.contract-statistics"}),
+                "Project Manager": ("../skills", {"syspilot.contract-statistics", RETRO_SKILL}),
                 "Architect": (
                     "../../skills",
                     {"syspilot.impact-python", "syspilot.ontology", "syspilot.mece", "syspilot.trace"},
@@ -151,7 +153,7 @@ class ProfilePackageTests(unittest.TestCase):
                 "Quality": ("../../skills", {"syspilot.mece", "syspilot.trace"}),
             },
             "generic": {
-                "Project Manager": ("../skills", {"syspilot.contract-statistics"}),
+                "Project Manager": ("../skills", {"syspilot.contract-statistics", RETRO_SKILL}),
                 "Architect": ("../../skills", {GENERIC_MIGRATION_SKILL}),
                 "Developer": ("../../skills", {GENERIC_MIGRATION_SKILL}),
                 "Quality": ("../../skills", {GENERIC_MIGRATION_SKILL}),
@@ -199,6 +201,21 @@ class ProfilePackageTests(unittest.TestCase):
                 self.assertNotIn(".github/skills/", blocks, skill_file)
                 self.assertTrue(all(script.name in blocks for script in scripts), skill_file)
                 self.assertIn("<jarvis-actors-folder>/skills/", blocks, skill_file)
+
+    def test_retro_skill_is_markdown_only_and_identical_across_profiles(self):
+        skills = [
+            PROFILES / profile / "skills" / RETRO_SKILL / "SKILL.md"
+            for profile in ("tool-dev", "generic")
+        ]
+        self.assertEqual(skills[0].read_bytes(), skills[1].read_bytes())
+        for skill in skills:
+            self.assertEqual(
+                {path.relative_to(skill.parent).as_posix() for path in skill.parent.rglob("*") if path.is_file()},
+                {"SKILL.md"},
+            )
+            value = text(skill)
+            self.assertRegex(value, r"(?m)^name: syspilot\.retro$")
+            self.assertIn("requirements: [SYSP_REQ_PROFILE_TOOL_DEV_RETRO, SYSP_REQ_PROFILE_GENERIC_RETRO]", value)
 
 
 class InstalledSkillTests(unittest.TestCase):
@@ -489,7 +506,11 @@ class GenericMigrationStructureTests(unittest.TestCase):
             "process-change.md", "release.md",
         })
         skills = {path.name for path in (GENERIC / "skills").iterdir() if path.is_dir()}
-        self.assertEqual(skills, {"syspilot.contract-statistics", GENERIC_MIGRATION_SKILL})
+        self.assertEqual(skills, {
+            "syspilot.contract-statistics",
+            GENERIC_MIGRATION_SKILL,
+            RETRO_SKILL,
+        })
         self.assertEqual(sorted(path.stem for path in (GENERIC / "seeds").glob("*.md")), [
             "Admin", "Architect", "Developer", "Project Manager", "Quality",
             "Research", "Technical Writer", "Tester", "index",

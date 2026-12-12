@@ -69,7 +69,7 @@ the User approves an additive integration.
 | Coding guidelines | preserve or copy | confirmed path or `scaffold/coding-guidelines.md` | confirmed path or `docs/coding-guidelines.md` | existing content unchanged, or source-identical seeded copy |
 | Model guide | optional copy | `scaffold/model-considerations.md` | `docs/model-considerations.md` | source-identical only on approval |
 | Instruction | additive copy | `instructions/syspilot.contract-handling.instructions.md` | `.github/instructions/syspilot.contract-handling.instructions.md` | instruction exists and unrelated files remain |
-| Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | all profile skills, including `syspilot.contract-statistics` and `syspilot.migration-map`, are Actor-scoped; zero profile skills are installed into `.github/skills/` |
+| Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | all profile skills, including `syspilot.contract-statistics`, `syspilot.migration-map`, and `syspilot.retro`, are Actor-scoped; zero profile skills are installed into `.github/skills/` |
 | Statistics output | create and ignore | target root | `.syspilot/stats/` plus `.gitignore` entry | folder ignored; existing ignore entries unchanged |
 | License | copy | root `LICENSE` at the pinned commit | `.syspilot/LICENSE` | identical retained copy; target-root `LICENSE` untouched |
 | Notice | conditional copy | root `NOTICE` at the pinned commit | `.syspilot/NOTICE` | copy only when present; target-root `NOTICE` untouched |
@@ -106,7 +106,8 @@ For each new Actor, render its seed as one physical line. Resolve project-root
 code spans from the confirmed project name and replace `{skills relpath}` with
 `../skills` for the root Project Manager and `../../skills` for crew Actors. The
 Project Manager seed alone links
-`[syspilot.contract-statistics](../skills/syspilot.contract-statistics/SKILL.md)`.
+`[syspilot.contract-statistics](../skills/syspilot.contract-statistics/SKILL.md)`
+and `[syspilot.retro](../skills/syspilot.retro/SKILL.md)`.
 The Architect, Developer, and Quality seeds link
 `[syspilot.migration-map]({skills relpath}/syspilot.migration-map/SKILL.md)`.
 Create each Actor through `jarvis_createActor` with no `initialMessage`, passing

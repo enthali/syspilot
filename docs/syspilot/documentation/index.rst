@@ -146,7 +146,7 @@ realized documents remain free of Sphinx-Needs markup.
    :id: SYSP_DOC_PROFILE_TOOL_DEV
    :status: implemented
    :realized_by: profiles/tool-dev/profile.md
-   :includes: SYSP_REQ_FLIGHT_PROFILE_PACKAGE, SYSP_REQ_ACTOR_SKILLS_PLACEMENT, SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE, SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY, SYSP_REQ_CONTRACT_TWO_PART, SYSP_REQ_ACTOR_WORKTREES
+   :includes: SYSP_REQ_FLIGHT_PROFILE_PACKAGE, SYSP_REQ_ACTOR_SKILLS_PLACEMENT, SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE, SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY, SYSP_REQ_PROFILE_TOOL_DEV_RETRO, SYSP_REQ_CONTRACT_TWO_PART, SYSP_REQ_ACTOR_WORKTREES
 
    The shipped Tool Development Flight Profile Card describing the default
    Sphinx-Needs SDD profile (role cards, starter seeds, Contracts, ontology,
@@ -156,7 +156,7 @@ realized documents remain free of Sphinx-Needs markup.
    :id: SYSP_DOC_PROFILE_GENERIC
    :status: implemented
    :realized_by: profiles/generic/profile.md
-   :includes: SYSP_REQ_FLIGHT_PROFILE_PACKAGE, SYSP_REQ_ACTOR_SKILLS_PLACEMENT, SYSP_REQ_PROFILE_GENERIC_PACKAGE, SYSP_REQ_PROFILE_GENERIC_SETUP, SYSP_REQ_CONTRACT_TWO_PART, SYSP_REQ_ACTOR_WORKTREES
+   :includes: SYSP_REQ_FLIGHT_PROFILE_PACKAGE, SYSP_REQ_ACTOR_SKILLS_PLACEMENT, SYSP_REQ_PROFILE_GENERIC_PACKAGE, SYSP_REQ_PROFILE_GENERIC_SETUP, SYSP_REQ_PROFILE_GENERIC_RETRO, SYSP_REQ_CONTRACT_TWO_PART, SYSP_REQ_ACTOR_WORKTREES
 
    The shipped Generic Flight Profile Card describing the ontology-free
    Contract-Driven Development profile without Python, uv, Sphinx-Needs, or an

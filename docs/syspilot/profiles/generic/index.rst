@@ -25,8 +25,9 @@ User Story
    supplies the complete ontology-free package defined by
    ``SYSP_REQ_PROFILE_GENERIC_PACKAGE`` — including the optional Migration
    Contract (``SYSP_REQ_PROFILE_GENERIC_MIGRATION``) and Actor-scoped
-   ``syspilot.contract-statistics`` and ``syspilot.migration-map`` skills
-   (``SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP``) — with no ``ontology/``, no
+   ``syspilot.contract-statistics``, ``syspilot.migration-map``
+   (``SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP``), and ``syspilot.retro``
+   (``SYSP_REQ_PROFILE_GENERIC_RETRO``) skills — with no ``ontology/``, no
    Sphinx-Needs build files, and no Sphinx-Needs skills.
 
 .. ac:: Generic Setup completes without Python, uv, Sphinx-Needs, or ontology gates
@@ -81,10 +82,11 @@ Requirements
      ``entry = "setup-admin.md"``, ``card = "profile.md"``) and ``profile.md``
      (Flight Profile Card stating intended use, prime examples, ontology-free
      CDD method, roles, Contracts including optional ``migration.md``,
-     Actor-scoped skills ``syspilot.contract-statistics`` and
-     ``syspilot.migration-map``, prerequisites, and boundaries, noting that
-     Setup requires no Python or SDD toolchain while Actor-scoped helper
-     scripts use standard-library Python 3 when invoked);
+     Actor-scoped skills ``syspilot.contract-statistics``,
+     ``syspilot.migration-map``, and Markdown-only ``syspilot.retro``,
+     prerequisites, and boundaries, noting that Setup requires no Python or SDD
+     toolchain while Actor-scoped helper scripts use standard-library Python 3
+     when invoked);
    - ``setup-admin.md`` realizing the lean Stage 2 Admin Setup
      (``SYSP_REQ_PROFILE_GENERIC_SETUP``);
    - ``actors/`` with ``index.md`` and 8 neutral, ontology-free Role Cards
@@ -101,7 +103,8 @@ Requirements
      shared ``<jarvis-actors-folder>/skills/`` via ``{skills relpath}``
      (``../skills`` for root Actors, ``../../skills`` for crew Actors):
      ``[syspilot.contract-statistics]({skills relpath}/syspilot.contract-statistics/SKILL.md)``
-     in ``Project Manager``, and
+     and ``[syspilot.retro]({skills relpath}/syspilot.retro/SKILL.md)`` in
+     ``Project Manager``, and
      ``[syspilot.migration-map]({skills relpath}/syspilot.migration-map/SKILL.md)``
      in ``Architect``, ``Developer``, and ``Quality``;
    - ``contracts/`` with ``index.md`` preamble and 5 flat ontology-free
@@ -114,10 +117,12 @@ Requirements
    - ``scaffold/`` containing ``coding-guidelines.md`` and
      ``model-considerations.md`` (no ``docs-build.py`` or
      ``requirements.txt``);
-   - ``skills/`` containing ``syspilot.contract-statistics/`` and
-     ``syspilot.migration-map/`` (``SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP``)
-     with working-directory root resolution
-     (``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``), and no ``ontology/`` directory.
+   - ``skills/`` containing Python-script skills
+     ``syspilot.contract-statistics/`` and ``syspilot.migration-map/``
+     (``SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP``) with working-directory root
+     resolution (``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``), plus Markdown-only
+     ``syspilot.retro/`` (``SYSP_REQ_PROFILE_GENERIC_RETRO``), and no
+     ``ontology/`` directory.
 
 .. vc:: Generic package layout is self-contained and free of Sphinx-Needs assets
    :id: SYSP_VC_PROFILE_GENERIC_PACKAGE_1
@@ -127,8 +132,8 @@ Requirements
    ``profiles/generic/`` satisfies the complete file inventory and single-line
    seed placeholder and skill-link bindings defined by
    ``SYSP_REQ_PROFILE_GENERIC_PACKAGE`` (including 5 Contracts + ``index.md``
-   and ``skills/{syspilot.contract-statistics,syspilot.migration-map}/``), and
-   ``ontology/``, ``docs-build.py``, ``requirements.txt``, and Sphinx-Needs
+   and ``skills/{syspilot.contract-statistics,syspilot.migration-map,syspilot.retro}/``),
+   and ``ontology/``, ``docs-build.py``, ``requirements.txt``, and Sphinx-Needs
    skills are absent.
 
 .. vc:: Generic Role Cards, seeds, and Contracts omit Sphinx-Needs obligations
@@ -351,3 +356,91 @@ Requirements
    ``--project-root`` resolution, and non-zero ``stderr`` failures on malformed
    JSON, empty ``units``, duplicate/unknown/self-referential IDs, missing
    source files, and absolute or ``..``-escaping paths.
+
+.. req:: Generic Project Manager Retro Skill
+   :id: SYSP_REQ_PROFILE_GENERIC_RETRO
+   :status: approved
+   :implements: SYSP_US_PROFILE_GENERIC
+   :realized_by: profiles/generic/skills/syspilot.retro/SKILL.md
+
+   ``profiles/generic/skills/syspilot.retro/`` shall provide a Markdown-only,
+   ontology-free Actor-Skill for the root ``Project Manager`` consisting solely
+   of ``SKILL.md`` (YAML frontmatter ``name: syspilot.retro``, ``description``,
+   and ``requirements``, with zero Python scripts or SDD dependencies)
+   maintained as a self-contained profile copy whose Retrospective rules match
+   ``profiles/tool-dev/skills/syspilot.retro/SKILL.md``:
+
+   - **Trigger and one-round dispatch:** ``Project Manager`` runs a
+     Retrospective on ``User`` request or after closing a batch of Changes,
+     sending a single ``jarvis_sendMessage`` whose ``session`` list addresses
+     all participating crew Actors (``<Role>@<Crew>``) across the
+     participating ``<Crews>`` at once so no second ``Project Manager``
+     broadcast is needed;
+   - **Reference prompt and three Retro steps (two or more crews):** naming
+     the reviewed ``<Changes>`` and participating ``<Crews>``, the prompt
+     instructs every crew Actor in that single round to: ``(1)`` record
+     durable lessons from ``<Changes>`` in its own ``context.md`` or
+     ``memory/`` and commit them (durable items only, one concise line per
+     entry, replacing outdated entries rather than appending logs); ``(2)``
+     peer-sync with every same-role counterpart across the other participating
+     crew(s) (all ``K - 1`` counterparts when ``K >= 2`` crews participate,
+     for example ``Quality@Crew1`` ``<->`` ``Quality@Crew2``) by sending one
+     ``jarvis_sendMessage`` to all ``K - 1`` counterparts immediately after
+     step ``(1)`` (including when step ``(1)`` needed no own-memory edit) with
+     its current-Retro lessons/commit (or ``no new lessons``) and any outdated
+     or contradictory entries spotted, ending its turn without polling if any
+     counterpart's current-Retro peer-sync message has not yet arrived, and —
+     once all ``K - 1`` counterpart messages have arrived — reading their
+     post-step-``(1)`` memories read-only (``git pull --no-rebase`` first when
+     shared Git is used) and reconciling missing durable peer lessons or
+     reported contradictions in only its own ``context.md`` / ``memory/``
+     (sending a direct note if a newly arrived peer lesson contains a
+     contradiction, since only the owner modifies its own memory); and ``(3)``
+     only after step ``(2)`` completes across all ``K - 1`` counterparts,
+     reply briefly to ``Project Manager`` (at most 4 sentences) stating
+     reconciled durable lessons, open contradictions if any, and proposals for
+     cross-role rules (named only, because making them binding requires a
+     Process Change), with no Contract handoff and no Contract change;
+   - **Single-crew variant:** when only one crew participates,
+     ``Project Manager`` addresses all Actors of that crew in one
+     ``jarvis_sendMessage`` and omits step ``(2)`` (same-role peer sync);
+   - **Memory commit discipline, outcome locations, and consolidation:** when
+     Actor memory lives in a shared Git repository, the prompt states the
+     concurrent write discipline that includes newly created ``memory/`` files
+     while excluding other Actors' modified, staged, or untracked files: run
+     ``git pull --no-rebase`` before reading or editing, stage only the
+     Actor's own directory (``git add -- "<own Actor directory>"``, never bare
+     ``git add -A`` or ``git add .``), commit path-scoped
+     (``git commit --only -m "..." -- "<own Actor directory>"``), and
+     ``git push`` immediately (retrying ``git pull --no-rebase`` and
+     ``git push`` if rejected by a concurrent push); when Actor memory sits in
+     an unversioned local folder (such as the default ignored
+     ``.jarvis/actors/`` directory), Actors omit Git commands and update only
+     their own Actor directory in place. Role-specific lessons and
+     peer-reconciled updates are recorded only in each Actor's own
+     ``context.md`` or ``memory/`` (never in repository source or Contract
+     files), and ``Project Manager`` consolidates the replies by merging
+     duplicates and presenting consolidated lessons, any open contradictions,
+     and cross-role rule proposals to the ``User``, stating that cross-role
+     rules become binding only through a Process Change Contract.
+
+.. vc:: Generic Retro skill defines one-round single-crew and multi-crew Retro rules matching Tool Development
+   :id: SYSP_VC_PROFILE_GENERIC_RETRO_1
+   :status: approved
+   :verifies: SYSP_REQ_PROFILE_GENERIC_RETRO
+
+   Automated structural checks verify that
+   ``profiles/generic/skills/syspilot.retro/`` contains ``SKILL.md`` with valid
+   ``syspilot.retro`` YAML frontmatter, zero Python scripts, and Retro rules
+   identical to ``profiles/tool-dev/skills/syspilot.retro/SKILL.md`` covering
+   trigger conditions, single-call ``jarvis_sendMessage`` dispatch, the
+   three-step multi-crew reference prompt with post-step-``(1)`` counterpart
+   message exchange and ``K - 1`` completion gating across ``K >= 2`` crews,
+   single-crew step-``(2)`` omission, shared-repository
+   ``git add -- "<own Actor directory>"`` plus
+   ``git commit --only -- "<own Actor directory>"`` persistence alongside
+   unversioned local Actor folders, outcome recording locations, and
+   ``Project Manager`` consolidation with the Process Change boundary; and
+   recorded adversarial checks verify cold-read single-crew execution, unequal
+   peer completion order, three-or-more-crew counterpart coverage, and
+   first-time ``memory/`` file Git commits that exclude unrelated Actor files.

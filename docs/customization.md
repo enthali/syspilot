@@ -16,12 +16,12 @@ Syspilot separates its shared Contract-Driven Development Core from selectable
 - **`profiles/tool-dev/` (default):** Specification-Driven Development with
   Sphinx-Needs for developer tools, VS Code extensions, CLI utilities, and
   libraries. Includes the starting 7-type ontology, Sphinx-Needs scaffold, and
-  Impact, Ontology, MECE, Trace, and Contract Statistics skills.
+  Impact, Ontology, MECE, Trace, Contract Statistics, and Retro skills.
 - **`profiles/generic/`:** Ontology-free Contract-Driven Development for
   audits, reports, migrations, and other repositories without Sphinx-Needs.
   Includes neutral role cards, ontology-free Contracts, coding guidelines,
-  optional model recommendations, and Contract Statistics — with no Python,
-  `uv`, Sphinx-Needs, `.venv`, or ontology required.
+  optional model recommendations, Contract Statistics, Migration Map, and
+  Retro — with no Python, `uv`, Sphinx-Needs, `.venv`, or ontology required.
 - **External profiles:** An organization or downstream project can supply a
   self-contained profile directory following the same manifest (`profile.toml`),
   Flight Profile Card (`profile.md`), and `setup-admin.md` interface without

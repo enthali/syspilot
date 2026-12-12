@@ -114,12 +114,12 @@ leave before new actors arrive, for the reason given under Pitfalls.
    knowledge in actor memory or in the project-owned levels that
    [Customization](customization.md) describes.
 7. **Replace old skills** with the selected Flight Profile's skills
-   (`profiles/tool-dev/skills/` for impact, MECE, trace, the ontology, and
-   Contract statistics; `profiles/generic/skills/` for Contract statistics
-   alone). Install them under `<jarvis-actors-folder>/skills/` (default
+   (`profiles/tool-dev/skills/` for impact, MECE, trace, the ontology,
+   Contract statistics, and Retro; `profiles/generic/skills/` for Contract
+   statistics, Migration Map, and Retro). Install them under `<jarvis-actors-folder>/skills/` (default
    `.jarvis/actors/skills/`) so `.github/skills/` stays free of profile skills,
    and remove any superseded workspace copies from `.github/skills/`. Copy
-   each skill's `SKILL.md` and runtime scripts only. You can copy them before
+   each skill's `SKILL.md` (and runtime scripts where present) only. You can copy them before
    step 8; Impact, MECE and Trace run only once that step's binding exists
    (resolved from `Path.cwd()` or `--project-root`), or when you pass
    `--ontology` with a path to an existing TOML file. The
