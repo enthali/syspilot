@@ -1,6 +1,6 @@
 # Change Contract: add-contributing-guide
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -24,8 +24,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent And Outcome
 
@@ -58,13 +58,13 @@ External and internal contributors immediately see how Syspilot accepts contribu
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-12 | approved |
-| Version control | yes | Project Manager | Branch `feature/add-contributing-guide` created from `development` at `54b19a1` in `Crew2`; squash-integrated into `development` at closure and `development` pushed to `origin` after the closure commit | active |
+| Version control | yes | Project Manager | Branch `feature/add-contributing-guide` created from `development` at `54b19a1` in `Crew2`; squash-integrated into `development` at `def0bb6` and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | not applicable: adding a repository-root `CONTRIBUTING.md` affects no workflow, CI, or packaging artifact | Admin | — | not applicable |
 | Product specification and architecture decisions | not applicable: User-directed documentation-only Change adding repository-root `CONTRIBUTING.md` with no product behavior or specification change (first handoff goes directly to `Technical Writer@Crew2`) | Architect | — | not applicable |
 | User-facing documentation | yes | Technical Writer | Created repository-root `CONTRIBUTING.md` for `enthali/syspilot`; Project Manager factual review recorded (`CONSULTRESPOND`); `.venv\Scripts\python.exe docs/docs-build.py clean` passed with 0 warnings | complete |
@@ -73,7 +73,7 @@ External and internal contributors immediately see how Syspilot accepts contribu
 | Acceptance test design and results | not applicable: documentation-only Change with no new requirement or behavioral code; verified by strict documentation build and Quality review | Tester | — | not applicable |
 | Quality review | yes | Quality | Quality independently verified `CONTRIBUTING.md` against the approved outcome and reviewed the recorded zero-warning build; judgment is `proceed` with no open quality issues | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-12 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, checkout statistics run, and squash integration at `def0bb6` recorded; pushing `development` to `origin` and detaching/releasing `Crew2` and `development` follow this closure commit | complete |
 
 ## User-Facing Documentation
 
@@ -126,17 +126,17 @@ External and internal contributors immediately see how Syspilot accepts contribu
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-12 and squash-integrated into `development` at `def0bb6` (`feat: add-contributing-guide`). Repository-root `CONTRIBUTING.md` is now in place for `enthali/syspilot`. Checkout statistics generated in `.syspilot/stats/add-contributing-guide-stat.md`; `development` pushed to `origin` and `Crew2`/`development` locks released immediately after this closure commit.
