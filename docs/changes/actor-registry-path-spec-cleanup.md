@@ -1,6 +1,6 @@
 # Change Contract: actor-registry-path-spec-cleanup
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -32,8 +32,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent And Outcome
 
@@ -61,13 +61,13 @@ Quality flagged this specification contradiction in two consecutive reviews (`re
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-12 | approved |
-| Version control | yes | Project Manager | Branch `feature/actor-registry-path-spec-cleanup` created from `development` at `8988baf` in `Crew2`; squash-integrated into `development` at closure and `development` pushed to `origin` after the closure commit | active |
+| Version control | yes | Project Manager | Branch `feature/actor-registry-path-spec-cleanup` created from `development` at `8988baf` in `Crew2`; squash-integrated into `development` at `24024df` and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | not applicable: this Change aligns three existing specification Needs (and any affected guide wording/tests) with the already-shipped role-specific Actor seeds; no workflow, CI, or packaging artifact is affected | Admin | — | not applicable |
 | Product specification and architecture decisions | yes | Architect | `SYSP_REQ_ACTOR_MODEL`, `SYSP_VC_ACTOR_MODEL_2`, and `SYSP_AC_SETUP_3` reference `SYSP_REQ_ACTOR_SEEDS` as the single canonical starter-path authority while retaining each Need's distinct obligation/check; cross-read against all eight shipped seeds in `docs/Example Actor Memory Seeds/`; all 24 Impact-reported Need IDs plus hand-added artifacts dispositioned; `uv run python docs/docs-build.py clean` (0 warnings) and MECE/Trace (`findings: []`) passed | complete |
 | User-facing documentation | yes | Technical Writer | Updated `docs/Syspilot Actors/index.md` line 7 to defer to `docs/Example Actor Memory Seeds/index.md` without duplicating the eight-role partition and confirmed no other user-facing guide claims every Actor holds the Contract registry; Architect factual review recorded; `.venv\Scripts\python.exe docs/docs-build.py clean` passed with 0 warnings | complete |
@@ -76,7 +76,7 @@ Quality flagged this specification contradiction in two consecutive reviews (`re
 | Acceptance test design and results | yes | Tester | `tests/test_acceptance_coding_guidelines_seeds.py` adds exact rendered-path resolution and Actor-guide consistency acceptance scenarios; both scenarios killed by targeted mutations; full suite, strict documentation build, MECE/Trace, and whitespace checks pass | complete |
 | Quality review | yes | Quality | Confirmed canonical starter-path references, reviewed the recorded build and test results, and found no remaining quality issues | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-12 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, crew-filtered checkout statistics run, and squash integration at `24024df` recorded; pushing `development` to `origin` and detaching/releasing `Crew2` and `development` follow this closure commit | complete |
 
 ## Architecture And Specification
 
@@ -205,17 +205,17 @@ Impact query: `uv run python .github/skills/syspilot.impact-python/scripts/get_n
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-12 and squash-integrated into `development` at `24024df` (`feat: actor-registry-path-spec-cleanup`). `SYSP_REQ_ACTOR_MODEL`, `SYSP_VC_ACTOR_MODEL_2`, `SYSP_AC_SETUP_3`, and `docs/Syspilot Actors/index.md` now reference `SYSP_REQ_ACTOR_SEEDS` / `docs/Example Actor Memory Seeds/index.md` as the single canonical starter-path authority without role-partition duplication. Crew-filtered checkout statistics generated in `.syspilot/stats/actor-registry-path-spec-cleanup-stat.md`; `development` pushed to `origin` and `Crew2`/`development` locks released immediately after this closure commit.
