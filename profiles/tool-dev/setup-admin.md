@@ -101,7 +101,7 @@ shown there and block only if not approved.
 | Contracts | copy selected | `contracts/` | `docs/<Project name> Contracts/` | mandatory dependencies; branch placeholders substituted only in `change.md`/`release.md` |
 | Contract registry | generate | `contracts/index.md` preamble + selection | `docs/<Project name> Contracts/index.md` | links exactly installed Contracts |
 | Coding guidelines | preserve or copy | confirmed path or `scaffold/coding-guidelines.md` | confirmed path or `docs/coding-guidelines.md` | existing byte state or source-identical copy |
-| Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | five skills; zero profile skills in `.github/skills/` |
+| Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | six skills, including `syspilot.retro`; zero profile skills in `.github/skills/` |
 | Instructions | additive copy | `instructions/` | `.github/instructions/` | `syspilot.contract-handling.instructions.md` exists |
 | Ontology | preserve or copy | existing binding or `ontology/` | existing path or `docs/<Project name> Ontology/` | no overwrite; strict zero-warning build |
 | Documentation | preserve or create absent files | `scaffold/docs-build.py` + defined `conf.py`/`index.rst` scaffold | `docs/` | no overwrite; strict zero-warning build |
@@ -167,7 +167,7 @@ terminal `passed` or `failed` status:
 |---|---|---|---|
 | Integrity | Admin | pending | release-owned and seeded copies match their declared sources, with only approved substitutions |
 | Inventory | Admin | pending | every written destination is declared; no unapproved extra output |
-| Structure | Admin | pending | instruction, five skills, selected Contracts, ontology, registries, and both project folders exist |
+| Structure | Admin | pending | instruction, six skills, selected Contracts, ontology, registries, and both project folders exist |
 | Actors | Admin | pending | 3 root + 6 crew Actors, Crew1 registration, exact created seeds, preserved pre-existing memory, and resolved skill links |
 | Documentation | Admin | pending | target strict build succeeds with the recorded warning count zero |
 | Project preservation | Admin | pending | only both Setup records, the allowed Bootstrap Jarvis side effects, declared outputs, and approved integrations changed |

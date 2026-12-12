@@ -84,7 +84,9 @@ All five profile Contracts are selected by default in that plan.
 2. Require a material-difference decision if the target changed since the
    dry-run. Otherwise execute the plan without another normal-path question.
 3. Install role cards, selected Contracts, generated registries, instructions,
-   both profile skills under `<jarvis-actors-folder>/skills/`, statistics
+   all three profile skills (`syspilot.contract-statistics`,
+   `syspilot.migration-map`, `syspilot.retro`) under
+   `<jarvis-actors-folder>/skills/`, statistics
    output, license/notice, and `.syspilot/project.toml`.
 4. Preserve existing files. Differing occupied destinations block unless the
    plan already carried explicit integration approval. Run `git check-ignore`
@@ -115,7 +117,7 @@ specification graph, isolated environment, ontology, or documentation build.
 |---|---|---|---|---|
 | Actors | copy/generate | `actors/` | `docs/<Project name> Actors/` | eight role cards plus generated registry |
 | Contracts | copy/generate | `contracts/` | `docs/<Project name> Contracts/` | selected Contracts including `migration.md`; `{integration branch}` substituted in `change.md`, `release.md`, and `migration.md`; `{release branch}` only in `release.md` |
-| Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | both profile skills exist; zero profile skills are installed in `.github/skills/` |
+| Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | all three profile skills exist, including `syspilot.retro`; zero profile skills are installed in `.github/skills/` |
 | Instructions | additive copy | `instructions/` | `.github/instructions/` | Contract-handling instruction exists |
 | Coding guidelines | preserve/copy | confirmed path or `scaffold/coding-guidelines.md` | confirmed path or `docs/coding-guidelines.md` | existing state preserved or source-identical copy |
 | Statistics | create/ignore | target root | `.syspilot/stats/` + `.gitignore` | ignored without duplication |
