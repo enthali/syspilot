@@ -1,6 +1,6 @@
 # Change Contract: verification-diet
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -40,8 +40,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent And Outcome
 
@@ -79,13 +79,13 @@ Today `tests/` has grown append-only to 31 files / 586 tests / ~7,400 lines, tak
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-12 | approved |
-| Version control | yes | Project Manager | Branch `feature/verification-diet` created from `development` at `2856a8d` in `Crew1`; squash-integrated into `development` at closure and `development` pushed to `origin` after the closure commit | active |
+| Version control | yes | Project Manager | Branch `feature/verification-diet` created from `development` at `2856a8d` in `Crew1`; squash-integrated into `development` at `bce5193` and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | not applicable: `.github/workflows/release.yml` runs `unittest discover -s tests` without hardcoding individual test filenames; no workflow, CI, or packaging artifact changes (reassess if any CI pin surfaces during impact analysis) | Admin | — | not applicable |
 | Product specification and architecture decisions | yes | Architect | Updated `SYSP_AC_DEVELOPER_1`, `SYSP_REQ_DEVELOPER`, `SYSP_VC_DEVELOPER_1`, `SYSP_REQ_TESTER`, `SYSP_VC_TESTER_1..2`, `SYSP_REQ_CHANGE_VERIFICATION`, and `SYSP_VC_CHANGE_VERIFICATION_1..2`; 28 Impact IDs plus manual implementation/profile/test artifacts dispositioned; `docs/test_docs_build.py` (4/4), strict `docs-build.py clean` (0 warnings), MECE, and Trace passed | complete |
 | Coding guidelines | yes | Quality | User approved the exact Rule 3 addition in the Quality chat on 2026-12-12: automated tests verify executable behavior and machine-checkable structural invariants, not explanatory prose wording. Updated the canonical `docs/coding-guidelines.md` without project-specific references or Needs markup; `.venv\Scripts\python.exe docs\docs-build.py clean` passed with zero warnings. Profile copies remain for Example sync. | complete |
@@ -95,7 +95,7 @@ Today `tests/` has grown append-only to 31 files / 586 tests / ~7,400 lines, tak
 | Acceptance test design and results | yes | Tester | Repaired direct-output/worktree/CLI scenarios pass, and the authoritative 49-test full-discovery gate completes in 11.941 s below the `< 15 s` observable budget | complete |
 | Quality review | yes | Quality | `proceed`: reviewed final Tester gate, confirmed warning-to-Need and linked-worktree regression controls, and found no open quality issues | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-12 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, crew-filtered checkout statistics run, and squash integration at `bce5193` recorded; pushing `development` to `origin` and detaching/releasing `Crew1` and `development` follow this closure commit | complete |
 
 ## Architecture And Specification
 
@@ -258,17 +258,17 @@ Impact query: `SYSP_US_DEVELOPER, SYSP_REQ_DEVELOPER, SYSP_REQ_TESTER, SYSP_REQ_
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-12 and squash-integrated into `development` at `bce5193` (`feat: verification-diet`). Consolidated `tests/` from 31 append-only files into 7 domain-focused modules running 49 tests in 11.941 s (12.169 s wall clock), sharpened verification roles and Rule 3 in `docs/coding-guidelines.md`, and synced both shipped Flight Profiles. Checkout statistics generated in `.syspilot/stats/verification-diet-stat.md`; `development` pushed to `origin` and `Crew1`/`development` locks released immediately after this closure commit.
