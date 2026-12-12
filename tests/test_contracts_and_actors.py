@@ -119,7 +119,6 @@ class ContractStructureTests(unittest.TestCase):
         registry = text(ROOT / "docs" / "Syspilot Contracts" / "index.md")
         self.assertNotRegex(registry, r"(?m)^setup(?:-admin)?$")
 
-
 class CodingGuidelineStructureTests(unittest.TestCase):
     def test_guideline_copies_keep_numbered_structure_and_canonical_genericity(self):
         canonical = text(ROOT / "docs" / "coding-guidelines.md")

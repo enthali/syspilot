@@ -16,37 +16,53 @@ Pristine Syspilot Setup
 
    - the Core Bootstrap Contract (``bootstrap/setup.md``, materialized
      as ``.syspilot/setup-contract.md``), executed by the initiating session,
-     which establishes target/Core-source identity, Jarvis Core (``>= 0.42.0``,
-     and optional Jarvis Flow with User consent) and Admin (configuring a newly
-     created Admin before its first session with the newest available Terra
-     model or Haiku 5.5 fallback independently of Model Considerations, or
-     blocking if neither is available), discovers available Flight Profiles
-     from ``profiles/*/profile.toml`` of the pinned commit (or validates an
+     which establishes target/Core-source identity, automatically creates the
+     dedicated Setup branch (``setup/syspilot-<tag>``, ``exception-only`` on
+     collision or failure), establishes Jarvis Core (``>= 0.42.0``, explicit
+     User consent when missing or older) and optional Jarvis Flow (default
+     ``install`` in the Bootstrap confirmation when absent, refusal never
+     blocking), discovers available Flight Profiles from
+     ``profiles/*/profile.toml`` of the pinned commit (or validates an
      external local directory or repository profile source against the same
      manifest, Card, and entry interface), presents each profile's
      ``profile.md`` Flight Profile Card so the User selects exactly one Flight
-     Profile (defaulting to ``tool-dev``), records the pinned Core revision,
-     selected ``flight_profile``, recorded profile source (the pinned Core
-     commit for shipped profiles or the validated external profile source
-     identity), and concrete next Contract (``profiles/<id>/setup-admin.md`` or
-     external profile entry path), queues Admin's continuation request and ends
-     without provisioning the project or remaining crew and without waiting for
-     Admin's reply; and
+     Profile (defaulting to ``tool-dev``), creates a new Admin directly via
+     ``jarvis_createActor(..., model=...)`` (Chat tool-picker
+     ``#jarvis_core_createActor``) using a recommended Terra or Sonnet model
+     from ``jarvis_listModels`` (Chat tool-picker ``#jarvis_core_listModels``;
+     blocking if no suitable model is available, while preserving an existing
+     Admin unchanged) and verifies registration (via ``{ created: true, path }``
+     plus disk readback in ordinary chats where ``jarvis_listActors`` is not
+     offered, or up to 3 ``jarvis_listActors`` checks after a short wait with
+     a User window-reload recovery loop when ``jarvis_listActors`` is offered),
+     records the pinned Core revision, selected ``flight_profile``, recorded
+     profile source (the pinned Core commit for shipped profiles or the
+     validated external profile source identity), and concrete next Contract
+     (``profiles/<id>/setup-admin.md`` or external profile entry path), queues
+     Admin's continuation request and ends without provisioning the project or
+     remaining crew and without waiting for Admin's reply; and
    - the selected Flight Profile's Admin Setup Contract
      (``profiles/<id>/setup-admin.md`` or external profile entry, materialized
      as ``.syspilot/setup-admin-contract.md`` from the recorded profile source
      while keeping Core release identity and ``.syspilot/LICENSE`` /
      ``.syspilot/NOTICE`` pinned to the Core commit), executed by root Admin,
-     which verifies its tools, records continuation receipt, provisions
-     profile-required tooling (for ``tool-dev``: Python, ``uv``, Sphinx-Needs,
-     and the ``Crew1`` environment per ``SYSP_REQ_SETUP_ONTOLOGY``; for
-     ``generic``: lean ontology-free setup per
-     ``SYSP_REQ_PROFILE_GENERIC_SETUP``), installs and verifies the project,
-     root Actors, default ``Crew1`` worktree crew (detached at the integrated
-     ``{integration branch}`` commit) and Jarvis Resource Mutex declarations
-     using opinionated defaults, seals the baseline (recording
-     ``flight_profile`` in ``.syspilot/project.toml``) and hands off to the
-     Project Manager.
+     which verifies its tools, records continuation receipt, runs profile
+     preflight and ``--dry-run`` before presenting **one consolidated Stage 2
+     plan confirmation** (requiring User confirmation of the project name and,
+     for ``tool-dev``, required Python 3.13+, ``uv``, and Sphinx-Needs 4.1.0+
+     tooling/environments, while proposing opinionated defaults for branch
+     topology, all profile Contracts, coding guidelines, any ``--dry-run``
+     additive integrations or collisions, and up-front authorization for
+     commit, merge into ``{integration branch}``, ``Crew1`` sync, and Project
+     Manager handoff), then executes uninterrupted (``exception-only`` on
+     failures or conflicts) to provision profile-required tooling (for
+     ``tool-dev``: Python, ``uv``, Sphinx-Needs, and the ``Crew1`` environment
+     per ``SYSP_REQ_SETUP_ONTOLOGY``; for ``generic``: lean ontology-free
+     setup per ``SYSP_REQ_PROFILE_GENERIC_SETUP``), install and verify the
+     project, root Actors, default ``Crew1`` worktree crew (detached at the
+     integrated ``{integration branch}`` commit) and Jarvis Resource Mutex
+     declarations, seal the baseline (recording ``flight_profile`` in
+     ``.syspilot/project.toml``) and hand off to the Project Manager.
 
    The concrete next Contract named in the Bootstrap record and queued request
    is the Flight Profile boundary enabling shipped and external profiles to
@@ -58,9 +74,9 @@ Pristine Syspilot Setup
    Handover log, notes stating completed work and the next owner's situation,
    scope reassessment of passed gates, installed ownership once in the
    inventory, and verification-gate ownership naming Admin as sole owner.
-   The Setup-branch request shall open ``.syspilot/setup-contract.md`` in the
-   User's editor; the receiving Project Manager shall refresh and verify
-   authority before ACK.
+   Bootstrap shall open ``.syspilot/setup-contract.md`` in the User's editor
+   when presenting the Bootstrap confirmation; the receiving Project Manager
+   shall refresh and verify authority before ACK.
 
 .. vc:: Setup has one authoritative record and executor
    :id: SYSP_VC_SETUP_1
@@ -72,8 +88,9 @@ Pristine Syspilot Setup
    profile source (that same pinned commit for shipped profiles, or the
    validated external profile source for external profiles) govern their stages
    with one executor each and the shared rules, including committed transfers,
-   sole gate ownership and same-step presentation of the Bootstrap record for
-   branch approval.
+   sole gate ownership, automatic Setup-branch creation, editor presentation
+   of ``.syspilot/setup-contract.md`` at Bootstrap confirmation, and one
+   ``--dry-run``-backed consolidated Stage 2 plan confirmation.
 
 .. req:: Setup Source And Target Identity
    :id: SYSP_REQ_SETUP_SOURCE
@@ -82,20 +99,25 @@ Pristine Syspilot Setup
    :specializes: SYSP_REQ_SETUP
    :realized_by: bootstrap/setup.md
 
-   Bootstrap shall verify that the exact supplied SemVer tag identifies one
-   full Syspilot Git commit tree without selecting another version, and shall
-   record both that pinned Core commit and the validated profile source (that
-   same pinned commit tree for a shipped profile, or the validated external
-   local directory or repository revision for an external profile) in
+   Bootstrap shall verify that the exact supplied SemVer tag (or the latest
+   published SemVer tag resolved automatically under
+   ``SYSP_REQ_SETUP_BOOTSTRAP`` when none was supplied) identifies one full
+   Syspilot Git commit tree without silently selecting another version, and
+   shall record both that pinned Core commit and the validated profile source
+   (that same pinned commit tree for a shipped profile, or the validated
+   external local directory or repository revision for an external profile) in
    ``.syspilot/setup-contract.md``. Admin Setup shall reuse the recorded Setup
    branch, pinned Core commit (for Core release identity and
    ``.syspilot/LICENSE`` / ``.syspilot/NOTICE``), and recorded profile source
    (for Stage 2 materialization and profile package assets) from
    ``.syspilot/setup-contract.md`` without independently resolving another
    version or source.
-   Before its dedicated branch, the target shall be version controlled, the
-   materialized ``.syspilot/setup-contract.md`` its only working-tree change,
-   and the User shall approve the branch from the selected project state.
+   Before creating its dedicated branch, the target shall be version
+   controlled with the materialized ``.syspilot/setup-contract.md`` as its
+   only working-tree change; Bootstrap shall then create the dedicated Setup
+   branch (``setup/syspilot-<tag>``) automatically from current ``HEAD``
+   without a separate branch-approval prompt, stopping ``exception-only`` on
+   branch collision or creation failure.
    A confirmed existing Syspilot baseline shall stop pristine Setup; other
    possible Syspilot artifacts shall receive User disposition, not deletion
    or automatic classification as an installation.
@@ -108,10 +130,11 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_SOURCE
 
-   The record and inventory identify the supplied Core tag, verified full Core
-   commit, and recorded profile source (the pinned Core commit for shipped
-   profiles or the validated external profile source); no independently
-   resolved version or source replaces them.
+   The record and inventory identify the supplied (or automatically resolved
+   latest) Core SemVer tag, verified full Core commit, and recorded profile
+   source (the pinned Core commit for shipped profiles or the validated
+   external profile source); no independently resolved version or source
+   replaces them.
 
 .. vc:: Setup starts from the materialized-record-only Git state
    :id: SYSP_VC_SETUP_SOURCE_2
@@ -121,13 +144,15 @@ Pristine Syspilot Setup
    Initial Git evidence shows a version-controlled target with only the
    materialized Setup record changed.
 
-.. vc:: Setup branch creation has explicit User approval
+.. vc:: Setup creates its dedicated branch automatically from the verified state
    :id: SYSP_VC_SETUP_SOURCE_3
    :status: approved
    :verifies: SYSP_REQ_SETUP_SOURCE
 
-   User approval identifies the dedicated branch and selected project state
-   before branch creation.
+   After verifying the clean target state, Bootstrap creates the dedicated
+   Setup branch (``setup/syspilot-<tag>``) automatically from ``HEAD`` without
+   a separate branch-approval prompt, stopping only on branch collision or
+   creation failure.
 
 .. vc:: Setup distinguishes baselines from possible artifacts
    :id: SYSP_VC_SETUP_SOURCE_4
@@ -144,27 +169,31 @@ Pristine Syspilot Setup
    :specializes: SYSP_REQ_SETUP_SOURCE
    :realized_by: README.md
 
-   The README and Getting Started Setup prompts shall ask the session to look up
-   the repository's version tags, tell the User the latest and ask which
-   version to install, without requiring a Release page.
-   Both prompts shall have identical wording and fetch ``bootstrap/setup.md``
-   from the User-selected exact tag.
+   The README and Getting Started Setup prompts shall have identical wording.
+   When the User supplies no explicit SemVer tag, the prompt shall instruct
+   the session to look up the repository's published SemVer version tags
+   without requiring a Release page, automatically select the latest published
+   SemVer tag (stopping ``exception-only`` with a concrete blocker if tags
+   cannot be queried), and fetch ``bootstrap/setup.md`` from that exact tag;
+   when the User names an explicit tag, that exact tag shall be used.
 
-.. vc:: Setup bootstrap looks up version tags
+.. vc:: Setup bootstrap looks up and selects the latest version tag automatically
    :id: SYSP_VC_SETUP_BOOTSTRAP_1
    :status: approved
    :verifies: SYSP_REQ_SETUP_BOOTSTRAP
 
-   Each prompt asks for the repository's version tags, the latest and the
-   User's choice, without requiring a Release page.
+   Each prompt instructs the session to look up the repository's version tags
+   without requiring a Release page and automatically select the latest
+   published SemVer tag when the User did not supply one (blocking only if
+   tags cannot be queried).
 
-.. vc:: Setup bootstrap prompts use the same selected tag
+.. vc:: Setup bootstrap prompts use the same resolved tag
    :id: SYSP_VC_SETUP_BOOTSTRAP_2
    :status: approved
    :verifies: SYSP_REQ_SETUP_BOOTSTRAP
 
-   The two prompts are identical and fetch the Setup Contract from the
-   User-selected exact tag.
+   The two prompts are identical and fetch ``bootstrap/setup.md`` from the
+   resolved exact SemVer tag.
 
 .. req:: Setup Installation Inventory
    :id: SYSP_REQ_SETUP_INSTALLATION
@@ -191,9 +220,10 @@ Pristine Syspilot Setup
    ``.syspilot/setup-admin-contract.md``) shall remain available.
    ``profiles/tool-dev/seeds/`` is a release-owned input read at
    summary composition; Setup installs none of it.
-   Before script generation, the User shall choose Contracts, with Change
-   recommended first and later addition explained. Contract Documents and all
-   selected dependencies shall be added, disclosed and recorded.
+   In the consolidated Stage 2 plan confirmation (before writes), Setup shall
+   default to installing all profile Contracts (``contract-documents.md`` and
+   ``change.md`` mandatory; optional profile Contracts included by default and
+   deselectable in the plan), disclosing and recording all dependencies.
    The generated process registry shall reuse the profile contract index's
    pre-``Processes`` preamble and list exactly the installed Contracts.
 
@@ -227,18 +257,21 @@ Pristine Syspilot Setup
    ``release_branch`` and ``integration_branch``
    (``SYSP_REQ_SETUP_BRANCHES``), and approved project baseline.
 
-   Before composing Actor summaries, Setup shall ask the User for the project's
-   coding guidelines. A confirmed existing project-root-relative file is the
-   guidelines path, is used and recorded unchanged and receives no edit.
-   Otherwise Setup installs the seeded copy
-   ``profiles/tool-dev/scaffold/coding-guidelines.md`` of the release
-   (``SYSP_REQ_CODING_GUIDELINES``) at ``docs/coding-guidelines.md``,
-   which becomes the guidelines path; the project owns and adapts that copy
-   after handoff. A User decline is not an outcome, because the Actor summaries
-   of Developer, Tester and Quality name a path that shall resolve; an occupied
-   ``docs/coding-guidelines.md`` follows the collision rule of
-   ``SYSP_REQ_SETUP_NAMING``, and without a resolving path the Actor gate is
-   blocked until the User names one.
+   In the consolidated Stage 2 plan confirmation (before composing Actor
+   summaries), Setup shall present the coding-guidelines default: when
+   ``docs/coding-guidelines.md`` already exists it is preserved unchanged as
+   the guidelines path, otherwise Setup seeds
+   ``profiles/tool-dev/scaffold/coding-guidelines.md``
+   (``SYSP_REQ_CODING_GUIDELINES``) at ``docs/coding-guidelines.md`` (which
+   the project owns and adapts after handoff); the User may override the path
+   in the plan with another existing project-root-relative file, which is then
+   used and recorded unchanged with no edit. A User decline is not an outcome,
+   because the Actor summaries of Developer, Tester and Quality name a path
+   that shall resolve; an occupied differing ``docs/coding-guidelines.md`` or
+   invalid override follows the collision rule of ``SYSP_REQ_SETUP_NAMING``
+   (``exception-only``), and without a resolving path the Actor gate is
+   blocked until the User names one. Setup shall neither prompt for nor
+   install ``model-considerations.md``.
 
 .. vc:: Setup installs the declared source inventory
    :id: SYSP_VC_SETUP_INSTALLATION_1
@@ -319,7 +352,10 @@ Pristine Syspilot Setup
    :realized_by: profiles/tool-dev/setup-admin.md
 
    Setup shall generate and audit one platform-appropriate installation script.
-   Dry run and execution shall share the declared operation path.
+   Dry run and execution shall share the declared operation path; ``--dry-run``
+   shall execute before the consolidated Stage 2 plan confirmation so any
+   collisions or required additive integrations are approved in that single
+   confirmation without a separate post-dry-run pause on the normal path.
    Identical destinations shall be retained; differing release-owned or seeded
    destinations shall block unless the User approved integration.
    Verification shall cover inventory, content integrity and installed structure.
@@ -439,13 +475,14 @@ Pristine Syspilot Setup
 
    In the same identified hosting instance and profile, Bootstrap shall also
    handle optional Jarvis Flow (``enthali.jarvis-flow``): if already installed,
-   reuse and record its version; if absent, explain its optional purpose
-   (visualizing inter-Actor message traffic), extension ID
-   ``enthali.jarvis-flow``, Marketplace source and receiving instance/profile,
-   and ask for User consent. Install ``enthali.jarvis-flow`` only after consent
-   using the same host tool and directories, editing no User or project
-   settings. Declining or a failed installation shall record the choice or
-   exit/output evidence and manual path without blocking Bootstrap.
+   reuse and record its version silently; if absent, include it in the
+   Bootstrap confirmation with default ``install``, stating its optional
+   purpose (visualizing inter-Actor message traffic), extension ID
+   ``enthali.jarvis-flow``, Marketplace source and receiving instance/profile.
+   Install ``enthali.jarvis-flow`` only after consent using the same host tool
+   and directories, editing no User or project settings. Declining or a failed
+   installation shall record the choice or exit/output evidence and manual path
+   without blocking Bootstrap.
 
 .. vc:: Jarvis detection addresses the actual host
    :id: SYSP_VC_SETUP_JARVIS_1
@@ -515,11 +552,12 @@ Pristine Syspilot Setup
    crew and shall not wait for
    Admin's reply.
    Before Admin creation, Bootstrap shall record Jarvis version and
-   availability of ``jarvis_createActor`` (and any other inspected Jarvis tools
-   without assuming any).
+   availability of ``jarvis_createActor`` (Chat tool-picker reference
+   ``#jarvis_core_createActor``, and any other inspected Jarvis tools without
+   assuming any).
    Missing ``jarvis_createActor`` when Admin is absent shall block target
    writes except ``.syspilot/setup-contract.md``, after the before scan, with
-   tool-picker ``jarvis_core_createActor`` and manual Admin-creation
+   tool-picker ``#jarvis_core_createActor`` and manual Admin-creation
    alternatives.
 
 .. vc:: Setup routes by actually offered tools
@@ -528,7 +566,8 @@ Pristine Syspilot Setup
    :verifies: SYSP_REQ_SETUP_CONTINUATION
 
    Tool/version evidence precedes use; missing ``jarvis_createActor`` when
-   Admin is absent blocks writes with both alternatives; Bootstrap establishes
+   Admin is absent blocks writes with both alternatives (tool-picker
+   ``#jarvis_core_createActor`` and manual creation); Bootstrap establishes
    Admin, names the selected Flight Profile's ``setup-admin.md`` and queues
    continuation without provisioning the project or remaining crew and without
    waiting for Admin.
@@ -590,22 +629,25 @@ Pristine Syspilot Setup
    :specializes: SYSP_REQ_SETUP_CONTINUATION
    :realized_by: bootstrap/setup.md
 
-   Bootstrap shall not write or modify ``.jarvis/messages/autodelivery.json``,
-   leaving automatic delivery under User control so the User can switch to
-   Admin and enable required tools before Admin acts.
-   Bootstrap shall disclose ``jarvis.actors.openSessionOnCreate`` without
-   editing settings and shall not claim that omitting an ``autodelivery.json``
-   edit disables pre-existing auto-delivery entries or session auto-open.
+   Bootstrap shall not write or modify ``.jarvis/messages/delivery-paused.json``
+   (nor edit ``jarvis.actors.openSessionOnCreate`` or
+   ``jarvis.messages.deliveryMode``), leaving automatic delivery under User
+   control so the User can switch to Admin and enable required tools before
+   Admin acts.
+   Bootstrap shall disclose ``jarvis.actors.openSessionOnCreate`` and Jarvis
+   Core ``0.42.0`` default auto-delivery without editing settings and shall not
+   claim that omitting a ``delivery-paused.json`` edit disables automatic
+   delivery or session auto-open.
 
 .. vc:: Setup leaves autodelivery under User control
    :id: SYSP_VC_SETUP_CONTINUATION_3
    :status: approved
    :verifies: SYSP_REQ_SETUP_AUTODELIVERY
 
-   Bootstrap makes no edit to ``.jarvis/messages/autodelivery.json``, discloses
-   ``jarvis.actors.openSessionOnCreate`` without editing settings and does not
-   claim that omitting an autodelivery edit prevents pre-existing automatic
-   delivery or session open.
+   Bootstrap makes no edit to ``.jarvis/messages/delivery-paused.json``,
+   discloses ``jarvis.actors.openSessionOnCreate`` and default auto-delivery
+   without editing settings, and does not claim that omitting a
+   ``delivery-paused.json`` edit prevents automatic delivery or session open.
 
 .. req:: Setup Admin Delivery Route
    :id: SYSP_REQ_SETUP_ADMIN_DELIVERY
@@ -615,106 +657,107 @@ Pristine Syspilot Setup
    :realized_by: bootstrap/setup.md
 
    After the committed Bootstrap record, for a newly created Admin (absent from
-   the before scan), Bootstrap shall inspect the models available in the target
-   Copilot host and select the newest available Copilot Terra model by parsed
-   numeric version (not lexical order, blocking on ambiguity or tie), or Haiku
-   5.5 if no Copilot Terra model is available and Haiku 5.5 is offered.
-   Because catalog tools such as ``jarvis_listModels`` expose raw IDs rather
-   than authoritative VS Code agent front-matter names, Bootstrap shall not
-   assume that writing a raw catalog ID guarantees first-session selection:
-   when the host does not expose an authoritative agent front-matter model
-   name, Bootstrap shall confirm the exact ``model:`` value with the User
-   (e.g. from the host's model picker) and stop with a blocker if unresolved.
-   Before calling ``jarvis_createActor`` (and therefore before any
-   ``jarvis.actors.openSessionOnCreate`` auto-open), Bootstrap shall inspect
-   ``.github/agents/`` for duplicate or conflicting ``Admin`` agent
-   definitions, unreadable or excluded targets, or a pre-existing
-   ``.github/agents/Admin.agent.md`` carrying a different ``model:`` line;
-   whenever unique Admin agent identity or configuration cannot be established,
-   Bootstrap shall stop with a recorded blocker without modifying a differing
-   ``model:`` line and ask the User to resolve or explicitly approve replacing
-   it. Otherwise Bootstrap shall write and read back
-   ``.github/agents/Admin.agent.md`` with the selected ``model:`` line before
-   calling ``jarvis_createActor`` (keeping any existing matching ``model:``
-   line unchanged, independently of any later Model Considerations decision,
-   and without relying on Core 0.36.0's catalog-ID ``model`` creation
-   argument), and shall record the observed host availability, selection,
-   written ``model:`` value and pre-creation readback in
-   ``.syspilot/setup-contract.md`` without claiming that the file on disk alone
-   proves ``ensureActorAgent`` succeeded or that Admin's first session ran on
-   that model. If neither a Terra model nor Haiku 5.5 is available in the
-   target Copilot host (or host model availability cannot be determined),
-   Bootstrap shall stop with a recorded blocker instead of creating or starting
-   Admin on the host default. Bootstrap shall then create the new Admin with a
-   single-line Bootstrap summary naming Admin (with no unresolved project path)
-   and the continuation request as ``initialMessage``, writing no queue file
-   itself.
+   the before scan), Bootstrap shall call ``jarvis_listModels`` (Chat
+   tool-picker ``#jarvis_core_listModels``) and select a recommended Terra
+   model (newest available Copilot Terra by parsed numeric version, preferring
+   the base ``gpt-<ver>-terra`` ID over ``-pro`` or ``:batch`` variants on
+   equal numeric version) or Sonnet model. If no suitable Terra or Sonnet model
+   is available (or model availability cannot be determined), Bootstrap shall
+   stop with a recorded blocker instead of creating or starting Admin on the
+   host default. Bootstrap shall then create the new Admin directly via
+   ``jarvis_createActor`` (Chat tool-picker ``#jarvis_core_createActor``)
+   passing ``model`` (the selected model ID from ``jarvis_listModels``), the
+   single-line Bootstrap summary naming Admin (with no unresolved project
+   path), and the continuation request as ``initialMessage``, without manually
+   editing ``.github/agents/Admin.agent.md`` and without writing any inbox file
+   itself, and shall record the observed model availability and selected
+   ``model`` ID in ``.syspilot/setup-contract.md``. After creation, in an
+   ordinary initiating chat where the Actor-bound ``jarvis_listActors`` tool is
+   not offered, Bootstrap shall verify ``{ created: true, path }`` from
+   ``jarvis_createActor`` (which awaits Jarvis rescan synchronously) plus disk
+   readback of ``<jarvis-actors-folder>/Admin/{actor.yaml,context.md}`` and
+   ``.github/agents/Admin.agent.md`` (``name: "Admin"``,
+   ``model: "<selected>"``); when ``jarvis_listActors`` is offered, Bootstrap
+   shall wait roughly 5 seconds for Jarvis rescan and check
+   ``jarvis_listActors`` up to 3 times, instructing the User to run VS Code
+   **Reload Window** and confirm in chat (ending the turn) if Admin is still
+   unlisted and resuming at that exact check with up to 3 retries upon
+   confirmation.
    For an existing Admin (already in the before scan, manually created or
    reported as ``created: false``), Bootstrap shall leave its agent file and
    model unchanged and never claim queued from ``created: false``; when the
-   initiating session lacks an Actor-bound send tool, it shall request
-   queue-append consent in the transfer step, stating the race limit of
+   initiating session lacks an Actor-bound ``jarvis_sendMessage`` tool, it
+   shall request User consent in the transfer step to publish one atomic
+   message file in ``.jarvis/messages/inbox/`` under
    ``SYSP_REQ_SETUP_ADMIN_QUEUE``.
-   Consent shall permit that append; without consent, Bootstrap shall write no
-   queue and claim no queued request, giving the manual prompt in the same step.
+   Consent shall permit that inbox publish; without consent, Bootstrap shall
+   write no inbox file and claim no queued request, giving the manual prompt in
+   the same step.
 
 .. vc:: New Admin delivery uses only Jarvis creation
    :id: SYSP_VC_SETUP_CONTINUATION_8
    :status: approved
    :verifies: SYSP_REQ_SETUP_ADMIN_DELIVERY
 
-   New Admin is created with its single-line Bootstrap summary and request
-   ``initialMessage``; Bootstrap does not write that request to the queue.
+   New Admin is created via ``jarvis_createActor`` with its selected ``model``,
+   single-line Bootstrap summary, and request ``initialMessage``; Bootstrap
+   does not write that request to ``.jarvis/messages/inbox/`` or manually edit
+   ``.github/agents/Admin.agent.md``.
 
-.. vc:: Existing Admin delivery respects queue consent
+.. vc:: Existing Admin delivery respects inbox-publish consent
    :id: SYSP_VC_SETUP_CONTINUATION_9
    :status: approved
    :verifies: SYSP_REQ_SETUP_ADMIN_DELIVERY
 
-   ``created: false`` never yields a queued claim; transfer-step consent names
-   the queue race, and refusal yields the same-step manual prompt without a
-   queue write or queued-request claim.
+   ``created: false`` never yields a queued claim; transfer-step consent
+   precedes atomic inbox publish, and refusal yields the same-step manual
+   prompt without an inbox write or queued-request claim.
 
-.. vc:: New Admin starts on the selected Terra or Haiku 5.5 bootstrap model
+.. vc:: New Admin starts on a Terra or Sonnet model via jarvis_createActor
    :id: SYSP_VC_SETUP_CONTINUATION_14
    :status: approved
    :verifies: SYSP_REQ_SETUP_ADMIN_DELIVERY
 
-   For a newly created Admin, Bootstrap inspects target Copilot host models,
-   selects the newest available Copilot Terra model by parsed numeric version
-   (blocking on ambiguity/tie) or Haiku 5.5 fallback, confirms the exact agent
-   front-matter ``model:`` value when only raw catalog IDs are exposed, checks
-   ``.github/agents/`` for duplicate/conflicting/unreadable Admin agent files
-   or a differing existing ``model:`` line (blocking without modifying it
-   before ``jarvis_createActor`` and any auto-open), writes and reads back
-   ``.github/agents/Admin.agent.md`` before creation independently of Model
-   Considerations, and records the availability, selection and readback without
-   claiming that the file on disk alone proves live first-session model
-   selection. When neither model is available (or availability/mapping cannot
-   be established), Bootstrap records a blocker instead of starting Admin on
-   the host default. An existing Admin's agent file and model stay unchanged.
+   For a newly created Admin, Bootstrap calls ``jarvis_listModels`` (picker
+   ``#jarvis_core_listModels``), selects a recommended Terra (preferring base
+   ``gpt-<ver>-terra`` over ``-pro``/``:batch`` variants on equal numeric
+   version) or Sonnet model, passes ``model`` directly to
+   ``jarvis_createActor`` (picker ``#jarvis_core_createActor``) without
+   manually editing ``.github/agents/Admin.agent.md``, verifies registration
+   via ``{ created: true, path }`` plus disk readback of
+   ``<jarvis-actors-folder>/Admin/{actor.yaml,context.md}`` and
+   ``.github/agents/Admin.agent.md`` when ``jarvis_listActors`` is not offered
+   (or up to 3 ``jarvis_listActors`` checks after ~5 seconds with a User
+   Reload-Window confirmation loop when ``jarvis_listActors`` is offered), and
+   records the selected model ID. When no suitable model is available,
+   Bootstrap records a blocker instead of starting Admin on the host default.
+   An existing Admin's agent file and model stay unchanged.
 
-.. req:: Setup Existing-Admin Queue Append
+.. req:: Setup Existing-Admin Inbox Publish
    :id: SYSP_REQ_SETUP_ADMIN_QUEUE
    :status: approved
    :implements: SYSP_US_SETUP
    :specializes: SYSP_REQ_SETUP_CONTINUATION
    :realized_by: bootstrap/setup.md
 
-   The append authorized by ``SYSP_REQ_SETUP_ADMIN_DELIVERY`` shall update
-   ``.jarvis/messages/queue.json`` once by read/add/whole-file write/readback,
-   preserving earlier-read entries and adding destination Admin, sender Setup,
-   request text and UTC ISO timestamp. A non-array file shall block.
-   Bootstrap shall state and record that unlocked concurrent writes may be lost
-   undetectably despite readback.
+   The inbox publish authorized by ``SYSP_REQ_SETUP_ADMIN_DELIVERY`` shall
+   write one atomic per-message JSON file into
+   ``.jarvis/messages/inbox/<timestampSafe>-<uuid>.json`` (matching Jarvis Core
+   ``0.42.0``'s inbox format: ``destination`` ``Admin``, ``sender`` ``Setup``,
+   ``text``, and UTC ISO ``timestamp``) by writing a hidden ``.tmp`` sibling
+   file, renaming it into place, and reading it back. Existing inbox files
+   shall remain untouched; an unreadable or non-directory inbox path shall
+   block.
 
-.. vc:: Existing Admin queue updates retain their declared integrity
+.. vc:: Existing Admin inbox publish uses atomic per-message files
    :id: SYSP_VC_SETUP_CONTINUATION_10
    :status: approved
    :verifies: SYSP_REQ_SETUP_ADMIN_QUEUE
 
-   One append/readback retains earlier-read entries and the required new fields;
-   non-array input blocks and concurrent preservation is not guaranteed.
+   One atomic hidden-``.tmp`` + ``rename`` + readback publishes a valid
+   per-message JSON file under ``.jarvis/messages/inbox/`` with the required
+   fields without modifying existing inbox files; an invalid or unreadable
+   inbox directory blocks.
 
 .. req:: Setup Continuation Request Content
    :id: SYSP_REQ_SETUP_CONTINUATION_REQUEST
@@ -784,15 +827,18 @@ Pristine Syspilot Setup
    continuation or receipt.
    Only Admin's committed continuation acknowledgement in
    ``.syspilot/setup-admin-contract.md`` shall prove actual continuation.
-   Queue state shall be diagnostic only: present/notified means announced to
+   Message-store state under ``.jarvis/messages/inbox/`` (and
+   ``.jarvis/messages/archive/`` when ``jarvis.messages.logging`` is enabled)
+   shall be diagnostic only: present/notified in ``inbox/`` means announced to
    the host and not yet consumed or deleted at observation; present/unnotified
-   means waiting in the queue; absent from a successfully read valid queue
-   means consumed, deleted or overwritten/lost, indistinguishably; and an
-   unreadable or invalid queue file shall be reported as an unreadable/invalid
-   observation, never as absence. No queue state shall prove delivery or
-   continuation.
-   A committed acknowledgement shall prevent false failure even if the entry is
-   absent.
+   in ``inbox/`` means waiting in the inbox; absent from a successfully read
+   ``inbox/`` (or present in ``archive/``) means moved/consumed or deleted,
+   without proving Admin completed continuation; and an unreadable or invalid
+   inbox directory or message file shall be reported as an unreadable/invalid
+   observation, never as absence. No inbox or archive state shall prove
+   delivery or continuation.
+   A committed acknowledgement shall prevent false failure even if the inbox
+   file is absent.
 
 .. vc:: Admin receipt is evidenced independently of queue consumption
    :id: SYSP_VC_SETUP_CONTINUATION_5
@@ -803,13 +849,14 @@ Pristine Syspilot Setup
    committed acknowledgement in ``.syspilot/setup-admin-contract.md`` proves
    continuation, and an absent consumed entry cannot negate that evidence.
 
-.. vc:: Queue diagnostics do not claim delivery
+.. vc:: Inbox diagnostics do not claim delivery
    :id: SYSP_VC_SETUP_CONTINUATION_12
    :status: approved
    :verifies: SYSP_REQ_SETUP_CONTINUATION_RECEIPT
 
-   Each queue observation state (present/notified, present/unnotified, absent
-   from a valid queue, unreadable/invalid) has only its declared diagnostic
+   Each message-store observation state under ``.jarvis/messages/inbox/`` (and
+   ``archive/`` when logging is enabled: present/notified, present/unnotified,
+   absent/archived, unreadable/invalid) has only its declared diagnostic
    meaning; none substitutes for Admin's committed continuation
    acknowledgement.
 
@@ -849,9 +896,12 @@ Pristine Syspilot Setup
    :realized_by: profiles/tool-dev/setup-admin.md
 
    At the start of Admin Setup, Admin shall check its own required session
-   tools (Jarvis Actor/messaging tools and host file/terminal tools needed for
-   Setup) and surface any missing tool as a concrete blocker with guidance for
-   the User to enable it in the Admin session and resume.
+   tools (Jarvis Actor/messaging tools — callable ``jarvis_createActor``,
+   picker ``#jarvis_core_createActor`` — and host file/terminal tools needed
+   for Setup) and surface any missing tool as a concrete blocker with guidance
+   for the User to enable it in the Admin session (noting that the VS Code
+   workspace window running Jarvis must remain open for extension LM tools to
+   reach the Actor chat) and resume.
 
    Before installation work, Admin shall check Python 3.13 or newer, ``uv`` and
    Sphinx-Needs in the actual execution host and environment, recording exact
@@ -859,11 +909,14 @@ Pristine Syspilot Setup
    project environments unchanged (with the Sphinx-Needs 4.1.0 floor of
    ``SYSP_REQ_SETUP_ONTOLOGY`` enforced only when Setup itself binds
    ``needs_from_toml``).
-   When Python 3.13+, ``uv`` or Sphinx-Needs is missing or older, Admin shall
-   obtain explicit User authorization naming the missing tool, proposed
-   installation or download method (including any ``uv``-managed Python
-   download) and destination, without assuming administrator elevation is
-   needed or available; nothing shall be installed without authorization.
+   In the consolidated Stage 2 plan confirmation for ``tool-dev``, Admin shall
+   explicitly state that Python 3.13+, ``uv``, and Sphinx-Needs 4.1.0+ are
+   required and obtain User confirmation for the toolchain state and any
+   required ``.venv`` / ``Crew1/.venv`` provisioning or missing host tool
+   installation (naming the missing tool, proposed installation or download
+   method including any ``uv``-managed Python download, and destination, without
+   assuming administrator elevation is needed or available); nothing shall be
+   installed without authorization.
    After installation, Admin shall recheck exact executable paths and versions
    in a fresh process or via the verified absolute executable rather than
    assuming PATH propagation in an existing shell.
@@ -919,18 +972,19 @@ Pristine Syspilot Setup
      ``Quality@Crew1``. Admin Setup creates ``Crew1``, declares the Resource
      Mutex resources, prepares the ``Crew1`` environment per
      ``SYSP_REQ_SETUP_ONTOLOGY`` (from the pinned release's
-     ``profiles/tool-dev/scaffold/requirements.txt`` in a pristine target, or by reusing a shared
-     preserved environment / provisioning ``<repo>.worktrees/Crew1/.venv`` from
-     the target's declared dependency source without modifying the preserved
-     main-checkout environment, blocking if no reproducible source exists), and
-     verifies its Python and Sphinx-Needs versions in Phase 4 (requiring no
-     uncommitted target docs in ``Crew1``) so all Phase 5 mandatory gates
-     (``Jarvis actor discovery``, ``Actor files``, ``Documentation`` in the
-     main checkout) pass before Phase 6 seals ``verified`` and merges into
-     ``{integration branch}``. After Phase 6 merges into
-     ``{integration branch}`` and before Phase 7 PM handoff, Admin Setup
-     advances ``Crew1``'s detached HEAD (``git checkout --detach <sha>``) to
-     the integrated ``{integration branch}`` commit — never checking out
+     ``profiles/tool-dev/scaffold/requirements.txt`` in a pristine target, or
+     by reusing a shared preserved environment / provisioning
+     ``<repo>.worktrees/Crew1/.venv`` from the target's declared dependency
+     source without modifying the preserved main-checkout environment, blocking
+     if no reproducible source exists), and verifies its Python and
+     Sphinx-Needs versions in Phase 4 (requiring no uncommitted target docs in
+     ``Crew1``) so all Phase 5 mandatory gates (``Jarvis actor discovery``,
+     ``Actor files``, ``Documentation`` in the main checkout) pass before
+     Phase 6 seals ``verified`` and merges into ``{integration branch}``. After
+     Phase 6 merges into ``{integration branch}`` and before Phase 7 PM
+     handoff, Admin Setup advances ``Crew1``'s detached HEAD
+     (``git checkout --detach <sha>``) to the integrated
+     ``{integration branch}`` commit — never checking out
      ``{integration branch}`` inside ``Crew1`` — and runs the actual recorded
      target documentation build command inside ``<repo>.worktrees/Crew1`` with
      zero warnings (blocking handoff on failure, without creating a
@@ -952,7 +1006,10 @@ Pristine Syspilot Setup
    Actor, with exact name and summary, and no ``initialMessage`` except for
    root ``Admin`` in Bootstrap under ``SYSP_REQ_SETUP_ADMIN_DELIVERY``.
    Setup shall write no other Actor's ``actor.yaml`` or ``context.md`` and open
-   no Actor session.
+   no Actor session. Admin Setup shall additively add ``.github/agents/`` to
+   the target repository's ``.gitignore`` (unless already tracked by the target
+   repository) so Jarvis-generated agent files do not cause false dirty
+   working-tree blocks in ``Project preservation`` or ``Crew1`` verification.
 
    Each newly created Actor's one-paragraph summary in Admin Setup shall be its
    role's seed paragraph from ``profiles/tool-dev/seeds/`` of the
@@ -1045,17 +1102,18 @@ Pristine Syspilot Setup
    do not establish an observed live session working directory until an Actor
    session runs. Resumed Setup shall retain its before scan.
 
-   When ``jarvis_createActor`` is missing: for root Actors (root ``Admin`` in
-   Bootstrap; root ``Project Manager`` and ``Research`` in Admin Setup), Setup
-   shall offer ACTORS ``+`` with the exact name and rendered summary text as a
-   manual fallback. For ``Crew1`` worktree Actors (``Role@Crew1``), because
-   ACTORS ``+`` in Jarvis Core 0.40.0 invokes ``jarvis.newActor`` without a
+   When ``jarvis_createActor`` is missing: for root Actors (root ``Admin``
+   in Bootstrap; root ``Project Manager`` and ``Research`` in Admin Setup),
+   Setup shall offer ACTORS ``+`` with the exact name and rendered summary text
+   as a manual fallback. For ``Crew1`` worktree Actors (``Role@Crew1``),
+   because ACTORS ``+`` in Jarvis Core invokes ``jarvis.newActor`` without a
    worktree parameter and rejects ``@`` in names, Setup shall not offer ACTORS
    ``+`` for ``Crew1`` Actors; instead, missing ``jarvis_createActor`` shall
    stop with a concrete blocker instructing the User to enable
-   ``jarvis_core_createActor`` in the Admin chat tool picker and resume so
-   ``Crew1`` Actors are created through ``jarvis_createActor`` with
-   ``worktree: "Crew1"`` and ``createWorktree: true``.
+   ``#jarvis_core_createActor`` in the Admin chat tool picker (with the
+   workspace window running Jarvis open) and resume so ``Crew1`` Actors are
+   created through ``jarvis_createActor`` with ``worktree: "Crew1"`` and
+   ``createWorktree: true``.
    Manual creation of root Actors shall count only expected root names absent
    before, every path its rendered summary names (in Admin Setup) and explicit
    name-by-name User confirmation. Ambiguous/colliding state shall block;
@@ -1068,31 +1126,9 @@ Pristine Syspilot Setup
    ``jarvis.actors.openSessionOnCreate`` behavior without editing settings.
 
    A newly created Admin's bootstrap model is configured by Bootstrap under
-   ``SYSP_REQ_SETUP_ADMIN_DELIVERY`` independently of Model Considerations and
-   is preserved by Admin Setup. Only when the User adopted the Model
-   Considerations guide in Admin Setup, so that ``Technical Writer@Crew1`` can
-   carry it out, Admin shall first ensure ``<repo>.worktrees/Crew1`` exists
-   (for example by creating another ``Crew1`` Actor first with
-   ``createWorktree: true``) and check only the canonical path
-   ``<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md``
-   immediately before creating ``Technical Writer@Crew1`` (when absent from the
-   before scan): if absent, write it with ``name: "Technical Writer@Crew1"``
-   and ``model: Claude Sonnet 5.5``; if present without ``model:``, add only
-   the missing ``model: Claude Sonnet 5.5`` line; if present with a ``model:``
-   line, leave it unchanged. Setup shall never fall back to writing the main
-   checkout's agent file, shall not replicate Jarvis Core's internal agent
-   discovery heuristics (non-canonical filenames, filename fallbacks, or
-   ``user-invocable: false`` scanning remain a known limit under the
-   2026-12-11 User KISS decision), and shall read back the canonical crew agent
-   file after creation (adding a missing ``model: Claude Sonnet 5.5`` line
-   before ``Technical Writer@Crew1`` receives its task and recording
-   next-session-start effect).
-   Admin Setup shall set no other ``model:`` line, leave the agent file of an
-   Actor that existed before Bootstrap unchanged, and never replace a
-   ``model:`` line that an agent file already carries (including the
-   Bootstrap-configured Admin model). Each line, file path and disk readback
-   shall be recorded as evidence without claiming that disk readback alone
-   proves live first-session model selection. Setup pre-approves no later model
+   ``SYSP_REQ_SETUP_ADMIN_DELIVERY`` and preserved by Admin Setup. Admin Setup
+   shall set no ``model:`` lines in any Actor's agent file, leave every
+   pre-existing Actor's agent file unchanged, and pre-approve no later model
    change.
 
 .. vc:: Jarvis creation preserves existing Actors
@@ -1132,9 +1168,10 @@ Pristine Syspilot Setup
    Manual ACTORS ``+`` fallback applies only to root Actors (``Admin``,
    ``Project Manager``, ``Research``) with User confirmation, before-scan
    absence and every path of the rendered summary; ambiguity or missing paths
-   blocks without Setup writing Actor files. Missing ``jarvis_createActor`` for
-   ``Crew1`` worktree Actors does not offer ACTORS ``+`` and blocks with
-   guidance to enable ``jarvis_core_createActor`` and resume.
+   blocks without Setup writing Actor files. Missing ``jarvis_createActor``
+   for ``Crew1`` worktree Actors does not offer ACTORS ``+`` and blocks with
+   guidance to enable ``#jarvis_core_createActor`` (with the workspace window
+   open) and resume.
 
 .. vc:: Actor creation sends only declared continuation and consented onboarding messages
    :id: SYSP_VC_SETUP_ACTORS_5
@@ -1221,22 +1258,23 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   Admin Setup creates the six ``Role@Crew1`` Actors via ``jarvis_createActor``
-   with ``worktree: "Crew1"`` and ``createWorktree: true`` at
-   ``<repo>.worktrees/Crew1``, prepares the ``Crew1`` environment per
-   ``SYSP_REQ_SETUP_ONTOLOGY`` (from the pinned release's
-   ``profiles/tool-dev/scaffold/requirements.txt`` for a pristine target, or preserving an existing
-   environment by reusing a shared one or provisioning
-   ``<repo>.worktrees/Crew1/.venv`` from the target's declared dependency
-   source, blocking if no reproducible source exists) and verifies its Python
-   and Sphinx-Needs versions in Phase 4 (without requiring uncommitted target
-   docs in ``Crew1``), inspects existing resources via
+   Admin Setup creates the six ``Role@Crew1`` Actors via
+   ``jarvis_createActor`` with ``worktree: "Crew1"`` and
+   ``createWorktree: true`` at ``<repo>.worktrees/Crew1``, prepares the
+   ``Crew1`` environment per ``SYSP_REQ_SETUP_ONTOLOGY`` (from the pinned
+   release's ``profiles/tool-dev/scaffold/requirements.txt`` for a pristine
+   target, or preserving an existing environment by reusing a shared one or
+   provisioning ``<repo>.worktrees/Crew1/.venv`` from the target's declared
+   dependency source, blocking if no reproducible source exists) and verifies
+   its Python and Sphinx-Needs versions in Phase 4 (without requiring
+   uncommitted target docs in ``Crew1``), inspects existing resources via
    ``jarvis_listResources``, declares ``Crew1``, ``{integration branch}``,
    ``{release branch}`` (deduplicated in single-branch mode) and
    ``release-slot`` via ``jarvis_createResource`` (reusing compatible existing
    entries and blocking on collisions), blocks with User guidance if resource
-   tools are unavailable (``jarvis.resources.enabled`` disabled), and after
-   Phase 6 integration advances ``Crew1``'s detached HEAD to the integrated
+   tools are unavailable (``jarvis.resources.enabled`` disabled), additively
+   ignores ``.github/agents/`` unless already tracked, and after Phase 6
+   integration advances ``Crew1``'s detached HEAD to the integrated
    ``{integration branch}`` commit and verifies the actual recorded target
    documentation build command succeeds with zero warnings inside
    ``<repo>.worktrees/Crew1`` before Phase 7 handoff.
@@ -1249,27 +1287,14 @@ Pristine Syspilot Setup
    Setup opens no Actor session and explains the auto-open setting without
    editing User or project settings.
 
-.. vc:: Setup sets the Technical Writer model only on adoption while preserving Admin's bootstrap model
+.. vc:: Admin Setup sets no agent model lines and preserves Bootstrap Admin model
    :id: SYSP_VC_SETUP_ACTORS_9
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   After an adopting Setup in an empty project, ``.github/agents/Admin.agent.md``
-   carries its Bootstrap-selected model,
-   ``<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md``
-   carries ``name: "Technical Writer@Crew1"`` and ``model: Claude Sonnet 5.5``,
-   and no other agent file carries a ``model:`` line; after a declining Setup
-   in an empty project, only ``.github/agents/Admin.agent.md`` carries its
-   Bootstrap-selected model and Admin Setup writes no ``model:`` line. Setup
-   checks only the canonical path
-   ``<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md``
-   (creating it if absent, adding only a missing ``model:`` line if present
-   without one, leaving it unchanged if it already carries ``model:``), never
-   falls back to the main checkout, leaves pre-existing Actors' agent files
-   unchanged, and records each line, file path and disk readback without
-   claiming that disk readback alone proves live first-session model selection;
-   non-canonical or disabled agent-file edge cases are a recorded limit, not a
-   Setup blocker.
+   Admin Setup preserves a newly created Admin's Bootstrap-selected model (and
+   every pre-existing Actor's agent file), writes no ``model:`` lines in any
+   Actor's agent file, and performs no Model Considerations agent setup.
 
 .. req:: Setup Verifies Before It Claims
    :id: SYSP_REQ_SETUP_GATES
@@ -1279,10 +1304,13 @@ Pristine Syspilot Setup
    :realized_by: profiles/tool-dev/setup-admin.md
 
    Mandatory gates shall be exactly the verification-table rows of
-   ``.syspilot/setup-admin-contract.md``; ``Project preservation`` shall
-   account for both ``.syspilot/setup-contract.md`` and
-   ``.syspilot/setup-admin-contract.md`` alongside declared Setup outputs and
-   approved integration edits.
+   ``.syspilot/setup-admin-contract.md``; ``Project preservation`` and Stage 2
+   clean-tree checks shall account for both ``.syspilot/setup-contract.md`` and
+   ``.syspilot/setup-admin-contract.md`` alongside Bootstrap's Jarvis Core side
+   effects (``# BEGIN JARVIS MANAGED`` in ``.gitignore``,
+   ``.github/agents/*.agent.md``, and untracked
+   ``<jarvis-actors-folder>/Admin/``), declared Setup outputs and approved
+   integration edits.
    Every gate shall have evidence and exactly one status: ``pending``,
    ``passed`` or ``failed``. ``PM handoff`` shall be a separate delivery row.
    While any mandatory gate is pending/failed, Contract status shall be
@@ -1357,7 +1385,7 @@ Pristine Syspilot Setup
    It shall exclude ``changes/*``.
    The root shall list only existing project-named Actor/Contract registries,
    when Setup installed it the project-named ontology page, and when Setup
-   installed them the guides ``model-considerations`` and ``coding-guidelines``;
+   installed it the ``coding-guidelines`` guide;
    each registry shall carry a hidden toctree of exactly installed pages.
    Syspilot's own ontology page is neither installed nor generated; Setup
    installs only ``profiles/tool-dev/ontology/ontology.md``.
@@ -1506,12 +1534,16 @@ Pristine Syspilot Setup
 
    Before script generation, Admin Setup shall inspect existing local and
    remote trunk branches (such as ``main``, ``master``, ``development``,
-   ``develop``) and confirm ``{release branch}`` and ``{integration branch}``
-   using opinionated defaults (proposing the existing trunk as
-   ``{release branch}``, ``development`` as ``{integration branch}``, and
-   ``Crew1`` as the default execution crew; single-branch mode remains
-   available on explicit User choice). The main repository checkout stays on
-   ``{integration branch}`` once Setup completes.
+   ``develop``) and propose ``{release branch}`` and ``{integration branch}``
+   in the consolidated Stage 2 plan confirmation using opinionated defaults
+   (existing trunk as ``{release branch}``, ``development`` as
+   ``{integration branch}``, and ``Crew1`` as the default execution crew;
+   single-branch mode remains available on explicit User choice). On a freshly
+   initialized Git repository with no remote or existing trunk, Setup shall
+   create ``main`` and ``development`` — renaming ``master`` to ``main``
+   (``git branch -m master main``) when ``git init`` created ``master``. The
+   main repository checkout stays on ``{integration branch}`` once Setup
+   completes.
    ``{integration branch}`` shall default to ``development``. In two-branch
    mode, Admin Setup shall distinguish three states for ``{integration branch}``:
    when a local branch already exists, use it; when it exists only on a remote
@@ -1539,8 +1571,11 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_BRANCHES
 
-   Local and remote trunk branches are inspected before User confirmation; in
-   default two-branch mode, an existing local ``{integration branch}`` is used,
+   Local and remote trunk branches are inspected before the consolidated Stage
+   2 plan confirmation; on a freshly initialized repository with no remote or
+   existing trunk, ``master`` (if created by ``git init``) is renamed to
+   ``main`` and both ``main`` and ``development`` are created; in default
+   two-branch mode, an existing local ``{integration branch}`` is used,
    a remote-only ``{integration branch}`` is tracked locally from its remote
    reference to preserve history (blocking if remotes disagree), and a
    genuinely absent ``development`` branch is created from ``{release branch}``,
@@ -1566,10 +1601,12 @@ Pristine Syspilot Setup
    :specializes: SYSP_REQ_SETUP
    :realized_by: profiles/tool-dev/setup-admin.md
 
-   Verified Setup shall obtain User guidance for commit/merge and complete
-   integration into the confirmed ``{integration branch}``
-   (``SYSP_REQ_SETUP_BRANCHES``), keeping ``{release branch}`` untouched when
-   distinct, before sending Project Manager
+   Verified Setup shall execute the commit and merge into the confirmed
+   ``{integration branch}`` (``SYSP_REQ_SETUP_BRANCHES``) authorized up front
+   in the consolidated Stage 2 plan confirmation — without a second Phase-6
+   prompt on the normal path, stopping ``exception-only`` on gate failure,
+   unexpected changes, or merge conflict — keeping ``{release branch}``
+   untouched when distinct, before sending Project Manager
    ``Installation complete, welcome to this project``.
    The handoff shall include summary, confirmed ``{release branch}`` and
    ``{integration branch}``, selected ontology/path, installed
@@ -1585,9 +1622,10 @@ Pristine Syspilot Setup
    :status: approved
    :verifies: SYSP_REQ_SETUP_HANDOFF
 
-   User-guided commit/merge into the confirmed ``{integration branch}``
-   (leaving ``{release branch}`` untouched when distinct) completes before the
-   completion message.
+   Pre-approved commit and merge into the confirmed ``{integration branch}``
+   (leaving ``{release branch}`` untouched when distinct, stopping
+   ``exception-only`` on failure or conflict) completes before the completion
+   message.
 
 .. vc:: Setup ontology feedback respects Change authority
    :id: SYSP_VC_SETUP_HANDOFF_2

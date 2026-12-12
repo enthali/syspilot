@@ -12,71 +12,148 @@
 **Profile source:** pending | {pinned Core commit for a shipped profile, or validated external source identity}<br>
 **Next Contract:** pending | `profiles/<id>/setup-admin.md` or {external profile entry path}<br>
 
-This Bootstrap Contract is executed by the initiating Copilot session and materialized as `.syspilot/setup-contract.md`. It prepares the Jarvis runtime and the Admin Actor, selects one Flight Profile, and hands the profile-specific Stage 2 Setup to Admin through the recorded next Contract taken from the same pinned revision or an external profile location. It provisions no project content and creates no Actor other than the Admin; the selected Flight Profile's Admin Setup Contract does the rest.
+This is the initiating session's single-run Contract. Materialize it as
+`.syspilot/setup-contract.md`. It verifies the Core source and Jarvis host,
+selects one Flight Profile, creates the Admin, and transfers to that profile's
+Stage 2 Contract. It provisions no project content and creates no Actor other
+than Admin.
 
 ## Handover log
 
-The initiating session appends one line as the last act before the handoff to the Admin, in the same commit that changes `Current responsibility`, taking `Date` as `YYYY-MM-DD` and `Time` as `HH:MM` in 24-hour local time from the system clock at that moment. The note states what the session did and the facts that change the next owner's situation; evidence stays in the Evidence Summary. The log explains the transition; the header stays authoritative.
+Append one line in the commit that changes `Current responsibility` to `Admin`.
 
 | Date | Time | From | To | Note |
 |--|--|--|--|--|
 
-## Phase 1: Establish Target And Prerequisites
+## Phase 1: Short Preflight
 
-Do not modify the target project in this phase.
+1. Verify a writable Git project and read `.syspilot/project.toml` if present.
+   A confirmed Syspilot baseline blocks pristine Setup. Other Syspilot-like
+   paths require a specific preserve/integrate/stop question only when found.
+2. Verify that `.syspilot/setup-contract.md` is the only working-tree change.
+   Automatically select the latest published SemVer tag when this record was
+   entered without a tag; block only when tags cannot be queried. Verify the
+   tag identifies exactly one full Core commit and record that SHA.
+3. Create `setup/syspilot-<tag>` from the verified current `HEAD` without a
+   separate approval. Open this record in the User's editor. Stop only for an
+   existing branch, dirty precondition, or creation failure.
+4. Identify the VS Code instance and profile hosting this session from its
+   process ancestry, then read the extension list there. Reuse
+   `enthali.jarvis-core >= 0.42.0`; if absent or older, include its purpose,
+   identifier, Marketplace source, target instance/profile, and consent in the
+   one Bootstrap confirmation below. Do not install before confirmation.
+5. Reuse an installed `enthali.jarvis-flow`. If absent, include it in the same
+   confirmation with default action `install`; refusal or install failure never
+   blocks Bootstrap.
+6. Read `jarvis.actors.folder` (default `.jarvis/actors`) and record every
+   `actor.yaml` below it. Do not edit User or project Jarvis settings.
+7. Discover `profiles/*/profile.toml` from the pinned Core tree. Validate each
+   manifest's `schema_version`, `id`, `title`, `summary`, `entry`, and `card`.
+   Accept an external local/repository profile only after the same validation
+   and source-identity recording. Read each validated `profile.md` Card and
+   present it in the confirmation. Propose `tool-dev`; retain `generic` and
+   validated external profiles as explicit choices.
+8. Record the tools actually offered by this ordinary session, including the
+   callable tool names `jarvis_createActor` and `jarvis_listModels`; recognize
+   `#jarvis_core_createActor` and `#jarvis_core_listModels` as Chat tool-picker
+   labels, not callable names.
 
-1. Identify the writable, version-controlled project root. Verify and record that `.syspilot/setup-contract.md` is the only tracked, staged, or untracked working-tree change.
-2. Read `.syspilot/project.toml` when present. A confirmed Syspilot baseline stops pristine Setup. Show other Syspilot-like paths to the User and record whether to preserve them, integrate with them, or stop.
-3. Ask the User to approve a dedicated Setup branch, and in that same step open `.syspilot/setup-contract.md` in the User's editor, because the User reviews the Contract before deciding; then create the branch from the selected project state and record its name.
-4. Verify that the provided release tag identifies one full Syspilot commit, record the full SHA as the pinned Core revision, and use that tree for Core release identity, shipped profile discovery, and Core-owned license/notice assets. Do not resolve or substitute another Core version later.
-5. Verify VS Code with GitHub Copilot and Git are available, and establish Jarvis Core 0.42.0 or newer in the VS Code instance and profile that host this session, with no Jarvis tool. Jarvis Core 0.42.0 supplies the `K110` Actor-Skills layout (`<jarvis-actors-folder>/skills/` plus private Actor skills), worktree Actors, and the native Resource Mutex; its messaging tools are bound to Actor chats.
-   - Identify the hosting instance before reading any extension list, from evidence about the running host and not from the first `code` command on the search path, because that command may address another installation: find the process that hosts this session's shell from the shell's ancestry, and record the installation it runs from, the `--user-data-dir` and `--extensions-dir` on its command line or the platform defaults when the command line carries none, and the profile in use. A version read through a `code` command that does not belong to the host is not evidence: an earlier test run recorded Jarvis Core 0.32.0 for a target whose own extension directory held no Jarvis package.
-   - When the hosting instance cannot be identified with such evidence, as in a window attached to a remote host or container, stop with a recorded blocker, install nothing, claim no version, and give the User the manual path: install `enthali.jarvis-core` from the Extensions view of that window and tell the session to continue.
-   - Read the extension list with the command line tool of the identified installation and the recorded directories, for example `--list-extensions --show-versions`, and accept no version read anywhere else. Record the version.
-   - When Jarvis Core is absent or older than 0.42.0, explain to the User in one step its purpose for Syspilot (persistent Actors, messaging, worktrees, Resource Mutex, and shared Actor-Skills), the extension identifier `enthali.jarvis-core`, the Marketplace as its source, and the instance and profile that receive it, and ask for consent there. Install nothing without it. When the User refuses, stop with a recorded blocker and the manual path above.
-   - After consent, install only `enthali.jarvis-core` with the command line tool and directories that identified the instance, with `--profile` when the instance uses a profile other than the default, and edit no User or project setting. Record the exit status of each command. When the installation fails, record the exit status and the tool's output as a blocker, give the manual path, and do not continue as if it had succeeded.
-   - Read the extension list again with the same tool and directories and require version 0.42.0 or newer; an installed extension is not an available tool, so step 9 still establishes the tools that the session offers.
-   - Record the instance evidence, the versions before and after, and the consent or refusal in the Evidence Summary. A missing or older Jarvis Core that remains after these steps is a blocker.
-6. In the same hosting instance and profile, handle the optional Jarvis Flow extension `enthali.jarvis-flow`, which visualizes the message traffic between Actors. Reuse an installed one and record its version. When it is absent, tell the User its optional purpose, the extension identifier `enthali.jarvis-flow`, the Marketplace as its source, and the instance and profile that receive it, and ask for consent there. Install it only after consent, with the command line tool and directories that identified the instance and no edit of any User or project setting. A refusal, or a failed installation recorded with its exit status and output, with the manual path of installing it from the Extensions view, never blocks Bootstrap.
-7. Record the Actors folder scan, before the tool check so that it exists whichever way that check ends: resolve the Actors folder from `jarvis.actors.folder` (default `.jarvis/actors`) and list the folder and name of every `actor.yaml` below it. This is a scan and not a listing; the ordinary session has no listing tool, and this Contract claims no equivalence between the two. A resumed Setup keeps this recorded scan as the before state, and Admin Setup carries it forward. Tell the User that Jarvis opens the chat of a new Actor while `jarvis.actors.openSessionOnCreate` is enabled and that this setting turns it off; do not edit the User's or the project's settings.
-8. Discover the available shipped Flight Profiles from `profiles/*/profile.toml` in the pinned Core commit. For every manifest, validate `schema_version = 1`, `id`, `title`, `summary`, `entry = "setup-admin.md"` and `card = "profile.md"`; read the manifest's `card` from the same profile directory. Offer the User an external local directory or repository profile source as an alternative, validate that source identity and apply the same interface there, and reject a shipped manifest whose `id` does not match its directory name. Present every eligible Flight Profile Card and summary, propose `tool-dev` as the default, and ask the User to select exactly one. Record the selected `flight_profile`, the recorded profile source (the pinned Core commit for a shipped profile or the validated external local path/repository revision for an external profile), and concrete next Contract (`profiles/<id>/setup-admin.md` for shipped profiles or the external manifest's entry path). No profile-specific Stage 2 logic belongs in this Contract.
-9. Record, per tool name and without assuming any, whether this session offers `jarvis_createActor`, `jarvis_listActors`, `jarvis_sendMessage`, and `jarvis_receiveMessage`, and record the Jarvis version. Jarvis binds the three messaging tools to Actor chats, so an ordinary Copilot session does not offer them, while `jarvis_createActor` is a tool of the ordinary chat. This session never provisions the project, the remaining root Actors or the `Crew1` worktree crew, so it needs `jarvis_createActor` and no messaging tool.
-   - When the Admin does not exist in the scan and the session lacks `jarvis_createActor`, stop with a recorded blocker before any write to the target other than this record. Give the User two ways forward: enable `jarvis_core_createActor` in the Chat tool picker and tell the session to continue, or, when the tool is not offered at all, the manual path of Phase 2 step 9.
-   - When step 5 installed Jarvis Core in this run and the session lacks `jarvis_createActor`, report an installed extension whose tools the session does not offer as a distinct condition and not as success, and ask the User to reload the window only then, in place of the blocker above. Record that the reload was requested and that the resume prompt was given. The resume prompt is composed under the language rule of Phase 2 step 7 (the User's language, English when that language is ambiguous, with paths and tool names unchanged) and tells a new chat in the reloaded window to continue the Pristine Syspilot Setup recorded in `.syspilot/setup-contract.md` and to read that record first, because a reload ends the chat session and nothing else tells a new session how to continue. The resumed session reads the Jarvis version and its tools again, resumes from the recorded state, and keeps the recorded before scan. When the tools are offered after the installation, continue without a reload; one reported run in which Actor creation became available without a reload is not a guarantee.
+## Phase 2: One Bootstrap Confirmation
 
-Existing committed project content is allowed and remains untouched.
+Present one plan in the User's editor with:
 
-## Phase 2: Hand Off To The Admin
+- the pinned Core tag/commit and detected target path;
+- the automatic Setup branch;
+- the missing/installed Jarvis Core state and, only when needed, explicit Core
+  installation consent;
+- Jarvis Flow `reuse` or default `install`;
+- the available profiles and their `profile.md` Cards, with `tool-dev`
+  proposed by default and the selected profile's recorded source;
+- the concrete next Contract; and
+- any unresolved conflict from the preflight.
 
-The initiating session creates the Admin, records the handoff, and delivers one continuation request. It never waits for the Admin.
+Ask one confirmation. On confirmation, install consented extensions in the
+identified host, require Core `>= 0.42.0`, and continue. Refusal blocks only the
+affected required item; normal-path findings are not asked again.
+Re-read the same host installation and the session's offered tools after every
+installation. If Core was installed in this run and a needed Jarvis tool is
+still unavailable, end the turn and ask for VS Code **Reload Window** with a
+prompt to read and resume `.syspilot/setup-contract.md`. Resume with the
+recorded before scan, then repeat the version and tool checks.
 
-1. Show the User whether an Admin Actor already exists in the recorded scan. An existing Admin's files stay unchanged, and the Admin Setup Contract does not seed it; when the User declines to use it, stop without a handoff. For an existing Admin, ask the User in this step whether Setup may append the request to `.jarvis/messages/queue.json` directly, and state the limit of that write: Jarvis writes this file without a lock from heartbeat jobs, reminders, and Actors, so an entry written between Setup's read and write is overwritten and no read back can show it; the User decided on 2026-11-09 that this risk is very small in a freshly installed project.
-2. Disclose to the User that Bootstrap never edits `.jarvis/messages/autodelivery.json`, and that the setting `jarvis.actors.openSessionOnCreate` of step 7 stays untouched. Do not claim that omitting the edit disables an automatic delivery that already exists for the Admin or any other Actor.
-3. Record in this record the target root, the Setup branch, the full pinned Core SHA, the selected `Flight Profile`, the recorded profile source, and the concrete next Contract selected in Phase 1.
-4. Set `Current responsibility` to `Admin`, append the Handover-log entry, and commit this record before any request exists, so that a request never exists for a record that does not name the Admin. After that, this session changes the record only to record the Admin bootstrap model evidence of step 5 and to note a model or queueing blocker.
-5. When no Admin exists, first select and write its bootstrap model, then create it through `jarvis_createActor` with the name `Admin`, a `summary` of one physical line that holds no project path that is not resolved yet, and the request text as `initialMessage`. The summary reads: `Admin of this project. Read .syspilot/setup-contract.md first; its committed header names the next Contract. Admin Setup replaces this text with the rendered Admin seed.` Jarvis itself appends the request to `.jarvis/messages/queue.json` within its own process; Bootstrap writes no queue file in this case, because a separate read-modify-write of the shared queue can overwrite an entry that another writer added between the read and the write, which a read back cannot detect. Reported as `created: false`, the Admin exists after all; it is not queued, because Jarvis drops an `initialMessage` for an existing Actor, and step 6 applies. Bootstrap model of a new Admin, done before the creation call so that neither the creation nor an automatic opening of the Admin session starts on the host default and independent of any later model decision of Admin Setup: (a) inspect the models the target Copilot host offers, with `jarvis_listModels` when the session has it and otherwise from the host's model picker, and record what was observed; (b) select the newest available Copilot Terra model by the numeric version parsed from its name, never by lexical order, and stop with a recorded blocker when two models tie or the order is ambiguous; when no Copilot Terra model is available and Haiku 5.5 is offered, select Haiku 5.5; when neither is available or the availability cannot be determined, stop with a recorded blocker and create or start no Admin on the host default; (c) a catalog tool exposes raw IDs and not the front-matter model name of a VS Code agent file, so when the host exposes no authoritative front-matter name, confirm the exact `model:` value with the User, for example from the host's model picker, and stop with a recorded blocker when it stays unresolved; (d) before the creation call inspect `.github/agents/` for duplicate or conflicting Admin agent definitions, unreadable or excluded targets, and an existing `.github/agents/Admin.agent.md` that carries a different `model:` line, and when a unique Admin agent identity or configuration cannot be established stop with a recorded blocker, leave a differing `model:` line unmodified, and ask the User to resolve it or to approve replacing it explicitly; (e) otherwise write `.github/agents/Admin.agent.md` with the selected `model:` line, keep an existing matching line unchanged, read the file back, and do not rely on the `model` argument of `jarvis_createActor`; (f) record the observed availability, the selection, the written value and the readback in the Evidence Summary row `Admin bootstrap model`, without claiming that the file on disk proves that `ensureActorAgent` succeeded or that the first session of the Admin ran on that model. The agent file and the model of an existing Admin stay unchanged.
-6. When the Admin already exists and the User accepts it, `created: false` never means queued. With the consent of step 1 and after the commit of step 4, append one entry with destination `Admin`, sender `Setup`, the request text, and an ISO 8601 UTC timestamp to `.jarvis/messages/queue.json`: read the existing content once, add the entry, write the whole content once, and read it back to show that every entry read before the write is unchanged. When the file exists and is not a JSON array, stop with a recorded blocker and do not rewrite it. When the User withholds the consent, write nothing to the queue, claim no queued request, and give the manual path of step 9 with the manual prompt in the same step.
-7. The request text contains these elements and no other instruction: that it continues a Pristine Syspilot Setup; the absolute paths of the target project root and of `.syspilot/setup-contract.md`; the selected `Flight Profile`, the concrete next Contract, the pinned Core SHA and the recorded profile source; and the instruction to read its own `context.md` and the Bootstrap record, verify that the record names the Admin, the next Contract and the profile source, materialize `.syspilot/setup-admin-contract.md` from that recorded profile source, and record its continuation acknowledgement there before it executes anything; and, only when the Admin already existed before Bootstrap, the instruction that it pre-existed and that, once Admin Setup has confirmed the project and installed the Admin role card under the Actors folder of its docs, it compares its own `context.md` with that resolved path and adds the path when missing, preserving its existing memory. Bootstrap does not compare the path itself, because that path is not resolved yet, and never edits the Admin's `context.md`. Compose the request and the manual prompt in the language the User used with this session, and in English when that language is ambiguous, with paths, tool names, and file names unchanged. Record the language chosen and why. This record holds the manual prompt, which is the request text.
-8. Only the Admin's committed acknowledgement in `.syspilot/setup-admin-contract.md` proves continuation; this session does not wait for it. Read the queue only as a diagnostic: an entry that is present and `notified` means announced to the host and not yet consumed or deleted at observation, an entry that is present and not `notified` means waiting in the queue, an entry that is absent from a valid queue means consumed, deleted, or overwritten, which cannot be told apart, and a queue that is unreadable or invalid is reported as such and never as absence. No case is reported as delivered or as a failed delivery.
-9. When `jarvis_createActor` is missing or the queueing fails, record a blocker in this record, keep the committed header, and give the User the manual path: create the Admin with the `+` command of the Jarvis ACTORS view when it does not exist, open the chat of the Admin Actor from the ACTORS view, enable the Jarvis tools in its Chat tool picker, and paste the manual prompt that this record holds.
-10. After a successful creation or queueing, tell the User to switch to the Admin chat, to enable the Jarvis tools there, and to continue by calling `jarvis_receiveMessage` or with the play action of the MESSAGES view. Bootstrap ends here; the Admin Setup Contract holds everything that follows.
+## Phase 3: Create Admin And Transfer
 
-## Failure And Resume Rules
+1. Inspect whether root `Admin` exists.
+2. If Admin exists, show that disposition and ask once whether Bootstrap may use
+   it. Refusal leaves `Current responsibility` with the initiating session,
+   preserves every Admin file, and ends without a transfer or request. If Admin
+   is absent, continue with a new Admin.
+3. Record the target, pinned Core SHA, selected profile and source, next
+   Contract, branch, and selected model plan if Admin is new. Set
+   `Current responsibility` to `Admin`, append the handover log, and commit the
+   record before creating Admin or publishing any continuation request.
+4. For a new Admin, call `jarvis_listModels`, select the newest suitable Terra
+   model (base `gpt-<ver>-terra` before `-pro`/`:batch` at equal version), or the
+   recorded Sonnet fallback. Block only if no suitable model exists or the
+   selection is ambiguous. Call
+   `jarvis_createActor(..., model=...)` directly with the `Admin` name and
+   continuation request as `initialMessage`.
+   When `jarvis_listActors` is not offered, verify ordinary-chat
+   `{ created: true, path }`, read back `<path>/actor.yaml`,
+   `<path>/context.md`, and `.github/agents/Admin.agent.md`, and record
+   `name: "Admin"` plus the selected model. When `jarvis_listActors` is
+   actually offered, wait about five seconds and check at most three times. If
+   Admin remains unlisted, end the turn and ask for VS Code **Reload Window**
+   and chat confirmation; after confirmation, resume at that exact listing
+   check and allow at most three more checks.
+5. For a pre-existing Admin, send through an offered Actor-bound messaging tool
+   if available. Otherwise ask once for permission to publish the continuation
+   request. If consent is granted, publish one JSON file under
+   `.jarvis/messages/inbox/` through a hidden `.tmp` file plus atomic `rename`,
+   then read it back. If consent is refused, write no inbox file, preserve the
+   committed transfer, and give the User the manual continuation prompt,
+   record path, and refresh route. A `created: false` result is treated as
+   pre-existing and never as proof of a queued request.
+6. For a new Admin, pass the continuation request as `initialMessage` exactly
+   once; do not write an inbox file. The request contains only: continuation purpose; target and
+   `.syspilot/setup-contract.md` paths; selected profile, profile source, next
+   Contract, and pinned Core SHA; and instructions to verify the committed
+   authority, materialize `.syspilot/setup-admin-contract.md` from the recorded
+   profile source, record acknowledgement, and continue. When Admin pre-existed,
+   also instruct it to perform the deferred role-card self-check after the
+   Admin role card is installed, preserving its memory.
+7. Never edit `.jarvis/messages/delivery-paused.json`,
+   `jarvis.actors.openSessionOnCreate`, or `jarvis.messages.deliveryMode`.
+   Diagnose `inbox/` (and `archive/` when logging exists) without claiming
+   delivery. Admin's committed acknowledgement is the continuation proof.
+8. End without waiting. Tell the User to open the Admin chat, enable Jarvis tools
+   there when needed, and continue from its inbox message.
 
-- Before target writes, failure leaves only the materialized Contract and status `blocked`.
-- A failed Actor creation, queueing, or continuation records a blocker and gives the User the manual path of Phase 1 step 9 or of Phase 2 step 9; it is never reported as done.
-- Cleanup discards the dedicated Setup branch and removes only untracked Actor paths that this run demonstrably created; it never deletes pre-existing or user-owned content. Actors created through Jarvis are removed by the User from the ACTORS view.
+## Failure And Resume
+
+- Missing required host/tool/version leaves status `blocked` with an exact
+  action; a model ambiguity or actor-verification failure is not hidden.
+- Missing `jarvis_createActor` gives the tool-picker open-window guidance. For
+  root Admin only, offer ACTORS `+` as a manual fallback with the exact `Admin`
+  name and rendered Bootstrap summary. Require explicit name-by-name User
+  confirmation, before-scan absence, and path readback; ambiguity, collision,
+  or missing context blocks.
+- An atomic publish failure leaves the committed Admin handoff unchanged and
+  records the manual request path.
+- Cleanup is Git-only: discard the Setup branch. Do not delete pre-existing or
+  User-owned files or Actor paths.
 
 ## Evidence Summary
 
 | Area | Result | Evidence or blocker |
 |---|---|---|
 | Prerequisites | pending | pending |
+| Core source and Setup branch | pending | pending |
 | Flight Profile | pending | pending |
 | Jarvis Core instance and installation | pending | pending |
 | Jarvis Flow | pending | pending |
 | Jarvis tools and version | pending | pending |
 | Actors folder scan before | pending | pending |
 | Admin bootstrap model | pending | pending |
-| Admin creation and delivery | pending | pending |
+| Admin creation and request publish | pending | pending |
 | Continuation receipt | pending | pending |

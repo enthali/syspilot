@@ -152,36 +152,16 @@ cache share, output volume, and long-context threshold before switching.
 
 ## Adoption During Setup
 
-Before creating an Admin, Bootstrap configures the newest Copilot Terra
-model offered by the target host, or Haiku 5.5 if no Terra model is offered.
-If the choice cannot be established or neither model is available, Bootstrap
-stops rather than using the host default. It leaves an existing Admin's model
-unchanged. This choice is independent of adopting this guide.
+Before creating a new Admin, Bootstrap calls `jarvis_listModels`, selects the
+newest suitable Copilot Terra model (preferring base `gpt-<ver>-terra` over
+`-pro` or `:batch` variants at equal numeric version) or the recorded Sonnet
+fallback, and passes `model` directly to `jarvis_createActor` without manually
+editing `.github/agents/Admin.agent.md`. If no suitable model is available,
+Bootstrap stops rather than starting Admin on the host default. It leaves an
+existing Admin's model unchanged. This choice is independent of adopting this
+guide.
 
-Admin Setup asks whether to adopt this guide. If you say yes, it installs
-the guide and asks the Technical Writer to run steps 1 to 3 and set a monthly
-heartbeat. For a new `Technical Writer@Crew1`, Admin creates the other five
-crew Actors first so that `Crew1` exists. Before creating the Technical Writer,
-Admin checks only `<repo>.worktrees/Crew1/.github/agents/Technical Writer@Crew1.agent.md`.
-If the file is absent, Admin creates it with `name: "Technical Writer@Crew1"`
-and `model: Claude Sonnet 5.5`. If it exists without a `model:` line, Admin
-adds only that line. If it already has a `model:` line, Admin leaves it
-unchanged, even if it names a different model.
-
-Setup never falls back to the main checkout or tries to reproduce Jarvis
-agent discovery. Non-canonical filenames, filename-based matching, and
-`user-invocable: false` can affect what Jarvis selects; Setup does not check
-for them or block on them. After creation, Admin reads back the canonical
-file. If the model line is still missing, Admin adds it before sending the
-follow-up task; it applies from the next session start. Readback verifies
-the configuration on disk, not the model used in the first session.
-
-Admin Setup leaves pre-existing Actors' files and existing `model:` lines
-unchanged. If you decline or do not answer, it does not install this guide,
-write a model line, or send the follow-up task. Admin records the decision,
-each model-line result, and task delivery in the `Model Considerations`
-Evidence Summary row of `.syspilot/setup-admin-contract.md`.
-
-Setup's initial models are not changes to the role table above. Later
-switches, including a switch to the Admin recommendation in the table, still
-require your agreement.
+Stage 2 Admin Setup neither prompts for nor installs this guide and writes no
+`model:` lines into crew agent files. Projects that wish to adopt dated model
+recommendations copy and refresh this guide after Setup, agreeing any changed
+recommendations with the User before Admin updates `.github/agents/*.agent.md`.

@@ -58,8 +58,10 @@ chat session in your own project and send this prompt:
 ```text
 Install Syspilot into this project.
 
-1. Look up the version tags of https://github.com/enthali/syspilot, tell me
-   the latest one, and ask me which version to install.
+1. If I did not name an explicit SemVer version tag, look up the published
+   SemVer version tags of https://github.com/enthali/syspilot and select the
+   latest one automatically (stop with a concrete blocker if tags cannot be
+   queried).
 2. Fetch `bootstrap/setup.md` from that exact tag.
 3. Save it unchanged as `.syspilot/setup-contract.md` in this repository, and
    make sure it is the only change in the working tree.
@@ -70,41 +72,60 @@ If the Contract does not describe a step you need, consult me on how to
 proceed.
 ```
 
-That is the whole entry point, and it is deliberately this small. The prompt
-settles exactly one question — which tag — and then hands over. Everything
-version-specific lives in the Contract at that tag, so the
-prompt itself never goes out of date. A bootstrap that knew how to install
-Syspilot would have to be updated in lockstep with it forever.
+That is the whole entry point, and it is deliberately this small. When you do
+not name a specific SemVer tag, it automatically picks the latest published
+SemVer tag and hands over to Bootstrap. Everything version-specific lives in
+the Contract at that tag, so the prompt itself never goes out of date.
 
 ### Switch to Admin After Bootstrap
 
-The Bootstrap Contract (`bootstrap/setup.md`) pins the selected
-release, discovers the available Flight Profiles from `profiles/*/profile.toml`
-(or accepts an external profile path), presents each Flight Profile Card
-(`profile.md`), lets you select one profile (`tool-dev` by default, or
-`generic` for ontology-free CDD), and prepares Admin. It checks for Jarvis Core
-0.42.0 or newer in the VS Code instance hosting your session and asks before
-installing it or the optional Jarvis Flow extension for visualizing Actor
-messages. Skipping Jarvis Flow does not block Setup. If Core needs a window
-reload, Bootstrap gives you a resume prompt.
+The Bootstrap Contract (`bootstrap/setup.md`) runs a short preflight: it pins
+the Core release commit, automatically creates the dedicated Setup branch
+(`setup/syspilot-<tag>`) from verified clean `HEAD` without a separate branch
+prompt, checks `enthali.jarvis-core` 0.42.0 or newer and `enthali.jarvis-flow`
+in the hosting VS Code instance, discovers shipped Flight Profiles from
+`profiles/*/profile.toml` (or validates an external profile path), and records
+available session tools.
 
-Before Bootstrap creates a new Admin, it configures the newest Copilot Terra
-model offered by your host, or Haiku 5.5 if no Terra model is offered. If the
-choice cannot be established or neither model is available, Bootstrap stops
-instead of starting Admin on the host default. It leaves an existing Admin's
-model unchanged. This happens independently of Model Considerations.
+Bootstrap then opens `.syspilot/setup-contract.md` in your editor and asks for
+**one Bootstrap confirmation** covering:
 
-Bootstrap records your selected `Flight Profile`, validated profile source
-(the pinned Core commit for shipped profiles, or the validated external local
-directory or repository revision for an external profile), and concrete next
-Contract in `.syspilot/setup-contract.md`, creates or reuses Admin, queues a
-request for the recorded Stage 2 Admin Setup Contract
-(`profiles/<selected-id>/setup-admin.md` or the external profile's entry path),
-and ends without waiting for a reply. Open Admin from the **ACTORS** view,
-enable the Jarvis tools in that chat's tool picker, then use
-`jarvis_receiveMessage` or the play action in **MESSAGES**. Bootstrap does not
-change automatic delivery. If it cannot queue the request, use the manual
-instructions and prompt in `.syspilot/setup-contract.md`.
+- the pinned Core tag/commit and Setup branch;
+- `enthali.jarvis-core` installation consent only when missing or older than 0.42.0;
+- `enthali.jarvis-flow` reuse or default `install` (declining never blocks Setup);
+- Flight Profile selection (`tool-dev` proposed by default, with `generic` and
+  validated external profiles available); and
+- any unresolved preflight conflict.
+
+Bootstrap first checks whether root `Admin` already exists (if so, asking
+once whether to use it; declining preserves its files and leaves responsibility
+untransferred). For a new Admin, Bootstrap calls `jarvis_listModels`
+(`#jarvis_core_listModels`) and selects the newest suitable Copilot Terra
+model (preferring base `gpt-<ver>-terra` over `-pro` or `:batch` variants at
+equal numeric version) or the recorded Sonnet fallback (stopping rather than
+starting Admin on the host default if none is available). Before creating Admin
+or publishing any continuation request, Bootstrap commits
+`Current responsibility: Admin`, the Handover log, the selected `Flight Profile`,
+validated profile source (the pinned Core commit for shipped profiles, or the
+validated external local directory or repository revision for an external
+profile), and concrete next Contract (`profiles/<selected-id>/setup-admin.md` or
+the external profile's entry path) in `.syspilot/setup-contract.md`.
+
+Only after that commit does Bootstrap create a new Admin directly via
+`jarvis_createActor(..., model=...)` (`#jarvis_core_createActor`) with the
+continuation request as `initialMessage` — without manually editing
+`.github/agents/Admin.agent.md` and without writing an inbox file. Ordinary
+chats verify registration from `{ created: true, path }` plus disk readback
+(when `jarvis_listActors` is offered, Bootstrap runs up to three checks with a
+Reload-Window recovery loop). For a pre-existing Admin (including
+`created: false`, which never implies queued), Bootstrap leaves its files and
+model unchanged and asks once for consent to publish one atomic JSON request
+file under `.jarvis/messages/inbox/` (or gives the manual prompt and record
+path if declined). Bootstrap never edits `.jarvis/messages/delivery-paused.json`,
+`jarvis.actors.openSessionOnCreate`, or `jarvis.messages.deliveryMode`. Open
+Admin from the **ACTORS** view, enable the Jarvis tools in that chat's tool
+picker if needed, and continue from its inbox message. If queueing fails, use
+the manual instructions and prompt in `.syspilot/setup-contract.md`.
 
 ### Complete Installation in Admin
 
@@ -113,25 +134,50 @@ Admin continues from the recorded profile source and next Contract in
 the validated external source for an external profile), while Core release
 identity and `.syspilot/LICENSE` / `.syspilot/NOTICE` remain pinned to the
 Core commit. Its committed acknowledgement in `.syspilot/setup-admin-contract.md`,
-not a queue entry, shows that Admin continued. If tools are missing, Admin
-records which ones are blocked and tells you how to proceed. It confirms the
-project name, persists `flight_profile` in `.syspilot/project.toml`, confirms
-which profile Contracts to install, and asks before resolving collisions.
+not an inbox entry, shows that Admin continued. If tools are missing, Admin
+records them as blockers and directs you to open the Admin workspace window and
+enable them (such as `#jarvis_core_createActor`).
+
+After verifying continuation, Admin runs Stage 2 preflight checks (ignoring
+Bootstrap's `# BEGIN JARVIS MANAGED` `.gitignore` block, `.github/agents/*.agent.md`,
+and untracked `<jarvis-actors-folder>/Admin/` as expected Core side effects) and
+executes a `--dry-run` plan before asking for **one consolidated Stage 2 plan
+confirmation**. That single confirmation covers:
+
+- the required **project name** (proposing the target folder name);
+- under `tool-dev`, required **Python 3.13+, `uv`, and Sphinx-Needs 4.1.0+**
+  tooling and `.venv` / `Crew1/.venv` provisioning (or host tool install
+  authorization when missing);
+- **branch topology** (defaulting to the detected trunk as release branch plus
+  `development` as integration branch, or `main` + `development` after renaming
+  `master` in a fresh `git init` repository; single-branch mode requires your
+  explicit choice);
+- **Contract selection**, defaulting to **all** profile Contracts (`tool-dev`: 4;
+  `generic`: 5 including `migration.md`), deselectable in the plan except
+  mandatory `contract-documents.md` and `change.md`;
+- **coding guidelines** (keeping an existing `docs/coding-guidelines.md` or
+  custom confirmed path, or seeding the [example guidelines](coding-guidelines.md));
+- any additive edits or destination collisions surfaced by `--dry-run`; and
+- **up-front authorization** to execute, commit, merge the Setup branch into the
+  confirmed integration branch, synchronize `Crew1`, and hand off to the Project
+  Manager without further normal-path prompts.
+
+Setup does not prompt for or install `docs/model-considerations.md` or write
+`model:` lines for crew Actors. Once confirmed, Setup executes uninterrupted
+unless a failure, collision, or material dry-run deviation occurs.
 
 Setup keeps Syspilot's MIT license from the pinned Core commit at
 `.syspilot/LICENSE` and copies a notice to `.syspilot/NOTICE` only if the
 selected release includes one. It leaves your project's root `LICENSE` and
-`NOTICE` untouched. See [Operations](operations.md) if Git ignores either
-destination.
+`NOTICE` untouched, and additively ignores `.github/agents/` in `.gitignore`
+unless already tracked. See [Operations](operations.md) if Git ignores either
+`.syspilot/` destination.
 
-Admin shows the local and remote branches it found and asks you to confirm
-which branch carries releases and which receives Changes. The integration
-branch defaults to `development`; using the release branch for both requires
-your explicit choice. Setup puts the confirmed names into the installed Change
-Contract and, if selected, the Release Contract. The main checkout runs Setup
-on the dedicated Setup branch. In Phase 6 (Phase 4 in `generic`), Setup merges
-that branch into the confirmed integration branch and leaves the main checkout
-there. A separate release branch is untouched.
+Setup puts the confirmed branch names into the installed `change.md` (and
+`release.md` or `generic`'s `migration.md` when installed). In Phase 6
+(Phase 5/integration in `generic`), Setup merges the Setup branch into the
+confirmed integration branch and leaves the main checkout there. A separate
+release branch is untouched.
 
 Admin Setup creates root Project Manager and Research alongside the root Admin
 from Bootstrap. It creates six execution Actors in `<repo>.worktrees/Crew1`,
@@ -143,7 +189,7 @@ crew option. Keep all Actor chats in the main VS Code window; a separate
 worktree window does not share Jarvis messaging or locks.
 
 If the creation tool is unavailable, the **ACTORS** `+` fallback is for root
-Actors only. To create the crew Actors, enable `jarvis_core_createActor` in
+Actors only. To create the crew Actors, enable `#jarvis_core_createActor` in
 the Admin chat tool picker and resume Setup.
 
 Setup installs profile skills once under `<jarvis-actors-folder>/skills/<name>/`
@@ -184,47 +230,49 @@ already updated its memory.
 Admin keeps your confirmed coding guidelines or installs a navigable, editable
 copy of the [example guidelines](coding-guidelines.md).
 
-Admin Setup cannot claim success until every mandatory gate has passed. A gate
-is either `pending`, `passed`, or `failed`. While any gate is not `passed`,
-the baseline stays unverified and nothing is handed to the Project Manager.
-This includes missing registration evidence for any expected Actor instance
-or for `Crew1`, or (under `tool-dev`) a documentation build with warnings. Registration does not
-verify a live Actor session's working directory. Git integration follows the
-passed gates. The record then reads `verified` with the Project Manager named and the handoff
-pending; it reads `handed off` only after the Project Manager has acknowledged
-it, and Setup reports completion only then. If the message cannot be sent, the
-record stays unchanged and Setup tells you to give the Project Manager's chat the
-path of the record.
+Admin Setup cannot seal the baseline until every mandatory gate has passed. A
+gate initializes `pending` and ends as `passed` or `failed`. While any gate is
+`pending` or `failed`, `baseline_status` stays `preparing`, the baseline stays
+unverified, and nothing is handed to the Project Manager. This includes missing
+registration evidence for any expected Actor instance or for `Crew1`, or (under
+`tool-dev`) a documentation build with warnings. Registration does not verify a
+live Actor session's working directory.
 
-In `tool-dev`, the documentation Setup generates is deliberately plain. Its `docs/conf.py` has
-no Syspilot project metadata, loads MyST, Sphinx-Needs, and Mermaid from the installed
-requirements, and binds the ontology with a literal `needs_from_toml`
-setting, because Syspilot's skills read that setting directly. Its
-`docs/index.rst` lists only the Actor and Contract registries, the ontology
-page and coding guidelines when Setup installed them, and
-`model-considerations` when you chose to adopt that guide. A project without
+Once every mandatory gate is `passed`, Admin sets `verified` in both
+`.syspilot/setup-admin-contract.md` and `.syspilot/project.toml`
+(`baseline_status = "verified"`) and re-reads/compares them before Git
+integration (and re-reads again before handoff). After integration into the
+confirmed integration branch (and `Crew1` build verification under `tool-dev`),
+Admin keeps `PM handoff` in a separate `Delivery` row (`pending`), commits
+`Current responsibility: Project Manager` on the integration branch, and sends
+the handoff message. If the send fails, the handoff commit stays unchanged and
+Setup gives you the manual Project Manager chat, record path, and refresh route.
+Setup reports only sent/awaiting until the Project Manager's first refreshed
+acknowledgement commit sets `PM handoff` `passed` and the record `handed off`,
+and reports completion only then.
+
+In `tool-dev`, the documentation Setup generates is deliberately plain. Its
+`docs/conf.py` has no Syspilot project metadata, loads MyST, Sphinx-Needs, and
+Mermaid from the installed requirements, and binds the ontology with a literal
+`needs_from_toml` setting, because Syspilot's skills read that setting
+directly. Its `docs/index.rst` lists only the Actor and Contract registries,
+the ontology page when Setup installed it, and `coding-guidelines` when Setup
+seeded it. A project without
 an ontology receives a copy of the profile's starting ontology
 (`profiles/tool-dev/ontology/`) in `docs/<Project name> Ontology/`;
 Setup never copies Syspilot's own ontology or its hand-maintained reference
 page, and installs no automatic ontology-reference generator. Change Contracts
 stay out of the rendered site.
 
-For `tool-dev`, that handoff identifies the selected ontology and its configured path. The
-Project Manager first re-reads its own context, its role card, and the Setup
-record (`.syspilot/setup-admin-contract.md`), and checks that the committed
+For `tool-dev`, that handoff identifies the selected ontology and its configured
+path. The Project Manager first re-reads its own context, its role card, and the
+Setup record (`.syspilot/setup-admin-contract.md`), and checks that the committed
 header names it. Then it explains the
 ontology's artifact types, statuses, and relationships, and asks whether it fits
 the project. If the User accepts it, normal project intake
 continues without an ontology Change. If the User requests an adjustment, the
 Project Manager starts a normal Change before anyone modifies the ontology;
 the existing Ontology skill supplies technical guidance inside that Change.
-
-If you adopt [Model Considerations](model-considerations.md), Admin Setup
-installs the guide, prepares the agent file for a new `Technical Writer@Crew1`
-at the canonical path in the crew worktree, and gives the Technical Writer
-a follow-up task. Setup leaves any existing model line unchanged.
-It does not change Admin's model. Reading the crew file confirms its
-contents, not the model a live session used.
 
 ## Read the Reference Implementation
 

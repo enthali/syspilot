@@ -2,11 +2,11 @@
 
 This profile packages ontology-free Contract-Driven Development for audits,
 reports, migrations, and other repositories that do not use Sphinx-Needs.
-It installs eight neutral role cards, selectable Contract processes (including
-an optional Migration Contract), starter seeds, coding guidelines, the Contract
-Statistics Actor-Skill (`syspilot.contract-statistics`), Migration Map
-Actor-Skill (`syspilot.migration-map`), and Retro Actor-Skill (`syspilot.retro`),
-and optional model recommendations.
+It installs eight neutral role cards, selectable Contract processes (all five
+included by default, including an optional Migration Contract), starter seeds,
+coding guidelines, the Contract Statistics Actor-Skill
+(`syspilot.contract-statistics`), Migration Map Actor-Skill
+(`syspilot.migration-map`), and Retro Actor-Skill (`syspilot.retro`).
 
 Git, GitHub Copilot, and Jarvis Core 0.42.0 or newer are required. Python, `uv`,
 Sphinx-Needs, a `.venv`, an ontology, and a documentation build are not

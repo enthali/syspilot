@@ -26,8 +26,10 @@ in your own project and send this:
 ```text
 Install Syspilot into this project.
 
-1. Look up the version tags of https://github.com/enthali/syspilot, tell me
-   the latest one, and ask me which version to install.
+1. If I did not name an explicit SemVer version tag, look up the published
+   SemVer version tags of https://github.com/enthali/syspilot and select the
+   latest one automatically (stop with a concrete blocker if tags cannot be
+   queried).
 2. Fetch `bootstrap/setup.md` from that exact tag.
 3. Save it unchanged as `.syspilot/setup-contract.md` in this repository, and
    make sure it is the only change in the working tree.
@@ -38,11 +40,12 @@ If the Contract does not describe a step you need, consult me on how to
 proceed.
 ```
 
-That is the entire entry point. It selects a tag, picks a **Flight Profile**
-(`tool-dev` by default for Sphinx-Needs SDD, or `generic` for ontology-free
-Contract-Driven Development), and starts Bootstrap.
-When Bootstrap queues the continuation, switch to the Admin chat and enable
-its Jarvis tools to continue the installation.
+That is the entire entry point. It resolves the latest SemVer tag (or uses the
+tag you named), automatically opens a Setup branch, lets you confirm one
+**Flight Profile** (`tool-dev` by default for Sphinx-Needs SDD, or `generic` for
+ontology-free Contract-Driven Development), and hands off to Admin.
+When Bootstrap delivers the continuation, switch to the Admin chat and enable
+its Jarvis tools if needed to continue the installation.
 See [Getting started](docs/getting-started.md) for what happens next, and for
 an overview of the supported setup.
 

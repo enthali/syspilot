@@ -20,20 +20,23 @@ Pristine Syspilot Setup
    :validates: SYSP_US_SETUP
 
    Given a supported project with no confirmed Syspilot installation and the
-   exact release tag supplied by the bootstrap prompt,
-   When Bootstrap runs from the initiating Copilot session on a User-approved
-   dedicated branch to establish Jarvis and Admin, select a Flight Profile, and
-   queue the Admin Setup Contract, and Admin continues from the recorded
-   profile source (that same pinned Core revision for shipped profiles, or the
-   validated external profile source while keeping Core release identity pinned
-   to that revision) to verify or provision tools, install and verify the
-   project, root Actors, default ``Crew1`` worktree crew and Resource Mutex
-   declarations,
+   exact release tag supplied by the bootstrap prompt (or automatically
+   resolved to the latest published SemVer tag when omitted),
+   When Bootstrap runs from the initiating Copilot session on an automatically
+   created dedicated Setup branch to establish Jarvis and Admin, select a
+   Flight Profile, and queue the Admin Setup Contract, and Admin continues from
+   the recorded profile source (that same pinned Core revision for shipped
+   profiles, or the validated external profile source while keeping Core
+   release identity pinned to that revision) to run preflight and ``--dry-run``
+   before one consolidated Stage 2 plan confirmation, then verify or provision
+   tools, install and verify the project, root Actors, default ``Crew1``
+   worktree crew and Resource Mutex declarations,
    Then the installed project records and verifies the supplied release and
    commit, preserves existing project work and documentation infrastructure,
-   and receives User-guided commit and merge before the Project Manager
-   receives the successful handoff; or the active Contract remains blocked with
-   actionable evidence and does not claim installation success.
+   and completes the pre-approved commit and merge into the confirmed
+   ``{integration branch}`` before the Project Manager receives the successful
+   handoff; or the active Contract remains blocked with actionable evidence and
+   does not claim installation success.
 
 .. ac:: Bootstrap queues Admin continuation without waiting
    :id: SYSP_AC_SETUP_2
@@ -42,18 +45,25 @@ Pristine Syspilot Setup
 
    Given an initiating Copilot session starting Pristine Setup,
    When Bootstrap completes,
-   Then it has established Jarvis Core (and optional Jarvis Flow only with User
-   consent) and Admin, configured a newly created Admin before its first
-   session with the newest Terra model available in the target Copilot host or
-   Haiku 5.5 fallback independently of Model Considerations (blocking if
-   neither is available instead of starting on the host default, while keeping
-   an existing Admin's model unchanged), recorded the target, pinned Core
-   source revision, selected Flight Profile, recorded profile source, and
-   concrete next Contract, and queued Admin's continuation request without
-   provisioning the project or remaining crew and without waiting for Admin's
-   reply (or recorded a queueing blocker with a manual prompt in the User's
-   language without claiming delivery); and when the User switches to Admin and
-   enables the required tools, Admin continues from the queued request without
+   Then it has established Jarvis Core (and optional Jarvis Flow with User
+   consent, defaulting to ``install`` when absent) and Admin, created a newly
+   created Admin directly via ``jarvis_createActor`` (Chat tool-picker
+   ``#jarvis_core_createActor``) with a recommended Terra or Sonnet model
+   selected from ``jarvis_listModels`` (Chat tool-picker
+   ``#jarvis_core_listModels``; blocking if no suitable model is available
+   instead of starting on the host default, while keeping an existing Admin's
+   model unchanged) and verified registration (via ``{ created: true, path }``
+   plus disk readback of ``<jarvis-actors-folder>/Admin/{actor.yaml,context.md}``
+   and ``.github/agents/Admin.agent.md`` in ordinary Bootstrap chats where
+   ``jarvis_listActors`` is not offered, or up to 3 ``jarvis_listActors``
+   checks after a short wait with a User window-reload recovery loop when
+   ``jarvis_listActors`` is offered), recorded the target, pinned Core source
+   revision, selected Flight Profile, recorded profile source, and concrete
+   next Contract, and queued Admin's continuation request without provisioning
+   the project or remaining crew and without waiting for Admin's reply (or
+   recorded a queueing blocker with a manual prompt in the User's language
+   without claiming delivery); and when the User switches to Admin and enables
+   the required tools, Admin continues from the queued request without
    recreating the prompt, surfaces any missing tool as a concrete blocker, and
    records actual continuation separately from the queued request.
 

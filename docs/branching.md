@@ -88,19 +88,24 @@ turns out to be wrong months later. The branch keeps them available for
 Pristine Setup (`bootstrap/setup.md`) brings stricter branch rules,
 because it writes into a project that does not know Syspilot yet:
 
-- Setup asks the User to approve a dedicated Setup branch and creates it from
-  the selected project state.
+- Bootstrap creates `setup/syspilot-<tag>` automatically from verified clean
+  `HEAD` without a separate branch-approval prompt, stopping only on branch
+  collision or creation failure.
 - The installation runs only on that branch.
 - A failed mandatory gate leaves the branch in place for inspection and the
   Contract `blocked`.
 - Git is the cleanup boundary. Discarding the Setup branch returns the project
   to its exact starting state, which is why Setup deliberately implements no
   rollback mechanism of its own.
-- Admin Setup inspects local and remote trunk branches and asks the User to
-  confirm a release branch and an integration branch. Integration defaults to
-  `development`. Only an explicit User choice makes the two names the same.
-- Once every gate passes and the User approves the Git integration, Admin Setup
-  merges the Setup branch into the confirmed integration branch. It reuses an
+- Admin Setup inspects local and remote trunk branches and proposes the release
+  and integration branches inside the single consolidated Stage 2 plan
+  confirmation: existing repositories default to the detected trunk +
+  `development`, and freshly initialized repositories with only `master` rename
+  `master` to `main` and create `main` + `development`. Only an explicit User
+  choice makes the two names the same.
+- Once the consolidated Stage 2 plan authorizes execution and integration and
+  every mandatory gate passes, Admin Setup merges the Setup branch into the
+  confirmed integration branch without a second integration prompt. It reuses an
   existing local branch, tracks a remote-only branch from its remote reference
   to preserve its history, or creates an absent branch from the release branch.
   If remotes disagree about a remote-only branch, or the confirmed release

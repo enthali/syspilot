@@ -533,9 +533,11 @@ class GenericMigrationStructureTests(unittest.TestCase):
         self.assertEqual(skills_row[2], "`skills/`")
         self.assertEqual(skills_row[3], "`<jarvis-actors-folder>/skills/`")
         self.assertIn("zero profile skills", skills_row[4])
-        selection = re.search(r"(?ms)^8\. Confirm the Contract selection\.(.*?)(?=^## )", value)
-        self.assertIsNotNone(selection)
-        self.assertRegex(selection.group(1), r"Release.*Process Change.*Migration.*optional")
+        self.assertIn(
+            'installed_contracts = ["contract-documents.md", "change.md", '
+            '"release.md", "process-change.md", "migration.md"]',
+            value,
+        )
 
     def test_migration_contract_has_two_parts_and_required_structural_anchors(self):
         value = text(GENERIC_MIGRATION)

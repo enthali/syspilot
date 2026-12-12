@@ -19,9 +19,9 @@ Syspilot separates its shared Contract-Driven Development Core from selectable
   Impact, Ontology, MECE, Trace, Contract Statistics, and Retro skills.
 - **`profiles/generic/`:** Ontology-free Contract-Driven Development for
   audits, reports, migrations, and other repositories without Sphinx-Needs.
-  Includes neutral role cards, ontology-free Contracts, coding guidelines,
-  optional model recommendations, Contract Statistics, Migration Map, and
-  Retro — with no Python, `uv`, Sphinx-Needs, `.venv`, or ontology required.
+  Includes neutral role cards, ontology-free Contracts (including Migration),
+  coding guidelines, Contract Statistics, Migration Map, and Retro — with no
+  Python, `uv`, Sphinx-Needs, `.venv`, or ontology gate at Setup.
 - **External profiles:** An organization or downstream project can supply a
   self-contained profile directory following the same manifest (`profile.toml`),
   Flight Profile Card (`profile.md`), and `setup-admin.md` interface without
