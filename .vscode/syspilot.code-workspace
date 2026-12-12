@@ -29,6 +29,7 @@
 		"jarvis.actor.autoProvision": true,
 		"jarvis.mcpPort": 31413,
 		"jarvis.mcp.enabled": false,
-		"powershell.cwd": "syspilot"
+		"powershell.cwd": "syspilot",
+		"jarvis.messages.deliveryMode": "steering"
 	}
 }
