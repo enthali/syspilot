@@ -1,6 +1,6 @@
 # Change Contract: setup-interaction-minimization
 
-**Status:** review<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -39,8 +39,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent And Outcome
 
@@ -79,7 +79,7 @@ Setup is the first contact of every adopter with Syspilot. Each avoidable questi
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-12 (`user-guided`) | approved |
-| Version control | yes | Project Manager | Branch `setup-interaction-minimization` created from `development` at `22efc5d` in `Crew1`; squash-integrated into `development` at closure and `development` pushed to `origin` after the closure commit | active |
+| Version control | yes | Project Manager | Branch `setup-interaction-minimization` created from `development` at `22efc5d` in `Crew1`; squash-integrated into `development` at `3f0f98f` and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | yes | Admin | Confirmed `.github/workflows/release.yml`, `scripts/check_release_*.py`, and `requirements.txt` unchanged (release-revalidation trigger noted for `bootstrap/` and `profiles/`); verified all 5 Jarvis Core `0.42.0` (`e982795e`) and `SuiteBoundaryTests` alignments in `9febdbd` (User-confirmed on 2026-12-12) | complete |
 | Product specification and architecture decisions | yes | Architect | Full decision-point inventory (`DP-00`–`DP-20`) and all 5 Jarvis Core `0.42.0` (`e982795e`) / `SuiteBoundaryTests` alignments confirmed with the User; `docs/syspilot/userstories/us_setup.rst`, `docs/syspilot/requirements/req_setup.rst`, and `docs/syspilot/profiles/generic/index.rst` updated; `python docs/docs-build.py clean` passed with 0 warnings; MECE (`same-document` + `all-type`, 0 findings) and Trace (`both`, depth 2, 0 unresolved targets) passed; `git diff --check` clean | completed |
 | User-facing documentation | yes | Technical Writer | Updated `README.md`, `docs/getting-started.md`, `docs/operations.md`, `docs/branching.md`, `docs/customization.md`, and `docs/model-considerations.md` (including commit-before-`initialMessage`/existing-Admin disposition and `verified`-seal/separate `PM handoff` delivery boundaries); `Architect@Crew1` factual review approved; strict build 0 warnings, prompt parity, and 29/29 structural tests pass | complete |
@@ -88,7 +88,7 @@ Setup is the first contact of every adopter with Syspilot. Each avoidable questi
 | Acceptance test design and results | yes | Tester | Repaired authority, branch, verification-seal, receipt, guide, and Generic post-integration readback behavior has renewed adverse-path evidence; 29 focused and 63 full-suite tests pass with strict docs | complete |
 | Quality review | yes | Quality | `proceed`: confirmed the final Generic handoff guard and reviewed the applicable Tester gate; no open Quality issues remain | complete |
 | User validation and approval | yes | User | User approved the verified outcome on 2026-12-12 | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, statistics run, and squash integration at `3f0f98f` recorded; pushing `development` to `origin` and detaching/releasing `Crew1` and `development` follow this closure commit | complete |
 
 ## Architecture And Specification
 
@@ -271,17 +271,17 @@ Every decision point across `README.md`/`docs/getting-started.md`, `bootstrap/se
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-12 and squash-integrated into `development` at `3f0f98f` (`feat: setup-interaction-minimization`). Reworks `bootstrap/setup.md` and both profile Setup procedures so that a normal Setup reaches the end with one consolidated plan confirmation after a short preflight, with opinionated defaults and no repeated questions; deviations still stop Setup with a specific question. 63/63 suite and strict docs at 0 warnings. Statistics generated in `.syspilot/stats/setup-interaction-minimization-stat.md` (2529.7 AIU, 7 actors, 139 minutes); `development` pushed to `origin` and `Crew1`/`development` locks released immediately after this closure commit.
