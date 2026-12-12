@@ -1,6 +1,6 @@
 # Change Contract: worktree-crew-default-and-simple-setup
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -116,13 +116,13 @@ Eliminating the Single Flight Crew vs. Formation axis halves Setup and Contract 
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-11 | approved |
-| Version control | yes | Project Manager | Branch `feature/worktree-crew-default-and-simple-setup` created from `development` at `1e950a0`; squash-integrated into `development` at closure and `development` is pushed to its configured remote after the closure commit | active |
+| Version control | yes | Project Manager | Branch `feature/worktree-crew-default-and-simple-setup` created from `development` at `1e950a0`; squash-integrated into `development` at `020e2f5` and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | yes | Admin | Source assessment and baseline release-record tests recorded under Infrastructure Impact; no workflow edit identified. Updated-template and target-host behavior remain for implementation and acceptance verification. | complete |
 | Product specification and architecture decisions | yes | Architect | Added `SYSP_REQ_ACTOR_WORKTREES` (`_VC_1..2`) and `SYSP_VC_SETUP_ACTORS_12`, and updated `us_setup.rst`, `req_setup.rst`, `req_contract_documents.rst`, `req_change_contract.rst`, `req_release_contract.rst`, `req_admin.rst`, and `req_project_manager.rst`; dispositioned all 104 impact IDs individually; strict build 0 warnings | approved |
 | User-facing documentation | yes | Technical Writer | Agreed documentation surface is coherent and user-oriented; factual-owner review is recorded; `doc` Needs and `includes` links are current; documentation builds cleanly | complete |
@@ -131,7 +131,7 @@ Eliminating the Single Flight Crew vs. Formation axis halves Setup and Contract 
 | Acceptance test design and results | yes | Tester | Requirement tests written and run by the Tester, with their commands and results, and the means for User validation trace to the intended outcome | complete |
 | Quality review | yes | Quality | Quality reviewed the recorded commands and results; current verification judgment is `proceed` and no open quality issue remains | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-12 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, checkout statistics run, and squash integration at `020e2f5` recorded; pushing `development` to `origin` follows this closure commit | complete |
 
 ## Architecture And Specification
 
@@ -413,17 +413,17 @@ For User validation: read `docs/Syspilot Contracts/setup-admin.md` (Crew topolog
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-12 and squash-integrated into `development` at `020e2f5` (`feat: worktree-crew-default-and-simple-setup`). Syspilot Setup and Contracts now use the always-worktree crew model (`Crew1` default, root `Project Manager`/`Research`/`Admin` on `{integration branch}`, Jarvis Core `>= 0.40.0`, Resource Mutex declarations, `Assigned crew` / `Resources` tables, opinionated in-repo Actors ignore default, and canonical-path-only `Technical Writer@Crew1` agent check). Checkout statistics record generated in `.syspilot/stats/worktree-crew-default-and-simple-setup-stat.md`; `development` pushed to `origin` immediately after this closure commit.
