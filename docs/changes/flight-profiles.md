@@ -1,6 +1,6 @@
 # Change Contract: flight-profiles
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -37,8 +37,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent And Outcome
 
@@ -85,13 +85,13 @@ Today Syspilot bundles Sphinx-Needs tooling, skills, and SDD Contracts into one 
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User approved Contract release on 2026-12-12 | approved |
-| Version control | yes | Project Manager | Branch `feature/flight-profiles` created from `development` at `54b19a1` in `Crew1`; squash-integrated into `development` at closure and `development` pushed to `origin` after the closure commit | active |
+| Version control | yes | Project Manager | Branch `feature/flight-profiles` created from `development` at `54b19a1` in `Crew1`; squash-integrated into `development` at `9d1ff7f` and `development` pushed to `origin` after the closure commit | merged |
 | Infrastructure impact | yes | Admin | Verified `.github/workflows/release.yml`, release scripts, `.gitattributes`/`.gitignore`, `docs/docs-build.py` strict build boundary, Jarvis Core runtime (`actorScanner.js`, `actorCreation.js`, `actorWorktree.js`), and `Project Manager:jarvis` `K110` alignment for `enthali.jarvis-core >= 0.42.0` + `{skills relpath}` Markdown links (recorded in `Infrastructure Impact`) | complete |
 | Product specification and architecture decisions | yes | Architect | User-approved Flight Profiles Core + clone-and-own `tool-dev` and `generic` specs (`enthali.jarvis-core >= 0.42.0` / `K110`, `context.md`-relative `{skills relpath}` Markdown links, Core release commit vs. recorded Stage 2 Flight Profile source distinction in `SYSP_REQ_SETUP`/`SYSP_REQ_SETUP_SOURCE`/`SYSP_VC_SETUP_1`, and Generic Stage 2 baseline + Admin seed transition in `SYSP_REQ_PROFILE_GENERIC_SETUP`) committed; strict build 0 warnings; MECE/Trace 0 findings; all 162 Impact IDs dispositioned | completed |
 | User-facing documentation | yes | Technical Writer | Retired `SYSP_DOC_EXAMPLE_*`/`SYSP_DOC_ACTOR_SEEDS`, added `SYSP_DOC_PROFILE_{TOOL_DEV,GENERIC}`, updated `:includes:` and 8 user-facing guides (`README.md`, `docs/index.rst`, `getting-started`, `product-model`, `customization`, `operations`, `upgrade`, `methodology`), and aligned Stage 2 source provenance across `getting-started`, `operations`, and `product-model`; `Architect@Crew1` factual review clear; strict build 0 warnings, `docs/test_docs_build.py` 4/4, and 200 Setup/guide tests pass | complete |
@@ -100,7 +100,7 @@ Today Syspilot bundles Sphinx-Needs tooling, skills, and SDD Contracts into one 
 | Acceptance test design and results | yes | Tester | Bootstrap, package, seed, installed-runtime, documentation-map, and Actor-Skills command scenarios pass after the corrected handoff; focused, strict-build, graph, and full-suite evidence is recorded below | complete |
 | Quality review | yes | Quality | `proceed`: source rules agree across specification, Setup runbooks, and guides; the final full-suite run passed with one skip; no open Quality issues | complete |
 | User validation and approval | yes | User | User approved and accepted the verified outcome on 2026-12-12 (recorded by Project Manager) | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, User acceptance, crew-filtered checkout statistics run, and squash integration at `9d1ff7f` recorded; pushing `development` to `origin` and detaching/releasing `Crew1` and `development` follow this closure commit | complete |
 
 ## Architecture And Specification
 
@@ -270,17 +270,17 @@ Impact query: `get_need_links.py <ID> --direction both --depth 1 --flat --no-bui
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
 - [x] Quality has recorded a `proceed` judgment.
 - [x] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-12 and squash-integrated into `development` at `9d1ff7f` (`feat: flight-profiles`). Syspilot now ships `bootstrap/setup.md` (Jarvis Core `>= 0.42.0` / `K110`), self-contained `profiles/tool-dev/` and `profiles/generic/` Flight Profile packages, Actor-scoped skills under `<jarvis-actors-folder>/skills/` with `{skills relpath}` Markdown links, and clone-and-own profile specifications. Checkout statistics generated in `.syspilot/stats/flight-profiles-stat.md`; `development` pushed to `origin` and `Crew1`/`development` locks released immediately after this closure commit.
