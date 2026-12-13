@@ -39,20 +39,13 @@ when the GitHub Copilot model offering changes; the User's request starts it.
 - **Min Index:** the Artificial Analysis Intelligence Index above which an
   actor's model is eligible, per the table above. It carries the margin for a
   medium  effort.
-- **Index:** the headline Artificial Analysis Intelligence Index of a model at
-  its highest effort, from the Free API route
-  `https://artificialanalysis.ai/api/v2/language/models/free` (key in the
-  `x-api-key` header, from the environment, never committed; see
-  <https://artificialanalysis.ai/data-api/docs>) or the leaderboard page
-  <https://artificialanalysis.ai/leaderboards/models>. The source used is
-  recorded. A model without an index is not eligible. Artificial Analysis is
-  attributed wherever its data is shown.
-- **Offering:** the GitHub Copilot models the User can select, with their
-  prices in AICs per million tokens, read from VS Code's cached model metadata
-  (`state.vscdb` in `%APPDATA%\Code\User\globalStorage`, `ItemTable` key
-  `chat.cachedLanguageModels.v2`, entries with `vendor` `copilot` and
-  `isUserSelectable`). Deprecated models (named in the `tooltip` text) and
-  unpriced models are not part of it.
+- **Index:** the headline Intelligence Index of a model at its highest effort,
+  from [Artificial Analysis](https://artificialanalysis.ai/). The source used
+  is recorded. A model without an index is not eligible. Artificial Analysis
+  is attributed wherever its data is shown. An API key is never committed.
+- **Offering:** the GitHub Copilot models the User can select in VS Code, with
+  their prices in AICs per million tokens. Deprecated and unpriced models are
+  not part of it.
 - **Cost:** the price of an actor's observed token mix (uncached input, cache
   read, cache write, output) from the Contract statistics in the main checkout
   (git-ignored), list prices where an actor has no statistics.
