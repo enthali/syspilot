@@ -17,6 +17,7 @@ The processes below are this project's own. Adopting projects receive the select
 contract-documents
 change
 release
+model-considerations
 ```
 
 ---
