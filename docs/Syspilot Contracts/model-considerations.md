@@ -27,13 +27,6 @@ model should have. Set by the User; changed only by the User.
 | Tester | 50 | Requirement-based tests. |
 | Subagents | 35 | Short, bounded helper runs. |
 
-## Goal
-
-The `model:` line of every `<actor>.agent.md` (root and worktree files) holds
-the recommended model, and the User has confirmed it. Subagents have no agent
-file; their model is set through `/subagents`. A refresh is due monthly and
-when the GitHub Copilot model offering changes; the User's request starts it.
-
 ## Definitions
 
 - **Min Index:** the Artificial Analysis Intelligence Index above which an
@@ -55,22 +48,25 @@ when the GitHub Copilot model offering changes; the User's request starts it.
 - **Decision:** the Recommendation table of a refresh, one row per actor.
 - **Applied:** per agent file, the `model:` value before and after the write.
 
-## Oracles
+## Goals
 
-- Every actor has a Decision row; every row names a model of the offering with
-  an index of at least its Min Index.
-- No agent file changed before the User confirmed the Decision.
-- Every Decision row has an Applied row for each of its agent files, and each
-  After equals the Decision model. Before and After are read from the file,
-  not from memory. A file left unwritten is listed with the reason.
-- The agent files are git-ignored, so the Decision and Applied tables are the
-  only record of the previous and the new model.
+A refresh is due monthly and when the GitHub Copilot model offering changes;
+the User's request starts it. The Contract is closed when every goal is
+reached.
+
+| Goal | Oracle |
+|---|---|
+| **Decision:** the Decision table holds, for every actor, the Recommendation with its index and prices. | User reviews, per actor, the model, the index against the Min Index, the cost, and for Quality the family. |
+| **Applied:** the Applied table lists every agent file with the `model:` value before and after, read from the file; a file left unwritten is listed with the reason. | User reviews, per agent file, the before and after values against the Decision. |
+| **Agent files:** the `model:` line of every `<actor>.agent.md` (root and worktree files) holds the Decision model, and nothing was written before the User accepted the Decision. Subagents have no agent file; their model is set through `/subagents`. | User reviews the `model:` lines in the agent files. |
+
+The agent files are git-ignored, so the Decision and Applied tables are the
+only record of the previous and the new model.
 
 ## Responsibility
 
 The Project Manager opens and closes the Contract, Admin fills Decision and
-Applied, the User confirms. The Contract is closed when the Decision table and
-the Applied table are completely filled and accepted by the User.
+Applied and writes the agent files, the User is the oracle of every goal.
 
 ## Template (Part 2)
 
