@@ -1,6 +1,6 @@
 # Change Contract: model-considerations-contract
 
-**Status:** accepted<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -34,8 +34,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent And Outcome
 
@@ -68,13 +68,13 @@ Today the dated model guide lives as `docs/model-considerations.md` for Syspilot
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending | complete
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome are explicit and approved | approved |
 | Contract release | yes | User | User instructed the Project Manager in chat on 2026-12-12 to create and start this Change unattended ("erstelle den change und starte ihn einfach"); recorded here as the User's release | approved |
-| Version control | yes | Project Manager | Feature branch `model-considerations-contract` created from `development` at `7f7b438` in `Crew1`; the branch is squash-integrated into `development` at closure and `development` is pushed to its configured remote after the closure commit | active |
+| Version control | yes | Project Manager | Feature branch `model-considerations-contract` created from `development` at `7f7b438` in `Crew1`; the branch is squash-integrated into `development` at closure and `development` is pushed to its configured remote after the closure commit squash-integrated into `development` at `175e20c` and `development` pushed | merged |
 | Infrastructure impact | yes | Admin | Added ordered `contracts = [...]` inventories to `profiles/tool-dev/profile.toml` (`5` Contracts) and `profiles/generic/profile.toml` (`6` Contracts) per `UD-03` (`tomllib` verified); confirmed `.github/workflows/release.yml`, `scripts/check_release_version.py`, `scripts/check_release_record.py`, and `bootstrap/setup.md` unchanged (`profiles/` and `tests/` noted as `v0.13.0` release-revalidation triggers); recorded Jarvis `0.42.0` `.github/agents/*.agent.md` worktree topology and `test_flight_profiles.py` structural guardrails | complete |
 | Product specification and architecture decisions | yes | Architect | Added `SYSP_REQ_MODEL_CONSIDERATIONS` and `SYSP_VC_MODEL_CONSIDERATIONS_1..2`; updated `SYSP_REQ_TECHNICAL_WRITER`, `SYSP_VC_TECHNICAL_WRITER_3`, `SYSP_REQ_CONTRACT_TWO_PART`, `SYSP_REQ_FLIGHT_PROFILE_PACKAGE`, `SYSP_VC_FLIGHT_PROFILE_PACKAGE_1`, `SYSP_AC_PROFILE_TOOL_DEV_1`, `SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE`, `SYSP_VC_PROFILE_TOOL_DEV_PACKAGE_1`, `SYSP_REQ_PROFILE_GENERIC_PACKAGE`, `SYSP_VC_PROFILE_GENERIC_PACKAGE_1`, `SYSP_REQ_PROFILE_GENERIC_SETUP`, `SYSP_VC_PROFILE_GENERIC_SETUP_2`, `SYSP_REQ_SETUP_INSTALLATION`, and 6 `doc` Needs; dispositioned all 180 impact-query IDs; strict Sphinx build (`0` warnings), `test_ontology_and_needs_graph` (`7/7` OK), MECE, and Trace clean | complete |
 | User-facing documentation | yes | Technical Writer | Updated `docs/{model-considerations,getting-started,operations,customization,methodology}.md` (Contract counts, Setup selection, Syspilot guide vs. living project Contract, and single-document Contract form); `Architect@Crew1` factual review approved; strict build 0 warnings and 32/32 structural tests pass | complete |
@@ -83,7 +83,7 @@ Today the dated model guide lives as `docs/model-considerations.md` for Syspilot
 | Acceptance test design and results | yes | Tester | Exact gate-owner mappings and proposal applicability are checked structurally; no-change, changed/rejected, changed/agreed walkthroughs, duplicate-role and owner-swap controls, 35 focused tests, strict docs/graph checks, and the 69-test full gate pass on `2899257` | complete |
 | Quality review | yes | Quality | Reviewed renewed acceptance on `2899257` and both living Contracts; sole-owner gate decisions and exact gate-to-owner checks are verified, with no open Quality issue | complete |
 | User validation and approval | yes | User | Observable outcome is accepted or changes are requested; the User approved the verified outcome on 2026-12-13 | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded User acceptance 2026-12-13, statistics run (1736.2 AIU, 7 actors), and squash integration at `175e20c` recorded | complete |
 
 ## Architecture And Specification
 
@@ -247,17 +247,17 @@ Impact query: `python .github/skills/syspilot.impact-python/scripts/get_need_lin
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
-- [ ] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
-- [ ] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
+- [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
+- [x] The feature branch is squash-integrated into `development`, or the `Version control` row is `not applicable` with its recorded reason.
+- [x] After the closure commit, `development` is pushed to its configured remote; a local-only repository records that no remote is configured, and a failed push leaves this item open.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-13 (unattended run, UD-01..UD-05 accepted as made). Model Considerations is a per-profile living Contract (`profiles/{tool-dev,generic}/contracts/model-considerations.md`, option c, clone-and-own) with a structural drift check; squash-integrated into `development` at `175e20c` and pushed. Reassess a shared common layer with the SysML v2 profile (`k27`, `v0.14.0`).
