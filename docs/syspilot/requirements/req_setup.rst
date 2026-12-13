@@ -270,8 +270,15 @@ Pristine Syspilot Setup
    that shall resolve; an occupied differing ``docs/coding-guidelines.md`` or
    invalid override follows the collision rule of ``SYSP_REQ_SETUP_NAMING``
    (``exception-only``), and without a resolving path the Actor gate is
-   blocked until the User names one. Setup shall neither prompt for nor
-   install ``model-considerations.md``.
+   blocked until the User names one. Setup shall offer
+   ``model-considerations.md`` (``SYSP_REQ_MODEL_CONSIDERATIONS``) solely in
+   the consolidated Stage 2 Contract selection alongside the profile's other
+   Contracts (selected by default, deselectable in the plan, and copied without
+   branch-placeholder substitution into
+   ``docs/<Project name> Contracts/model-considerations.md`` when kept),
+   without a separate Model Considerations prompt, standalone
+   ``docs/model-considerations.md`` scaffold copy, or actor ``model:`` writes
+   during Setup.
 
 .. vc:: Setup installs the declared source inventory
    :id: SYSP_VC_SETUP_INSTALLATION_1

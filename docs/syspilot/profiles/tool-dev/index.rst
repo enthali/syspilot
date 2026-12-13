@@ -23,11 +23,12 @@ User Story
 
    Given ``profiles/tool-dev/``, when inspected or installed by Setup, then it
    supplies ``profile.toml``, ``profile.md``, ``setup-admin.md``, 8 Role Cards
-   in ``actors/``, 8 single-line memory seeds in ``seeds/``, 4 flat Contracts
+   in ``actors/``, 8 single-line memory seeds in ``seeds/``, 5 flat Contracts
    plus ``index.md`` in ``contracts/``, ``instructions/``, ``ontology/``,
    ``scaffold/``, and 6 skills in ``skills/``
    (``SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE``,
-   ``SYSP_REQ_PROFILE_TOOL_DEV_RETRO``) with no remaining ``docs/Example */``
+   ``SYSP_REQ_PROFILE_TOOL_DEV_RETRO``,
+   ``SYSP_REQ_MODEL_CONSIDERATIONS``) with no remaining ``docs/Example */``
    directories in the repository.
 
 .. ac:: Tool Development profile includes a working Sphinx-Needs ontology
@@ -73,7 +74,8 @@ Requirements
    ``docs/Example Actor Memory Seeds/`` folders. It shall contain:
 
    - ``profile.toml`` (``id = "tool-dev"``, ``title = "Tool Development"``,
-     ``entry = "setup-admin.md"``, ``card = "profile.md"``) and ``profile.md``
+     ``entry = "setup-admin.md"``, ``card = "profile.md"``, and ``contracts``
+     listing the 5 installable Contracts) and ``profile.md``
      (Flight Profile Card describing intended use, prime examples,
      Sphinx-Needs SDD method, roles, Contracts, skills including
      ``syspilot.retro``, prerequisites, and boundaries);
@@ -95,13 +97,14 @@ Requirements
      ``syspilot.retro``; Architect: ``syspilot.impact-python``,
      ``syspilot.ontology``, ``syspilot.mece``, ``syspilot.trace``; Quality:
      ``syspilot.mece``, ``syspilot.trace``);
-   - ``contracts/`` with ``index.md`` preamble and 4 flat Contracts
+   - ``contracts/`` with ``index.md`` preamble and 5 flat Contracts
      (``contract-documents.md``, ``change.md``, ``release.md``,
-     ``process-change.md``) using ``{integration branch}`` and
+     ``process-change.md``, and ``model-considerations.md`` per
+     ``SYSP_REQ_MODEL_CONSIDERATIONS``) using ``{integration branch}`` and
      ``{release branch}`` placeholders in ``change.md`` and ``release.md``;
    - ``instructions/syspilot.contract-handling.instructions.md``;
-   - ``scaffold/`` containing ``docs-build.py``, ``requirements.txt``,
-     ``coding-guidelines.md``, and ``model-considerations.md``;
+   - ``scaffold/`` containing ``docs-build.py``, ``requirements.txt``, and
+     ``coding-guidelines.md``;
    - ``skills/`` containing Python-script skills
      ``syspilot.contract-statistics``, ``syspilot.impact-python``,
      ``syspilot.ontology``, ``syspilot.mece``, and ``syspilot.trace`` with
@@ -114,10 +117,11 @@ Requirements
    :status: approved
    :verifies: SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE
 
-   ``profiles/tool-dev/`` contains the required manifest, Flight Profile Card,
+   ``profiles/tool-dev/`` contains the required manifest (including the
+   5-Contract ``contracts`` list), Flight Profile Card,
    ``setup-admin.md``, 8 neutral Role Cards, 8 single-line seeds with exact
-   placeholder and skill-link bindings, 4 flat Contracts + ``index.md``,
-   instruction file, 4 scaffold files, and 6 skills per
+   placeholder and skill-link bindings, 5 flat Contracts + ``index.md``,
+   instruction file, 3 scaffold files, and 6 skills per
    ``SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE``; the former ``docs/Example */``
    directories are absent.
 

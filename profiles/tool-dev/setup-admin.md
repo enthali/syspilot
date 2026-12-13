@@ -70,7 +70,7 @@ output. Only then prepare one consolidated plan with:
   from the release branch only when absent locally and on every inspected
   remote;
 - all profile Contracts by default (`contract-documents.md`, `change.md`,
-  `release.md`, `process-change.md`);
+  `release.md`, `process-change.md`, `model-considerations.md`);
 - existing coding guidelines or `docs/coding-guidelines.md`;
 - Sphinx-Needs environment and dependency plan;
 - profile assets, Actors, Crew1, resources, and the observed deviations;
@@ -98,7 +98,7 @@ shown there and block only if not approved.
 | Job | Mode | Source | Destination | Required verification |
 |---|---|---|---|---|
 | Actor role cards | copy 8 | `actors/` | `docs/<Project name> Actors/` | exact role set and generated registry |
-| Contracts | copy selected | `contracts/` | `docs/<Project name> Contracts/` | mandatory dependencies; branch placeholders substituted only in `change.md`/`release.md` |
+| Contracts | copy selected | `contracts/` | `docs/<Project name> Contracts/` | mandatory dependencies; branch placeholders substituted only in `change.md`/`release.md`; `model-considerations.md` is copied without substitution |
 | Contract registry | generate | `contracts/index.md` preamble + selection | `docs/<Project name> Contracts/index.md` | links exactly installed Contracts |
 | Coding guidelines | preserve or copy | confirmed path or `scaffold/coding-guidelines.md` | confirmed path or `docs/coding-guidelines.md` | existing byte state or source-identical copy |
 | Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | six skills, including `syspilot.retro`; zero profile skills in `.github/skills/` |
@@ -123,7 +123,7 @@ flight_profile = "tool-dev"
 project_name = "{confirmed project name}"
 release_branch = "{confirmed release branch}"
 integration_branch = "{confirmed integration branch}"
-installed_contracts = ["contract-documents.md", "change.md", "release.md", "process-change.md"]
+installed_contracts = ["contract-documents.md", "change.md", "release.md", "process-change.md", "model-considerations.md"]
 baseline_status = "preparing"
 ```
 

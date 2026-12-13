@@ -152,9 +152,10 @@ confirmation**. That single confirmation covers:
   `development` as integration branch, or `main` + `development` after renaming
   `master` in a fresh `git init` repository; single-branch mode requires your
   explicit choice);
-- **Contract selection**, defaulting to **all** profile Contracts (`tool-dev`: 4;
-  `generic`: 5 including `migration.md`), deselectable in the plan except
-  mandatory `contract-documents.md` and `change.md`;
+- **Contract selection**, defaulting to **all** profile Contracts (`tool-dev`: 5;
+  `generic`: 6 including `migration.md`; both include living
+  `model-considerations.md`), deselectable in the plan except mandatory
+  `contract-documents.md` and `change.md`;
 - **coding guidelines** (keeping an existing `docs/coding-guidelines.md` or
   custom confirmed path, or seeding the [example guidelines](coding-guidelines.md));
 - any additive edits or destination collisions surfaced by `--dry-run`; and
@@ -162,9 +163,12 @@ confirmation**. That single confirmation covers:
   confirmed integration branch, synchronize `Crew1`, and hand off to the Project
   Manager without further normal-path prompts.
 
-Setup does not prompt for or install `docs/model-considerations.md` or write
-`model:` lines for crew Actors. Once confirmed, Setup executes uninterrupted
-unless a failure, collision, or material dry-run deviation occurs.
+`model-considerations.md` is installed through the single Contract selection
+above (copied without branch-placeholder substitution as `docs/<Project name>
+Contracts/model-considerations.md`), with no separate prompt, no standalone
+guide copy in `docs/`, and no `model:` line writes for crew Actors during Setup.
+Once confirmed, Setup executes uninterrupted unless a failure, collision, or
+material dry-run deviation occurs.
 
 Setup keeps Syspilot's MIT license from the pinned Core commit at
 `.syspilot/LICENSE` and copies a notice to `.syspilot/NOTICE` only if the

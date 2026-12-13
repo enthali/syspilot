@@ -10,7 +10,7 @@ Each card here is identical to its counterpart in `docs/Syspilot Actors/` after 
 |---|---|
 | Admin | Publication uses the adopting project's release branch rather than Syspilot's `main`. |
 | Project Manager | Crew branching and Release closure use the adopting project's branch names and distinguish single-branch closure. |
-| Technical Writer | The adopting project sets the release-notes path and maintains only its selected profile when it adopts profile-delivered content. Model-recommendation maintenance applies when the optional document is adopted. |
+| Technical Writer | The adopting project sets the release-notes path and maintains only its selected profile when it adopts profile-delivered content. Model-recommendation maintenance applies through the project's Model Considerations Contract when installed. |
 
 ## Roster
 

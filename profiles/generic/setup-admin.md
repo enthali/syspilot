@@ -60,7 +60,8 @@ verification, and blocked destination. Then draft one consolidated plan:
   agreeing remote-only reference, or create it from the release branch only
   when truly absent;
 - Contracts: all profile Contracts by default (`contract-documents.md`,
-  `change.md`, `release.md`, `process-change.md`, `migration.md`), with
+  `change.md`, `release.md`, `process-change.md`, `migration.md`,
+  `model-considerations.md`), with
   `contract-documents.md` and `change.md` mandatory;
 - coding guidelines: preserve an existing accepted path, otherwise
   `docs/coding-guidelines.md`;
@@ -75,7 +76,7 @@ Ask the User only for the plan's required project name and confirmation, plus
 any unresolved exception above. The same confirmation permits execution,
 commit, integration into `{integration branch}`, Crew1 synchronization, and the
 Project Manager handoff on the normal path. Do not ask those decisions again.
-All five profile Contracts are selected by default in that plan.
+All six profile Contracts are selected by default in that plan.
 
 ## Phase 3: Confirm And Execute
 
@@ -103,7 +104,7 @@ flight_profile = "generic"
 release_branch = "{confirmed release branch}"
 integration_branch = "{confirmed integration branch}"
 project_name = "{confirmed project name}"
-installed_contracts = ["contract-documents.md", "change.md", "release.md", "process-change.md", "migration.md"]
+installed_contracts = ["contract-documents.md", "change.md", "release.md", "process-change.md", "migration.md", "model-considerations.md"]
 baseline_status = "preparing"
 ```
 
@@ -116,7 +117,7 @@ specification graph, isolated environment, ontology, or documentation build.
 | Job | Mode | Source | Destination | Required verification |
 |---|---|---|---|---|
 | Actors | copy/generate | `actors/` | `docs/<Project name> Actors/` | eight role cards plus generated registry |
-| Contracts | copy/generate | `contracts/` | `docs/<Project name> Contracts/` | selected Contracts including `migration.md`; `{integration branch}` substituted in `change.md`, `release.md`, and `migration.md`; `{release branch}` only in `release.md` |
+| Contracts | copy/generate | `contracts/` | `docs/<Project name> Contracts/` | selected Contracts including `migration.md` and `model-considerations.md`; `{integration branch}` substituted in `change.md`, `release.md`, and `migration.md`; `{release branch}` only in `release.md`; `model-considerations.md` is copied without substitution |
 | Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | all three profile skills exist, including `syspilot.retro`; zero profile skills are installed in `.github/skills/` |
 | Instructions | additive copy | `instructions/` | `.github/instructions/` | Contract-handling instruction exists |
 | Coding guidelines | preserve/copy | confirmed path or `scaffold/coding-guidelines.md` | confirmed path or `docs/coding-guidelines.md` | existing state preserved or source-identical copy |

@@ -14,7 +14,9 @@ Flight Profiles
 
    - ``profile.toml``: machine-readable manifest with ``schema_version = 1``,
      ``id`` (matching the folder name for shipped profiles), ``title``,
-     ``summary``, ``entry = "setup-admin.md"``, and ``card = "profile.md"``;
+     ``summary``, ``entry = "setup-admin.md"``, ``card = "profile.md"``, and
+     ``contracts`` listing the profile's installable Contract filenames in
+     ``contracts/`` (excluding ``index.md``);
    - ``profile.md``: human-readable Flight Profile Card stating the intended
      domain, prime examples, methodology and ontology posture, included roles,
      Contracts, and skills, prerequisites, and boundaries;
@@ -35,7 +37,7 @@ Flight Profiles
      ``.jarvis/actors/skills/<name>/``);
    - optional ``ontology/`` (``ontology.toml`` and ``ontology.md``) and
      optional ``scaffold/`` (profile-specific starter files such as
-     ``coding-guidelines.md``, ``model-considerations.md``, and build files).
+     ``coding-guidelines.md`` and build/dependency files).
 
    A target project selects exactly one Flight Profile at Setup. Shipped
    profiles remain independent clone-and-own packages; an automated repository
@@ -52,7 +54,8 @@ Flight Profiles
 
    Every directory under ``profiles/`` contains a valid ``profile.toml``
    (``schema_version = 1``, ``id``, ``title``, ``summary``, ``entry``,
-   ``card``), a non-empty ``profile.md`` Flight Profile Card,
+   ``card``, and ``contracts`` matching its installable ``contracts/*.md``
+   files), a non-empty ``profile.md`` Flight Profile Card,
    ``setup-admin.md``, ``actors/``, ``seeds/``, ``contracts/``,
    ``instructions/``, and ``skills/``.
 

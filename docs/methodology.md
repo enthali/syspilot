@@ -39,7 +39,10 @@ ownership, and closure conditions in the
 A recurring Contract has two parts. Part 1 defines the durable process rules
 once. Copy only Part 2 to create an instance: it tracks the current state,
 gates, evidence, and closure. Its `Process` header points to Part 1. Single-run
-Setup Contracts stay whole as runbooks.
+Setup Contracts stay whole as runbooks, and in-place living Contracts (such as
+each Flight Profile's `Model Considerations` Contract) keep their process rules
+and current state in one living document whose prior revisions are preserved by
+Git.
 
 Change and Release also record `Assigned crew` and `Resources`. The Project
 Manager reserves the crew worktree for the full execution Contract through

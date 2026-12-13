@@ -110,7 +110,8 @@ requiring the project name (and, under `tool-dev`, Python 3.13+, `uv`, and
 Sphinx-Needs 4.1.0+ tooling/environment confirmation, installing missing host
 tools only with that authorization and verifying in a fresh process or via a
 verified absolute executable), while proposing defaults for branch topology,
-all profile Contracts (`tool-dev`: 4; `generic`: 5 including `migration.md`),
+all profile Contracts (`tool-dev`: 5; `generic`: 6 including `migration.md`; both
+include living `model-considerations.md`),
 coding guidelines, any `--dry-run` additive integrations or collisions, and
 up-front authorization for commit, merge into `{integration branch}`, `Crew1`
 sync, and PM handoff. Normal-path execution proceeds uninterrupted after that
@@ -176,8 +177,12 @@ The Project Manager uses the skill after validation at Contract checkout;
 see [Contract Statistics](contract-statistics.md) for running it and interpreting
 the local record.
 
-Setup neither prompts for nor installs [Model Considerations](model-considerations.md)
-and sets no `model:` lines during Stage 2.
+Stage 2 offers the selected profile's `Model Considerations` Contract
+(`model-considerations.md`) in the single Contract selection (selected by
+default and copied without branch-placeholder substitution to `docs/<Project
+name> Contracts/model-considerations.md`), without a separate prompt, standalone
+guide copy, or `model:` line writes during Setup. Syspilot itself keeps
+[Model Considerations](model-considerations.md) as its repository guide.
 
 Under `tool-dev`, the successful handoff identifies the selected ontology and
 its configured path. The Project Manager explains its artifact types, statuses,

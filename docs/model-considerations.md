@@ -161,7 +161,12 @@ Bootstrap stops rather than starting Admin on the host default. It leaves an
 existing Admin's model unchanged. This choice is independent of adopting this
 guide.
 
-Stage 2 Admin Setup neither prompts for nor installs this guide and writes no
-`model:` lines into crew agent files. Projects that wish to adopt dated model
-recommendations copy and refresh this guide after Setup, agreeing any changed
-recommendations with the User before Admin updates `.github/agents/*.agent.md`.
+Stage 2 Admin Setup offers the selected Flight Profile's `Model Considerations`
+Contract (`profiles/<id>/contracts/model-considerations.md`) in its single
+consolidated Contract selection — selected by default alongside the profile's
+other Contracts without a separate prompt — and installs it at
+`docs/<Project name> Contracts/model-considerations.md` when retained. Setup
+writes no `model:` lines into crew agent files during installation. This page
+(`docs/model-considerations.md`) remains Syspilot's own dated model guide; in
+an adopting project, the installed living Contract governs monthly refreshes and
+requires User agreement before Admin updates `.github/agents/*.agent.md`.

@@ -79,9 +79,11 @@ Requirements
    ontology-free Contract-Driven Development. It shall contain:
 
    - ``profile.toml`` (``id = "generic"``, ``title = "Generic"``,
-     ``entry = "setup-admin.md"``, ``card = "profile.md"``) and ``profile.md``
+     ``entry = "setup-admin.md"``, ``card = "profile.md"``, and ``contracts``
+     listing the 6 installable Contracts) and ``profile.md``
      (Flight Profile Card stating intended use, prime examples, ontology-free
-     CDD method, roles, Contracts including optional ``migration.md``,
+     CDD method, roles, Contracts including optional ``migration.md`` and
+     ``model-considerations.md``,
      Actor-scoped skills ``syspilot.contract-statistics``,
      ``syspilot.migration-map``, and Markdown-only ``syspilot.retro``,
      prerequisites, and boundaries, noting that Setup requires no Python or SDD
@@ -107,16 +109,16 @@ Requirements
      ``Project Manager``, and
      ``[syspilot.migration-map]({skills relpath}/syspilot.migration-map/SKILL.md)``
      in ``Architect``, ``Developer``, and ``Quality``;
-   - ``contracts/`` with ``index.md`` preamble and 5 flat ontology-free
+   - ``contracts/`` with ``index.md`` preamble and 6 flat ontology-free
      Contracts (``contract-documents.md``, ``change.md``, ``release.md``,
-     ``process-change.md``, and ``migration.md`` per
-     ``SYSP_REQ_PROFILE_GENERIC_MIGRATION``), with ``{integration branch}`` in
+     ``process-change.md``, ``migration.md`` per
+     ``SYSP_REQ_PROFILE_GENERIC_MIGRATION``, and ``model-considerations.md``
+     per ``SYSP_REQ_MODEL_CONSIDERATIONS``), with ``{integration branch}`` in
      ``change.md``, ``release.md``, and ``migration.md``, and
      ``{release branch}`` in ``release.md``;
    - ``instructions/syspilot.contract-handling.instructions.md``;
-   - ``scaffold/`` containing ``coding-guidelines.md`` and
-     ``model-considerations.md`` (no ``docs-build.py`` or
-     ``requirements.txt``);
+   - ``scaffold/`` containing ``coding-guidelines.md`` (no ``docs-build.py``,
+     ``requirements.txt``, or ``model-considerations.md``);
    - ``skills/`` containing Python-script skills
      ``syspilot.contract-statistics/`` and ``syspilot.migration-map/``
      (``SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP``) with working-directory root
@@ -131,10 +133,11 @@ Requirements
 
    ``profiles/generic/`` satisfies the complete file inventory and single-line
    seed placeholder and skill-link bindings defined by
-   ``SYSP_REQ_PROFILE_GENERIC_PACKAGE`` (including 5 Contracts + ``index.md``
+   ``SYSP_REQ_PROFILE_GENERIC_PACKAGE`` (including 6 Contracts + ``index.md``,
+   matching ``profile.toml`` ``contracts``, ``scaffold/coding-guidelines.md``,
    and ``skills/{syspilot.contract-statistics,syspilot.migration-map,syspilot.retro}/``),
-   and ``ontology/``, ``docs-build.py``, ``requirements.txt``, and Sphinx-Needs
-   skills are absent.
+   and ``ontology/``, ``docs-build.py``, ``requirements.txt``,
+   ``scaffold/model-considerations.md``, and Sphinx-Needs skills are absent.
 
 .. vc:: Generic Role Cards, seeds, and Contracts omit Sphinx-Needs obligations
    :id: SYSP_VC_PROFILE_GENERIC_PACKAGE_2
@@ -177,15 +180,17 @@ Requirements
      ``main`` when present and creating ``main`` and ``development``),
      coding-guidelines source (preserve existing ``docs/coding-guidelines.md``
      or install ``scaffold/coding-guidelines.md``), Contracts (defaulting to
-     all 5 profile Contracts — ``contract-documents.md`` + ``change.md``
-     mandatory; ``release.md``, ``process-change.md``, and ``migration.md``
-     included by default and deselectable in the plan, substituting
-     ``{integration branch}`` in ``change.md``, ``release.md``, and
-     ``migration.md``, and ``{release branch}`` in ``release.md``), any
-     ``--dry-run`` additive integration or collision dispositions, and
-     up-front authorization for commit, merge into ``{integration branch}``,
-     ``Crew1`` sync, and ``Project Manager`` handoff (with no Model
-     Considerations prompt or installation);
+     all 6 profile Contracts — ``contract-documents.md`` + ``change.md``
+     mandatory; ``release.md``, ``process-change.md``, ``migration.md``, and
+     ``model-considerations.md`` included by default and deselectable in the
+     plan, substituting ``{integration branch}`` in ``change.md``,
+     ``release.md``, and ``migration.md``, and ``{release branch}`` in
+     ``release.md``), any ``--dry-run`` additive integration or collision
+     dispositions, and up-front authorization for commit, merge into
+     ``{integration branch}``, ``Crew1`` sync, and ``Project Manager`` handoff
+     (with ``model-considerations.md`` offered in that Contract list rather
+     than through a separate prompt, standalone scaffold copy, or actor
+     ``model:`` writes during Setup);
    - it shall install ``docs/<Project name> Actors/``, ``docs/<Project name>
      Contracts/``, ``.github/instructions/syspilot.contract-handling.instructions.md``,
      ``.syspilot/LICENSE`` (plus ``.syspilot/NOTICE`` if present),
@@ -246,14 +251,14 @@ Requirements
    in ``.syspilot/project.toml``, runs preflight (including ``git check-ignore``
    on ``.github/instructions/`` and ``.syspilot/LICENSE`` / conditional
    ``NOTICE``) and ``--dry-run`` before one consolidated Stage 2 plan
-   confirmation defaulting to all 5 profile Contracts (with
-   ``{integration branch}`` / ``{release branch}`` substitution and no Model
-   Considerations prompt), installs all ``generic`` profile skills under
-   ``<jarvis-actors-folder>/skills/`` (leaving ``.github/skills/`` free of
-   profile skills), installs ``.syspilot/LICENSE`` (plus conditional
-   ``NOTICE``) and verifies committed-tree persistence after integration,
-   additively ignores ``.github/agents/`` unless pre-tracked, and creates the
-   3 root + 6 ``Role@Crew1`` Actors via ``jarvis_createActor`` (with
+   confirmation defaulting to all 6 profile Contracts (with
+   ``{integration branch}`` / ``{release branch}`` substitution and no separate
+   Model Considerations prompt or standalone scaffold copy), installs all
+   ``generic`` profile skills under ``<jarvis-actors-folder>/skills/`` (leaving
+   ``.github/skills/`` free of profile skills), installs ``.syspilot/LICENSE``
+   (plus conditional ``NOTICE``) and verifies committed-tree persistence after
+   integration, additively ignores ``.github/agents/`` unless pre-tracked, and
+   creates the 3 root + 6 ``Role@Crew1`` Actors via ``jarvis_createActor`` (with
    root-only manual fallback and ``exception-only`` onboarding consent for
    pre-existing Actors) with rendered seeds matching
    ``SYSP_REQ_PROFILE_GENERIC_PACKAGE``.

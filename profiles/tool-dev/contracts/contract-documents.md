@@ -4,7 +4,7 @@ A Contract Document is the durable, shared state of a process with a checkable e
 
 Each process defines its template, applicability, artifacts, ownership, evidence, and closure conditions.
 
-A multi-instance Contract has two parts: **Part 1** defines the durable rules once; **Part 2** is the runtime template, holding the header, Handover log, intent or objective, artifact and gate table, evidence, and closure checklist. Copy only Part 2 and fill in its `Process` field with the project-root-relative path to Part 1. Receivers read Part 1 before acting on the instance. Single-run processes such as Setup keep their rules in the materialized runbook.
+A multi-instance Contract has two parts: **Part 1** defines the durable rules once; **Part 2** is the runtime template, holding the header, Handover log, intent or objective, artifact and gate table, evidence, and closure checklist. Copy only Part 2 and fill in its `Process` field with the project-root-relative path to Part 1. Receivers read Part 1 before acting on the instance. Single-run processes such as Setup keep their rules in the materialized runbook; an in-place living Contract such as `model-considerations.md` keeps its process and current state in one document without spawning instances.
 
 Change and Release instances also record `Assigned crew` in the header and current Jarvis Resource Mutex holds under `Resources`. These are runtime state, not copies of process rules.
 

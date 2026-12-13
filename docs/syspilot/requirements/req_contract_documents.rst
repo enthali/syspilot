@@ -223,10 +223,12 @@ Contract Documents
      closure checklist) without duplicating Part 1's multi-paragraph process
      prose.
 
-   Single-run materialized Contracts (``setup.md``, ``setup-admin.md``) are
-   not split into Part 1 and copied Part 2. Part 2 of ``release.md`` shall
-   preserve all headings, tables, protected fields and the ``- **Operation Mode``
-   line required by ``scripts/check_release_record.py``.
+   Single-run materialized Contracts (``setup.md``, ``setup-admin.md``) and
+   in-place living single-document Contracts (``model-considerations.md`` under
+   ``SYSP_REQ_MODEL_CONSIDERATIONS``) are not split into Part 1 and copied
+   Part 2. Part 2 of ``release.md`` shall preserve all headings, tables,
+   protected fields and the ``- **Operation Mode`` line required by
+   ``scripts/check_release_record.py``.
    Contract documents and ``.github/instructions/syspilot.contract-handling.instructions.md``
    shall be written compactly without redundant prose or cross-file duplication
    while preserving every binding invariant, gate, ownership rule and filename;

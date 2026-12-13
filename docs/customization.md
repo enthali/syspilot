@@ -43,7 +43,9 @@ conditions.
 For a recurring Contract, put durable rules in Part 1 and copy only the Part 2
 tracking template for each instance. Set its `Process` field to the
 project-root-relative path to the adopted process document so receivers can
-read the right rules. Keep single-run runbooks whole.
+read the right rules. Keep single-run runbooks and in-place living Contracts
+(such as `model-considerations.md`, where Git retains prior revisions rather than
+spawning per-refresh instances) whole.
 
 Tell the actors which Contract is active and the document supplies the shared
 state and work agreement. The same base actors can therefore behave differently

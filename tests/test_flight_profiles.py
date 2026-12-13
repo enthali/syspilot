@@ -27,8 +27,10 @@ CONTRACTS = {
     "change.md",
     "release.md",
     "process-change.md",
+    "model-considerations.md",
 }
 MIGRATION_CONTRACT = "migration.md"
+MODEL_CONSIDERATIONS = "model-considerations.md"
 GENERIC_MIGRATION_SKILL = "syspilot.migration-map"
 RETRO_SKILL = "syspilot.retro"
 GENERIC = PROFILES / "generic"
@@ -69,7 +71,7 @@ class ProfilePackageTests(unittest.TestCase):
     def test_manifest_and_required_layout_are_machine_valid(self):
         expected = {
             "tool-dev": {
-                "scaffold": {"coding-guidelines.md", "docs-build.py", "model-considerations.md", "requirements.txt"},
+                "scaffold": {"coding-guidelines.md", "docs-build.py", "requirements.txt"},
                 "skills": {
                     "syspilot.contract-statistics",
                     "syspilot.impact-python",
@@ -80,7 +82,7 @@ class ProfilePackageTests(unittest.TestCase):
                 },
             },
             "generic": {
-                "scaffold": {"coding-guidelines.md", "model-considerations.md"},
+                "scaffold": {"coding-guidelines.md"},
                 "skills": {"syspilot.contract-statistics", GENERIC_MIGRATION_SKILL, RETRO_SKILL},
             },
         }
@@ -103,6 +105,17 @@ class ProfilePackageTests(unittest.TestCase):
             self.assertEqual(files(folder / "seeds") - {"index.md"}, {f"{role}.md" for role in ROLES})
             expected_contracts = CONTRACTS | {MIGRATION_CONTRACT} if name == "generic" else CONTRACTS
             self.assertEqual(files(folder / "contracts"), expected_contracts)
+            self.assertEqual(
+                manifest["contracts"],
+                [
+                    "contract-documents.md",
+                    "change.md",
+                    "release.md",
+                    "process-change.md",
+                    *([MIGRATION_CONTRACT] if name == "generic" else []),
+                    MODEL_CONSIDERATIONS,
+                ],
+            )
             self.assertEqual({item.name for item in (folder / "scaffold").iterdir()}, layout["scaffold"])
             self.assertEqual({item.name for item in (folder / "skills").iterdir()}, layout["skills"])
         self.assertTrue((PROFILES / "tool-dev" / "ontology" / "ontology.toml").is_file())
@@ -499,11 +512,11 @@ class GenericMigrationStructureTests(unittest.TestCase):
         self.assertIn("name: syspilot.migration-map", value)
         self.assertIn("requirements: [SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP]", value)
 
-    def test_profile_has_five_contracts_and_both_actor_skills(self):
+    def test_profile_has_six_contracts_and_all_actor_skills(self):
         contracts = {path.name for path in (GENERIC / "contracts").glob("*.md")}
         self.assertEqual(contracts, {
             "change.md", "contract-documents.md", "index.md", "migration.md",
-            "process-change.md", "release.md",
+            "process-change.md", "release.md", MODEL_CONSIDERATIONS,
         })
         skills = {path.name for path in (GENERIC / "skills").iterdir() if path.is_dir()}
         self.assertEqual(skills, {
@@ -535,7 +548,8 @@ class GenericMigrationStructureTests(unittest.TestCase):
         self.assertIn("zero profile skills", skills_row[4])
         self.assertIn(
             'installed_contracts = ["contract-documents.md", "change.md", '
-            '"release.md", "process-change.md", "migration.md"]',
+            '"release.md", "process-change.md", "migration.md", '
+            '"model-considerations.md"]',
             value,
         )
 
@@ -574,15 +588,202 @@ class GenericMigrationStructureTests(unittest.TestCase):
         ):
             self.assertNotIn(forbidden, value)
 
-    def test_profile_toml_keeps_the_six_key_schema(self):
-        lines = [
-            line for line in text(GENERIC / "profile.toml").splitlines()
-            if line and not line.startswith("#")
+    def test_profile_toml_contracts_match_installed_files(self):
+        manifest = tomllib.loads(text(GENERIC / "profile.toml"))
+        installed = {path.name for path in (GENERIC / "contracts").glob("*.md")}
+        self.assertEqual(set(manifest["contracts"]), installed - {"index.md"})
+
+
+class ModelConsiderationsStructureTests(unittest.TestCase):
+    @staticmethod
+    def table_rows(value, heading):
+        section = value.split(heading, 1)[1].split("\n## ", 1)[0]
+        rows = []
+        for line in section.splitlines():
+            if not line.startswith("| "):
+                continue
+            cells = tuple(cell.strip() for cell in line.strip("|").split("|"))
+            if (
+                cells
+                and cells[0] not in {"Actor", "Model", "Artifact or gate"}
+                and not set(cells[0]) <= {"-", ":"}
+            ):
+                rows.append(cells)
+        return rows
+
+    @staticmethod
+    def markdown_headings(value):
+        return re.findall(r"(?m)^#{1,3}\s+(.+)$", value)
+
+    @staticmethod
+    def metadata_fields(value):
+        header = value.split("## Process Definition", 1)[0]
+        return {
+            name: content
+            for name, content in re.findall(
+                r"(?m)^\*\*([^*]+):\*\*\s*(.+?)(?:<br>)?$",
+                header,
+            )
+        }
+
+    @staticmethod
+    def contract_rule_names(value):
+        section = value.split("## Contract Rules", 1)[1].split("\n## ", 1)[0]
+        return {name for name in re.findall(r"(?m)^- \*\*([^*]+):\*\*", section)}
+
+    def test_profile_contracts_have_required_contract_shape(self):
+        required_fields = {
+            "Status",
+            "Last reviewed",
+            "Next monthly review",
+            "Living location",
+            "Process owner",
+            "Current responsibility",
+            "Current blocker",
+        }
+        required_rules = {
+            "Handover log",
+            "Scope change",
+            "Single ownership",
+            "Present for User-owned gate",
+            "Refresh before acknowledgement",
+        }
+        required_headings = {
+            "# Model Considerations",
+            "## Process Definition",
+            "## Handover Log",
+            "## Artifacts, Ownership And Process Gates",
+            "## Contract Rules",
+            "## Selection Principles",
+            "## Actor Model Mapping",
+            "## Copilot Model Reference And Workload Cost",
+            "## Monthly Refresh",
+            "## Refresh Evidence",
+            "## Cycle Closure",
+        }
+        expected_ownership = {
+            "Dated model recommendations and pricing rationale": "Technical Writer",
+            "Recommendation agreement": "User",
+            "Agent model-line alignment": "Admin",
+        }
+        for profile in ("tool-dev", "generic"):
+            with self.subTest(profile=profile):
+                value = text(PROFILES / profile / "contracts" / MODEL_CONSIDERATIONS)
+                self.assertTrue(required_fields <= set(self.metadata_fields(value)))
+                self.assertTrue(
+                    required_headings
+                    <= set(
+                        re.findall(
+                            r"(?m)^#{1,2} .*?$",
+                            value,
+                        )
+                    )
+                )
+                self.assertEqual(self.contract_rule_names(value), required_rules)
+                rows = self.table_rows(value, "## Artifacts, Ownership And Process Gates")
+                ownership = [ (row[0], row[2]) for row in rows ]
+                self.assertEqual(dict(ownership), expected_ownership)
+                self.assertEqual(len(ownership), len(expected_ownership))
+
+    def test_profile_contract_inventory_and_setup_lists_match(self):
+        for profile in ("tool-dev", "generic"):
+            with self.subTest(profile=profile):
+                folder = PROFILES / profile
+                manifest = tomllib.loads(text(folder / "profile.toml"))
+                installed = {path.name for path in (folder / "contracts").glob("*.md")}
+                self.assertEqual(set(manifest["contracts"]), installed - {"index.md"})
+                self.assertIn(MODEL_CONSIDERATIONS, manifest["contracts"])
+
+                index = text(folder / "contracts" / "index.md")
+                for contract in manifest["contracts"]:
+                    self.assertRegex(index, rf"(?m)^\s*{re.escape(Path(contract).stem)}$")
+
+                setup = text(folder / "setup-admin.md")
+                match = re.search(
+                    r"(?ms)^installed_contracts = (\[.*?\])$",
+                    setup,
+                )
+                self.assertIsNotNone(match)
+                selected = tomllib.loads(f"installed_contracts = {match.group(1)}")[
+                    "installed_contracts"
+                ]
+                self.assertEqual(selected, manifest["contracts"])
+                contract = text(folder / "contracts" / MODEL_CONSIDERATIONS)
+                self.assertNotIn("{integration branch}", contract)
+                self.assertNotIn("{release branch}", contract)
+
+    def test_generic_contract_and_role_references_stay_profile_neutral(self):
+        contract = text(
+            PROFILES / "generic" / "contracts" / MODEL_CONSIDERATIONS
+        ).lower()
+        for forbidden in (
+            "sphinx-needs",
+            "ontology.toml",
+            "needs_from_toml",
+            "syspilot.impact-python",
+            "syspilot.ontology",
+            "syspilot.mece",
+            "syspilot.trace",
+        ):
+            self.assertNotIn(forbidden, contract)
+
+        for profile in ("tool-dev", "generic"):
+            role = text(PROFILES / profile / "actors" / "Technical Writer.md")
+            self.assertIn("`Model Considerations` Contract", role)
+            self.assertNotIn("docs/model-considerations.md", role)
+
+    def test_profile_contracts_track_syspilot_recommendations_structurally(self):
+        paths = [
+            PROFILES / "tool-dev" / "contracts" / MODEL_CONSIDERATIONS,
+            PROFILES / "generic" / "contracts" / MODEL_CONSIDERATIONS,
+            ROOT / "docs" / MODEL_CONSIDERATIONS,
         ]
-        self.assertEqual(len(lines), 6)
-        self.assertEqual({line.split("=", 1)[0].strip() for line in lines}, {
-            "schema_version", "id", "title", "summary", "entry", "card",
-        })
+        values = [text(path) for path in paths]
+        dates = [
+            re.search(
+                r"\*\*(?:Last reviewed|Considerations updated):\*\*\s*(\d{4}-\d{2}-\d{2})",
+                value,
+            ).group(1)
+            for value in values
+        ]
+        self.assertEqual(len(set(dates)), 1)
+
+        role_mappings = []
+        for value in values:
+            rows = self.table_rows(value, "## Actor Model Mapping")
+            recommendations = [
+                (
+                    re.sub(r"[\*]", "", row[0]),
+                    re.search(r"`([^`]+)`", row[2]).group(1),
+                )
+                for row in rows
+                if row[0] and set(re.sub(r"[\* ]", "", row[0])) - set("Subagents")
+            ]
+            role_rows = [entry for entry in recommendations if entry[0] in ROLES]
+            self.assertEqual(
+                sorted(role for role, _ in role_rows),
+                sorted(ROLES),
+                "exactly one recommendation row is required for each Actor role",
+            )
+            role_mappings.append(dict(role_rows))
+        self.assertEqual(role_mappings[0].keys(), ROLES)
+        self.assertTrue(all(mapping == role_mappings[0] for mapping in role_mappings[1:]))
+
+        pricing = [
+            self.table_rows(value, "## Copilot Model Reference")
+            for value in values
+        ]
+        self.assertGreater(len(pricing[0]), 0)
+        self.assertTrue(all(rows == pricing[0] for rows in pricing[1:]))
+
+    def test_profile_contract_shapes_and_ownership_match(self):
+        tool_dev = text(PROFILES / "tool-dev" / "contracts" / MODEL_CONSIDERATIONS)
+        generic = text(PROFILES / "generic" / "contracts" / MODEL_CONSIDERATIONS)
+        self.assertEqual(self.markdown_headings(tool_dev), self.markdown_headings(generic))
+        self.assertEqual(
+            self.table_rows(tool_dev, "## Artifacts, Ownership And Process Gates"),
+            self.table_rows(generic, "## Artifacts, Ownership And Process Gates"),
+        )
 
 
 if __name__ == "__main__":
