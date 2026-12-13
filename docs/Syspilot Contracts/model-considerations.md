@@ -62,12 +62,15 @@ only record of the previous and the new model.
    Architect, Developer and Tester.
 5. **Agreement and write:** Admin enters the recommendation in the Decision
    table and hands the Contract to the User; on the User's confirmation in the
-   chat Admin writes it to the `model:` lines of the agent files, reads them
-   back, and marks the row completed. Without confirmation nothing changes.
-   Subagents have no agent file; the confirmed model is set through
-   `/subagents`.
-6. **Closure:** the Project Manager closes the Contract when every Decision row
-   is completed or the User declined it.
+   chat Admin writes it to the `model:` lines of the agent files. Without
+   confirmation nothing changes. Subagents have no agent file; the confirmed
+   model is set through `/subagents`.
+6. **Applied:** Admin lists every agent file in the Applied table with the
+   `model:` value before and after. Before is read before writing and After is
+   read back after writing, both from the file, not from memory. A file that
+   was deliberately not written is listed with the reason.
+7. **Closure:** the Project Manager closes the Contract when every Decision row
+   has at least one Applied row or the User declined it.
 
 ## Template (Part 2)
 
@@ -87,5 +90,10 @@ only record of the previous and the new model.
 
 ## Decision
 
-| Actor | Model | Index | Input | Output | Cache read | Cache write | Notes | Completed |
-|---|---|---:|---|---|---|---|---|---|
+| Actor | Model | Index | Input | Output | Cache read | Cache write | Notes |
+|---|---|---:|---|---|---|---|---|
+
+## Applied
+
+| Agent file | Before | After |
+|---|---|---|
