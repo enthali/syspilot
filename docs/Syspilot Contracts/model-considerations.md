@@ -27,50 +27,58 @@ model should have. Set by the User; changed only by the User.
 | Tester | 50 | Requirement-based tests. |
 | Subagents | 35 | Short, bounded helper runs. |
 
-## Refresh
+## Goal
 
-The goal of a refresh is one result: the `model:` line of every
-`<actor>.agent.md` (root and worktree files) holds the confirmed
-recommendation. Everything else only serves that.
+The `model:` line of every `<actor>.agent.md` (root and worktree files) holds
+the recommended model, and the User has confirmed it. Subagents have no agent
+file; their model is set through `/subagents`. A refresh is due monthly and
+when the GitHub Copilot model offering changes; the User's request starts it.
 
-Run monthly and when the GitHub Copilot model offering changes. The Project
-Manager opens the Contract, Admin runs the refresh, the User confirms, Admin
-writes. There is no Quality review and no start gate: the User's request starts
-the Contract. The agent files are git-ignored, so the Decision table is the
-only record of the previous and the new model.
+## Definitions
 
-1. **Copilot models:** read the current GitHub Copilot models with their
-   prices from VS Code's cached model metadata (`state.vscdb` in
-   `%APPDATA%\Code\User\globalStorage`, `ItemTable` key
-   `chat.cachedLanguageModels.v2`, entries with `vendor` `copilot` and
-   `isUserSelectable`); prices are AICs per million tokens. Leave out
-   deprecated models (named in the `tooltip` text) and unpriced models.
-2. **Index:** read the Artificial Analysis Intelligence Index for those models,
-   either from the Free API route `GET https://artificialanalysis.ai/api/v2/language/models/free`
-   (key in the `x-api-key` header, taken from the environment and never
-   committed; documentation: <https://artificialanalysis.ai/data-api/docs>) or
-   from the leaderboard page <https://artificialanalysis.ai/leaderboards/models>.
-   Record which way was used. A model without an index is not recommended.
-   The index is taken at the model's highest effort, because `model:` cannot
-   set an effort; the `Min Index` values carry the margin for lower effort.
-   Attribute <https://artificialanalysis.ai/> wherever the data is shown.
-3. **Recommendation:** for each actor pick the cheapest model whose index is at
-   least its `Min Index`. Cost is the observed token mix of the actor from the
-   Contract statistics once they exist, list prices until then. The statistics
-   are git-ignored; read them in the main checkout.
-4. **Quality** uses a model family that differs from the one chosen for
-   Architect, Developer and Tester.
-5. **Agreement and write:** Admin enters the recommendation in the Decision
-   table and hands the Contract to the User; on the User's confirmation in the
-   chat Admin writes it to the `model:` lines of the agent files. Without
-   confirmation nothing changes. Subagents have no agent file; the confirmed
-   model is set through `/subagents`.
-6. **Applied:** Admin lists every agent file in the Applied table with the
-   `model:` value before and after. Before is read before writing and After is
-   read back after writing, both from the file, not from memory. A file that
-   was deliberately not written is listed with the reason.
-7. **Closure:** the Project Manager closes the Contract when every Decision row
-   has at least one Applied row or the User declined it.
+- **Min Index:** the Artificial Analysis Intelligence Index above which an
+  actor's model is eligible, per the table above. It carries the margin for a
+  lower effort, because `model:` cannot set an effort.
+- **Index:** the headline Artificial Analysis Intelligence Index of a model at
+  its highest effort, from the Free API route
+  `https://artificialanalysis.ai/api/v2/language/models/free` (key in the
+  `x-api-key` header, from the environment, never committed; see
+  <https://artificialanalysis.ai/data-api/docs>) or the leaderboard page
+  <https://artificialanalysis.ai/leaderboards/models>. The source used is
+  recorded. A model without an index is not eligible. Artificial Analysis is
+  attributed wherever its data is shown.
+- **Offering:** the GitHub Copilot models the User can select, with their
+  prices in AICs per million tokens, read from VS Code's cached model metadata
+  (`state.vscdb` in `%APPDATA%\Code\User\globalStorage`, `ItemTable` key
+  `chat.cachedLanguageModels.v2`, entries with `vendor` `copilot` and
+  `isUserSelectable`). Deprecated models (named in the `tooltip` text) and
+  unpriced models are not part of it.
+- **Cost:** the price of an actor's observed token mix (uncached input, cache
+  read, cache write, output) from the Contract statistics in the main checkout
+  (git-ignored), list prices where an actor has no statistics.
+- **Recommendation:** per actor the eligible model of the offering with the
+  lowest cost; at equal cost the higher index. Quality's model comes from a
+  different family than Architect's, Developer's and Tester's.
+- **Decision:** the Recommendation table of a refresh, one row per actor.
+- **Applied:** per agent file, the `model:` value before and after the write.
+
+## Oracles
+
+- Every actor has a Decision row; every row names a model of the offering with
+  an index of at least its Min Index.
+- No agent file changed before the User confirmed the Decision.
+- Every Decision row has an Applied row for each of its agent files, and each
+  After equals the Decision model. Before and After are read from the file,
+  not from memory. A file left unwritten is listed with the reason.
+- The agent files are git-ignored, so the Decision and Applied tables are the
+  only record of the previous and the new model.
+
+## Responsibility
+
+The Project Manager opens and closes the Contract, Admin fills Decision and
+Applied, the User confirms. There is no Quality review and no start gate. The
+Contract is closed when every Decision row has its Applied rows or the User
+declined it.
 
 ## Template (Part 2)
 
