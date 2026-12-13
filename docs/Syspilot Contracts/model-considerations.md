@@ -38,7 +38,7 @@ when the GitHub Copilot model offering changes; the User's request starts it.
 
 - **Min Index:** the Artificial Analysis Intelligence Index above which an
   actor's model is eligible, per the table above. It carries the margin for a
-  lower effort, because `model:` cannot set an effort.
+  medium  effort.
 - **Index:** the headline Artificial Analysis Intelligence Index of a model at
   its highest effort, from the Free API route
   `https://artificialanalysis.ai/api/v2/language/models/free` (key in the
@@ -76,9 +76,8 @@ when the GitHub Copilot model offering changes; the User's request starts it.
 ## Responsibility
 
 The Project Manager opens and closes the Contract, Admin fills Decision and
-Applied, the User confirms. There is no Quality review and no start gate. The
-Contract is closed when every Decision row has its Applied rows or the User
-declined it.
+Applied, the User confirms. The Contract is closed when the Decision table and
+the Applied table are completely filled and accepted by the User.
 
 ## Template (Part 2)
 
