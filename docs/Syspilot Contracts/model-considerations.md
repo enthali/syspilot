@@ -80,7 +80,7 @@ The Contract is closed when every goal is reached and the User has accepted it.
 | Actor | Model | Index | Input | Output | Cache read | Cache write | Notes |
 |---|---|---:|---|---|---|---|---|
 
-## Applied
+### Applied
 
 | Agent file | Before | After |
 |---|---|---|
