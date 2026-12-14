@@ -70,8 +70,7 @@ The Contract is closed when every goal is reached and the User has accepted it.
 | Goal | Owner | Oracle | Checked by |
 |---|---|---|---|
 | **Decision:** the Decision table holds, for every actor, the Recommendation with its index and prices. | Admin | Per actor: the model, the index against the Min Index, the cost, and for Quality the family. | User |
-| **Applied:** the Applied table lists every agent file with the `model:` value before and after, read from the file; a file left unwritten is listed with the reason. | Admin | Per agent file: the before and after values against the Decision. | User |
-| **Agent files:** the `model:` line of every `<actor>.agent.md` (root and worktree files) holds the Decision model, and nothing was written before the User accepted the Decision. Subagents have no agent file; their model is set through `/subagents`. | Admin | The `model:` lines in the agent files. | User |
+| **Agent files:** every `<actor>.agent.md` holds its Decision model; each edit is recorded in Applied. Subagents are set through `/subagents`. | Admin | Per agent file: the `model:` line against Applied and Decision. | User |
 
 ## Records
 
