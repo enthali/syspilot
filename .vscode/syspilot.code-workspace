@@ -22,14 +22,14 @@
 			"titleBar.activeForeground": "#111111",			
 			"titleBar.inactiveBackground": "#40ff1a",
 			"titleBar.inactiveForeground": "#111111",
-			"statusBar.background": "#40ff1a",
-			"statusBar.foreground": "#111111"
+			"statusBar.background": "#40ff1a"
 		},
 		"jarvis.actors.folder": "C:\\workspace\\actor-context\\syspilot",
 		"jarvis.actor.autoProvision": true,
 		"jarvis.mcpPort": 31413,
 		"jarvis.mcp.enabled": false,
 		"powershell.cwd": "syspilot",
-		"jarvis.messages.deliveryMode": "steering"
+		"jarvis.messages.deliveryMode": "steering",
+		"chat.editing.autoAcceptDelay": 1
 	}
 }
