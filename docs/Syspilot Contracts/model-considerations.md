@@ -13,8 +13,9 @@ required capability does not.
 
 ## Definitions
 
- - **Index:** `Min Index` is the lowest Artificial Analysis Intelligence Index an actor's
-model should have. Set by the User; changed only by the User.
+ - **Min Index:** the Artificial Analysis Intelligence Index above which an
+   actor's model is eligible, per the table below. It carries the margin for a
+   medium effort. Set by the User; changed only by the User.
 
 | Actor | Min Index | Why |
 |---|---:|---|
@@ -28,9 +29,6 @@ model should have. Set by the User; changed only by the User.
 | Tester | 50 | Requirement-based tests. |
 | Subagents | 35 | Short, bounded helper runs. |
 
-- **Min Index:** the Artificial Analysis Intelligence Index above which an
-  actor's model is eligible, per the table above. It carries the margin for a
-  medium  effort.
 - **Index:** the headline Intelligence Index of a model at its highest effort,
   from [Artificial Analysis](https://artificialanalysis.ai/). The source used
   is recorded. A model without an index is not eligible. Artificial Analysis
