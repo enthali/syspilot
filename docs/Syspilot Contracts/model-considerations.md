@@ -6,13 +6,14 @@ once. Part 2 is the slim runtime template at the end of this file; a refresh
 starts as a copy of it and names this file in its `Process` header field.
 
 This process keeps the model recommendation aligned with the actors' minimum
-index requirements and the currently available models. It names no model in
+index requirements and the currently available models. A refresh is due
+monthly and when the GitHub Copilot model offering changes. It names no model in
 this document: a recommendation ages with every price or offering change, the
 required capability does not.
 
-## Index
+## Definitions
 
-`Min Index` is the lowest Artificial Analysis Intelligence Index an actor's
+ - **Index:** `Min Index` is the lowest Artificial Analysis Intelligence Index an actor's
 model should have. Set by the User; changed only by the User.
 
 | Actor | Min Index | Why |
@@ -26,8 +27,6 @@ model should have. Set by the User; changed only by the User.
 | Developer | 50 | Specification-driven implementation. |
 | Tester | 50 | Requirement-based tests. |
 | Subagents | 35 | Short, bounded helper runs. |
-
-## Definitions
 
 - **Min Index:** the Artificial Analysis Intelligence Index above which an
   actor's model is eligible, per the table above. It carries the margin for a
@@ -47,26 +46,8 @@ model should have. Set by the User; changed only by the User.
   different family than Architect's, Developer's and Tester's.
 - **Decision:** the Recommendation table of a refresh, one row per actor.
 - **Applied:** per agent file, the `model:` value before and after the write.
-
-## Goals
-
-A refresh is due monthly and when the GitHub Copilot model offering changes;
-the User's request starts it. The Contract is closed when every goal is
-reached.
-
-| Goal | Oracle |
-|---|---|
-| **Decision:** the Decision table holds, for every actor, the Recommendation with its index and prices. | User reviews, per actor, the model, the index against the Min Index, the cost, and for Quality the family. |
-| **Applied:** the Applied table lists every agent file with the `model:` value before and after, read from the file; a file left unwritten is listed with the reason. | User reviews, per agent file, the before and after values against the Decision. |
-| **Agent files:** the `model:` line of every `<actor>.agent.md` (root and worktree files) holds the Decision model, and nothing was written before the User accepted the Decision. Subagents have no agent file; their model is set through `/subagents`. | User reviews the `model:` lines in the agent files. |
-
-The agent files are git-ignored, so the Decision and Applied tables are the
-only record of the previous and the new model.
-
-## Responsibility
-
-The Project Manager opens and closes the Contract, Admin fills Decision and
-Applied and writes the agent files, the User is the oracle of every goal.
+  The agent files are git-ignored, so the Decision and Applied tables are the
+  only record of the previous and the new model.
 
 ## Template (Part 2)
 
@@ -84,7 +65,19 @@ Applied and writes the agent files, the User is the oracle of every goal.
 | Date | Actor | Notes |
 |---|---|---|
 
-## Decision
+## Goals
+
+The Contract is closed when every goal is reached and the User has accepted it.
+
+| Goal | Owner | Oracle | Checked by |
+|---|---|---|---|
+| **Decision:** the Decision table holds, for every actor, the Recommendation with its index and prices. | Admin | Per actor: the model, the index against the Min Index, the cost, and for Quality the family. | User |
+| **Applied:** the Applied table lists every agent file with the `model:` value before and after, read from the file; a file left unwritten is listed with the reason. | Admin | Per agent file: the before and after values against the Decision. | User |
+| **Agent files:** the `model:` line of every `<actor>.agent.md` (root and worktree files) holds the Decision model, and nothing was written before the User accepted the Decision. Subagents have no agent file; their model is set through `/subagents`. | Admin | The `model:` lines in the agent files. | User |
+
+## Records
+
+### Decision
 
 | Actor | Model | Index | Input | Output | Cache read | Cache write | Notes |
 |---|---|---:|---|---|---|---|---|
