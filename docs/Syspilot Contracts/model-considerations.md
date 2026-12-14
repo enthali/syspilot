@@ -1,19 +1,13 @@
-# Model Considerations Process
+# Model Considerations Contract Part 1
 
-This process applies the [Contract Documents](contract-documents.md) method and
-has two parts. Part 1 (this document up to the template) defines the process
-once. Part 2 is the slim runtime template at the end of this file; a refresh
-starts as a copy of it and names this file in its `Process` header field.
+This process applies the [Contract Documents](contract-documents.md) method consult for more details on the overall contract approach.
 
-This process keeps the model recommendation aligned with the actors' minimum
-index requirements and the currently available models. A refresh is due
-monthly and when the GitHub Copilot model offering changes. It names no model in
-this document: a recommendation ages with every price or offering change, the
-required capability does not.
+This contract aims to keep the model recommendation aligned with the actors' minimum
+index requirements and the currently available models. A refresh is reccomended regulary especially whenthe GitHub Copilot model offering changes. 
 
 ## Definitions
 
- - **Min Index:** the Artificial Analysis Intelligence Index above which an
+ - **Min Index:** the Artificial Analysis Intelligence Index (from [Artificial Analysis](https://artificialanalysis.ai/)) above which an
    actor's model is eligible, per the table below. It carries the margin for a
    medium effort. Set by the User; changed only by the User.
 
@@ -29,10 +23,6 @@ required capability does not.
 | Tester | 50 | Requirement-based tests. |
 | Subagents | 35 | Short, bounded helper runs. |
 
-- **Index:** the headline Intelligence Index of a model at its highest effort,
-  from [Artificial Analysis](https://artificialanalysis.ai/). The source used
-  is recorded. A model without an index is not eligible. Artificial Analysis
-  is attributed wherever its data is shown. An API key is never committed.
 - **Offering:** the GitHub Copilot models the User can select in VS Code, with
   their prices in AICs per million tokens. Deprecated and unpriced models are
   not part of it.
@@ -60,8 +50,8 @@ required capability does not.
 
 ## Handover log
 
-| Date | Actor | Notes |
-|---|---|---|
+| Date-Time | From Actor | To Actor| Note |
+|--|--|--|--|
 
 ## Goals
 
