@@ -8,6 +8,11 @@ Contract), starter seeds, a strict documentation scaffold, a seven-type
 ontology, and the Impact, Ontology, MECE, Trace, Contract Statistics, and
 Retro Actor-Skills.
 
+The root Admin exchanges Retro lessons with every participating crew Admin,
+even in a one-crew Retro. After consolidation, the Project Manager queues
+`/compact` for participating sessions shown idle and reports dispatch,
+deferral, or failure; dispatch does not prove compaction completed.
+
 Python 3.13 or newer, `uv`, Git, GitHub Copilot, Sphinx-Needs, Jarvis Core
 0.42.0 or newer, and Jarvis Flow are required. The profile supports worktree
 crews and keeps shared profile skills under the configured Jarvis Actors

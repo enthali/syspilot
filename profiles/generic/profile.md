@@ -8,6 +8,11 @@ Contracts), starter seeds, coding guidelines, the Contract Statistics
 Actor-Skill (`syspilot.contract-statistics`), Migration Map Actor-Skill
 (`syspilot.migration-map`), and Retro Actor-Skill (`syspilot.retro`).
 
+The root Admin exchanges Retro lessons with every participating crew Admin,
+even in a one-crew Retro. After consolidation, the Project Manager queues
+`/compact` for participating sessions shown idle and reports dispatch,
+deferral, or failure; dispatch does not prove compaction completed.
+
 In the Migration Contract, the crew Architect owns feasibility assessment;
 Research may contribute through a read-only consultation.
 

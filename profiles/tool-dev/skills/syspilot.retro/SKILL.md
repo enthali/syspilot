@@ -2,10 +2,10 @@
 name: syspilot.retro
 description: >
   One-round crew Retrospective for the Project Manager: dispatches one
-  parallel message to all participating crew Actors, captures durable own-memory
-  lessons, runs same-role peer sync across crews, and consolidates replies and
-  cross-role rule proposals for the User. USE FOR: User-requested Retrospectives
-  or after closing a batch of Changes.
+  parallel message to root Admin and participating crew Actors, captures durable
+  own-memory lessons, reconciles peers across crews, consolidates replies for
+  the User, and dispatches compaction to idle recipient sessions after the Retro.
+  USE FOR: User-requested Retrospectives or after closing a batch of Changes.
 requirements: [SYSP_REQ_PROFILE_TOOL_DEV_RETRO, SYSP_REQ_PROFILE_GENERIC_RETRO]
 ---
 
@@ -15,19 +15,19 @@ Run a Retrospective as the root `Project Manager` when the `User` requests one o
 
 ## One-Round Dispatch
 
-Send **one** `jarvis_sendMessage` whose `session` array lists all participating crew Actors (`<Role>@<Crew>`, for example `Architect@Crew1`, `Developer@Crew1`, ..., `Quality@Crew2`) across all participating `<Crews>` so every Actor runs in one parallel message round and no second `Project Manager` broadcast is needed.
+Determine the participating `<Crews>` and retain the exact recipient set for the whole Retro. Send **one** `jarvis_sendMessage` whose `session` array lists root `Admin@` and all participating crew Actors (`<Role>@<Crew>`, for example `Architect@Crew1`, `Admin@Crew1`, ..., `Quality@Crew2`). Do not include the dispatching Project Manager. Every recipient runs in one parallel message round; no second Project Manager broadcast is needed.
 
-## Reference Prompt (Two or More Crews)
+## Reference Prompt
 
 Replace `<Changes>` with the reviewed Change names and `<Crews>` with the participating crews, and send this prompt in one `jarvis_sendMessage`:
 
-> RETRO (Project Manager) after `<Changes>` across `<Crews>`. Please: (1) Record the lessons of these Changes in your `context.md` or `memory/` and commit them (durable items only, one concise line each; replace outdated entries rather than appending logs). (2) Peer sync with every same-role counterpart across the other participating crew(s) (`K - 1` counterparts when `K >= 2` crews participate, for example `Quality@Crew1` <-> `Quality@Crew2`): immediately after step (1) (even if you had no own-memory edit), send one `jarvis_sendMessage` to all `K - 1` counterparts with your current-Retro lessons/commit (or `no new lessons`) and any contradictions spotted; end your turn without polling if any counterpart message has not arrived yet; once all `K - 1` counterpart messages have arrived, read their post-step-(1) memories read-only (`git pull --no-rebase` first when shared Git is used) and reconcile missing durable peer lessons or reported contradictions in only your own `context.md` / `memory/` (persisting any own-memory change; send a direct note if a newly arrived peer lesson contradicts settled state; only the owner modifies its own memory). (3) Only after step (2) completes across all `K - 1` counterparts, reply to me briefly (at most 4 sentences): reconciled durable lessons, open contradictions if any, and proposals for cross-role rules (name them only; implementing them would be a Process Change). No handoff and no Contract change needed.
+> RETRO (Project Manager) after `<Changes>` across `<Crews>`. Please: (1) Record the lessons of these Changes in your `context.md` or `memory/` and commit them (durable items only, one concise line each; replace outdated entries rather than appending logs). (2) Form your counterpart set: root `Admin@` exchanges with every participating crew Admin; each crew Admin exchanges with root `Admin@` and every other participating crew Admin; every other crew Actor exchanges with every same-role Actor on the other participating crews. Omit step (2) only if your counterpart set is empty. Immediately after step (1), even when you made no memory edit, send one `jarvis_sendMessage` to your entire counterpart set with your current-Retro lessons/commit (or `no new lessons`) and any outdated or contradictory entries spotted. End your turn without polling if any current-Retro counterpart message has not arrived. Once messages from every counterpart have arrived, read their post-step-(1) memories read-only (`git pull --no-rebase` first when shared Git is used) and reconcile missing durable lessons or reported contradictions in only your own `context.md` / `memory/`, persisting any own-memory change. Send a direct note if a newly arrived peer lesson contradicts settled state; only the owner modifies its own memory. (3) Only after step (2) completes for every counterpart, or is omitted, reply to me briefly (at most 4 sentences): reconciled durable lessons, open contradictions if any, and proposals for cross-role rules (name them only; implementing them would be a Process Change). No handoff and no Contract change needed.
 
 Include the applicable memory-persistence discipline from the section below in the message when Actors share a versioned memory repository.
 
 ## Single-Crew Variant
 
-When only one crew participates, address all Actors of that crew in one `jarvis_sendMessage` and **omit step (2)** (same-role peer sync); keep steps (1) and (3).
+When only one crew participates, still include root `Admin@` in the same dispatch. Root Admin and that crew's Admin exchange and reconcile with each other; other crew Actors have no same-role counterpart and omit step (2).
 
 ## Memory Persistence Discipline
 
@@ -39,3 +39,11 @@ When only one crew participates, address all Actors of that crew in one `jarvis_
 - **Role-specific lessons and peer-reconciled updates** live only in each Actor's own `context.md` or `memory/`, never in repository source or Contract files.
 - **Consolidation:** `Project Manager` collects the replies, merges duplicate lessons, and presents the consolidated lessons, any open contradictions, and any cross-role rule proposals to the `User`.
 - **Binding rules boundary:** Cross-role rules become binding only through a separate Process Change Contract, never through chat agreement or a Retrospective reply alone.
+
+## Post-Retro Compaction Dispatch
+
+After final replies from every recipient have arrived and consolidation is complete, dispatch only to the retained recipients' existing sessions, including root Admin and excluding the Project Manager:
+
+1. Use `list_sessions` to identify each Actor's unique existing session in the expected workspace and working directory. Do not guess among ambiguous matches, look up nested chats, or create or unarchive sessions. Report unresolved targets.
+2. Once the listing shows a recipient's session is idle, pass its returned `session` identifier unchanged to native `send_message` with the literal message `/compact` and queued delivery; never steer. Defer non-idle sessions.
+3. Report dispatch failures and deferred recipients. Describe successful sends as dispatched or queued, not as completed compaction: the idle listing is a snapshot and dispatch does not prove execution.

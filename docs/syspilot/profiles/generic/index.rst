@@ -423,37 +423,47 @@ Requirements
    - **Trigger and one-round dispatch:** ``Project Manager`` runs a
      Retrospective on ``User`` request or after closing a batch of Changes,
      sending a single ``jarvis_sendMessage`` whose ``session`` list addresses
-     all participating crew Actors (``<Role>@<Crew>``) across the
-     participating ``<Crews>`` at once so no second ``Project Manager``
-     broadcast is needed;
-   - **Reference prompt and three Retro steps (two or more crews):** naming
+     the root ``Admin@`` and all participating crew Actors
+     (``<Role>@<Crew>``) across the participating ``<Crews>`` at once so no
+     second ``Project Manager`` broadcast is needed;
+   - **Reference prompt and three Retro steps:** naming
      the reviewed ``<Changes>`` and participating ``<Crews>``, the prompt
-     instructs every crew Actor in that single round to: ``(1)`` record
+     instructs every recipient in that single round to: ``(1)`` record
      durable lessons from ``<Changes>`` in its own ``context.md`` or
      ``memory/`` and commit them (durable items only, one concise line per
      entry, replacing outdated entries rather than appending logs); ``(2)``
-     peer-sync with every same-role counterpart across the other participating
-     crew(s) (all ``K - 1`` counterparts when ``K >= 2`` crews participate,
-     for example ``Quality@Crew1`` ``<->`` ``Quality@Crew2``) by sending one
-     ``jarvis_sendMessage`` to all ``K - 1`` counterparts immediately after
+     peer-sync with its counterpart set: the root Admin exchanges with every
+     participating crew Admin, each crew Admin exchanges with the root Admin
+     and every other participating crew Admin, and other crew Actors exchange
+     with their same-role counterparts on the other participating crews.
+     Actors with an empty set omit step ``(2)``. All others send one
+     ``jarvis_sendMessage`` to their entire counterpart set immediately after
      step ``(1)`` (including when step ``(1)`` needed no own-memory edit) with
      its current-Retro lessons/commit (or ``no new lessons``) and any outdated
      or contradictory entries spotted, ending its turn without polling if any
      counterpart's current-Retro peer-sync message has not yet arrived, and —
-     once all ``K - 1`` counterpart messages have arrived — reading their
-     post-step-``(1)`` memories read-only (``git pull --no-rebase`` first when
+     once current-Retro messages from all counterparts have arrived — reading
+     their post-step-``(1)`` memories read-only (``git pull --no-rebase`` first when
      shared Git is used) and reconciling missing durable peer lessons or
      reported contradictions in only its own ``context.md`` / ``memory/``
      (sending a direct note if a newly arrived peer lesson contains a
      contradiction, since only the owner modifies its own memory); and ``(3)``
-     only after step ``(2)`` completes across all ``K - 1`` counterparts,
+     only after step ``(2)`` completes for all counterparts or is omitted,
      reply briefly to ``Project Manager`` (at most 4 sentences) stating
      reconciled durable lessons, open contradictions if any, and proposals for
      cross-role rules (named only, because making them binding requires a
      Process Change), with no Contract handoff and no Contract change;
-   - **Single-crew variant:** when only one crew participates,
-     ``Project Manager`` addresses all Actors of that crew in one
-     ``jarvis_sendMessage`` and omits step ``(2)`` (same-role peer sync);
+   - **Post-Retro compaction dispatch:** after receiving all recipients' final
+     replies and completing consolidation, ``Project Manager`` shall use
+     ``list_sessions`` to identify each participating Actor's unique existing
+     session in the expected workspace and working directory, including the
+     root Admin but not the dispatching Project Manager. Once the listing shows
+     the session is idle, pass its returned ``session`` identifier unchanged
+     to native ``send_message`` with the literal message ``/compact`` and
+     queued delivery, never steering. Do not look up nested chats or create or
+     unarchive sessions for this step. Defer non-idle sessions, report unresolved
+     targets and dispatch failures, and describe successful sends as dispatched
+     or queued, not as completed compaction;
    - **Memory commit discipline, outcome locations, and consolidation:** when
      Actor memory lives in a shared Git repository, the prompt states the
      concurrent write discipline that includes newly created ``memory/`` files
@@ -484,13 +494,17 @@ Requirements
    ``syspilot.retro`` YAML frontmatter, zero Python scripts, and Retro rules
    identical to ``profiles/tool-dev/skills/syspilot.retro/SKILL.md`` covering
    trigger conditions, single-call ``jarvis_sendMessage`` dispatch, the
-   three-step multi-crew reference prompt with post-step-``(1)`` counterpart
-   message exchange and ``K - 1`` completion gating across ``K >= 2`` crews,
-   single-crew step-``(2)`` omission, shared-repository
+   three-step reference prompt with post-step-``(1)`` message exchange and
+   completion gating for each actor's counterpart set, shared-repository
    ``git add -- "<own Actor directory>"`` plus
    ``git commit --only -- "<own Actor directory>"`` persistence alongside
    unversioned local Actor folders, outcome recording locations, and
    ``Project Manager`` consolidation with the Process Change boundary; and
-   recorded adversarial checks verify cold-read single-crew execution, unequal
-   peer completion order, three-or-more-crew counterpart coverage, and
-   first-time ``memory/`` file Git commits that exclude unrelated Actor files.
+   recorded adversarial checks verify reciprocal root/crew Admin exchange with
+   one and multiple crews, unequal peer completion order, three-or-more-crew
+   counterpart coverage, and first-time ``memory/`` file Git commits that
+   exclude unrelated Actor files. Compaction dispatch checks verify that after
+   consolidation only idle participating sessions are targeted with unchanged
+   ``list_sessions`` identifiers and literal ``/compact``, that busy sessions
+   are deferred and unresolved targets or send failures are reported, and that
+   dispatch is not reported as completed compaction.
