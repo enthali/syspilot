@@ -556,15 +556,18 @@ class GenericMigrationStructureTests(unittest.TestCase):
     def test_migration_contract_has_two_parts_and_required_structural_anchors(self):
         value = text(GENERIC_MIGRATION)
         part1, part2 = value.split("# Migration Contract: {NAME}", 1)
-        self.assertIn("# Migration Process", part1)
+        self.assertIn("# Migration Contract", part1)
         for anchor in (
-            "**Process:**",
             "**Assigned crew:**",
+            "**Definitions:**",
             "## Handover log",
             "## Resources",
             "{integration branch}",
-            "| Contract release |",
-            "| User validation and approval |",
+            "## Intent",
+            "## Goals",
+            "## Records",
+            "| **Intent & Release** |",
+            "| **User Validation** |",
             "syspilot.contract-statistics",
         ):
             self.assertIn(anchor, part2, anchor)
@@ -579,6 +582,23 @@ class GenericMigrationStructureTests(unittest.TestCase):
         )
         for term in forbidden:
             self.assertNotIn(term, value.lower())
+        goals = value.split("## Goals", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("| Goal | Owner | Oracle | Checked by | Status |", goals)
+        self.assertLess(value.index("## Intent"), value.index("## Goals"))
+        goals = value.split("## Goals", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(
+            "| **Feasibility assessment** | Architect |", goals
+        )
+        self.assertIn(
+            "| **Integration & Closure** | Project Manager |", goals
+        )
+        self.assertIn(
+            "| — | open |", goals
+        )
+        self.assertIn(
+            "| Round | Severity | Goal | Owner | Finding or final approval | Commit |",
+            value,
+        )
 
     def test_setup_remains_free_of_runtime_and_sphinx_tooling_terms(self):
         value = text(GENERIC_SETUP).lower()
@@ -605,7 +625,13 @@ class ModelConsiderationsStructureTests(unittest.TestCase):
             cells = tuple(cell.strip() for cell in line.strip("|").split("|"))
             if (
                 cells
-                and cells[0] not in {"Actor", "Model", "Artifact or gate"}
+                and cells[0] not in {
+                    "Actor",
+                    "Model",
+                    "Artifact or gate",
+                    "Goal",
+                    "Agent file",
+                }
                 and not set(cells[0]) <= {"-", ":"}
             ):
                 rows.append(cells)
@@ -615,75 +641,62 @@ class ModelConsiderationsStructureTests(unittest.TestCase):
     def markdown_headings(value):
         return re.findall(r"(?m)^#{1,3}\s+(.+)$", value)
 
-    @staticmethod
-    def metadata_fields(value):
-        header = value.split("## Process Definition", 1)[0]
-        return {
-            name: content
-            for name, content in re.findall(
-                r"(?m)^\*\*([^*]+):\*\*\s*(.+?)(?:<br>)?$",
-                header,
-            )
-        }
-
-    @staticmethod
-    def contract_rule_names(value):
-        section = value.split("## Contract Rules", 1)[1].split("\n## ", 1)[0]
-        return {name for name in re.findall(r"(?m)^- \*\*([^*]+):\*\*", section)}
-
-    def test_profile_contracts_have_required_contract_shape(self):
-        required_fields = {
-            "Status",
-            "Last reviewed",
-            "Next monthly review",
-            "Living location",
-            "Process owner",
-            "Current responsibility",
-            "Current blocker",
-        }
-        required_rules = {
-            "Handover log",
-            "Scope change",
-            "Single ownership",
-            "Present for User-owned gate",
-            "Refresh before acknowledgement",
-        }
+    def test_canonical_and_profile_contracts_match_the_compact_reference(self):
+        paths = [
+            ROOT / "docs" / "Syspilot Contracts" / MODEL_CONSIDERATIONS,
+            PROFILES / "tool-dev" / "contracts" / MODEL_CONSIDERATIONS,
+            PROFILES / "generic" / "contracts" / MODEL_CONSIDERATIONS,
+        ]
         required_headings = {
-            "# Model Considerations",
-            "## Process Definition",
-            "## Handover Log",
-            "## Artifacts, Ownership And Process Gates",
-            "## Contract Rules",
-            "## Selection Principles",
-            "## Actor Model Mapping",
-            "## Copilot Model Reference And Workload Cost",
-            "## Monthly Refresh",
-            "## Refresh Evidence",
-            "## Cycle Closure",
+            "Model Considerations Contract",
+            "Definitions",
+            "Template (Part 2)",
+            "Handover log",
+            "Intent",
+            "Goals",
+            "Records",
+            "Decision",
+            "Applied",
         }
-        expected_ownership = {
-            "Dated model recommendations and pricing rationale": "Technical Writer",
-            "Recommendation agreement": "User",
-            "Agent model-line alignment": "Admin",
+        for path in paths:
+            with self.subTest(path=path):
+                value = text(path)
+                self.assertTrue(required_headings <= set(self.markdown_headings(value)))
+                self.assertIn("[Contract Documents](contract-documents.md)", value)
+                self.assertIn("**Definitions:**", value)
+                self.assertIn("**Contract owner:** Project Manager", value)
+                self.assertLess(value.index("## Intent"), value.index("## Goals"))
+                self.assertIn("| Goal | Owner | Oracle | Checked by | Status |", value)
+                self.assertNotIn("## Process Definition", value)
+                self.assertNotIn("## Contract Rules", value)
+        self.assertFalse((ROOT / "docs" / MODEL_CONSIDERATIONS).exists())
+        self.assertEqual(
+            self.markdown_headings(text(paths[0])),
+            self.markdown_headings(text(paths[1])),
+        )
+
+    def test_profile_contract_goals_have_exact_owner_and_oracle_shape(self):
+        expected = {
+            "**Decision:** every actor has the eligible lowest-cost Recommendation with index and prices.": (
+                "Admin",
+                "User",
+            ),
+            "**Agent files:** every `<actor>.agent.md` holds its Decision model and Applied records each edit; Subagents are set via `/subagents`.": (
+                "Admin",
+                "User",
+            ),
         }
         for profile in ("tool-dev", "generic"):
             with self.subTest(profile=profile):
                 value = text(PROFILES / profile / "contracts" / MODEL_CONSIDERATIONS)
-                self.assertTrue(required_fields <= set(self.metadata_fields(value)))
-                self.assertTrue(
-                    required_headings
-                    <= set(
-                        re.findall(
-                            r"(?m)^#{1,2} .*?$",
-                            value,
-                        )
-                    )
+                rows = self.table_rows(value, "## Goals")
+                self.assertEqual(len(rows), 2)
+                self.assertEqual(
+                    {(row[0], row[1], row[3]) for row in rows},
+                    {(goal, owner, checked_by)
+                     for goal, (owner, checked_by) in expected.items()},
                 )
-                self.assertEqual(self.contract_rule_names(value), required_rules)
-                rows = self.table_rows(value, "## Artifacts, Ownership And Process Gates")
-                ownership = [ (row[0], row[2]) for row in rows ]
-                self.assertEqual(dict(ownership), expected_ownership)
-                self.assertEqual(len(ownership), len(expected_ownership))
+                self.assertTrue(all(row[4] == "open" for row in rows))
 
     def test_profile_contract_inventory_and_setup_lists_match(self):
         for profile in ("tool-dev", "generic"):
@@ -728,62 +741,24 @@ class ModelConsiderationsStructureTests(unittest.TestCase):
             self.assertNotIn(forbidden, contract)
 
         for profile in ("tool-dev", "generic"):
-            role = text(PROFILES / profile / "actors" / "Technical Writer.md")
-            self.assertIn("`Model Considerations` Contract", role)
-            self.assertNotIn("docs/model-considerations.md", role)
+            admin = text(PROFILES / profile / "actors" / "Admin.md")
+            writer = text(PROFILES / profile / "actors" / "Technical Writer.md")
+            self.assertIn("`Decision` and `Agent files` Goals", admin)
+            self.assertIn("after the User checks the Decision", admin)
+            self.assertNotIn("Model Considerations", writer)
 
-    def test_profile_contracts_track_syspilot_recommendations_structurally(self):
-        paths = [
-            PROFILES / "tool-dev" / "contracts" / MODEL_CONSIDERATIONS,
-            PROFILES / "generic" / "contracts" / MODEL_CONSIDERATIONS,
-            ROOT / "docs" / MODEL_CONSIDERATIONS,
-        ]
-        values = [text(path) for path in paths]
-        dates = [
-            re.search(
-                r"\*\*(?:Last reviewed|Considerations updated):\*\*\s*(\d{4}-\d{2}-\d{2})",
-                value,
-            ).group(1)
-            for value in values
-        ]
-        self.assertEqual(len(set(dates)), 1)
-
-        role_mappings = []
-        for value in values:
-            rows = self.table_rows(value, "## Actor Model Mapping")
-            recommendations = [
-                (
-                    re.sub(r"[\*]", "", row[0]),
-                    re.search(r"`([^`]+)`", row[2]).group(1),
-                )
-                for row in rows
-                if row[0] and set(re.sub(r"[\* ]", "", row[0])) - set("Subagents")
-            ]
-            role_rows = [entry for entry in recommendations if entry[0] in ROLES]
-            self.assertEqual(
-                sorted(role for role, _ in role_rows),
-                sorted(ROLES),
-                "exactly one recommendation row is required for each Actor role",
-            )
-            role_mappings.append(dict(role_rows))
-        self.assertEqual(role_mappings[0].keys(), ROLES)
-        self.assertTrue(all(mapping == role_mappings[0] for mapping in role_mappings[1:]))
-
-        pricing = [
-            self.table_rows(value, "## Copilot Model Reference")
-            for value in values
-        ]
-        self.assertGreater(len(pricing[0]), 0)
-        self.assertTrue(all(rows == pricing[0] for rows in pricing[1:]))
-
-    def test_profile_contract_shapes_and_ownership_match(self):
+    def test_profile_contract_minimum_index_and_record_shapes_match(self):
         tool_dev = text(PROFILES / "tool-dev" / "contracts" / MODEL_CONSIDERATIONS)
         generic = text(PROFILES / "generic" / "contracts" / MODEL_CONSIDERATIONS)
+        for value in (tool_dev, generic):
+            min_index = self.table_rows(value, "## Definitions")
+            self.assertEqual({row[0] for row in min_index}, ROLES | {"Subagents"})
+            self.assertEqual(self.table_rows(value, "### Decision"), [])
+            self.assertEqual(self.table_rows(value, "### Applied"), [])
         self.assertEqual(self.markdown_headings(tool_dev), self.markdown_headings(generic))
-        self.assertEqual(
-            self.table_rows(tool_dev, "## Artifacts, Ownership And Process Gates"),
-            self.table_rows(generic, "## Artifacts, Ownership And Process Gates"),
-        )
+        self.assertEqual(self.table_rows(tool_dev, "## Goals"), self.table_rows(generic, "## Goals"))
+        self.assertEqual(self.table_rows(tool_dev, "### Decision"), self.table_rows(generic, "### Decision"))
+        self.assertEqual(self.table_rows(tool_dev, "### Applied"), self.table_rows(generic, "### Applied"))
 
 
 if __name__ == "__main__":

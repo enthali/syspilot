@@ -3,10 +3,10 @@
 The default Syspilot profile packages Specification-Driven Development with
 Sphinx-Needs for developer tools, VS Code extensions, CLI utilities, and
 libraries. It installs eight project-owned role cards, selectable Contract
-processes (all five included by default, including the living Model
-Considerations Contract), starter seeds, a strict documentation scaffold, a
-seven-type ontology, and the Impact, Ontology, MECE, Trace, Contract
-Statistics, and Retro Actor-Skills.
+processes (all five included by default, including the Model Considerations
+Contract), starter seeds, a strict documentation scaffold, a seven-type
+ontology, and the Impact, Ontology, MECE, Trace, Contract Statistics, and
+Retro Actor-Skills.
 
 Python 3.13 or newer, `uv`, Git, GitHub Copilot, Sphinx-Needs, and Jarvis Core
 0.42.0 or newer are required. The profile supports worktree crews and keeps

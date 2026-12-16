@@ -15,7 +15,7 @@ from pathlib import Path
 
 STORE = Path.home() / ".copilot" / "session-store.db"
 ACTOR_RE = re.compile(r'Actor "([^"]+)"')
-START_GATES = ("Contract release", "Release start")
+START_GATES = ("Intent & Release", "Contract release", "Release start")
 IDLE_GAP_SECS = 300
 
 
@@ -74,10 +74,29 @@ def version_text(repo, sha, path):
 
 
 def gate_approved(text):
-    """True when the start gate row carries a status that starts with `approved`."""
+    """True when the applicable committed User start gate is authorized."""
     for line in text.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) >= 2 and cells[0] in START_GATES and cells[-1].lower().startswith("approved"):
+        if len(cells) < 2:
+            continue
+        name = cells[0].replace("**", "").strip()
+        if name not in START_GATES:
+            continue
+        status = cells[-1].lower()
+        if "User" not in cells[:-1]:
+            continue
+        legacy_shape = len(cells) == 3 or (
+            len(cells) == 5 and cells[1].lower() == "yes"
+        )
+        if (
+            name in {"Contract release", "Release start"}
+            and legacy_shape
+            and status.startswith("approved")
+        ):
+            return True
+        if name in {"Intent & Release", "Release start"} and len(cells) == 5 and cells[3] == "User" and re.fullmatch(
+            r"checked @ [0-9a-f]{7,40}", status
+        ):
             return True
     return False
 
@@ -393,7 +412,8 @@ def run(args):
         found = find_marker(repo, path, gate_approved)
         if found is None:
             raise StatsError(
-                f"No commit of {path} shows the start gate ({' or '.join(START_GATES)}) as approved; pass --start."
+                f"No commit of {path} shows a checked/approved start gate "
+                f"({' or '.join(START_GATES)}); pass --start."
             )
         start, start_source = found[1], f"first commit of {path} with the gate approved: {found[0][:7]}"
     end = parse_ts(args.end) if args.end else datetime.now(timezone.utc)

@@ -58,13 +58,14 @@ User Story
    :validates: SYSP_US_PROFILE_GENERIC
 
    Given a repository adopting ``generic`` with ``migration.md`` installed,
-   when a crew executes ``docs/changes/migration-<name>.md``, then ``Research``
-   assesses feasibility, ``Tester`` establishes and later runs a mechanical
+   when a crew executes ``docs/changes/migration-<name>.md``, then ``Architect``
+   assesses feasibility (consulting ``Research`` read-only when needed),
+   ``Tester`` establishes and later runs a mechanical
    behavioral oracle against the original system, ``Architect`` and
    ``Developer`` plan and port units in dependency-wave order via
    ``syspilot.migration-map``, ``Quality`` reviews parity and evidence, and
-   ``User`` controls ``Contract release``, scope/divergence escalations, and
-   ``User validation and approval``.
+   ``User`` checks ``Intent & Release`` and ``User Validation`` and controls
+   scope/divergence decisions.
 
 Requirements
 ------------
@@ -284,36 +285,37 @@ Requirements
    for porting an existing program, library, or service to a target stack using
    the original system as behavioral oracle:
 
-   - **Part 1** shall define applicability, ``Project Manager`` process
+   - **Part 1** shall define applicability, ``Project Manager`` Contract
      ownership, default concrete instance path
      ``docs/changes/migration-<name>.md``, feature-branch execution from
      ``{integration branch}`` inside ``<repo>.worktrees/<crew>`` under a
-     ``Project Manager``-held crew lock (with root ``Project Manager`` and root
-     ``Research`` reading and committing the Contract in the assigned crew
-     worktree while leaving the main checkout on ``{integration branch}``),
+     ``Project Manager``-held crew lock (with root ``Project Manager`` reading
+     and committing the Contract in the assigned crew worktree while leaving
+     the main checkout on ``{integration branch}``),
      squash integration into ``{integration branch}`` at closure, and shared
      Contract rules from ``contract-documents.md``;
-   - **Gates and escalations** shall use two fixed ``User``-owned gates —
-     ``Contract release`` before artifact work starts and ``User validation and
-     approval`` before closure — and require immediate blocker escalation to
-     ``Project Manager`` for a ``User`` decision whenever ``Research``'s
+   - **Gates and escalations** shall require the User to check ``Intent &
+     Release`` before artifact work starts and ``User Validation`` before
+     closure, and require immediate blocker escalation to
+     ``Project Manager`` for a ``User`` decision whenever ``Architect``'s
      feasibility verdict is not ``migrate``, source capabilities would be
-     dropped outside approved ``Intent And Outcome``, or unapproved behavioral
+     dropped outside approved ``Intent``, or unapproved behavioral
      divergences from the original system arise;
-   - **Part 2** (``Canonical Migration Contract Template``) shall carry header
-     fields (``Status``, ``Process``, ``Assigned crew``, ``Process owner``,
-     ``Current responsibility``, ``Current blocker``, ``Created``, and
-     ``Operation Mode``), ``Handover log``, ``Resources``, ``Intent And
-     Outcome`` (source baseline, target stack, external interface boundary,
-     approved intentional drops, observable parity outcome), a single-owner
-     ``Artifacts, Ownership And Process Gates`` table with zero owner names in
-     section headings, and closure including ``syspilot.contract-statistics``:
-     ``Intent and outcome``, ``Version control``, and ``Closure decision``
-     (``Project Manager``); ``Contract release`` and ``User validation and
-     approval`` (``User``); tailorable ``Infrastructure impact`` (``Admin``);
+   - **Part 2** shall use the shared headers and ``## Intent`` (source
+     baseline, target stack, external interface boundary, approved intentional
+     drops, observable parity outcome). ``## Goals`` shall assign ``Intent &
+     Release`` and ``User Validation`` to Project Manager / User and
+     ``Integration & Closure`` to Project Manager / ``—`` (administrative
+     completion at ``done @ <sha>``), with
+     integration, remote disposition and statistics at closure. Quality shall
+     check the following delivery Goals and record independent review and
+     findings in the uniform ``### Findings & Final Approval`` table before
+     Project Manager presents the outcome:
+     tailorable ``Infrastructure impact`` (``Admin``);
      ``Feasibility assessment`` with source census, portable-test inventory,
      rough effort band, drop check, and verdict ``migrate`` / ``build oracle
-     first`` / ``do not migrate`` (``Research``); ``Behavioral oracle`` with a
+     first`` / ``do not migrate`` (``Architect``, consulting ``Research``
+     read-only when needed); ``Behavioral oracle`` with a
      byte-capable differential harness proven to pass on the original and fail
      on at least one intentional defect, plus approved divergences (``Tester``);
      ``Target architecture and migration map`` with target layout, library and
@@ -323,8 +325,9 @@ Requirements
      markers, and all units ``done`` in ``syspilot.migration-map``
      (``Developer``); tailorable ``User-facing documentation`` (``Technical
      Writer``); ``Acceptance verification`` running black-box differential,
-     edge-case, and full-suite checks (``Tester``); and ``Quality review``
-     (``Quality``).
+     edge-case, and full-suite checks (``Tester``). ``## Records`` shall
+     preserve the decisions, baseline, check results and dispositions
+     without duplicating Goal ownership.
 
 .. vc:: Generic Migration Contract obeys two-part structure and behavioral-oracle flow
    :id: SYSP_VC_PROFILE_GENERIC_MIGRATION_1
@@ -334,9 +337,10 @@ Requirements
    Automated structural checks verify that
    ``profiles/generic/contracts/migration.md`` is ontology-free, contains Part
    1 rules and a Part 2 ``# Migration Contract: {NAME}`` template with
-   ``**Process:**``, ``**Assigned crew:**``, ``## Handover log``,
-   ``## Resources``, ``{integration branch}``, ``Contract release``,
-   ``User validation and approval``, ``syspilot.contract-statistics``, and zero
+   ``**Definitions:**``, ``**Assigned crew:**``, ``## Handover log``,
+   ``## Resources``, ``{integration branch}``, ``## Intent`` before
+   ``## Goals``, User checks for the start and validation Goals, ``## Records``,
+   ``syspilot.contract-statistics``, and zero
    role names in Part 2 section headings; and a recorded adversarial scenario
    walkthrough verifies handoff and blocker behavior for happy-path parity,
    non-``migrate`` feasibility or unapproved drops, defective-port oracle

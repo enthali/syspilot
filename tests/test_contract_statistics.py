@@ -17,6 +17,7 @@ spec.loader.exec_module(cs)
 
 GATE_PENDING = "| Contract release | User | pending |\n"
 GATE_APPROVED = "| Contract release | User | approved: the User released it |\n"
+GOAL_CHECKED = "| **Intent & Release** | Project Manager | ready | User | checked @ abc1234 |\n"
 ENV = {"GIT_AUTHOR_NAME": "t", "GIT_COMMITTER_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_EMAIL": "t@t"}
 
 
@@ -290,6 +291,44 @@ class CrewScopeTests(StatsCase):
             self.assertEqual(
                 cs.find_marker(Path("repo"), "demo.md", cs.holds_quality)[0],
                 "quality789",
+            )
+            self.assertTrue(cs.gate_approved("| Contract release | User | approved |\n"))
+            self.assertTrue(cs.gate_approved("| Release start | User | approved |\n"))
+            self.assertTrue(
+                cs.gate_approved(
+                    "| Contract release | yes | User | release intent | approved |\n"
+                )
+            )
+            self.assertTrue(cs.gate_approved(GOAL_CHECKED))
+            self.assertFalse(
+                cs.gate_approved(
+                    "| **Intent & Release** | Project Manager | ready | "
+                    "Quality | checked @ abc1234 |"
+                )
+            )
+            self.assertFalse(
+                cs.gate_approved(
+                    "| **Intent & Release** | Project Manager | ready | "
+                    "User | checked @ not-a-sha |"
+                )
+            )
+            self.assertFalse(
+                cs.gate_approved(
+                    "| **Architecture & Specification** | Architect | ready | "
+                    "User | checked @ abc1234 |"
+                )
+            )
+            self.assertFalse(cs.gate_approved("| Contract release | Admin | approved |"))
+            self.assertFalse(
+                cs.gate_approved(
+                    "| Contract release | User | checked @ abc1234 |"
+                )
+            )
+            self.assertFalse(
+                cs.gate_approved(
+                    "| **Contract release** | Project Manager | ready | "
+                    "User | checked @ abc1234 |"
+                )
             )
 
         tool_dev = ROOT / "profiles" / "tool-dev" / "skills" / "syspilot.contract-statistics"

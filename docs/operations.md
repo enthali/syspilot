@@ -6,10 +6,11 @@ Setup runs; this does not establish coverage of every practical scenario.
 
 ## Current Tooling
 
-For actor model choices, see the dated
-[model considerations](model-considerations.md). The Technical Writer reviews
-them monthly; the User agrees changed recommendations before the Admin updates
-agent files. Prices and cache reuse need checking in the project's own environment.
+For actor model choices, see the
+[Model Considerations Contract](Syspilot%20Contracts/model-considerations.md).
+The Admin owns its `Decision` and `Agent files` Goals and applies model
+assignments only after the User checks `Decision`. Prices and cache reuse need
+checking in the project's own environment.
 
 For local development and documentation builds, use:
 
@@ -111,7 +112,7 @@ Sphinx-Needs 4.1.0+ tooling/environment confirmation, installing missing host
 tools only with that authorization and verifying in a fresh process or via a
 verified absolute executable), while proposing defaults for branch topology,
 all profile Contracts (`tool-dev`: 5; `generic`: 6 including `migration.md`; both
-include living `model-considerations.md`),
+include `model-considerations.md`),
 coding guidelines, any `--dry-run` additive integrations or collisions, and
 up-front authorization for commit, merge into `{integration branch}`, `Crew1`
 sync, and PM handoff. Normal-path execution proceeds uninterrupted after that
@@ -182,7 +183,8 @@ Stage 2 offers the selected profile's `Model Considerations` Contract
 default and copied without branch-placeholder substitution to `docs/<Project
 name> Contracts/model-considerations.md`), without a separate prompt, standalone
 guide copy, or `model:` line writes during Setup. Syspilot itself keeps
-[Model Considerations](model-considerations.md) as its repository guide.
+[Model Considerations](Syspilot%20Contracts/model-considerations.md) as its
+Contract definition and Part 2 template.
 
 Under `tool-dev`, the successful handoff identifies the selected ontology and
 its configured path. The Project Manager explains its artifact types, statuses,
@@ -282,23 +284,27 @@ analysis, and the User's authorization.
 
 ## Release Responsibility
 
-The Project Manager owns the Release process, including scope, inventory,
-version, and closure. The User approves `Release start` before the Project
-Manager hands off to `Admin@<crew>`, who owns archiving, infrastructure, and
-preflight, and publishes in two-branch mode. In single-branch mode root Admin
-publishes from the clean main checkout under the shared branch lock. The
-Technical Writer owns the release notes as well as the guides
-and portal. Quality verifies the release independently. Permission to start
-does not authorize publication; only the User can authorize the push.
+The Project Manager owns the Release Contract, including scope and closure.
+Immediately after the User checks `Release start` (`checked @ <sha>`), the
+Project Manager hands off to `Admin@<crew>`, who prepares the inventory and
+version, owns archiving, infrastructure, and preflight, and publishes in
+two-branch mode. In single-branch mode root Admin publishes from the clean main
+checkout under the shared branch lock. The Technical Writer owns the release notes as well as the
+guides and portal. Quality verifies the release independently. Checking
+`Release start` does not authorize publication; the User's separate check of
+`Release notes` combines notes review with authorization to publish after the
+technical gates pass.
 
-The Project Manager lists and classifies every included Change, and Admin
-archives them all, including Process Change Contracts and purely internal
-Changes. The release notes cover only included user-facing Changes: those
-that alter what an adopter sees or does. Quality checks coverage against
-that classification, not against the whole inventory.
+Admin lists and classifies every included Change and archives them all,
+including Process Change Contracts and purely internal Changes. The Project
+Manager retains scope authority; including an open Change requires a recorded
+User decision. The release notes cover only included user-facing Changes: those
+that alter what an adopter sees or does. During Release verification, Quality
+checks coverage against that classification, not against the whole inventory;
+the User checks the `Release notes` Goal for review and publication authorization.
 
 Each publication runs under a Release Contract, defined by the
-[Release process](Syspilot%20Contracts/release.md). Its preflight runs on
+[Release Contract](Syspilot%20Contracts/release.md). Its preflight runs on
 `release/v{version}` in the assigned crew worktree, with release notes, user documentation, and
 the content-unchanged archive moves of shipped Change Contracts to
 `docs/changes/v{version}/` already committed. Four local checks run in order:
@@ -318,29 +324,54 @@ changed since the last successful tag run or Admin records an environment change
 since that run; when no successful tag run exists to compare against, both
 triggers count as fired. Admin records the trigger list and environment
 evidence at release start; Quality reviews their sufficiency. A triggered run
-needs a pushed branch and the User's explicit authorization. Local checks do not prove execution on the Linux runner
-or publication; platform-specific failures may first appear after the tag exists.
-The User's push authorization acknowledges that trade-off. Failed validation or
+needs a pushed branch and the User's prior explicit permission naming that run,
+separate from `Release start` and `Release notes` authorization. Local checks do
+not prove execution on the Linux runner or publication; platform-specific
+failures may first appear after the tag exists. The User's publication
+authorization acknowledges that trade-off. Failed validation or
 documentation-build prerequisites publish nothing, but publication is not
 atomic: Pages may already be deployed when GitHub Release creation fails. Any
 failure after the tag, including partial publication, stops the release, becomes
 a recorded blocker and is escalated to the User; the tag stays in place.
 
-Commit the push authorization in the release record on `release/v{version}`
-after the preflighted commit P and before merging to release commit R. The separate, write-free check
-`uv run python scripts/check_release_record.py P R v{version}` checks the
-ancestor/path rule, protected content, version, P's full SHA and required
-template headings. It does not establish evidence-only changes: Quality and
-Admin must review the complete P-to-R diff before publication, including
-unprotected procedure and failure-rule text. Non-evidence changes are rejected
-or require a new preflight. Evidence unavailable in R is recorded after the tag
-in a later record-only commit, without moving the tag. Admin then hands off
-to the Project Manager, who merges the release state on `main` back into
-`development` under the integration lock in two-branch mode, pushes both
-branches with the post-release evidence and closure record, and records the
-outcome. Single-branch mode skips the back-merge and pushes the shared branch
-once at closure. [Branching](branching.md) explains the
-sequence and comparison in more detail.
+After preflighted commit P, the Technical Writer presents both the release
+notes and Contract for the User's combined review and publication
+authorization. Before merging to release commit R, record P's full SHA in a
+`Preflighted commit P` row under `### Preflight`, then commit the User-checked
+`Release notes` Goal (`checked @ <sha>`) and explicit authorization evidence
+in `### Publication` on `release/v{version}`. The authorization covers both
+the publication branch and tag pushes after all technical gates pass. Do not
+add release content after P. Before either publication push, Admin and Quality
+each review the complete, unfiltered `git diff P R` and record their
+dispositions. R must descend from P; the diff may contain only evidence lines
+in `docs/releases/v{version}.md`, with no rename, deletion or mode change.
+Reviewers confirm that R records P's full SHA and contains the User-checked
+`Release notes` Goal and explicit publication authorization, and review the
+substance of that authorization. Non-evidence changes or another changed path
+are rejected or require a new preflight.
+Reusing preflight depends on the build excluding `docs/releases/` and no
+automated build, QA or publication step using those records as inputs.
+Candidate P must also have passing preflight and any required validation-only
+run; Quality's direct `proceed` judgment with `No findings` is separate from
+the diff review. R's SHA and tag/workflow/publication
+outcome are recorded under `### Publication` after the tag in a later
+record-only commit, without moving the tag. The publishing
+Admin then hands off to the Project Manager, who closes the `Closure` Goal by merging the release
+state on `main` back into `development` under the integration lock in
+two-branch mode, pushing both branches with the post-release evidence and
+closure record, and running `syspilot.contract-statistics`. Single-branch mode
+skips the back-merge and pushes the shared branch once at closure. The Project
+Manager records administrative `Closure` as `done @ <sha>` after all prior
+active Goals are checked; it is not self-checked.
+[Branching](branching.md) explains the sequence and comparison in more detail.
+
+Quality's five-round limit applies to findings about Release work itself, such
+as archiving or release documentation. If findings remain open after Round 5,
+Quality stops, sets `Current blocker`, and escalates a current status report of
+open and identified issues to Project Manager and User. A product or code
+defect outside Release scope instead blocks and escalates immediately to the
+Project Manager to abort the Release for remediation through a Change Contract;
+it is not fixed inside the Release.
 
 ## When the Documentation Build Fails
 

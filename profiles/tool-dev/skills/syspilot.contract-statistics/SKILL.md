@@ -21,7 +21,7 @@ python "$skill/scripts/contract_stats.py" <contract-name>
 
 ## Window
 
-- **Start:** the earliest commit by author date, across all branches and following file moves, whose version of the Contract shows the start gate as approved. The gate is the row `Contract release` (Change) or `Release start` (Release) whose status starts with `approved`. Commit messages are never read.
+- **Start:** the earliest commit by author date, across all branches and following file moves, whose version of the Contract shows the User's start gate (`Intent & Release` or `Release start` with `User` as checker and `checked @ <sha>`, or legacy `Contract release` / `Release start` starting with `approved`). Commit messages, later Goals, and re-release rows are never used.
 - **End:** the time the skill runs.
 - `--start` and `--end` (ISO timestamps) override either. `--contract-file` names the Contract path when the name does not locate it.
 - The repository defaults to the current working directory. Use `--project-root <path>` when the installed Actor-Skill runs elsewhere; `--repo` remains a legacy alias.
@@ -34,4 +34,4 @@ Header (window, start source, crew filter and source, commits), usage table per 
 
 ## Failure
 
-The skill exits non-zero with a message and writes no record when the session store `~/.copilot/session-store.db` is missing, no commit shows the gate as approved and no `--start` is given, crew options conflict or a crew name is unsafe, or the active selection's window holds no usage.
+The skill exits non-zero with a message and writes no record when the session store `~/.copilot/session-store.db` is missing, no commit shows a checked or approved start gate and no `--start` is given, crew options conflict or a crew name is unsafe, or the active selection's window holds no usage.

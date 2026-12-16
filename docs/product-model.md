@@ -66,19 +66,19 @@ The base roles are:
 
 | Actor | Durable area of authority |
 |---|---|
-| Project Manager | Strategy, intake, portfolio, Change closure, and Release process ownership |
+| Project Manager | Strategy, intake, portfolio, Change closure, and Release Contract ownership |
 | Architect | Architecture, specifications, and design guidance |
 | Developer | Implementation and unit verification |
 | Tester | Adversarial acceptance testing |
-| Quality | Independent judgment, backed by coverage and relationship analysis |
+| Quality | Independent judgment, coverage/relationship analysis, Goal checking, and User Validation |
 | Research | Investigation and technical due diligence |
 | Technical Writer | User-facing product documentation and release notes |
-| Admin | Tools, repository infrastructure, process maintenance, release preflight and publication |
+| Admin | Tools, repository infrastructure, process maintenance, model alignment (`Model Considerations`), release preflight and publication |
 
-The Technical Writer also maintains the dated
-[model considerations](model-considerations.md). Changed recommendations
-require User agreement before the Admin updates the agent files; model choice
-does not change an actor's authority.
+For Copilot model choices, the Admin owns the `Decision` and `Agent files`
+Goals of the [Model Considerations Contract](Syspilot%20Contracts/model-considerations.md)
+and applies model assignments only after the User checks `Decision`; model
+choice does not change an actor's authority.
 
 The [actor registry](Syspilot%20Actors/index.md) and individual role cards are
 the authority for these roles. This guide explains the model; it does not get
@@ -101,24 +101,27 @@ describes how to turn such lessons into lasting changes.
 
 ## Contracts Hold the Shared State
 
-A Contract Document is the durable state of a process. It records what must
-become true, which artifacts apply, who owns them, what counts as completion,
-who currently holds responsibility, and how the work closes. Alongside those
-artifacts it records process gates, such as the User's release of the Contract.
-Each gate has exactly one owner, and only that owner may set it.
+A Contract Document is the durable state of a goal-driven agreement, structured
+around **Definitions**, **Intent**, **Goals**, and **Records**. It records the
+shared intent, each accountable `Goal` with its `Owner`, `Oracle`, `Checked by`,
+and `Status` (`open`, `done @ <sha>`, `checked @ <sha>`, `reopened`, or `n/a`),
+who currently holds responsibility, and durable records needed to check Oracles.
 
 That distinction matters:
 
-- **Ownership** is lasting authority over an artifact type and its content.
+- **Ownership (`Owner` and `Checked by`)** is lasting authority over a Goal:
+  only `Owner` sets `done @ <sha>`, only `Checked by` sets `checked @ <sha>`,
+  and `Checked by` or a blocked downstream actor may set `reopened` with a
+  reason in `## Records`.
 - **Current responsibility** is temporary authority to maintain one Contract
   instance and keep the currently active work consistent. It does not change
-  durable artifact ownership.
+  durable Goal ownership or checker authority.
 - **Messaging** gets another actor's attention. It does not replace the
   Contract or silently transfer authority.
 
 After completing work, the responsible actor selects the next included owner
-whose artifact can progress. It first updates and commits the Contract,
-evidence, responsibility, and related artifacts as one consistent state, then
+whose Goal can progress. It first updates and commits the Contract,
+records, responsibility, and owned artifacts as one consistent state, then
 sends the handoff. This brief notification gap is deliberate: the committed
 Contract remains authoritative and has only one writer.
 
@@ -136,17 +139,20 @@ by every Contract kind, which records each responsibility transition as a
 single short line: what the owner did and what changes for the next owner. The header's
 `Current responsibility` stays the only authority.
 
-Syspilot's [Change process](Syspilot%20Contracts/change.md) is the canonical
-Contract definition for modifying versioned artifacts. The archived repository
-file `docs/changes/v0.10.0/documentation-foundation.md` is a concrete instance:
-it records the real decisions, ownership, reviews, and evidence behind these
-guides. One defines the reusable agreement; the other shows that agreement doing
-actual work.
+Syspilot's [Change Contract](Syspilot%20Contracts/change.md) is the canonical
+Contract definition for modifying versioned artifacts; its other recurring
+Contracts ([Release](Syspilot%20Contracts/release.md) and
+[Model Considerations](Syspilot%20Contracts/model-considerations.md)) follow the
+same two-part `Definitions / Intent / Goals / Records` structure. The archived
+repository file `docs/changes/v0.10.0/documentation-foundation.md` is a
+historical instance: it records real decisions, ownership, reviews, and evidence
+behind these guides. One defines the reusable agreement; the other shows that
+agreement doing actual work.
 
 ## The Document Drives the Work
 
-Syspilot does not prescribe one actor sequence for every situation. Included,
-open artifacts determine which owner can progress next. Independent work can
+Syspilot does not prescribe one actor sequence for every situation. Open Goals
+determine which owner can progress next. Independent work can
 happen independently; dependent work waits for the state it needs.
 
 The result feels less like passing a baton down a fixed line and more like

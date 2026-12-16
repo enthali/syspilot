@@ -63,7 +63,6 @@ User Guides
    change-contract
    coding-guidelines
    contract-statistics
-   model-considerations
    customization
    operations
    upgrade

@@ -6,20 +6,25 @@ Process Change Example
    :status: approved
    :implements: SYSP_US_PROCESS_MAINTENANCE
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
-   :realized_by: profiles/tool-dev/contracts/process-change.md
+   :realized_by: profiles/tool-dev/contracts/process-change.md, profiles/generic/contracts/process-change.md
 
    Syspilot shall provide an optional Process Change example that:
 
-   - declares the inherited method's process fields and shared rules, with
-     Operation Mode defined by the adopting project;
+   - uses ``SYSP_REQ_CONTRACT_TWO_PART``, with shared Intent stating the
+     process-document outcome and scope, and Operation Mode defined by the
+     adopting project;
+   - assigns ``Intent & Release`` to Project Manager / User, ``Changed
+     process documents`` to Admin / Quality, ``User Validation`` to Project
+     Manager / User, and ``Integration & Closure`` to Project Manager / ``—``
+     (administrative completion at ``done @ <sha>``); artifact work requires a
+     checked start Goal;
    - enumerates included templates, registry, role cards, governing instructions
      and skills, assigning changed process documents to Admin;
    - requires Admin's recorded consultation and disposition with every affected
      process owner and, for changed role cards, the described actor, without
      transferring responsibility;
-   - records the User-agreed integration target and integration commit in a
-     Version control row,
-     with the commit required at closure;
+   - records the User-agreed integration target and requires integration
+     commit evidence in Records at closure;
    - requires Quality's same-kind peer comparison for duplication, overlap,
      contradiction, missing coverage and responsibility collision, recording
      peer set, evidence, findings and limits;
@@ -48,8 +53,8 @@ Process Change Example
    :status: approved
    :verifies: SYSP_REQ_PROCESS_MAINTENANCE
 
-   The template has the inherited process fields and shared rules at the stated
-   profile path (``profiles/tool-dev/contracts/process-change.md``) with
+   Both profile templates use Definitions, Intent, Goals and Records, with
+   the required Goal authority and separate evidence, and the
    instance pattern ``docs/changes/process-change-{name}.md``; links target
    only Contract Documents and Change. Adopter registries list it only when
    installed, while Syspilot still uses Change.

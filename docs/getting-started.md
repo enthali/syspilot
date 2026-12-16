@@ -153,7 +153,7 @@ confirmation**. That single confirmation covers:
   `master` in a fresh `git init` repository; single-branch mode requires your
   explicit choice);
 - **Contract selection**, defaulting to **all** profile Contracts (`tool-dev`: 5;
-  `generic`: 6 including `migration.md`; both include living
+  `generic`: 6 including `migration.md`; both include
   `model-considerations.md`), deselectable in the plan except mandatory
   `contract-documents.md` and `change.md`;
 - **coding guidelines** (keeping an existing `docs/coding-guidelines.md` or

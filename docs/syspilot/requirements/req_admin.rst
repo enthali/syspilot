@@ -26,19 +26,20 @@ Admin
      runners, and dependencies, treat Project Manager (as Release process
      owner) as mandatory consultee on every change to them, and preserve
      independent Quality review of workflow and gate changes;
-   - act as first receiver on a Release Contract after User approval of
-     ``Release start``, owning Change archiving (``git mv`` to
+   - act as first receiver as ``Admin@<crew>`` after the User checks
+     ``Release start``, owning ``Change inventory``, ``Version``, and Change
+     archiving (``git mv`` to
      ``docs/changes/v{version}/`` before preflight), ``Infrastructure impact``
      and revalidation trigger assessment, ``Preflight``, and ``Publication``
-     (merge to ``main``, ``scripts/check_release_record.py``, tag and push,
+     (form R, review the full P-to-R diff with Quality, tag and push,
      workflow monitoring, post-tag evidence and next-release environment
      baseline);
    - supply workflow/preflight comparison, last successful run evidence and
      stale-evidence paths and environment changes when a release relies on
      workflow runs from a different platform;
-   - change the ``model:`` lines of the agent files after the User has agreed
-     a changed recommendation in the Technical Writer's model considerations
-     guide;
+   - own the ``Decision`` and ``Agent files`` Goals when assigned the Model
+     Considerations Contract (``SYSP_REQ_MODEL_CONSIDERATIONS``); apply the
+     chosen model assignments only after the User checks the Decision;
    - continue a pristine Setup record that the Setup Contract transfers to it
      because the initiating session lacks the Jarvis messaging tools, by
      re-reading its context, its role card, and the record, verifying that the
@@ -48,7 +49,8 @@ Admin
    - leave release notes and user-facing documentation with the Technical
      Writer, release verification and independent review with Quality, release
      process ownership, release-gate content, workflow-gate acceptance
-     decisions, inventory, version and closure with the Project Manager, and
+     decisions, scope and open-Change inclusion authority, and closure with
+     the Project Manager, and
      code and unit verification with the Developer.
 
 .. vc:: Admin owns tool and infrastructure state with evidence
@@ -80,9 +82,10 @@ Admin
    :status: approved
    :verifies: SYSP_REQ_ADMIN
 
-   Release Contract evidence assigns archiving, infrastructure/revalidation
-   assessment, preflight, publication, and workflow wiring to Admin, while
-   Project Manager owns release-gate content and decides as mandatory consultee
+   Release Contract evidence assigns inventory preparation, version, archiving,
+   infrastructure/revalidation assessment, preflight, publication, and workflow
+   wiring to Admin, while Project Manager retains scope and open-Change
+   inclusion authority, owns release-gate content, and decides as mandatory consultee
    whether workflow-gate changes are acceptable, Quality independently reviews
    release readiness and workflow-gate changes, Technical Writer owns release
-   notes, and User authorizes ``Release start`` and ``Publication``.
+   notes, and the User checks ``Release start`` and ``Release notes``.

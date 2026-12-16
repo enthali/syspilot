@@ -1,378 +1,227 @@
 Change Contract
 ===============
 
-.. req:: Change Contract Process
+.. req:: Change Contract Definitions And Goals
    :id: SYSP_REQ_CHANGE_CONTRACT
    :status: approved
    :implements: SYSP_US_CHANGE_CONTRACT
-   :specializes: SYSP_REQ_CONTRACT_HANDLING
-   :realized_by: docs/Syspilot Contracts/change.md
+   :specializes: SYSP_REQ_CONTRACT_DOCUMENTS, SYSP_REQ_CONTRACT_HANDLING
+   :realized_by: docs/Syspilot Contracts/change.md, profiles/tool-dev/contracts/change.md, profiles/generic/contracts/change.md
 
    Every modification to versioned source code or documentation shall use a
-   tailored Change Contract, initialized by Project Manager after acquiring an
-   available crew lock (e.g. ``Crew1``) via the Jarvis Resource Mutex, with the
-   feature branch created and checked out inside ``<repo>.worktrees/<crew>``
-   (keeping the main checkout on ``development`` / ``{integration branch}``),
-   recording ``**Assigned crew:**`` and ``## Resources``, and committed before
-   first handoff to ``Architect@<crew>``.
-   Project Manager shall hold the crew lock for the full Change Contract and
-   release it after closure; crew Actors (``Role@<crew>``) shall never acquire
-   their own crew lock.
+   two-part Change Contract structured per ``SYSP_REQ_CONTRACT_DOCUMENTS``
+   without repeating shared handling or Goal-state rules.
+   Part 2 shall carry a compact header with ``Definitions``,
+   ``Contract owner`` (Project Manager), ``Current responsibility``,
+   ``Assigned crew``, ``Branch``, and ``Operation Mode``.
 
-   The template shall carry the inherited Contract rules, including a Project
-   Manager-owned Handover log. Its note states the completed work and facts
-   affecting the next owner's situation; evidence and remaining work stay in
-   the owner's section and open rows. Compact initialization prose shall not
-   duplicate shared handling rules.
+   Part 1 ``## Definitions`` shall define only Change-specific terms:
 
-.. vc:: Change initialization establishes the first artifact owner
+   - ``Operation Mode``: ``user-guided (default) | autonomous | unattended``
+     with one concise rule each; the User agrees one mode before start and the
+     instance retains only that rule. In ``unattended`` mode, an Actor unable
+     to reach the User records ``USER REVIEW REQUIRED``, takes the simplest
+     reversible path, keeps decision ownership, and leaves User checks open.
+   - ``Start gate``: no work on other Goals starts until ``Intent & Release``
+     is ``checked @ <sha>`` by ``User``; Project Manager opens the Contract in
+     the User's editor when requesting release.
+   - ``Execution topology``: Project Manager acquires an available crew lock
+     via the Jarvis Resource Mutex, creates the feature branch inside
+     ``<repo>.worktrees/<crew>`` (keeping the main checkout on ``development``
+     or ``{integration branch}`` in Flight Profiles), holds the crew lock
+     until closure, and acquires the integration-branch lock only for
+     squash-integration and push. Crew Actors (``Role@<crew>``) never acquire
+     their own crew lock. Promotion to ``main`` remains exclusively in a
+     Release Contract.
+
+   Part 2 ``## Intent`` shall open with a concise user story stating the
+   intended change and its value, followed by the scope boundary and
+   observable outcome. ``Intent & Release`` checks that the Intent and
+   execution context are ready; it does not duplicate the Intent.
+
+   ``## Goals`` (``Goal | Owner | Oracle | Checked by | Status``) shall carry
+   the Change Goals:
+
+   1. ``Intent & Release`` (``Project Manager`` / ``User``) — complete
+      ``## Intent``, agreed Operation Mode, and feature branch in the assigned
+      crew worktree.
+   2. ``Architecture & Specification`` (``Architect`` / ``Quality``) —
+      optional (``n/a`` with reason); affected Needs and architecture updated
+      with clean strict docs build. In SDD templates, the Oracle shall name
+      the project's impact skill script as authoritative for discovered Need
+      IDs and require dispositions in ``### Impact``. Ontology-free
+      ``generic`` omits the impact-script and ontology build gates.
+   3. ``Infrastructure Impact`` (``Admin`` / ``Quality``) — optional (``n/a``
+      with reason); direct CI, workflow, packaging, runtime, and tooling
+      confirmation in ``### Infrastructure & Tooling``, not Needs-only inference.
+   4. ``Implementation`` (``Developer`` / ``Quality``) — optional (``n/a``
+      with reason); realized code/templates match the specification.
+   5. ``User Documentation`` (``Technical Writer`` / ``Quality``) — optional
+      (``n/a`` with reason); affected guides and ``doc``/``includes`` links
+      updated with factual-owner review, clean docs build, and no Needs markup
+      in rendered guides.
+   6. ``Example Sync`` (``Technical Writer`` / ``Quality``) — included by
+      default in Syspilot's own Change Contract for ``profiles/tool-dev/`` and
+      ``profiles/generic/`` within clone-and-own boundaries
+      (``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``), optional (``n/a`` with reason);
+      omitted in installed Flight Profile templates.
+   7. ``Acceptance Testing`` (``Tester`` / ``Quality``) — optional (``n/a``
+      with reason); domain requirement checks, adversarial walkthroughs for
+      unautomated Markdown behavior, and the Change's single full-suite gate.
+   8. ``User Validation`` (``Quality`` / ``User``) — observable outcome
+      presented from the crew worktree and accepted directly by the User
+      (``n/a`` only via explicit User delegation).
+   9. ``Integration & Closure`` (``Project Manager`` / ``—``) — administrative
+      closure completed with ``done @ <sha>`` once all prior active Goals are
+      ``checked @ <sha>``: squash-integration into ``development``
+      (``{integration branch}``), remote push, contract statistics, and mutex
+      release.
+
+.. vc:: Change Contract uses declarative Definitions and nine Goals
    :id: SYSP_VC_CHANGE_CONTRACT_1
    :status: approved
    :verifies: SYSP_REQ_CHANGE_CONTRACT
 
-   The process applies to versioned code/document changes, acquires the
-   assigned crew lock, creates the feature branch in the crew worktree without
-   switching the main checkout, and initializes a committed tailored Contract
-   with ``**Assigned crew:**``, ``## Resources``, and ``Architect@<crew>`` as
-   first receiver.
+   Canonical ``change.md`` and both Flight Profile templates follow
+   ``SYSP_REQ_CONTRACT_DOCUMENTS`` with concise ``## Definitions``
+   (``Operation Mode``, ``Start gate``, ``Execution topology``), no repeated
+   shared handling or Goal-state prose, and a user story, scope boundary, and
+   observable outcome in ``## Intent`` immediately before the ``## Goals`` table
+   (9 Goals in canonical, 8 in installed Flight Profiles without
+   ``Example Sync``).
 
-.. vc:: Change reuses the shared handling contract
+.. vc:: Change start authorization and unattended ownership remain unambiguous
    :id: SYSP_VC_CHANGE_CONTRACT_2
    :status: approved
    :verifies: SYSP_REQ_CHANGE_CONTRACT
 
-   The template carries inherited rules without a second handling procedure
-   in its compact initialization prose.
+   No work on other Goals starts before ``User`` sets ``Intent & Release`` to
+   ``checked @ <sha>`` (with Project Manager opening the Contract in the
+   User's editor), an instance retains only its chosen ``Operation Mode`` rule,
+   and ``unattended`` decisions record ``USER REVIEW REQUIRED`` with
+   reversible disposition while preserving Actor ownership and open User
+   checks.
 
-.. req:: Change Operation Mode
-   :id: SYSP_REQ_CHANGE_MODE
-   :status: approved
-   :implements: SYSP_US_CHANGE_CONTRACT
-   :specializes: SYSP_REQ_CHANGE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/change.md
-
-   The canonical Change template shall offer ``user-guided (default) |
-   autonomous | unattended`` with the complete governing rule for each.
-   The User shall agree one mode before Contract release; the instance shall
-   retain only that rule, without template notes or external rule lookup.
-
-   In unattended mode, an actor unable to reach the User shall record ``USER
-   REVIEW REQUIRED``, choose the simplest path cheapest to reverse or amend,
-   and continue. Project Manager shall review flagged points when the User
-   returns; decision ownership shall remain with the deciding actor and User
-   checkpoints shall remain pending.
-
-.. vc:: A Change carries its selected mode rule
-   :id: SYSP_VC_CHANGE_MODE_1
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_MODE
-
-   The template offers three complete rules; an instance retains exactly the
-   User-agreed rule with no template note or external dependency.
-
-.. vc:: Unattended decisions remain reviewable and owned
-   :id: SYSP_VC_CHANGE_MODE_2
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_MODE
-
-   Unreachable-User decisions have the review flag and reversible disposition;
-   Project Manager review does not take decision ownership or close User checkpoints.
-
-.. req:: Change Start Authorization
-   :id: SYSP_REQ_CHANGE_START
-   :status: approved
-   :implements: SYSP_US_CHANGE_CONTRACT
-   :specializes: SYSP_REQ_CHANGE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/change.md
-
-   Artifact work shall start only when the User-owned ``Contract release``
-   gate is ``approved``. The gate shall record authorization exactly once as
-   ``pending`` or ``approved``; intent approval and Operation Mode shall provide
-   no alternative start condition. Project Manager shall open the Contract
-   in the User's editor in the step requesting the gate.
-
-.. vc:: Only the User release gate authorizes Change work
-   :id: SYSP_VC_CHANGE_START_1
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_START
-
-   Every process start path requires the single User-owned gate's approval;
-   neither intent approval nor Operation Mode supplies another authorization.
-
-.. vc:: Change start request opens the governing Contract
-   :id: SYSP_VC_CHANGE_START_2
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_START
-
-   Project Manager opens the Contract in the User's editor in the same step
-   that requests Contract release.
-
-.. req:: Change Artifact Applicability
-   :id: SYSP_REQ_CHANGE_ARTIFACTS
-   :status: approved
-   :implements: SYSP_US_CHANGE_CONTRACT
-   :specializes: SYSP_REQ_CHANGE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/change.md
-
-   A Change shall record each artifact's applicability, owner, completion
-   evidence and status; each owner shall judge its own applicability and completion.
-   Optional elements shall state their reason and edit/delete instruction at
-   the choice; required elements shall offer no omission, and no separate
-   tailoring list shall duplicate the choices.
-
-   The table shall offer optional Admin-owned infrastructure impact supported
-   by direct workflow, CI and packaging confirmation, not Needs-only inference.
-   An optional Architect-owned ``Ontology Binding`` subsection shall map
-   Contract roles to realized kinds only when the active ontology lacks ``doc``
-   Needs or typed links.
-
-   The Architect shall build the ``Affected Artifacts`` table with the
-   project's impact skill, naming it by purpose and not by skill name or
-   file. The table shall carry an ``Impact query`` line with the start IDs,
-   direction and depth, give every reported ID one row with the disposition
-   ``no change``, ``modified``, ``added`` or ``removed``, and add by hand the
-   artifacts the query cannot report, such as new ones. The query output is a
-   candidate list, not a complete scope. The Architect's completion evidence
-   shall require this table.
-
-.. vc:: Change artifacts have owner-decided applicability
-   :id: SYSP_VC_CHANGE_ARTIFACTS_1
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_ARTIFACTS
-
-   Every artifact has an owner-decided applicability/completion row and evidence.
-
-.. vc:: Change infrastructure evidence comes from its owner
-   :id: SYSP_VC_CHANGE_ARTIFACTS_2
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_ARTIFACTS
-
-   Optional infrastructure impact belongs to Admin and requires infrastructure
-   observations, not Needs-only inference.
-
-.. vc:: Change ontology binding applies only where needed
-   :id: SYSP_VC_CHANGE_ARTIFACTS_3
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_ARTIFACTS
-
-   Ontology Binding is optional, Architect-owned and limited to the stated
-   ontology case.
-
-.. vc:: Change tailoring preserves required artifacts
-   :id: SYSP_VC_CHANGE_ARTIFACTS_4
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_ARTIFACTS
-
-   Only optional elements carry omission choices, reasons and editing
-   instructions at their point of use; no central list duplicates them.
-
-.. vc:: Change affected artifacts come from the impact query
-   :id: SYSP_VC_CHANGE_ARTIFACTS_5
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_ARTIFACTS
-
-   The canonical template and ``tool-dev`` profile template name the impact
-   skill by purpose, carry an ``Impact query`` line, offer the four
-   dispositions and require the table in the Architect's completion evidence.
-
-.. req:: Change Version Control
-   :id: SYSP_REQ_CHANGE_VERSION_CONTROL
-   :status: approved
-   :implements: SYSP_US_CHANGE_CONTRACT
-   :specializes: SYSP_REQ_CHANGE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/change.md
-
-   Project Manager shall own one Version control artifact recording the feature
-   branch and integration state: ``active`` during work and ``merged`` after
-   squash-integration into ``development``. The branch name shall appear only
-   in that row; no-branch cases shall use ``Included``, not a special branch value.
-   This authority shall cover feature-branch creation inside the assigned crew
-   worktree (keeping the main checkout on ``development`` / ``{integration
-   branch}``), squash-integration into ``development`` under the
-   ``{integration branch}`` Resource Mutex lock, and pushing ``development``
-   (or ``{integration branch}`` in Flight Profile templates) to its configured remote at
-   Change Closure, leaving promotion to ``main`` to a Release Contract.
-   Branch creation, integration and closure push shall stay with the single
-   actor holding current responsibility at those moments.
-
-.. vc:: Change branch authority ends at development integration
-   :id: SYSP_VC_CHANGE_VERSION_CONTROL_1
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_VERSION_CONTROL
-
-   The sole version-control row has Project Manager ownership and the defined
-   branch/status semantics; it covers feature-branch creation,
-   squash-integration and pushing the integration branch to its configured
-   remote at closure, and grants no promotion to ``main``.
-
-.. req:: Change Documentation And Flight Profile Sync Applicability
-   :id: SYSP_REQ_CHANGE_DOCUMENTATION
-   :status: approved
-   :implements: SYSP_US_CHANGE_CONTRACT
-   :specializes: SYSP_REQ_CHANGE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/change.md
-
-   A Change shall offer optional Technical Writer-owned user-facing documentation
-   with evidence of agreed surfaces, coherent explanations, factual-owner
-   review, current ``doc``/``includes`` links and a clean build.
-   Incoming ``included_in`` links shall inform impact review.
-   Purpose and authority, not path or format, shall distinguish derived
-   documentation from authoritative textual artifacts.
-
-   In Syspilot's own Change Contract, the ``Example sync`` row shall be
-   included by default and owned by Technical Writer. It shall record which
-   changes also apply to shipped Flight Profiles under ``profiles/``
-   (``profiles/tool-dev/`` and ``profiles/generic/`` under their clone-and-own
-   boundary in ``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``) and verify a clean build;
-   ``not applicable`` shall require a reason in the row.
-
-.. vc:: Change documentation evidence covers its declared surfaces
-   :id: SYSP_VC_CHANGE_DOCUMENTATION_1
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_DOCUMENTATION
-
-   Documentation applicability uses incoming impact and authority/purpose;
-   the optional row requires complete Technical Writer evidence.
-
-.. vc:: Change Flight Profile sync has an explicit maintenance disposition
-   :id: SYSP_VC_CHANGE_DOCUMENTATION_2
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_DOCUMENTATION
-
-   Example sync starts included in Syspilot's Change template, with Technical
-   Writer ownership; closure records shipped Flight Profile updates under
-   ``profiles/`` or a reasoned not-applicable result.
-
-.. req:: Change Verification Evidence
+.. req:: Change Records And Tiered Verification
    :id: SYSP_REQ_CHANGE_VERIFICATION
    :status: approved
    :implements: SYSP_US_CHANGE_CONTRACT
    :specializes: SYSP_REQ_CHANGE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/change.md
+   :realized_by: docs/Syspilot Contracts/change.md, profiles/tool-dev/contracts/change.md, profiles/generic/contracts/change.md
 
-   A Change shall record durable architecture/implementation decisions and
-   evidence, changed artifacts, applicable targeted unit verification, and
-   applicable acceptance results. Artifact rows shall assign targeted unit
-   verification (or reasoned non-applicability) to Developer
-   (``SYSP_REQ_DEVELOPER``), domain-organized requirement tests, adversarial
-   scenario walkthroughs for unautomated behavior, the Change's single
-   full-suite gate, and User-validation means to Tester (``SYSP_REQ_TESTER``),
-   and recorded-result review to Quality, with commands and results. Actors
-   iterating before Tester shall run targeted checks for their changed
-   surface; Quality's own check execution shall require a recorded
-   insufficiency reason.
+   Part 2 ``## Records`` shall capture durable proof-of-work tables, with
+   every substantive entry anchored to a Git commit hash:
+
+   - ``### Impact`` (SDD templates; omitted in ontology-free ``generic``) —
+     filled by ``Architect`` using the project's impact skill script as the
+     authoritative source for discovered Need IDs, recording the ``Impact
+     query`` line (start IDs, direction, depth), one row per reported ID with disposition
+     ``no change | modified | added | removed``, and a Git hash. Directly
+     identified artifacts outside the script's reach are recorded separately
+     from the script results.
+   - ``### Architecture Decision Records (ADR)`` — ``Architect``'s durable
+     architecture decisions with rationale and Git hash (plus an optional
+     ``Ontology Binding`` note only when an SDD ontology lacks ``doc`` Needs
+     or typed links).
+   - ``### Design Decision Records (DDR)`` — ``Developer``'s durable
+     implementation and design decisions with rationale and Git hash.
+   - ``### Infrastructure & Tooling`` — follows DDR and records ``Admin``'s
+     directly confirmed changes or no-change assessments as
+     ``Surface | Change or assessment | Rationale | Commit``; left empty when
+     ``Infrastructure Impact`` is ``n/a``.
+   - ``### Verification`` — tiered verification records with commands,
+     outcomes, and Git hashes: ``Developer`` targeted checks (or reasoned
+     non-applicability), ``Tester`` domain requirement tests, adversarial
+     scenario walkthroughs for unautomated Markdown behavior, single
+     full-suite gate run, and User-validation means, ``Admin`` verification
+     checks, and ``Technical Writer`` factual-owner review. Standard Change
+     templates do not require a separate executed-test-case register;
+     projects with formal evidence requirements may add one.
+   - ``### Findings & Final Approval`` — ``Quality``'s findings table using
+     the uniform ``Round | Severity | Goal | Owner | Finding or approval |
+     Commit`` schema and max-5 review rounds escalation from
+     ``SYSP_REQ_CONTRACT_STATE`` (listing currently open ``reopened`` items,
+     or one explicit ``No findings`` row when clean) and ``Quality``'s final
+     approval record, both with Git hash.
 
    Executable and machine-checkable structural verification (per
    ``SYSP_REQ_CODING_GUIDELINES``) shall be automated; missing applicable
-   automation shall remain an open quality issue with task, owner and
-   completion evidence. Unautomated Markdown behavior and content shall
-   receive Tester's recorded scenario walkthrough where acceptance testing
-   applies and Quality's recorded review. Quality evidence shall record a
-   current judgment, applied methods with scope, evidence, findings and
-   limits, and only open issues returned to affected owners.
+   automation remains an open finding. As ``Checked by`` on all technical
+   Goals, ``Quality`` shall review recorded evidence and MECE/Trace results
+   first (running its own checks only with a recorded insufficiency reason),
+   guard Contracts against procedural workflow-prose creep, mark passing Goals
+   ``checked @ <sha>``, and mark any failing Goal ``reopened`` back to its
+   ``Owner``.
 
-.. vc:: Change test evidence identifies the responsible producer
+.. vc:: Change Records capture hash-anchored proof of work
    :id: SYSP_VC_CHANGE_VERIFICATION_1
    :status: approved
    :verifies: SYSP_REQ_CHANGE_VERIFICATION
 
-   Decision and test records identify artifacts, Developer's targeted checks
-   (or reasoned non-applicability), Tester's domain requirement checks,
-   adversarial walkthroughs and single full-suite gate run, and recorded
-   results.
+   Part 2 ``## Records`` provides ``Impact`` (disposition for every
+   impact-script ID and separate direct artifact entries in canonical and
+   ``tool-dev``, omitted in ``generic``), ``ADR`` (Architect), ``DDR``
+   (Developer), ``Infrastructure & Tooling`` (Admin), ``Verification``,
+   and ``Findings & Final Approval`` (explicit ``No findings`` row when clean
+   plus final approval), each anchored with Git commit hashes.
 
-.. vc:: Change verification gaps remain actionable
+.. vc:: Tiered verification and Quality Goal checking remain distinct
    :id: SYSP_VC_CHANGE_VERIFICATION_2
    :status: approved
    :verifies: SYSP_REQ_CHANGE_VERIFICATION
 
-   Missing applicable automation has an open issue with task, owner and
-   completion evidence; unautomated Markdown behavior and content have
-   Tester's applicable walkthrough and Quality's recorded review.
-
-.. vc:: Change Quality state remains current
-   :id: SYSP_VC_CHANGE_VERIFICATION_3
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_VERIFICATION
-
-   Review fields expose the current judgment, method scope/evidence/findings/limits
-   and only actionable open issues assigned back to artifact owners.
-
-.. vc:: Change Quality reviews existing results before execution
-   :id: SYSP_VC_CHANGE_VERIFICATION_4
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_VERIFICATION
-
-   Quality reviews recorded results first; each check it executes has a recorded
-   reason why those results could not support the judgment.
+   Developer runs targeted checks, Tester runs domain checks, adversarial
+   walkthroughs, and the single full-suite gate, and Quality acts as
+   ``Checked by`` on technical Goals — reviewing recorded results first,
+   reopening failing Goals directly to their Owners, and guarding against
+   workflow prose.
 
 .. req:: Change Validation And Closure
    :id: SYSP_REQ_CHANGE_CLOSURE
    :status: approved
    :implements: SYSP_US_CHANGE_CONTRACT
    :specializes: SYSP_REQ_CHANGE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/change.md
+   :realized_by: docs/Syspilot Contracts/change.md, profiles/tool-dev/contracts/change.md, profiles/generic/contracts/change.md
 
-   Quality shall communicate ``proceed`` and evidence directly to Project
-   Manager before outcome presentation and User validation.
-   Applicable User decisions shall reach Project Manager directly before recording;
-   forwarded claims shall establish neither Quality nor User decisions.
-   User validation shall become ``not applicable`` only through explicit
-   delegation recorded at its row, never through Operation Mode or a claim of
-   validation that did not occur.
+   ``Quality`` shall own ``User Validation`` inside the assigned crew
+   worktree, where the feature branch and built environment are active, and
+   present the observable outcome directly to the ``User`` after all technical
+   Goals are ``checked @ <sha>`` and ``Findings & Final Approval`` records
+   ``No findings`` and final approval. ``User`` shall set ``User Validation``
+   to ``checked @ <sha>`` directly; forwarded claims establish neither Quality
+   nor User decisions, and ``n/a`` applies only through explicit User
+   delegation (never through ``Operation Mode``).
 
-   Project Manager shall close only with terminal evidence for all included
-   artifacts/gates, Quality proceed, demonstrated outcome, explicit validation
-   disposition and recorded integration state.
+   ``Project Manager`` shall complete ``Integration & Closure`` only when all
+   other non-``n/a`` Goals are ``checked @ <sha>``. Closure shall:
 
-   The Closure checklist shall explicitly require the feature branch to be
-   squash-integrated into ``development`` before closure. A ``Version control``
-   row marked ``not applicable`` shall satisfy that item only with its recorded
-   reason. Shipped Flight Profile templates shall use ``{integration branch}``
-   for the corresponding target.
+   - squash-integrate the feature branch into ``development`` (or
+     ``{integration branch}`` in Flight Profiles) under the
+     integration-branch Resource Mutex lock (unless ``Branch`` is recorded
+     ``n/a`` with reason),
+   - commit the closure record and push ``development`` (``{integration
+     branch}``) to its configured remote (recording local-only when no remote
+     is configured; a failed push blocks closure; feature branches stay
+     local),
+   - record ``syspilot.contract-statistics`` in ``.syspilot/stats/``, and
+   - release the integration-branch and crew Resource Mutex locks.
 
-   The Closure checklist shall also require pushing ``development`` (or
-   ``{integration branch}`` in the generic example) to its configured remote
-   after squash-integration and committing the closure record, when a remote is
-   configured. In a local-only repository without a configured remote,
-   recording that no remote is configured satisfies that item; a failed push
-   when a remote is configured leaves the item open and blocks closure. Feature
-   branches remain local.
-
-.. vc:: Change validation has direct decision provenance
+.. vc:: User Validation occurs in the crew worktree with direct User acceptance
    :id: SYSP_VC_CHANGE_CLOSURE_1
    :status: approved
    :verifies: SYSP_REQ_CHANGE_CLOSURE
 
-   Presentation follows Quality's direct result; validation is the User's direct
-   decision or explicit row-level delegation, not an Operation Mode inference.
+   ``User Validation`` is owned by ``Quality`` in the assigned crew worktree
+   and checked directly by ``User`` (or explicit delegation), never inferred
+   from ``Operation Mode`` or forwarded claims.
 
-.. vc:: Change closure has no incomplete included artifact
+.. vc:: Change closure enforces integration, push, statistics, and lock release
    :id: SYSP_VC_CHANGE_CLOSURE_2
    :status: approved
    :verifies: SYSP_REQ_CHANGE_CLOSURE
 
-   The closure checklist and completed Contract show terminal evidence,
-   proceed, demonstrated outcome, validation disposition and integration.
-
-.. vc:: Change closure explicitly checks integration
-   :id: SYSP_VC_CHANGE_INTEGRATION_1
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_CLOSURE
-
-   Both Closure checklists contain the integration item: ``development`` in
-   the canonical template and ``{integration branch}`` in the example. An
-   active, unintegrated branch does not satisfy it; completed squash integration
-   or a reasoned ``not applicable`` Version control row does.
-
-.. vc:: Change closure pushes the integration branch when a remote is configured
-   :id: SYSP_VC_CHANGE_INTEGRATION_2
-   :status: approved
-   :verifies: SYSP_REQ_CHANGE_CLOSURE
-
-   Both Closure checklists contain the integration-branch push item after
-   squash-integration and the closure commit: ``development`` in the canonical
-   template and ``{integration branch}`` in the example. A configured remote
-   requires a successful push to satisfy the item (a failed push blocks
-   closure); a local-only repository with no configured remote satisfies the
-   item by recording that no remote is configured.
+   ``Integration & Closure`` requires all other active Goals to be
+   ``checked @ <sha>`` and enforces squash-integration into ``development`` /
+   ``{integration branch}``, remote push (or local-only record; failed push
+   blocks), contract statistics capture, and Resource Mutex lock release
+   without promotion to ``main``.

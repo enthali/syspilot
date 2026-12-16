@@ -20,7 +20,7 @@ python .github/skills/syspilot.contract-statistics/scripts/contract_stats.py <co
 
 ## Window
 
-- **Start:** the earliest commit by author date, across all branches and following file moves, whose version of the Contract shows the start gate as approved. The gate is the row `Contract release` (Change) or `Release start` (Release) whose status starts with `approved`. Commit messages are never read.
+- **Start:** the earliest commit by author date, across all branches and following file moves, whose version of the Contract shows the User's start gate (`Intent & Release` or `Release start` with `User` as checker and `checked @ <sha>`, or legacy `Contract release` / `Release start` starting with `approved`). Commit messages, later Goals, and re-release rows are never used.
 - **End:** the time the skill runs.
 - `--start` and `--end` (ISO timestamps) override either. `--contract-file` names the Contract path when the name does not locate it.
 - Sessions count when they ran in the repository checkout, in an active Git worktree reported by `git worktree list --porcelain`, or below `<repo>.worktrees/` next to the repository, which also holds removed Jarvis worktrees. Sibling repositories whose names merely share a prefix do not count. The actor name is taken from `Actor "<name>"` in the session summary, so a worktree Actor appears as its own row, for example `Developer@<worktree>`.
@@ -32,4 +32,4 @@ Header (window, start source, crew filter and source, commits), usage table per 
 
 ## Failure
 
-The skill exits non-zero with a message and writes no record when the session store `~/.copilot/session-store.db` is missing, no commit shows the gate as approved and no `--start` is given, crew options conflict or a crew name is unsafe, or the active selection's window holds no usage.
+The skill exits non-zero with a message and writes no record when the session store `~/.copilot/session-store.db` is missing, no commit shows a checked or approved start gate and no `--start` is given, crew options conflict or a crew name is unsafe, or the active selection's window holds no usage.

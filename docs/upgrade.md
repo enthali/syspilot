@@ -98,13 +98,13 @@ leave before new actors arrive, for the reason given under Pitfalls.
    for Sphinx-Needs SDD, or `profiles/generic/` for ontology-free CDD).
    Syspilot's own `docs/Syspilot Contracts/` and `docs/Syspilot Actors/` stay
    its working artifacts. Copy the Contracts you use, each under its own file
-   name, and start with the Change Process and the Contract Documents method it
-   links to; the others can follow later. Process Change needs the Change Process,
-   the Release process needs only the method. An upgrade runs no Setup, so write your
-   project's Contract registry yourself, in the Contracts folder you chose
-   (Setup names it `docs/<Project name> Contracts/` after the project): list
-   exactly the Contracts you
-   copied, with the text of `profiles/<id>/contracts/index.md` above its
+   name, and start with the Change Contract and the Contract Documents method it
+   links to; the others can follow later. Process Change needs the Change
+   Contract; Release and Model Considerations need only the method. An upgrade
+   runs no Setup, so write your project's Contract registry yourself, in the
+   Contracts folder you chose (Setup names it `docs/<Project name> Contracts/`
+   after the project): list exactly the Contracts you copied, with the text of
+   `profiles/<id>/contracts/index.md` above its
    `Processes` heading as the preamble, which is what Setup does. Install
    the actors' registry the same way, in the folder you chose for the role cards
    (Setup: `docs/<Project name> Actors/`). Use project-root-relative paths in
@@ -182,9 +182,9 @@ leave before new actors arrive, for the reason given under Pitfalls.
   different file at a path Syspilot needs is integrated only with the User's
   approval, and otherwise blocks Setup. Existing role or agent files are not
   covered, so step 3 and step 6 are yours.
-- **Typed links and `doc` Needs may be missing.** The Change template assumes
-  them. A project without them adds the optional `Ontology Binding` subsection,
-  which maps each Contract artifact to the project's own artifact kind.
+- **Typed links and `doc` Needs may be missing.** An SDD project without them
+  can add an `Ontology Binding` note under `### Architecture Decision Records
+  (ADR)` in its Change Contract, mapping artifacts to its own kinds.
 - **Old negations and next steps survive cleanup.** The check-in found them
   after the cleanup had missed them. A check-in answered by a weaker model gives
   a weaker check, so run it with the model you use for real work.

@@ -49,9 +49,11 @@ Contract Statistics
 
    The window shall start at the first commit, in the history of the Contract's
    file across all branches and following renames, whose version of the file
-   shows the User's start gate as ``approved``. That gate is the row
-   ``Contract release`` in a Change Contract and ``Release start`` in a Release
-   Contract; the rule reads the row's status and never a commit message. The
+   shows the User's start gate. Consolidated Contracts use the ``Intent &
+   Release`` or ``Release start`` Goal, with ``User`` as checker and a
+   ``checked @ <sha>`` status. Legacy records retain ``Contract release`` or
+   ``Release start`` with ``approved``. The rule reads the committed gate
+   row, never a commit message, later Goal or re-release. The
    window shall end when the skill runs, which the Project Manager does at
    checkout. Explicit start and end times shall override both.
 
@@ -73,9 +75,9 @@ Contract Statistics
    :status: approved
    :verifies: SYSP_REQ_CONTRACT_STATISTICS_SKILL
 
-   For a Change Contract and a Release Contract whose commit messages contain
-   no release wording, the window starts at the first commit whose file version
-   shows the gate ``approved``, including after the file was moved.
+   Consolidated and legacy Change and Release records select the first
+   committed User start gate, including after a move. Open or done Goals,
+   checked non-start Goals and re-release do not start a window.
 
 .. vc:: Explicit times produce the validated figures
    :id: SYSP_VC_CONTRACT_STATISTICS_SKILL_2
@@ -173,20 +175,19 @@ Contract Statistics
    :implements: SYSP_US_CONTRACT_STATISTICS
    :realized_by: profiles/tool-dev/contracts/change.md
 
-   The Closure checklist of the Change and Release Contracts in each shipped
-   Flight Profile shall contain an item for running the statistics skill at
-   checkout, by the Project Manager, after validation. It is a checkout step,
-   not an artifact or gate row, and the Contract shall hold no statistics
-   evidence.
+   The closure Goal of the Change and Release Contracts in each shipped
+   Flight Profile shall require the Project Manager to run the statistics
+   skill at checkout after validation. It is not a separate Goal or gate;
+   the usage figures remain in the local statistics record.
 
-.. vc:: Closure checklists name the statistics step
+.. vc:: Closure Goals require statistics at checkout
    :id: SYSP_VC_CONTRACT_STATISTICS_CLOSURE_1
    :status: approved
    :verifies: SYSP_REQ_CONTRACT_STATISTICS_CLOSURE
 
    The Change and Release Contracts in ``profiles/tool-dev/contracts/`` and
-   ``profiles/generic/contracts/`` each contain the checklist item, and no
-   artifact row or Contract field records statistics.
+   ``profiles/generic/contracts/`` each require statistics at closure without
+   a separate statistics Goal or a Contract field containing the figures.
 
 .. req:: Setup Prepares Contract Statistics
    :id: SYSP_REQ_SETUP_STATISTICS

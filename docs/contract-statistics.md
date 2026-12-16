@@ -1,9 +1,10 @@
 # Contract Statistics
 
 The `syspilot.contract-statistics` skill records actor usage during a Contract's
-time window. The Project Manager runs it at checkout, after validation, as a
-closure step for Change and Release Contracts. It is not another artifact or
-gate, and the statistics are not copied into the Contract.
+time window. The Project Manager runs it at checkout, after validation, as part
+of the closure Goal (`Integration & Closure` or `Closure`) for Change and
+Release Contracts. It is not a separate Goal or gate, and the usage figures stay
+in the local statistics record rather than being copied into the Contract.
 
 For a Release, the window covers running the Release Contract itself, not an
 aggregate of the Changes it publishes.
@@ -33,10 +34,13 @@ trigger Setup's blocker for ignored generated destinations.
 ## Choose the Window
 
 By default, the start is the earliest commit by author date in the Contract
-file's history whose version shows its start gate as approved. The search spans
-all branches and follows file moves; it reads the gate row, not commit-message
-wording. The recognized gates are `Contract release` for a Change and
-`Release start` for a Release. The end is the time the command runs.
+file's history whose version shows the User's start gate. The search spans
+all branches and follows file moves; it reads the committed gate row, never
+commit-message wording, later Goals, or re-release rows. Consolidated
+Contracts use the `Intent & Release` (Change) or `Release start` (Release) Goal
+with `User` as checker and a `checked @ <sha>` status; legacy records retain
+`Contract release` (Change) or `Release start` (Release) with a status starting
+with `approved`. The end is the time the command runs.
 
 Use `--start` or `--end` with an ISO timestamp to override either boundary;
 include `Z` or a UTC offset to make the timezone explicit. A timestamp without
@@ -125,7 +129,7 @@ not an attribution to actors.
 ## If It Fails
 
 The command exits non-zero with a diagnostic and writes no record when the
-store is missing, conflicting or invalid crew arguments are given, no approved
-start gate is found without an explicit start, or the window contains no usage
-after any active crew filter. Check the named input or boundary rather than
-treating a missing record as zero usage.
+store is missing, conflicting or invalid crew arguments are given, no
+checked or approved start gate is found without an explicit start, or the
+window contains no usage after any active crew filter. Check the named input or
+boundary rather than treating a missing record as zero usage.
