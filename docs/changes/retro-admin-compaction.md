@@ -1,6 +1,6 @@
 # Change Contract: Retro Admin Sync and Compaction
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -31,8 +31,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -53,9 +53,18 @@ Enhance the Project Manager's Retro skill to:
 | **Example Sync** | Technical Writer | Applicable profile artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ cd8b9f4 |
 | **Acceptance Testing** | Tester | Verification demonstrates the Intent. | Quality | checked @ b431fb9 |
 | **User Validation** | Quality | The result is presented from the crew worktree and accepted directly by User against the Intent. | User | checked @ 4437e37 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; the feature is squash-integrated and pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; the feature is squash-integrated and pushed, statistics recorded, and locks released. | — | done @ 31e3de7 |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `e878597`. Squash integration `31e3de7`
+preserved Setup's Jarvis Flow prerequisite and Retro's Admin exchange and
+compaction dispatch guidance in the profile description. The integration
+was pushed to `origin/development` after 72 tests and the strict documentation
+build passed without warnings. The local statistics record is
+`.syspilot/stats/retro-admin-compaction-stat.md` (start gate `4cb362e`).
 
 ### Impact
 
