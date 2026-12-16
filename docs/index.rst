@@ -90,6 +90,7 @@ Field Notes
    :caption: Field Notes
 
    experiences/index
+   experiences/research-probe-before-change
    experiences/north-star-workflow-less-actors
    experiences/beyond-agent-memory
    experiences/auto-agent-messaging
