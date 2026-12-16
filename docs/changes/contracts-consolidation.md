@@ -1,6 +1,6 @@
 # Change Contract: contracts-consolidation
 
-**Status:** active<br>
+**Status:** closed<br>
 **Process:** docs/Syspilot Contracts/change.md. Read it first; its rules apply to this Contract.<br>
 **Process owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -80,8 +80,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released after integration |
+| development | Project Manager | held for integration and push; release after the closure push |
 
 ## Intent And Outcome
 
@@ -110,14 +110,14 @@ The included Contracts use the Definitions / Intent / Goals / Records pattern wi
 
 ## Artifacts, Ownership And Process Gates
 
-**Status:** pending
+**Status:** complete
 
 | Artifact or gate | Included | Owner | Completion evidence | Status |
 |---|---|---|---|---|
 | Intent and outcome | yes | Project Manager | Goal, value, scope, and observable outcome reflect the User's four refinements (2026-12-15 21:41) and checker retirement instruction (2026-12-15 23:33). | approved |
 | Contract release | yes | User | User authorization to start the Change; no other actor may set this gate | approved |
 | Contract re-release | yes | User | User approves the widened Intent and authorizes work on the additional scope | approved (entered by Project Manager on the User's explicit instruction, 2026-12-15 13:42) |
-| Version control | yes | Project Manager | Feature branch `contracts-consolidation`; squash-integrated into `development` at closure and `development` pushed | active |
+| Version control | yes | Project Manager | `contracts-consolidation` was squash-integrated as `9c00a95` and pushed to `origin/development` | complete |
 | Infrastructure impact | yes | Admin | Retired-checker reference sweep clear; CI/version check unchanged, profile packaging confirmed, original statistics start recovered, and altered-record strict build and 70/70 QA pass. PM signed off the human gate at `b55eb3b`; details below. | complete |
 | Product specification and architecture decisions | yes | Architect | Manual P-to-R review governs publication; checker-specific Needs and trace links are removed. Prior specification evidence remains below. | complete |
 | User-facing documentation | yes | Technical Writer | Branching and Operations describe the human P-to-R gate; Upgrade removes the duplicate and aligns the optional ADR note. Architect reviewed the latest diff without findings; strict docs 0 warnings and 40 focused tests pass. | complete |
@@ -126,7 +126,7 @@ The included Contracts use the Definitions / Intent / Goals / Records pattern wi
 | Acceptance test design and results | yes | Tester | Renewed on `e4c86e9`: canonical/profile Release and validation ownership, Upgrade/retired-reference cleanup, 40 focused tests, strict docs, a stale-profile mutation control, and the 71-test authoritative suite are complete | complete |
 | Quality review | yes | Quality | Reviewed `ec4a5e7` specs, canonical/profile role cards, guides, tests, MECE/Trace, and 71/71 full suite; judgment is `proceed` and no open quality issue remains | complete |
 | User validation and approval | yes | User | User accepted the observable outcome at `cdd0fb7` in chat on 2026-12-16 | accepted |
-| Closure decision | yes | Project Manager | Final outcome, validation disposition, and integration state are recorded | pending |
+| Closure decision | yes | Project Manager | User acceptance, integration, and verification are recorded in Closure | complete |
 
 ## Architecture And Specification
 
@@ -715,17 +715,17 @@ verifies that the same valid Tag is accepted without optional `<br>`.
 
 ## Closure
 
-**Status:** pending
+**Status:** closed
 
-- [ ] Every included artifact or gate has terminal status and completion evidence.
-- [ ] Intent and outcome are `approved`.
-- [ ] Quality has recorded a `proceed` judgment.
-- [ ] Open Quality Issues contains `None`.
+- [x] Every included artifact or gate has terminal status and completion evidence.
+- [x] Intent and outcome are `approved`.
+- [x] Quality has recorded a `proceed` judgment.
+- [x] Open Quality Issues contains `None`.
 - [x] User validation is `accepted`, or its `not applicable` status and explicit User delegation are recorded in the artifact row.
-- [ ] The feature branch is squash-integrated into `development`.
-- [ ] After the closure commit, `development` is pushed to its configured remote.
-- [ ] Current blocker is `none`.
-- [ ] The observable outcome is demonstrated.
-- [ ] The Project Manager ran the `syspilot.contract-statistics` skill after validation and the record exists in `.syspilot/stats/`.
+- [x] The feature branch is squash-integrated into `development` at `9c00a95`.
+- [x] The integration commit was pushed to `origin/development`; the closure commit is also to be pushed.
+- [x] Current blocker is `none`.
+- [x] The observable outcome is demonstrated.
+- [x] The Project Manager recorded post-validation statistics in `.syspilot/stats/contracts-consolidation-stat.md`; its start gate is `54ad357`.
 
-**Final outcome:** pending
+**Final outcome:** Accepted by the User on 2026-12-16. The integration preserves the remote research note and the agreed regular model-refresh cadence. The integrated tree passed all 71 tests and the strict documentation build using the Crew1 validation environment. No live Release or Setup was run.
