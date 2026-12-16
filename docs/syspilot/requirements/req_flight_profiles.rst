@@ -64,7 +64,7 @@ Flight Profiles
    :status: approved
    :verifies: SYSP_REQ_FLIGHT_PROFILE_PACKAGE
 
-   ``bootstrap/setup.md`` discovers shipped profiles from
+   ``profiles/bootstrap.md`` discovers shipped profiles from
    ``profiles/*/profile.toml`` without hardcoding profile-specific Stage 2
    steps and accepts an external profile path conforming to the same manifest
    and entry contract.
@@ -83,7 +83,7 @@ Flight Profiles
    :id: SYSP_REQ_ACTOR_SKILLS_PLACEMENT
    :status: approved
    :implements: SYSP_US_FLIGHT_PROFILES
-   :realized_by: bootstrap/setup.md
+   :realized_by: profiles/
 
    Syspilot shall keep skill placement binary and simple (KISS): either a
    skill is workspace-wide in ``.github/skills/`` (only when every Actor

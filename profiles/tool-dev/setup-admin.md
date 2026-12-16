@@ -1,220 +1,153 @@
 # Tool Development Admin Setup
 
-**Status:** preparing | blocked | verified | handed off<br>
-**Executor:** Admin<br>
-**Current responsibility:** Admin | Project Manager<br>
-**Current blocker:** none | {unmet condition and required action}<br>
+**Status:** active<br>
+**Definitions:** inline below<br>
+**Contract owner:** Admin<br>
+**Current responsibility:** Admin<br>
+**Current blocker:** none<br>
 **Target project root:** {path}<br>
-**Provided release tag:** {exact SemVer tag}<br>
-**Pinned Core commit:** pending | {full SHA}<br>
-**Profile source:** pending | {pinned Core commit for `tool-dev`}<br>
-**Project name:** pending | {confirmed project name}<br>
 **Flight profile:** `tool-dev`<br>
 
-This is the Sphinx-Needs Stage 2 Contract for the selected Tool Development
-profile. Materialize it as `.syspilot/setup-admin-contract.md` from the
-recorded profile source. Core release identity and Core license/notice assets
-remain pinned to the Core commit.
+## Definitions
 
-## Handover Log
+- **Source:** Bootstrap's `.syspilot/bootstrap.md` contains the Setup Decision
+  Records. This Contract is the committed `.syspilot/setup-admin-contract.md`
+  copied from the selected profile's `entry`.
+  Core license assets come from the pinned Core commit. The profile's
+  `profile.toml` defines its Card, entry and installable Contracts. Detailed
+  installation and preservation requirements are in
+  `docs/syspilot/requirements/req_setup.rst` in the pinned Core source.
+- **Status:** `open` is pending, `done @ <sha>` cites the Owner's evidence
+  commit, `checked @ <sha>` records the named checker's acceptance, `reopened`
+  records a finding, and `n/a` requires a reason. The Contract is `active`,
+  `blocked` with a concrete blocker, or `closed` after Project Manager's ACK.
+  Preserve the Setup branch and existing project files for recovery.
+- **Plan:** Inspect the target, configured Actor folder, session tools, local
+  and remote branches, occupied and ignored destinations, and the clean-tree
+  state. Missing required file, terminal, Actor or messaging tools are explicit
+  blockers with enablement guidance. Run pre-write `git check-ignore` for
+  `.github/instructions/`, `.syspilot/LICENSE` and conditional
+  `.syspilot/NOTICE`. An audited,
+  platform-appropriate script uses the same operations for `--dry-run` and
+  execution; the dry run reports all creates, retains, collisions, approved
+  integrations, verification and blockers before confirmation.
+- **Plan defaults:** Propose the project folder name, existing release trunk
+  and `development` integration branch, or `main` and `development` for a new
+  repository. Single-branch mode is an explicit User choice. Inspect each
+  remote: use a local integration branch, track an agreeing remote-only
+  branch, or create it from the release branch only when absent. Conflicting
+  remotes or unresolved collisions block. Default to every Contract in
+  `profile.toml`; `contract-documents.md` and `change.md` are mandatory.
+  Preserve existing coding guidelines or propose
+  `scaffold/coding-guidelines.md`. Record project name, branches, Contracts,
+  guidelines, toolchain, collisions, additive integrations and authorization
+  for execution, commit, merge, Crew1 sync and handoff in one plan. Commit
+  the plan for the User's single confirmation (`checked @ <plan-sha>`).
+  Material changes require approval of the revised committed plan.
+- **Tools and documentation:** The plan identifies Python 3.13+, `uv` and
+  Sphinx-Needs 4.1.0+, their paths and versions, and any installation method
+  and destination. Reuse suitable environments; authorize additions before
+  installation and verify them in a fresh process. Preserve an existing
+  ontology and documentation environment independently; otherwise install the
+  profile ontology and neutral documentation scaffold. Use a literal
+  `needs_from_toml` binding only with a supported version, and approve existing
+  documentation integrations additively. Provision or reuse the Crew1
+  environment from a reproducible source without changing a preserved main
+  environment; record its executable and version before verification.
+- **Installation:** Install the approved profile role cards, Contracts and
+  generated registries in project-named folders, coding guidelines, instructions
+  in `.github/instructions/`, all profile skills in
+  `<jarvis-actors-folder>/skills/`, and ignored `.syspilot/stats/`. No profile
+  skills go in `.github/skills/`. Substitute confirmed branch placeholders only
+  in `change.md` and `release.md`; keep `model-considerations.md` unchanged.
+  Retain identical files; differing release-owned license assets block and other
+  differing destinations require approved integration. Ignored required outputs
+  block without an approved policy change. Preserve both Setup records outside
+  the installed Contracts.
+- **Baseline:** `.syspilot/project.toml` records `schema_version = 1`,
+  `source_repo`, `source_tag`,
+  `source_commit`, `flight_profile = "tool-dev"`, `project_name`,
+  `release_branch`, `integration_branch`, `installed_contracts` and
+  `baseline_status`. Copy the pinned `LICENSE` and conditional `NOTICE` to
+  `.syspilot/`, preserving root license files. The baseline stays `preparing`
+  until Continuation, the User-checked Setup Plan, Project Installation and
+  Actors, Crew & Resources are complete and verification evidence is satisfied.
+  Verification & Baseline sets it to `verified`; a later integration failure
+  blocks handoff without reverting it.
+- **Actors and resources:** Create or retain root Admin, Project Manager and
+  Research, plus Architect, Admin, Developer, Technical Writer, Tester and
+  Quality in the `Crew1` worktree. Created Actor summaries are the profile
+  seeds rendered as single lines (`../skills` for root, `../../skills` for
+  crew). Replace a newly created Admin's temporary context with its seed; a
+  pre-existing Admin self-checks its role-card reference. Inspect other
+  pre-existing memory read-only and request consent before onboarding an Actor
+  with missing references. Verify each Actor's enclosing worktree and
+  ignore state; add `.github/agents/` to the target `.gitignore` unless
+  tracked. Declare compatible `Crew1`, release and integration branch, and
+  `release-slot` resources without acquiring them. Verify registered Actor
+  addresses and the Crew1 worktree separately. Stage 2 creates Actors through
+  `jarvis_createActor` without an `initialMessage` or explicitly opening chats.
+  Disclose and leave `jarvis.actors.openSessionOnCreate` unchanged; a chat
+  opened by Jarvis under the effective setting does not block Setup. Do not edit
+  other Actors' memory or model settings. Root Actor manual creation may be
+  offered when the tool is missing, with name-by-name User confirmation;
+  missing Crew1 creation requires `#jarvis_core_createActor` in the open
+  workspace and blocks continuation.
+- **Verification and integration:** Verify source integrity, declared output
+  inventory, installed structure, Actor registration and project preservation.
+  The allowed changes are the two Setup records, recorded Bootstrap Jarvis
+  side effects, declared outputs and approved integrations. Record the strict
+  documentation warning count; it must be zero. After Verification & Baseline
+  is done and the record agrees with the baseline, commit and merge into the
+  confirmed integration branch, leaving a distinct release branch untouched.
+  Verify committed license assets, sync Crew1 to the integrated detached commit
+  and run the target strict build there with zero warnings.
+- **Handoff:** Record the integrated state, Crew1 sync evidence and handoff
+  summary in a pre-transfer commit. Mark Handoff Readiness `done @ <sha>`
+  using that evidence commit, set `Current responsibility` to Project Manager
+  and append the Handover log in one commit on the integration branch. Send
+  `Installation complete, welcome to this project`
+  with profile, branches, installed Contracts, selected ontology and path,
+  and a request for Project Manager to review ontology fit. On send failure,
+  preserve the transfer commit and provide the User the manual chat, record
+  path and refresh route. Report sent/awaiting until Project Manager refreshes
+  context, verifies the transfer and readiness, records `checked @ <sha>` in
+  its ACK commit and closes the Contract.
 
-Append one line in the commit that changes `Current responsibility` to
-`Project Manager`.
+## Handover log
 
-| Date | Time | From | To | Note |
-|--|--|--|--|--|
+| Date-Time | From Actor | To Actor | Note |
+|---|---|---|---|
 
-## Phase 1: Verify Continuation
+## Intent
 
-1. Read Admin's `context.md`, role card, and `.syspilot/setup-contract.md`.
-   Verify Admin authority, target, next Contract, pinned Core commit, selected
-   `tool-dev` profile, profile source, and release tag. Stop on disagreement.
-2. Materialize this runbook from the profile source, record continuation
-   acknowledgement, and commit the Setup record before other changes.
-3. Confirm Jarvis `>= 0.42.0` and actually offered callable tools. If
-   `jarvis_createActor` is absent from the Admin chat, record that root
-   `Project Manager` and `Research` permit the manual ACTORS `+` fallback, but
-   `Role@Crew1` creation will block until the User opens the Admin workspace
-   window and enables `#jarvis_core_createActor`.
-4. Keep Bootstrap's Actors-folder scan as the before state.
+Install the selected Tool Development profile and transfer the verified project
+and Crew1 to Project Manager.
 
-## Phase 2: Preflight And Draft The Plan
+## Goals
 
-Inspect target state without modifying it. Run these checks:
-
-- Python 3.13+, `uv`, and Sphinx-Needs 4.1.0+ in a fresh process; reuse suitable
-  tools and record any missing-host-tool installation needed;
-- existing branch topology, Crew1, worktrees, remotes, coding guidelines,
-  documentation build, dependencies, ontology, `.gitignore`, and Actor paths;
-  inspect local trunks and every configured remote for the proposed release and
-  integration branches;
-- destination collisions, ignored outputs, and Bootstrap Jarvis side effects:
-  `# BEGIN JARVIS MANAGED`, `.github/agents/*.agent.md`, and untracked
-  `<jarvis-actors-folder>/Admin/`;
-- pre-write `git check-ignore` for `.github/instructions/`,
-  `.syspilot/LICENSE`, and conditional `.syspilot/NOTICE`;
-- clean-tree disposition allowing only Setup records and the recorded Bootstrap
-  Jarvis side effects above;
-- available profile Contracts and all required source files.
-
-Generate one temporary platform-appropriate setup script from this inventory.
-Run `--dry-run` through the same operation path used for execution and report
-every create, retain, collision, approved integration, verification, and blocked
-output. Only then prepare one consolidated plan with:
-
-- project name (folder name proposed);
-- release/integration branches (detected trunk + `development`; fresh Git uses
-  `main` + `development`; override remains available) and the selected
-  integration-branch execution path: use an existing local branch, create a
-  local tracking branch from one agreeing remote-only reference, or create it
-  from the release branch only when absent locally and on every inspected
-  remote;
-- all profile Contracts by default (`contract-documents.md`, `change.md`,
-  `release.md`, `process-change.md`, `model-considerations.md`);
-- existing coding guidelines or `docs/coding-guidelines.md`;
-- Sphinx-Needs environment and dependency plan;
-- profile assets, Actors, Crew1, resources, and the observed deviations;
-- the dry-run result and every required additive integration or collision
-  disposition;
-- one authorization covering final execution, commit, merge into
-  `{integration branch}`, Crew1 synchronization, and the PM handoff.
-
-Ask the User once to confirm or edit this plan. Missing required host tools are
-authorized in this plan. Unresolved collisions or material deviations are
-shown there and block only if not approved.
-
-## Phase 3: Confirm And Execute
-
-1. Confirm or edit the plan once. The confirmation authorizes only the recorded
-   dry-run operations and dispositions.
-2. Before execution, require a material-difference decision if the target
-   changed since the dry-run. Otherwise execute the same operation path without
-   another normal-path prompt.
-3. Preserve existing project files. Commit only declared Setup outputs, both
-   Setup records, and approved additive edits.
-
-## Installation Inventory
-
-| Job | Mode | Source | Destination | Required verification |
+| Goal | Owner | Oracle | Checked by | Status |
 |---|---|---|---|---|
-| Actor role cards | copy 8 | `actors/` | `docs/<Project name> Actors/` | exact role set and generated registry |
-| Contracts | copy selected | `contracts/` | `docs/<Project name> Contracts/` | mandatory dependencies; branch placeholders substituted only in `change.md`/`release.md`; `model-considerations.md` is copied without substitution |
-| Contract registry | generate | `contracts/index.md` preamble + selection | `docs/<Project name> Contracts/index.md` | links exactly installed Contracts |
-| Coding guidelines | preserve or copy | confirmed path or `scaffold/coding-guidelines.md` | confirmed path or `docs/coding-guidelines.md` | existing byte state or source-identical copy |
-| Profile skills | additive copy | `skills/` | `<jarvis-actors-folder>/skills/` | six skills, including `syspilot.retro`; zero profile skills in `.github/skills/` |
-| Instructions | additive copy | `instructions/` | `.github/instructions/` | `syspilot.contract-handling.instructions.md` exists |
-| Ontology | preserve or copy | existing binding or `ontology/` | existing path or `docs/<Project name> Ontology/` | no overwrite; strict zero-warning build |
-| Documentation | preserve or create absent files | `scaffold/docs-build.py` + defined `conf.py`/`index.rst` scaffold | `docs/` | no overwrite; strict zero-warning build |
-| Environment | preserve/install | existing environment or `scaffold/requirements.txt` | `.venv` and Crew1 environment | Python 3.13+, `uv`, Sphinx-Needs 4.1.0+, fresh-process verification |
-| Statistics | create/ignore | target root | `.syspilot/stats/` + `.gitignore` | ignored without duplication |
-| License/notice | retain/copy | pinned Core tree | `.syspilot/LICENSE` and optional `.syspilot/NOTICE` | source-identical, committed persistence |
-| Setup records | retain | Bootstrap + this record | `.syspilot/setup-contract.md`, `.syspilot/setup-admin-contract.md` | neither installed as a Contract |
-| Actors | create/retain | role cards + `seeds/` | 3 root + 6 Crew1 Actors | exact rendered seed and role path |
-| Baseline | generate | recorded plan/Core/profile source | `.syspilot/project.toml` | parseable, `flight_profile = "tool-dev"`, matching branches and sources |
+| **Continuation** | Admin | Admin's context and role are refreshed; the Bootstrap handover, Setup Decision Records and this record agree; acknowledgement is committed before other target writes. | — | open |
+| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | open |
+| **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | open |
+| **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | open |
+| **Verification & Baseline** | Admin | Integrity, inventory, preservation and the zero-warning documentation build pass; the verified baseline agrees with this record. | — | open |
+| **Integration & Crew1 Sync** | Admin | The approved outputs are integrated, committed license assets verified, and Crew1 synced with a zero-warning build. | — | open |
+| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | open |
 
-Generate `.syspilot/project.toml` with:
+## Records
 
-```toml
-schema_version = 1
-source_repo = "https://github.com/enthali/syspilot"
-source_tag = "{provided tag}"
-source_commit = "{full Core commit SHA}"
-flight_profile = "tool-dev"
-project_name = "{confirmed project name}"
-release_branch = "{confirmed release branch}"
-integration_branch = "{confirmed integration branch}"
-installed_contracts = ["contract-documents.md", "change.md", "release.md", "process-change.md", "model-considerations.md"]
-baseline_status = "preparing"
-```
+### Continuation acknowledgement
 
-## Phase 4: Actors, Crew, And Resources
+### Setup Plan
 
-1. Create or retain root `Project Manager`, `Research`, and `Admin`, plus
-   `Architect@Crew1`, `Admin@Crew1`, `Developer@Crew1`,
-   `Technical Writer@Crew1`, `Tester@Crew1`, and `Quality@Crew1`.
-2. Pass each created Actor its rendered seed as one physical-line summary.
-   Replace project paths and `{skills relpath}` (`../skills` root,
-   `../../skills` crew). The only profile skill links are those declared by the
-   corresponding seed.
-3. Verify new Admin from `{ created: true, path }` and disk readback. Replace a
-   Bootstrap-created Admin's temporary context with its Tool Development seed;
-   preserve a pre-existing Admin's memory and let it perform only the deferred
-   role-card self-check.
-4. For other pre-existing Actors, compare expected seed references read-only.
-   Send one onboarding request only for a missing reference and only with the
-   User consent already represented in the plan.
-5. Probe each Actor directory's actual enclosing Git worktree. Add or verify its
-   ignore rule additively; add `.github/agents/` to the target checkout's
-   `.gitignore` unless already tracked. Never silently change another worktree.
-6. Declare/reuse `Crew1`, `{integration branch}`, `{release branch}`, and
-   `release-slot`, omitting duplicate single-branch names. Acquire none.
-7. Prepare Crew1's `.venv` from this profile's
-   `profiles/tool-dev/scaffold/requirements.txt` for a pristine target; reuse a
-   suitable shared/external environment, or derive it from the target's
-   declared dependency source plus approved profile additions.
-8. When `jarvis_createActor` is unavailable, offer ACTORS `+` only for absent
-   root `Project Manager` and `Research`, using each exact name and rendered
-   one-line seed summary and requiring name-by-name User confirmation plus path
-   readback. Never offer it for `Role@Crew1`; stop with the open-window and
-   `#jarvis_core_createActor` blocker until worktree creation is available.
+### Project Installation
 
-## Phase 5: Verify
+### Actors, Crew & Resources
 
-Initialize every mandatory gate as `pending`. Record evidence and exactly one
-terminal `passed` or `failed` status:
+### Verification & Baseline
 
-| Gate | Owner | Status | Pass condition and evidence |
-|---|---|---|---|
-| Integrity | Admin | pending | release-owned and seeded copies match their declared sources, with only approved substitutions |
-| Inventory | Admin | pending | every written destination is declared; no unapproved extra output |
-| Structure | Admin | pending | instruction, six skills, selected Contracts, ontology, registries, and both project folders exist |
-| Actors | Admin | pending | 3 root + 6 crew Actors, Crew1 registration, exact created seeds, preserved pre-existing memory, and resolved skill links |
-| Documentation | Admin | pending | target strict build succeeds with the recorded warning count zero |
-| Project preservation | Admin | pending | only both Setup records, the allowed Bootstrap Jarvis side effects, declared outputs, and approved integrations changed |
+### Integration & Crew1 Sync
 
-Keep delivery outside the mandatory gate set:
-
-| Delivery | Owner | Status | Condition and evidence |
-|---|---|---|---|
-| PM handoff | Admin / Project Manager | pending | Admin sends only after verified integration; Project Manager's first refreshed ACK commit sets delivery `passed` and the record `handed off` |
-
-Admin alone records each gate. Any `pending` or `failed` gate keeps the Contract
-`blocked`, records a named gate/action blocker, keeps
-`baseline_status = "preparing"`, and prevents handoff. After every mandatory
-gate is `passed`, record status `verified` in this Contract and
-`.syspilot/project.toml`, then re-read both and compare source, profile,
-branches, project, Contracts, and baseline. Stop on any disagreement.
-
-## Phase 6: Integrate
-
-With the previously confirmed authorization, commit the Setup outputs and both
-records, then realize the confirmed integration-branch path: use the existing
-local branch; for a unique remote-only branch, create a local tracking branch
-from that remote reference; or create it from `{release branch}` only when truly
-absent. Stop with a named blocker if configured remotes disagree, the confirmed
-release branch is missing, or a branch/merge conflict occurs. Merge into
-`{integration branch}` and leave a distinct `{release branch}` untouched.
-Verify committed `.syspilot/LICENSE` and optional `NOTICE` with `git ls-tree`,
-then synchronize Crew1 to the integrated detached commit and run the target
-strict build there with zero warnings.
-
-## Phase 7: Handoff
-
-Re-read this record, Bootstrap, and `.syspilot/project.toml`; stop on any
-disagreement. Keep status `verified`, set `Current responsibility` to
-`Project Manager`, append the handover log, commit on `{integration branch}`,
-and leave the separate `PM handoff` delivery row `pending` with a send evidence
-field. Send `Installation complete, welcome to this project` with profile,
-branches, Crew1, installed Contracts, selected ontology, and its fit-review
-request. A failed send leaves the handoff commit unchanged, changes no delivery
-status, and gives the User the manual Project Manager chat, record path, and
-refresh route. Until the Project Manager's first refreshed authority/ACK commit
-sets `handed off` and the delivery row `passed`, report only sent/awaiting, not
-completion.
-
-## Failure And Resume
-
-Failure before target writes leaves only the two records and `blocked`.
-After writes it leaves a concrete blocker, exact disposition, and the dedicated
-Setup branch. Cleanup is Git-only; never delete pre-existing or User-owned
-files.
+### Handoff Readiness

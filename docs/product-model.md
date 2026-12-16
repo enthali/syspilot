@@ -162,21 +162,20 @@ open work, and who currently owes the next state change.
 ## Product and Instance Are Different Things
 
 Product artifacts live in their canonical repository locations: Core Contracts,
-Bootstrap (`bootstrap/setup.md`), self-contained Flight Profiles (`profiles/`),
+Bootstrap (`profiles/bootstrap.md`), self-contained Flight Profiles (`profiles/`),
 role cards, specifications, skills, instructions, and code are developed where
 their owning structures place them. In an adopting project, `.github/` holds
 installed agents and instructions, `docs/<Project name> */` holds the
 profile's role cards and Contracts (plus ontology when the profile uses one),
 and `<jarvis-actors-folder>/skills/` holds the profile's Actor-scoped skills.
-For a pristine project, the initiating Copilot session runs Bootstrap, which
-pins the Core release commit, selects one Flight Profile (`tool-dev` by
-default, `generic`, or an external profile), records the validated profile
-source, and prepares Admin. Admin then runs the selected profile's Stage 2
-Setup Contract (`profiles/<selected-id>/setup-admin.md` or the external
-profile's entry path) from that recorded profile source (the pinned Core
-commit for shipped profiles, or the recorded external source for an external
-profile), while keeping Core release identity and `.syspilot/LICENSE` /
-`.syspilot/NOTICE` pinned to the Core commit. Neither step creates a persistent
+For a pristine project, the initiating Copilot session runs Bootstrap and pins
+the Core release commit. The User selects one Flight Profile (`tool-dev`,
+`generic`, or an external profile); Bootstrap records its source, commits its
+entry as `.syspilot/setup-admin-contract.md`, and prepares Admin. Admin verifies
+the handoff and runs that committed Stage 2 record. The profile source is the
+pinned Core commit for shipped profiles or the recorded external source for an
+external profile, while Core release identity and `.syspilot/LICENSE` /
+`.syspilot/NOTICE` remain pinned to the Core commit. Neither step creates a persistent
 Setup actor or a second source of truth in the product repository. After successful `tool-dev` Setup, the Project
 Manager presents the selected ontology to the User for an explicit fit
 decision. Acceptance starts normal intake; an adjustment request starts a

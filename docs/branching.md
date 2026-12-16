@@ -83,26 +83,26 @@ turns out to be wrong months later. The branch keeps them available for
 
 ## Setup Uses Its Own Branch
 
-Pristine Setup (`bootstrap/setup.md`) brings stricter branch rules,
+Pristine Setup (`profiles/bootstrap.md`) brings stricter branch rules,
 because it writes into a project that does not know Syspilot yet:
 
-- Bootstrap creates `setup/syspilot-<tag>` automatically from verified clean
-  `HEAD` without a separate branch-approval prompt, stopping only on branch
-  collision or creation failure.
+- Bootstrap selects `setup/syspilot-<tag>` before committing Setup records.
+  New repositories start on `main`. Uncommitted project changes, respecting
+  `.gitignore`, are committed separately before Setup records. If the Setup
+  branch cannot be selected, Setup stops.
 - The installation runs only on that branch.
-- A failed mandatory gate leaves the branch in place for inspection and the
-  Contract `blocked`.
-- Git is the cleanup boundary. Discarding the Setup branch returns the project
-  to its exact starting state, which is why Setup deliberately implements no
-  rollback mechanism of its own.
+- A failed prerequisite or other actionable blocker leaves the branch in place
+  for inspection and the Contract `blocked`; the Contract can remain `active`
+  while Goals are unfinished.
+- Git is the boundary for committed Setup changes. Setup does not implement a
+  separate rollback.
 - Admin Setup inspects local and remote trunk branches and proposes the release
   and integration branches inside the single consolidated Stage 2 plan
   confirmation: existing repositories default to the detected trunk +
-  `development`, and freshly initialized repositories with only `master` rename
-  `master` to `main` and create `main` + `development`. Only an explicit User
-  choice makes the two names the same.
-- Once the consolidated Stage 2 plan authorizes execution and integration and
-  every mandatory gate passes, Admin Setup merges the Setup branch into the
+  `development`, while new repositories start on `main`. Only an explicit
+  User choice makes the two names the same.
+- Once the User checks the committed Stage 2 plan and verification is
+  complete, Admin Setup merges the Setup branch into the
   confirmed integration branch without a second integration prompt. It reuses an
   existing local branch, tracks a remote-only branch from its remote reference
   to preserve its history, or creates an absent branch from the release branch.

@@ -13,7 +13,7 @@ need?"
 Syspilot separates its shared Contract-Driven Development Core from selectable
 **Flight Profiles** under `profiles/`:
 
-- **`profiles/tool-dev/` (default):** Specification-Driven Development with
+- **`profiles/tool-dev/`:** Specification-Driven Development with
   Sphinx-Needs for developer tools, VS Code extensions, CLI utilities, and
   libraries. Includes the starting 7-type ontology, Sphinx-Needs scaffold, and
   Impact, Ontology, MECE, Trace, Contract Statistics, and Retro skills.

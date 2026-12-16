@@ -11,11 +11,11 @@ Actor-Skill (`syspilot.contract-statistics`), Migration Map Actor-Skill
 In the Migration Contract, the crew Architect owns feasibility assessment;
 Research may contribute through a read-only consultation.
 
-Git, GitHub Copilot, and Jarvis Core 0.42.0 or newer are required. Python, `uv`,
-Sphinx-Needs, a `.venv`, an ontology, and a documentation build are not
-required at Setup; Actor-scoped helper scripts use standard-library Python 3
-when invoked. Downstream projects own and can adapt the installed content
-without changing Syspilot Core.
+Git, GitHub Copilot, Jarvis Core 0.42.0 or newer, and Jarvis Flow are required.
+Python, `uv`, Sphinx-Needs, a `.venv`, an ontology, and a documentation build
+are not required at Setup; Actor-scoped helper scripts use standard-library
+Python 3 when invoked. Downstream projects own and can adapt the installed
+content without changing Syspilot Core.
 
 Select this profile when Contracts and durable evidence are useful but the
 repository has no Sphinx-Needs specification method. Select `tool-dev` for the

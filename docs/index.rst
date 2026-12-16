@@ -9,8 +9,8 @@ ownership, evidence, and current responsibility visible while work progresses.
 .. note::
 
     Pristine Setup uses two Contracts from the release you choose: Core
-    Bootstrap (``bootstrap/setup.md``) prepares Admin and lets you select one
-    **Flight Profile** (``tool-dev`` by default for Sphinx-Needs SDD, or
+    Bootstrap (``profiles/bootstrap.md``) prepares Admin and lets you select one
+    **Flight Profile** (``tool-dev`` for Sphinx-Needs SDD, or
     ``generic`` for ontology-free Contract-Driven Development), and the
     profile's Admin Setup installs and verifies the project. Start with
     :doc:`getting-started` for installation, and see :doc:`operations` for the

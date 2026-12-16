@@ -194,8 +194,8 @@ supported path rather than an incidental detail.
 |---|---|
 | The roles | [docs/Syspilot Actors/](Syspilot%20Actors/index.md) |
 | The processes and their canonical templates | [docs/Syspilot Contracts/](Syspilot%20Contracts/index.md) |
-| Self-contained Flight Profile packages that Setup installs into a project | `profiles/tool-dev/` (Sphinx-Needs SDD default) and `profiles/generic/` (ontology-free CDD), with `actors/`, `contracts/`, `skills/`, and optional `ontology/` |
+| Self-contained Flight Profile packages that Setup installs into a project | `profiles/tool-dev/` (Sphinx-Needs SDD) and `profiles/generic/` (ontology-free CDD), with `actors/`, `contracts/`, `skills/`, and optional `ontology/` |
 | What a Contract Document must contain | [Contract Documents](Syspilot%20Contracts/contract-documents.md) |
 | One bounded change | [The Change process](Syspilot%20Contracts/change.md) |
-| Installing Syspilot into a project | Pristine Setup (`bootstrap/setup.md`) |
+| Installing Syspilot into a project | Pristine Setup (`profiles/bootstrap.md`) |
 | The method in motion | [The Change Contract](change-contract.md) |

@@ -22,12 +22,10 @@ Pristine Syspilot Setup
    Given a supported project with no confirmed Syspilot installation and the
    exact release tag supplied by the bootstrap prompt (or automatically
    resolved to the latest published SemVer tag when omitted),
-   When Bootstrap runs from the initiating Copilot session on an automatically
-   created dedicated Setup branch to establish Jarvis and Admin, select a
-   Flight Profile, and queue the Admin Setup Contract, and Admin continues from
-   the recorded profile source (that same pinned Core revision for shipped
-   profiles, or the validated external profile source while keeping Core
-   release identity pinned to that revision) to run preflight and ``--dry-run``
+   When the initiating session establishes Jarvis, the User selects a Flight
+   Profile, Bootstrap commits its Admin Setup Contract on the Setup branch,
+   and Admin verifies the handoff and runs the committed Contract, including
+   preflight and ``--dry-run``
    before one consolidated Stage 2 plan confirmation, then verify or provision
    tools, install and verify the project, root Actors, default ``Crew1``
    worktree crew and Resource Mutex declarations,
@@ -38,34 +36,19 @@ Pristine Syspilot Setup
    handoff; or the active Contract remains blocked with actionable evidence and
    does not claim installation success.
 
-.. ac:: Bootstrap queues Admin continuation without waiting
+.. ac:: Bootstrap commits the Setup records and supplies Admin continuation
    :id: SYSP_AC_SETUP_2
    :status: approved
    :validates: SYSP_US_SETUP
 
    Given an initiating Copilot session starting Pristine Setup,
    When Bootstrap completes,
-   Then it has established Jarvis Core (and optional Jarvis Flow with User
-   consent, defaulting to ``install`` when absent) and Admin, created a newly
-   created Admin directly via ``jarvis_createActor`` (Chat tool-picker
-   ``#jarvis_core_createActor``) with a recommended Terra or Sonnet model
-   selected from ``jarvis_listModels`` (Chat tool-picker
-   ``#jarvis_core_listModels``; blocking if no suitable model is available
-   instead of starting on the host default, while keeping an existing Admin's
-   model unchanged) and verified registration (via ``{ created: true, path }``
-   plus disk readback of ``<jarvis-actors-folder>/Admin/{actor.yaml,context.md}``
-   and ``.github/agents/Admin.agent.md`` in ordinary Bootstrap chats where
-   ``jarvis_listActors`` is not offered, or up to 3 ``jarvis_listActors``
-   checks after a short wait with a User window-reload recovery loop when
-   ``jarvis_listActors`` is offered), recorded the target, pinned Core source
-   revision, selected Flight Profile, recorded profile source, and concrete
-   next Contract, and queued Admin's continuation request without provisioning
-   the project or remaining crew and without waiting for Admin's reply (or
-   recorded a queueing blocker with a manual prompt in the User's language
-   without claiming delivery); and when the User switches to Admin and enables
-   the required tools, Admin continues from the queued request without
-   recreating the prompt, surfaces any missing tool as a concrete blocker, and
-   records actual continuation separately from the queued request.
+   Then Jarvis Core and Flow are available in the hosting VS Code profile,
+   and the Bootstrap and selected Admin Setup records are committed on the
+   Setup branch. A new root Admin is created with a listed Terra or Sonnet
+   model requested and the continuation supplied as its initial message, or
+   the User receives the continuation prompt for an approved existing Admin.
+   Admin's later committed acknowledgement records continuation.
 
 .. ac:: Setup creates usable Actors and a building documentation
    :id: SYSP_AC_SETUP_3
@@ -91,16 +74,16 @@ Pristine Syspilot Setup
    and the project's documentation builds with zero warnings without any page
    or asset of the source project.
 
-.. ac:: Setup claims only what its gates show
+.. ac:: Setup claims only what its Goal evidence shows
    :id: SYSP_AC_SETUP_4
    :status: approved
    :validates: SYSP_US_SETUP
 
-   Given a Setup run in which Actor discovery is still pending or the
-   documentation build reports a warning,
-   When Setup evaluates its mandatory gates,
-   Then the baseline is not verified, the Contract stays blocked with the gate
-   named, and no successful handoff to the Project Manager is made.
+   Given incomplete Actor discovery or a warning in the pre-integration
+   Tool Development documentation build,
+   When Admin evaluates readiness to verify the baseline,
+   Then the baseline remains unverified, the Contract is blocked with a named blocker,
+   and Setup does not hand off to the Project Manager.
 
 .. ac:: Setup finds Jarvis Core where the session runs
    :id: SYSP_AC_SETUP_5

@@ -30,22 +30,21 @@ Install Syspilot into this project.
    SemVer version tags of https://github.com/enthali/syspilot and select the
    latest one automatically (stop with a concrete blocker if tags cannot be
    queried).
-2. Fetch `bootstrap/setup.md` from that exact tag.
-3. Save it unchanged as `.syspilot/setup-contract.md` in this repository, and
-   make sure it is the only change in the working tree.
-4. Execute that Contract from top to bottom. It owns every further step,
+2. Fetch `profiles/bootstrap.md` from that exact tag.
+3. Save it unchanged as `.syspilot/bootstrap.md` in this project.
+4. Follow Bootstrap. It owns every further step,
    question, blocker, and the final handoff.
-
-If the Contract does not describe a step you need, consult me on how to
-proceed.
 ```
 
 That is the entire entry point. It resolves the latest SemVer tag (or uses the
-tag you named), automatically opens a Setup branch, lets you confirm one
-**Flight Profile** (`tool-dev` by default for Sphinx-Needs SDD, or `generic` for
+tag you named), selects `setup/syspilot-<tag>`, lets you choose one
+**Flight Profile** (`tool-dev` for Sphinx-Needs SDD, or `generic` for
 ontology-free Contract-Driven Development), and hands off to Admin.
-When Bootstrap delivers the continuation, switch to the Admin chat and enable
-its Jarvis tools if needed to continue the installation.
+Bootstrap commits uncommitted project changes, respecting `.gitignore`, in a
+separate pre-Setup commit before committing Setup records.
+When Bootstrap hands off, switch to the Admin chat and enable its Jarvis tools
+if needed. For an existing Admin approved for reuse, pass it the continuation
+prompt Bootstrap provides.
 See [Getting started](docs/getting-started.md) for what happens next, and for
 an overview of the supported setup.
 
@@ -96,11 +95,14 @@ decide who can make the next useful move.
   the others. Without it, Syspilot is a filing system with strong opinions.
   Install [`enthali.jarvis-core`](https://marketplace.visualstudio.com/items?itemName=enthali.jarvis-core)
   (version 0.42.0 or newer) and you have actors.
-- For the default `tool-dev` Flight Profile: Python 3.13 or newer, `uv`, and
+- [`enthali.jarvis-flow`](https://marketplace.visualstudio.com/items?itemName=enthali.jarvis-flow)
+  is a separate extension that visualizes messages between actors. Bootstrap
+  requires both Core and Flow to be available in the hosting VS Code profile.
+- For the `tool-dev` Flight Profile: Python 3.13 or newer, `uv`, and
   [Sphinx-Needs](https://sphinx-needs.readthedocs.io/) on top of Sphinx, which
   turns requirements into a linked, validated graph instead of a folder of
   hopeful prose. For ontology-free Contract-Driven Development (`generic`),
-  Git, GitHub Copilot, and Jarvis Core are enough — no Python, `uv`,
+  Git, GitHub Copilot, Jarvis Core, and Jarvis Flow are enough — no Python, `uv`,
   Sphinx-Needs, or ontology is required.
 
 Sphinx and Sphinx-Needs are the currently supported specification-graph
@@ -118,17 +120,15 @@ profile's tooling, not Syspilot's Core Contracts.
 
 ## Optional Extensions
 
-- **[`enthali.jarvis-flow`](https://marketplace.visualstudio.com/items?itemName=enthali.jarvis-flow)**
-  is highly recommended. It draws the messages travelling between actors, which
-  turns "who is waiting on whom?" from a guess into a picture.
 - **[`enthali.jarvis-kanban`](https://marketplace.visualstudio.com/items?itemName=enthali.jarvis-kanban)**
   gives actors, projects, and events their own kanban boards as plain YAML in
   the entity folder. Handy for project management, and pleasantly hard to
   desynchronise from reality, since the board is a file the actors read and
   write like any other.
 
-`enthali.jarvis-core` and the two optional extensions above are all developed
-in the **[`enthali/Jarvis`](https://github.com/enthali/Jarvis)** repository.
+`enthali.jarvis-core`, `enthali.jarvis-flow`, and `enthali.jarvis-kanban` are
+developed in the **[`enthali/Jarvis`](https://github.com/enthali/Jarvis)**
+repository.
 
 ## License
 

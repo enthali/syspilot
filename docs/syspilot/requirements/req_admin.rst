@@ -40,12 +40,11 @@ Admin
    - own the ``Decision`` and ``Agent files`` Goals when assigned the Model
      Considerations Contract (``SYSP_REQ_MODEL_CONSIDERATIONS``); apply the
      chosen model assignments only after the User checks the Decision;
-   - continue a pristine Setup record that the Setup Contract transfers to it
-     because the initiating session lacks the Jarvis messaging tools, by
-     re-reading its context, its role card, and the record, verifying that the
-     header names it as executor, recording its acknowledgement in the record
-     rather than by message, and then acting as the Setup executor under the
-     Setup Contract; and
+   - continue pristine Setup after refreshing its context, role card and
+     Bootstrap record, verifying the committed Handover entry, Setup Decision
+     Records and Admin Setup record under ``SYSP_REQ_SETUP_ADMIN_TRANSFER``, and committing its
+     acknowledgement in the Stage 2 record before executing Stage 2 as its
+     sole executor; and
    - leave release notes and user-facing documentation with the Technical
      Writer, release verification and independent review with Quality, release
      process ownership, release-gate content, workflow-gate acceptance
@@ -74,8 +73,10 @@ Admin
    :status: approved
    :verifies: SYSP_REQ_ADMIN
 
-   The role card requires context, role and record refresh, executor-header
-   verification and acknowledgement in the Setup record before continuing.
+   The role card requires context, role and Bootstrap record refresh, checks
+   of the committed Handover entry, Setup Decision Records and Admin Setup
+   record, and committed
+   acknowledgement in the Stage 2 record before execution.
 
 .. vc:: Admin executes release preflight, archiving, and publication while preserving gate authority
    :id: SYSP_VC_ADMIN_4

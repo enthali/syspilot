@@ -159,7 +159,10 @@ Requirements
    :realized_by: profiles/generic/setup-admin.md
 
    ``profiles/generic/setup-admin.md`` shall continue from the Bootstrap
-   record ``.syspilot/setup-contract.md`` (reading the pinned commit and
+   record ``.syspilot/bootstrap.md`` as a single-part standard Contract
+   (standard Contract header with ``**Status:** active | blocked | closed``,
+   inline ``## Definitions``, ``## Handover log``, ``## Intent``, ``## Goals``,
+   and ``## Records``, reading the pinned commit and
    ``flight_profile = "generic"``, and allowing Bootstrap's Jarvis Core side
    effects — ``# BEGIN JARVIS MANAGED`` in ``.gitignore``,
    ``.github/agents/*.agent.md``, and untracked
@@ -220,12 +223,15 @@ Requirements
      ``exception-only`` User consent before sending onboarding messages via
      ``jarvis_sendMessage`` to pre-existing target Actors missing expected
      starter references);
-   - it shall verify its mandatory gates (Discovery, Source, Installation,
-     Actors) with recorded evidence, persist ``verified`` in both
-     ``.syspilot/setup-admin-contract.md`` and ``.syspilot/project.toml``
-     (``baseline_status = "verified"``) and verify agreement before integration
-     and handoff, integrate into ``{integration branch}`` (leaving
-     ``{release branch}`` untouched when distinct) without a second Phase-6
+   - it shall use ``## Goals`` as its sole ownership and verification table
+     (``Continuation``, ``Setup Plan`` checked by User,
+     ``Project Installation``, ``Actors, Crew & Resources``,
+     ``Verification & Baseline`` without a Sphinx-Needs Documentation Oracle,
+     ``Integration & Crew1 Sync``, and ``Handoff Readiness`` checked by
+     Project Manager), persist ``baseline_status = "verified"`` in
+     ``.syspilot/project.toml`` and verify agreement with this Contract before
+     integration and handoff, integrate into ``{integration branch}`` (leaving
+     ``{release branch}`` untouched when distinct) without a second integration
      prompt, verify committed persistence of ``.syspilot/LICENSE`` (and
      ``.syspilot/NOTICE`` when present) in the integrated commit tree, sync
      ``Crew1``, and hand off to ``Project Manager`` with
@@ -238,10 +244,12 @@ Requirements
    :status: approved
    :verifies: SYSP_REQ_PROFILE_GENERIC_SETUP
 
-   ``profiles/generic/setup-admin.md`` contains no Python, ``uv``,
+   ``profiles/generic/setup-admin.md`` uses the single-part standard Contract
+   format (header, inline ``## Definitions``, ``## Handover log``,
+   ``## Intent``, ``## Goals``, ``## Records``), contains no Python, ``uv``,
    ``sphinx-build``, ``docs-build.py``, ``.venv``, ``docs/conf.py``, or
-   ontology check/installation step, and its verification table omits a
-   Sphinx-Needs Documentation gate.
+   ontology check/installation step, and its ``## Goals`` table omits any
+   Sphinx-Needs Documentation build Oracle.
 
 .. vc:: Generic Setup persists profile metadata and Actor-scoped skills
    :id: SYSP_VC_PROFILE_GENERIC_SETUP_2

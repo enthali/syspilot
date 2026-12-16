@@ -52,6 +52,12 @@ def text(path):
     return path.read_text(encoding="utf-8")
 
 
+def definition(value, name):
+    marker = f"- **{name}:**"
+    body = value.split(marker, 1)[1].split("\n- **", 1)[0]
+    return " ".join(body.split())
+
+
 def unescaped_pipes(value):
     count = 0
     for index, character in enumerate(value):
@@ -130,6 +136,68 @@ class ProfilePackageTests(unittest.TestCase):
                     self.assertEqual((left / path).read_bytes(), (right / path).read_bytes(), path)
             else:
                 self.assertEqual(left.read_bytes(), right.read_bytes())
+
+    def test_setup_admin_installation_and_baseline_match_profile_sources(self):
+        for profile in ("tool-dev", "generic"):
+            with self.subTest(profile=profile):
+                folder = PROFILES / profile
+                manifest = tomllib.loads(text(folder / "profile.toml"))
+                setup = text(folder / "setup-admin.md")
+                installation = definition(setup, "Installation")
+                baseline = definition(setup, "Baseline")
+
+                sentences = re.split(r"(?<=\.)\s+", installation)
+                actor_skill_sentence = next(
+                    (
+                        sentence for sentence in sentences
+                        if "`<jarvis-actors-folder>/skills/`" in sentence
+                    ),
+                    "",
+                )
+                workspace_skill_sentence = next(
+                    (
+                        sentence for sentence in sentences
+                        if "`.github/skills/`" in sentence
+                    ),
+                    "",
+                )
+                self.assertRegex(
+                    actor_skill_sentence,
+                    r"(?i)\binstall\b.*\ball profile skills\b",
+                )
+                self.assertRegex(
+                    workspace_skill_sentence,
+                    r"(?i)\b(?:no|zero)\b.*\bprofile skills\b",
+                )
+
+                baseline_tokens = set(re.findall(r"`([^`]+)`", baseline))
+                self.assertIn(".syspilot/project.toml", baseline_tokens)
+                self.assertIn(f'flight_profile = "{profile}"', baseline_tokens)
+                self.assertIn("baseline_status", baseline_tokens)
+
+                if profile != "generic":
+                    continue
+
+                for placeholder in (
+                    "{integration branch}",
+                    "{release branch}",
+                ):
+                    expected = {
+                        contract
+                        for contract in manifest["contracts"]
+                        if placeholder in text(folder / "contracts" / contract)
+                    }
+                    marker = f"`{placeholder}`"
+                    self.assertIn(marker, installation)
+                    remainder = installation.split(marker, 1)[1]
+                    boundary = re.search(r"\s+and `\{|\;", remainder)
+                    declaration = (
+                        remainder[:boundary.start()]
+                        if boundary
+                        else remainder
+                    )
+                    actual = set(re.findall(r"`([^`]+\.md)`", declaration))
+                    self.assertEqual(actual, expected, placeholder)
 
     def test_generic_has_no_sdd_obligations_or_runtime_gates(self):
         forbidden = (
@@ -529,30 +597,6 @@ class GenericMigrationStructureTests(unittest.TestCase):
             "Research", "Technical Writer", "Tester", "index",
         ])
 
-    def test_setup_wires_optional_migration_and_all_actor_scoped_skills(self):
-        value = text(GENERIC_SETUP)
-        rows = {
-            cells[0]: cells
-            for line in value.splitlines()
-            if line.startswith("| ")
-            for cells in [[cell.strip() for cell in line.strip("|").split("|")]]
-            if len(cells) == 5
-        }
-        contract_row = rows["Contracts"]
-        self.assertIn(MIGRATION_CONTRACT, contract_row[4])
-        self.assertIn("`{integration branch}`", contract_row[4])
-        self.assertIn("`{release branch}`", contract_row[4])
-        skills_row = rows["Profile skills"]
-        self.assertEqual(skills_row[2], "`skills/`")
-        self.assertEqual(skills_row[3], "`<jarvis-actors-folder>/skills/`")
-        self.assertIn("zero profile skills", skills_row[4])
-        self.assertIn(
-            'installed_contracts = ["contract-documents.md", "change.md", '
-            '"release.md", "process-change.md", "migration.md", '
-            '"model-considerations.md"]',
-            value,
-        )
-
     def test_migration_contract_has_two_parts_and_required_structural_anchors(self):
         value = text(GENERIC_MIGRATION)
         part1, part2 = value.split("# Migration Contract: {NAME}", 1)
@@ -698,7 +742,7 @@ class ModelConsiderationsStructureTests(unittest.TestCase):
                 )
                 self.assertTrue(all(row[4] == "open" for row in rows))
 
-    def test_profile_contract_inventory_and_setup_lists_match(self):
+    def test_profile_contract_inventory_matches_manifest(self):
         for profile in ("tool-dev", "generic"):
             with self.subTest(profile=profile):
                 folder = PROFILES / profile
@@ -711,16 +755,6 @@ class ModelConsiderationsStructureTests(unittest.TestCase):
                 for contract in manifest["contracts"]:
                     self.assertRegex(index, rf"(?m)^\s*{re.escape(Path(contract).stem)}$")
 
-                setup = text(folder / "setup-admin.md")
-                match = re.search(
-                    r"(?ms)^installed_contracts = (\[.*?\])$",
-                    setup,
-                )
-                self.assertIsNotNone(match)
-                selected = tomllib.loads(f"installed_contracts = {match.group(1)}")[
-                    "installed_contracts"
-                ]
-                self.assertEqual(selected, manifest["contracts"])
                 contract = text(folder / "contracts" / MODEL_CONSIDERATIONS)
                 self.assertNotIn("{integration branch}", contract)
                 self.assertNotIn("{release branch}", contract)

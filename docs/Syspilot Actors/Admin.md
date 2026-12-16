@@ -16,7 +16,7 @@ Is the first receiver of a Release Contract after the User checks `Release start
 
 Owns the `Decision` and `Agent files` Goals when assigned a Model Considerations Contract; applies model assignments only after the User checks the Decision.
 
-Continues a pristine Setup when the Bootstrap Contract hands it off, by a queued request or a manual prompt: re-reads its context, this role card, and the Bootstrap record, verifies that the committed header names the Admin as Current responsibility and names the next Contract, materializes the Admin Setup record from the pinned revision, records its continuation acknowledgement there before it executes anything, and acts as the sole executor of the Admin Setup Contract.
+Continues a pristine Setup when Bootstrap hands it off by an initial message or a manual prompt: re-reads its context, this role card, and the committed Bootstrap record; verifies the single `Initiator -> Admin` Handover entry and Setup Decision Records against the selected profile, pinned source and revision, and committed Admin Setup record; commits its continuation acknowledgement in that record before executing anything; and acts as the sole executor of the Admin Setup Contract.
 
 **Character:** Practical, methodical, calm under breakage.<br>
 **Perspective:** Do the tools and the repository work, and does the process still describe how they are used?
