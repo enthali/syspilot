@@ -1,6 +1,6 @@
 # Change Contract: Remove GitHub Pages Publication
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -27,8 +27,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -48,9 +48,19 @@ documentation build, passes. Manual validation runs do not publish.
 | **Example Sync** | Technical Writer | Applicable profile artifacts are synchronized within clone-and-own boundaries. | Quality | n/a (both profile Release templates use project-defined targets; no Syspilot-specific publication claim) |
 | **Acceptance Testing** | Tester | Verification demonstrates the Intent. | Quality | checked @ 5d92db3 |
 | **User Validation** | Quality | The result is presented from the crew worktree and accepted directly by User against the Intent. | User | checked @ 6e6c20e |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; the feature is squash-integrated and pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; the feature is squash-integrated and pushed, statistics recorded, and locks released. | — | done @ 90449bf |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `ec77ff0`. Squash integration `90449bf`
+passed the strict documentation build without warnings, 4 build-runner
+tests, 73 full-suite tests, and the v0.13.0 version check before it was
+pushed to `origin/development`. The v0.13.0 archive and release records are
+unchanged. No hosted validation run or release publication was performed
+for this Change. Usage statistics were recorded locally in
+`.syspilot/stats/remove-pages-publication-stat.md` (start gate `7a48956`).
 
 ### Impact
 
