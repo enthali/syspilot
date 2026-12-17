@@ -1,7 +1,7 @@
 Release Contract
 ================
 
-.. req:: Release Contract Process
+.. req:: Release Contract Definitions, Intent And Goals
    :id: SYSP_REQ_RELEASE_CONTRACT
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
@@ -9,29 +9,80 @@ Release Contract
    :realized_by: docs/Syspilot Contracts/release.md
 
    Every publication shall use a Release Contract initialized by Project Manager
-   from the canonical template at ``docs/releases/v{version}.md`` and committed
-   before first handoff to Release. Release shall own the process and closure.
-   The process shall be listed in the registry.
+   from the canonical template at ``docs/releases/v{version}.md`` after
+   acquiring ``release-slot`` and an assigned crew lock via the Jarvis Resource
+   Mutex, creating and checking out a distinct release preparation branch
+   ``release/v{version}`` from ``development`` / ``{integration branch}``
+   inside ``<repo>.worktrees/<crew>``, recording ``**Assigned crew:**`` and
+   ``## Resources`` (covering ``release-slot``, the assigned crew,
+   ``{integration branch}`` and ``{release branch}``, deduplicated in
+   single-branch mode), and committing before first handoff to
+   ``Admin@<crew>``. Release preparation work shall execute on
+   ``release/v{version}`` inside the assigned crew worktree without switching
+   the main checkout off ``development`` / ``{integration branch}``.
+   Project Manager shall own the Contract, what the release gate checks and
+   publishes, and mandatory-consultee
+   acceptance decisions on release workflow or gate changes (while Admin owns
+   workflow wiring and Quality independently reviews changes).
+   The Contract shall be listed in the registry.
 
    Its template shall offer only ``autonomous | user-guided`` with their complete
    rules, agreed with the User; publication shall require the User reachable.
-   Only the User-owned ``Release start`` gate's ``approved`` state shall
-   authorize work. The gate request shall open the Contract in the User's editor.
+   Only the User checking ``Release start`` as ``checked @ <sha>`` shall
+   authorize release work.
 
-   The template shall carry the inherited shared rules, including the Handover
-   log with its short note, and one artifact-table ownership/evidence row for
-   objective/scope, inventory, version, preflight, notes, documentation,
-   infrastructure, verification, publication and closure. Release shall be the
-   sole notes writer; Technical Writer's terminal documentation row shall be
-   checked by Release, not written by it.
+   The canonical template and both Flight Profiles shall use
+   ``SYSP_REQ_CONTRACT_TWO_PART``. Intent shall state the release outcome,
+   included scope and known limitations. Immediately after the User checks
+   ``Release start``, Project Manager hands off to ``Admin@<crew>`` on
+   ``release/v{version}`` inside the assigned crew worktree. The Goals table
+   shall assign these Owner / Checked by pairs (11 Goals):
+
+   - ``Release start``: Project Manager / User (authorizes release preparation
+     only; never authorizes branch or tag push);
+   - ``Change inventory``: Admin / Quality (``Admin@<crew>`` prepares the
+     inventory table and classifications in the crew worktree; Project Manager
+     retains scope and open-Change inclusion authority);
+   - ``Version``, ``Archive``, ``Infrastructure`` and ``Preflight``: Admin /
+     Quality;
+   - ``Release notes``: Technical Writer / User (User reviews the candidate's
+     release notes and checking this Goal explicitly authorizes publication —
+     pushing the release branch and tag — once all technical gates pass);
+   - ``Documentation``: Technical Writer / Quality;
+   - ``Release verification``: Quality / Admin (Admin confirms receipt of
+     Quality's direct proceed and no open findings, not a second Quality
+     review);
+   - ``Publication``: publishing Admin / Project Manager (``Admin@<crew>`` in
+     two-branch mode inside the crew worktree; root ``Admin`` only in
+     single-branch mode on a clean shared main checkout);
+   - ``Closure``: Project Manager / ``—`` (administrative completion at
+     ``done @ <sha>`` once all prior active Goals are ``checked @ <sha>``).
+
+   Quality's max-5 review rounds rule (``SYSP_REQ_CONTRACT_STATE``) applies in
+   a Release only to findings against Release-Contract work itself (such as
+   archive, release notes, version, or release docs); any product or code
+   defect outside Release-Contract scope cannot be fixed inside a Release and
+   shall immediately block and escalate to Project Manager to abort the
+   release for remediation via a Change Contract.
+
+   Records shall hold the version, inventory, preflight commands and results,
+   trigger and runner evidence, verification, uniform
+   ``### Findings & Final Approval``
+   (``Round | Severity | Goal | Owner | Finding or approval | Commit``),
+   authorizations and publication/closure evidence. Profile commands and
+   publication destinations shall stay project-specific; Generic shall not
+   require Syspilot's toolchain. Technical Writer shall be the sole writer of
+   ``docs/releasenotes.md`` and user-facing documentation.
 
 .. vc:: Release initialization establishes an authorized Contract
    :id: SYSP_VC_RELEASE_CONTRACT_1
    :status: approved
    :verifies: SYSP_REQ_RELEASE_CONTRACT
 
-   The registered process initializes the record at the stated path with
-   Release as first receiver and closure owner.
+   The registered Contract initializes the record at the stated path with
+   ``**Assigned crew:**``, ``## Resources``, ``Admin@<crew>`` as first receiver
+   after the User checks ``Release start``, and Project Manager as Contract and
+   closure owner.
 
 .. vc:: Release mode requires a reachable User
    :id: SYSP_VC_RELEASE_CONTRACT_2
@@ -47,23 +98,26 @@ Release Contract
    :verifies: SYSP_REQ_RELEASE_CONTRACT
 
    Project Manager opens the Contract in the User's editor in the same step
-   that requests the User-owned Release start gate.
+   that requests the User's Release start check.
 
 .. vc:: Release work starts only with the User release gate
    :id: SYSP_VC_RELEASE_CONTRACT_5
    :status: approved
    :verifies: SYSP_REQ_RELEASE_CONTRACT
 
-   Every release start path requires the sole User-owned Release start gate
-   to be approved.
+   Every release start path requires the User's ``checked @ <sha>`` on
+   ``Release start``; this does not authorize push or publication.
 
 .. vc:: Release artifact ownership has a single statement
    :id: SYSP_VC_RELEASE_CONTRACT_3
    :status: approved
    :verifies: SYSP_REQ_RELEASE_CONTRACT
 
-   All declared artifacts have one owner/evidence row and inherited shared rules;
-   notes belong to Release, other documentation to Technical Writer.
+   All declared Goals have one Owner and one checker (or ``—`` on
+   administrative ``Closure``) in Part 2, with Intent immediately before Goals
+   and evidence in Records. The User alone checks the two distinct
+   authorization Goals (``Release start`` for preparation and
+   ``Release notes`` for release-notes review and publication authorization).
 
 .. req:: Release Change Inventory And Archive
    :id: SYSP_REQ_RELEASE_INVENTORY
@@ -72,15 +126,31 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Release shall require each included Change closed or a recorded User decision
-   for its inclusion while open. Its required inventory check verifies the ``Example sync`` row of each
-   included Change that carries one as ``complete`` or reasoned ``not applicable``.
-   Example updates shall not be deferred to release-time merging.
+   Project Manager shall retain scope and open-Change inclusion authority,
+   requiring each included Change closed or a recorded User decision for its
+   inclusion while open. Immediately after ``Release start``,
+   ``Admin@<crew>`` shall prepare ``Change Inventory`` on
+   ``release/v{version}`` inside the assigned crew worktree, verifying the
+   ``Example Sync`` Goal of each included Change that carries one as checked
+   or reasoned ``n/a`` (recognizing legacy ``complete`` or reasoned
+   ``not applicable`` rows and recording absence for older Changes).
+   Flight Profile sync updates shall not be deferred to release-time merging.
 
-   Before preflight, Release shall commit content-unchanged moves of all included
-   Change Contracts to ``docs/changes/v{version}/`` on ``development``.
+   Before preflight, ``Admin@<crew>`` shall commit content-unchanged moves of
+   all included Change Contracts to ``docs/changes/v{version}/`` on the release
+   preparation branch ``release/v{version}`` inside the assigned crew worktree.
    Internal relative links shall not be rewritten. No shipped Contract shall
    remain directly in ``docs/changes/``.
+
+   ``Change Inventory`` shall explicitly distinguish user-facing Changes from
+   Process Change contracts and purely internal Changes (those with no
+   user-facing product impact). All included Changes stay in ``Change Inventory``
+   and are archived under ``docs/changes/v{version}/``, while user-facing
+   release notes (``docs/releasenotes.md`` in Syspilot, ``{release notes file}``
+   in Flight Profile templates) cover only user-facing Changes in integration order
+   and exclude Process Change contracts and purely internal Changes. Quality's
+   independent release verification shall check release-notes coverage only for
+   user-facing entries.
 
 .. vc:: Release inventory has a disposition for every included Change
    :id: SYSP_VC_RELEASE_INVENTORY_1
@@ -88,7 +158,8 @@ Release Contract
    :verifies: SYSP_REQ_RELEASE_INVENTORY
 
    Each included Change is closed or explicitly User-approved while open;
-   its existing Example sync row is complete or reasoned not applicable.
+   its existing Example Sync Goal is checked or reasoned n/a, or its legacy
+   Example sync row is complete or reasoned not applicable.
 
 .. vc:: Release archives Change records before verification
    :id: SYSP_VC_RELEASE_INVENTORY_2
@@ -98,6 +169,17 @@ Release Contract
    Git history shows content-unchanged moves into the version archive before P;
    no included record remains flat, and a move after P fails the record rule.
 
+.. vc:: Release notes cover only user-facing Changes while inventory archives all
+   :id: SYSP_VC_RELEASE_INVENTORY_3
+   :status: approved
+   :verifies: SYSP_REQ_RELEASE_INVENTORY
+
+   The canonical and Flight Profile Release templates distinguish user-facing
+   Changes from Process Change and purely internal Changes in ``Change Inventory``,
+   archive every included Change under ``docs/changes/v{version}/``, require
+   release-notes entries only for user-facing Changes, and instruct Quality to
+   check release-notes coverage only for user-facing entries.
+
 .. req:: Release Local Preflight
    :id: SYSP_REQ_RELEASE_PREFLIGHT
    :status: approved
@@ -105,7 +187,9 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Preflight shall run on the intended ``development`` commit P after notes,
+   Preflight shall run on the intended commit P on the release preparation
+   branch ``release/v{version}`` (branched from ``development`` /
+   ``{integration branch}`` inside the assigned crew worktree) after notes,
    version heading, documentation and archived Changes are committed.
    It shall record commands, commit and results for exactly four local checks:
    build-runner tests, strict clean documentation build, release QA suites and
@@ -156,11 +240,11 @@ Release Contract
    only while heading parsing stays in the checker and configuration; a new
    parser file shall join the list.
 
-   At release start, Release shall assess the sufficiency of Admin's workflow
-   facts, path list and environment-change statement as mandatory consultee,
-   and record which triggers fired. Every successful tag run shall record
-   run, commit, runner image and resolved build-tool versions in the release
-   record as the next environment-comparison baseline.
+   Admin shall record workflow facts, the trigger path list, the
+   environment-change statement and which triggers fired, and Quality shall
+   review their sufficiency in Release verification. Every successful tag run
+   shall record run, commit, runner image and resolved build-tool versions in
+   the release record as the next environment-comparison baseline.
 
 .. vc:: Revalidation is conditional on observable staleness
    :id: SYSP_VC_RELEASE_REVALIDATION_1
@@ -179,13 +263,14 @@ Release Contract
    The recorded list contains the required inputs; release notes are excepted
    only under the two-parser condition, with new parser paths included.
 
-.. vc:: Release assesses revalidation evidence at release start
+.. vc:: Revalidation evidence is recorded by Admin and reviewed by Quality
    :id: SYSP_VC_RELEASE_REVALIDATION_3
    :status: approved
    :verifies: SYSP_REQ_RELEASE_REVALIDATION
 
-   At release start, Release records whether Admin's workflow facts, path list
-   and environment-change statement suffice to determine the triggers.
+   Admin records workflow facts, path list, environment-change statement and
+   fired triggers, and Quality reviews their sufficiency in Release
+   verification.
 
 .. vc:: Revalidation branch push has explicit User authorization
    :id: SYSP_VC_RELEASE_REVALIDATION_4
@@ -203,78 +288,6 @@ Release Contract
    Each successful tag run records run, commit, runner image and resolved
    build-tool versions for the next release's environment comparison.
 
-.. req:: Release Record Commit Boundary
-   :id: SYSP_REQ_RELEASE_RECORD
-   :status: approved
-   :implements: SYSP_US_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_RELEASE_CONTRACT
-   :realized_by: scripts/check_release_record.py
-
-   At publication, Release shall run ``scripts/check_release_record.py`` with
-   P, release commit R and tag. It shall read committed Git state, not the
-   working tree, and write nothing.
-   The check shall require P as ancestor of R and exactly one changed path,
-   ``docs/releases/v{version}.md``, with no rename, mode change or deletion.
-   The record shall exist at P and R, contain P's full SHA in an evidence cell
-   at R, and have a ``Version:`` line equal to the tag without ``v`` and the
-   newest notes heading, obtained through the shared version checker.
-   Success shall exit ``0``; failure shall exit ``1`` with the failing condition
-   first on stderr. No publication shall proceed on failure.
-
-.. vc:: Record checking accepts only the permitted committed path
-   :id: SYSP_VC_RELEASE_RECORD_1
-   :status: approved
-   :verifies: SYSP_REQ_RELEASE_RECORD
-
-   An evidence-only record change passes; unrelated ancestry, a second path,
-   rename, mode change or deletion fails without writing files.
-
-.. vc:: Record checking validates both records and version evidence
-   :id: SYSP_VC_RELEASE_RECORD_2
-   :status: approved
-   :verifies: SYSP_REQ_RELEASE_RECORD
-
-   Absent P/R records, missing full P SHA and mismatched Version/tag/newest
-   heading each fail with exit 1 and a condition-first diagnostic.
-
-.. req:: Release Record Protected Content
-   :id: SYSP_REQ_RELEASE_RECORD_CONTENT
-   :status: approved
-   :implements: SYSP_US_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_RELEASE_RECORD
-   :realized_by: scripts/check_release_record.py
-
-   Record comparison shall reject a P-to-R change in:
-
-   - Operation Mode;
-   - ``Objective And Scope``, ``Version`` or ``Change Inventory`` sections;
-   - ``Artifact or gate``, ``Included`` or ``Owner`` cells of any artifact row;
-   - any cell of ``Objective and scope``, ``Release start`` or ``Version`` rows;
-   - the preflight command list; or
-   - Release Verification's version/tag text.
-
-   The check shall require every second-level template heading at R, checking
-   presence only, and fail on an unreadable expected heading/table row.
-   Diagnostics shall name the missing heading or changed protected block.
-   Remaining fields, results, log, publication/closure evidence and unprotected
-   narrative may differ; automation shall not claim to enforce evidence-only changes.
-
-.. vc:: Protected-content mutations cannot inherit preflight
-   :id: SYSP_VC_RELEASE_RECORD_CONTENT_1
-   :status: approved
-   :verifies: SYSP_REQ_RELEASE_RECORD_CONTENT
-
-   One-at-a-time mutations of each protected block fail and identify that block.
-   Allowed evidence/status/log changes pass.
-
-.. vc:: Missing record structure fails explicitly
-   :id: SYSP_VC_RELEASE_RECORD_CONTENT_2
-   :status: approved
-   :verifies: SYSP_REQ_RELEASE_RECORD_CONTENT
-
-   Removing any second-level heading or an expected parsed heading/row fails;
-   heading presence alone makes no claim about order or narrative content.
-
 .. req:: Release Record Review And Isolation
    :id: SYSP_REQ_RELEASE_RECORD_REVIEW
    :status: approved
@@ -282,24 +295,31 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Quality and Release shall review the complete P-to-R record diff before
-   publication, including authorization and unprotected content. Changed
-   release content, procedures or failure rules shall be rejected or require
-   new preflight; every other changed path shall also require new preflight.
+   Before either publication push, Quality and Admin shall each review the
+   complete, unfiltered ``git diff P R`` between the preflighted commit P and
+   the exact release commit R, and record their dispositions. R shall descend
+   from P. The diff shall show only evidence lines in
+   ``docs/releases/v{version}.md``, with no rename, deletion, or mode change.
+   Reviewers shall confirm that R records P's full SHA and contains the
+   User-checked ``Release notes`` Goal and explicit publication authorization
+   required by ``SYSP_REQ_RELEASE_AUTHORIZATION``. Non-evidence changes,
+   including any other changed path, shall be rejected or require new preflight.
 
    The record-only exception shall hold only while the build excludes
-   ``docs/releases/`` and the record checker is its only reader.
+   ``docs/releases/`` and no automated build, QA, or publication step uses
+   those records as inputs.
    The introducing Change and any later Change adding a reader shall evidence
    this with the configuration exclusion and a build/QA run using an altered
    record, not a reference scan alone.
 
-.. vc:: Manual record review covers what automation does not
+.. vc:: Manual record review gates publication on evidence-only changes
    :id: SYSP_VC_RELEASE_RECORD_REVIEW_1
    :status: approved
    :verifies: SYSP_REQ_RELEASE_RECORD_REVIEW
 
-   Quality and Release's full-diff dispositions reject non-evidence content
-   changes or require fresh preflight; bounded automation is not treated as proof.
+   Quality and Admin's dispositions for the exact P and R confirm the
+   evidence-only diff and the recorded P and User authorization. Non-evidence
+   edits or a second changed path block reuse of preflight.
 
 .. vc:: Record isolation supports reuse of preflight evidence
    :id: SYSP_VC_RELEASE_RECORD_REVIEW_2
@@ -308,30 +328,36 @@ Release Contract
 
    Configuration excludes release and archived Change records. Evidence for
    the introducing/reader-adding Change includes altered-record build and QA,
-   with no additional reader of the release record.
+   with no automated build, QA, or publication dependency on the release record.
 
-.. req:: Release Push Authorization
+.. req:: Release Notes Review And Publication Authorization
    :id: SYSP_REQ_RELEASE_AUTHORIZATION
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Publication shall require the User's explicit authorization to push ``main``
-   and the tag, distinct from Release start.
-   The authorization shall acknowledge local-only tests, runner execution first
-   proven by the tag run, a new-version fix without moving the tag after failure,
-   and any triggered validation-only run before push.
-   It shall be committed in the record on ``development`` after P and before
-   the merge to R, and reviewed by Quality; no append-only mechanism shall be claimed.
+   Publication shall require the User's review of the candidate's release
+   notes and explicit authorization to push ``main`` (``{release branch}``)
+   and the tag once all technical gates pass, recorded as the User-checked
+   ``Release notes`` Goal (``checked @ <sha>``) distinct from
+   ``Release start``. When requesting this check, Technical Writer shall
+   present the release-notes file and Contract to the User.
+   The combined authorization shall acknowledge local-only tests, runner
+   execution first proven by the tag run, a new-version fix without moving the
+   tag after failure, and any triggered validation-only run before push.
+   It shall be committed in the record on ``release/v{version}`` before the
+   merge to R, and reviewed by Quality; no append-only mechanism shall be
+   claimed.
 
-.. vc:: Tagged state already contains the reviewed push authorization
+.. vc:: Tagged state already contains the reviewed publication authorization
    :id: SYSP_VC_RELEASE_AUTHORIZATION_1
    :status: approved
    :verifies: SYSP_REQ_RELEASE_AUTHORIZATION
 
-   Git history places the record-only authorization commit between P and R;
-   R contains all acknowledgements and Quality's review covers them.
+   Git history places the record-only User-checked ``Release notes``
+   publication authorization before R; R contains all acknowledgements and
+   Quality's review covers them.
 
 .. req:: Release Publication Evidence And Failure
    :id: SYSP_REQ_RELEASE_PUBLICATION
@@ -340,9 +366,33 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Publication shall require Quality's direct ``proceed`` judgment from recorded
-   commands/results and no open issue. Release shall push ``main`` before the
-   tag, placing the tag only on R on ``main``.
+   Before any publication branch or tag push, the candidate P shall have
+   passed preflight and any validation-only run required by
+   ``SYSP_REQ_RELEASE_REVALIDATION``. The validation-only branch push requires
+   its own prior User permission naming that run, distinct from the User's
+   ``Release start`` check and the User-checked ``Release notes`` publication
+   authorization.
+   Publication also requires Quality's direct ``proceed`` judgment with
+   ``No findings`` in ``### Findings & Final Approval`` and completed Admin and
+   Quality full-diff review of P to R (``SYSP_REQ_RELEASE_RECORD_REVIEW``).
+
+   In two-branch mode (``{release branch}``
+   distinct from ``{integration branch}``), ``Admin@<crew>`` shall acquire the
+   ``{release branch}`` Resource Mutex lock, check out ``{release branch}``
+   inside the assigned crew worktree, merge ``release/v{version}`` to form R,
+   push ``main`` / ``{release branch}``
+   before the tag, place the tag only on R on ``main`` / ``{release branch}``,
+   and release the lock. In single-branch mode (``{release branch}`` equals
+   ``{integration branch}``, which remains checked out in the main checkout),
+   ``Admin@<crew>`` shall hand off Publication to root ``Admin`` (so no crew
+   Actor mutates the main checkout): root ``Admin`` shall acquire the shared
+   branch Resource Mutex lock, verify the main checkout is clean (stopping with
+   a concrete blocker if dirty, never stashing or discarding), merge
+   ``release/v{version}`` into ``{release branch}`` on the main checkout to
+   form R, push ``{release branch}``
+   before the tag, record post-tag evidence on ``{release branch}``, release
+   the branch lock, and hand back to root Project Manager for Closure (with no
+   separate back-merge needed).
    The tag shall satisfy ``SYSP_REQ_RELEASE_VERSION``.
 
    The record shall contain P and push authorization before R.
@@ -360,8 +410,12 @@ Release Contract
    :status: approved
    :verifies: SYSP_REQ_RELEASE_PUBLICATION
 
-   Direct Quality proceed and no open issue precede publication; ``main`` is
-   not published without that judgment.
+   In both branch topologies, failed or missing preflight, a failed or missing
+   required validation-only run, an unchecked ``Release notes`` publication
+   authorization, or missing or adverse Admin or Quality full-diff
+   approval blocks both publication pushes. A validation-only branch push
+   requires separate prior User permission naming the run. Direct Quality
+   proceed and ``No findings`` are required independently of the diff review.
 
 .. vc:: Post-tag evidence does not retroactively change the tagged state
    :id: SYSP_VC_RELEASE_PUBLICATION_2
@@ -394,18 +448,20 @@ Release Contract
    :specializes: SYSP_REQ_RELEASE_CONTRACT
    :realized_by: docs/Syspilot Contracts/release.md
 
-   Release shall close only when every included artifact and gate has terminal
-   status and completion evidence, publication evidence is recorded, and, in this
-   order, the release state on `main` is merged back into `development`,
-   `main` and `development` are both pushed so that both remote branches
-   contain the post-release evidence and closure record, and Release has sent
-   the closure outcome to the Project Manager.
+   Project Manager shall complete administrative ``Closure`` (``Checked by: —``,
+   set to ``done @ <sha>``) only when all other active Goals are
+   ``checked @ <sha>`` and publication evidence is recorded. In two-branch mode
+   the release state on ``main`` shall be merged back into ``development``
+   before both branches are pushed with the post-release evidence and closure
+   record. In single-branch mode the shared branch shall be pushed without a
+   back-merge. At checkout the Project Manager runs statistics and releases
+   the held crew and release-slot locks.
 
 .. vc:: Release closure has complete terminal evidence
    :id: SYSP_VC_RELEASE_CLOSURE_1
    :status: approved
    :verifies: SYSP_REQ_RELEASE_CLOSURE
 
-   The closure checklist and release record contain terminal artifact/gate
-   evidence, the publication outcome and one item for each of the three closure
-   steps, with Release responsible for closure.
+   The Closure Goal and Records establish terminal Goal evidence, publication
+   outcome, applicable back-merge and pushes, checkout statistics and lock
+   release, with Project Manager responsible for closure.

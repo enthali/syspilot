@@ -1,0 +1,144 @@
+# Generic Admin Setup
+
+**Status:** active<br>
+**Definitions:** inline below<br>
+**Contract owner:** Admin<br>
+**Current responsibility:** Admin<br>
+**Current blocker:** none<br>
+**Target project root:** {path}<br>
+**Flight profile:** `generic`<br>
+
+## Definitions
+
+- **Source:** Bootstrap's `.syspilot/bootstrap.md` contains the Setup Decision
+  Records. This Contract is the committed `.syspilot/setup-admin-contract.md`
+  copied from the selected profile's `entry`.
+  Core license assets come from the pinned Core commit. The profile's
+  `profile.toml` defines its Card, entry and installable Contracts. Detailed
+  installation and preservation requirements are in
+  `docs/syspilot/requirements/req_setup.rst` and
+  `docs/syspilot/profiles/generic/index.rst` in the pinned Core source.
+- **Status:** `open` is pending, `done @ <sha>` cites the Owner's evidence
+  commit, `checked @ <sha>` records the named checker's acceptance, `reopened`
+  records a finding, and `n/a` requires a reason. The Contract is `active`,
+  `blocked` with a concrete blocker, or `closed` after Project Manager's ACK.
+  Preserve the Setup branch and existing project files for recovery.
+- **Plan:** Inspect the target, configured Actor folder, session tools, local
+  and remote branches, occupied and ignored destinations, and the clean-tree
+  state. Missing required file, terminal, Actor or messaging tools are explicit
+  blockers with enablement guidance. Run pre-write `git check-ignore` for
+  `.github/instructions/`, `.syspilot/LICENSE` and conditional
+  `.syspilot/NOTICE`. An audited,
+  platform-appropriate script uses the same operations for `--dry-run` and
+  execution; the dry run reports all creates, retains, collisions, approved
+  integrations, verification and blockers before confirmation.
+- **Plan defaults:** Propose the project folder name, existing release trunk
+  and `development` integration branch, or `main` and `development` for a new
+  repository. Single-branch mode is an explicit User choice. Inspect each
+  remote: use a local integration branch, track an agreeing remote-only
+  branch, or create it from the release branch only when absent. Conflicting
+  remotes or unresolved collisions block. Default to every Contract in
+  `profile.toml`; `contract-documents.md` and `change.md` are mandatory.
+  Preserve existing coding guidelines or propose
+  `scaffold/coding-guidelines.md`. Record project name, branches, Contracts,
+  guidelines, collisions, additive integrations and authorization for
+  execution, commit, merge, Crew1 sync and handoff in one plan. Commit the
+  plan for the User's single confirmation (`checked @ <plan-sha>`). Material
+  changes require approval of the revised committed plan.
+- **Installation:** Install the approved profile role cards, Contracts and
+  generated registries in project-named folders, coding guidelines, instructions
+  in `.github/instructions/`, all profile skills in
+  `<jarvis-actors-folder>/skills/`, and ignored `.syspilot/stats/`. No profile
+  skills go in `.github/skills/`. Substitute `{integration branch}` only in
+  `change.md`, `release.md` and `migration.md`, and `{release branch}` only in
+  `release.md`; keep `model-considerations.md` unchanged. Retain identical files;
+  differing release-owned license assets block and other differing destinations
+  require approved integration. Ignored required outputs block without an
+  approved policy change. Preserve both Setup records
+  outside the installed Contracts. This profile provisions no language toolchain,
+  documentation build or ontology.
+- **Baseline:** `.syspilot/project.toml` records `schema_version = 1`,
+  `source_repo`, `source_tag`,
+  `source_commit`, `flight_profile = "generic"`, `project_name`,
+  `release_branch`, `integration_branch`, `installed_contracts` and
+  `baseline_status`. Copy the pinned `LICENSE` and conditional `NOTICE` to
+  `.syspilot/`, preserving root license files. The baseline stays `preparing`
+  until Continuation, the User-checked Setup Plan, Project Installation and
+  Actors, Crew & Resources are complete and verification evidence is satisfied.
+  Verification & Baseline sets it to `verified`; a later integration failure
+  blocks handoff without reverting it.
+- **Actors and resources:** Create or retain root Admin, Project Manager and
+  Research, plus Architect, Admin, Developer, Technical Writer, Tester and
+  Quality in the `Crew1` worktree. Created Actor summaries are the profile
+  seeds rendered as single lines (`../skills` for root, `../../skills` for
+  crew). Replace a newly created Admin's temporary context with its seed; a
+  pre-existing Admin self-checks its role-card reference. Inspect other
+  pre-existing memory read-only and request consent before onboarding an Actor
+  with missing references. Verify each Actor's enclosing worktree and
+  ignore state; add `.github/agents/` to the target `.gitignore` unless
+  tracked. Declare compatible `Crew1`, release and integration branch, and
+  `release-slot` resources without acquiring them. Verify registered Actor
+  addresses and the Crew1 worktree separately. Stage 2 creates Actors through
+  `jarvis_createActor` without an `initialMessage` or explicitly opening chats.
+  Disclose and leave `jarvis.actors.openSessionOnCreate` unchanged; a chat
+  opened by Jarvis under the effective setting does not block Setup. Do not edit
+  other Actors' memory or model settings. Root Actor manual creation may be
+  offered when the tool is missing, with name-by-name User confirmation;
+  missing Crew1 creation requires `#jarvis_core_createActor` in the open
+  workspace and blocks continuation.
+- **Verification and integration:** Verify source integrity, declared output
+  inventory, installed structure, Actor registration and project preservation.
+  The allowed changes are the two Setup records, recorded Bootstrap Jarvis
+  side effects, declared outputs and approved integrations. After Verification
+  & Baseline is done and the record agrees with the baseline, commit and merge
+  into the confirmed integration branch, leaving a distinct release branch
+  untouched. Verify committed license assets and sync Crew1 to the integrated
+  detached commit.
+- **Handoff:** Record the integrated state, Crew1 sync evidence and handoff
+  summary in a pre-transfer commit. Mark Handoff Readiness `done @ <sha>`
+  using that evidence commit, set `Current responsibility` to Project Manager
+  and append the Handover log in one commit on the integration branch. Send
+  `Installation complete, welcome to this project`
+  with profile, branches and installed Contracts. On send failure, preserve the
+  transfer commit and provide the User the manual chat, record path and refresh
+  route. Report sent/awaiting until Project Manager refreshes context, verifies
+  the transfer and readiness, records `checked @ <sha>` in its ACK commit and
+  closes the Contract.
+
+## Handover log
+
+| Date-Time | From Actor | To Actor | Note |
+|---|---|---|---|
+
+## Intent
+
+Install the selected Generic profile and transfer the verified project and
+Crew1 to Project Manager.
+
+## Goals
+
+| Goal | Owner | Oracle | Checked by | Status |
+|---|---|---|---|---|
+| **Continuation** | Admin | Admin's context and role are refreshed; the Bootstrap handover, Setup Decision Records and this record agree; acknowledgement is committed before other target writes. | — | open |
+| **Setup Plan** | Admin | Preflight, execution-path dry run, dispositions and authorization scope are recorded in a reviewable consolidated plan. | User | open |
+| **Project Installation** | Admin | The approved profile inventory is installed and matches the plan and pinned sources. | — | open |
+| **Actors, Crew & Resources** | Admin | The declared Actors, Crew1 and resources are established; seeds, existing memory and ignore boundaries are verified. | — | open |
+| **Verification & Baseline** | Admin | Integrity, inventory and preservation pass; the verified baseline agrees with this record. | — | open |
+| **Integration & Crew1 Sync** | Admin | The approved outputs are integrated, committed license assets verified, and Crew1 synced. | — | open |
+| **Handoff Readiness** | Admin | Verified Setup is integrated, Crew1 is synchronized, and the handoff summary is recorded. | Project Manager | open |
+
+## Records
+
+### Continuation acknowledgement
+
+### Setup Plan
+
+### Project Installation
+
+### Actors, Crew & Resources
+
+### Verification & Baseline
+
+### Integration & Crew1 Sync
+
+### Handoff Readiness

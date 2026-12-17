@@ -1,0 +1,13 @@
+schema_version = 1
+id = "tool-dev"
+title = "Tool Development"
+summary = "Specification-driven development for developer tools, VS Code extensions, CLI utilities, and libraries."
+entry = "setup-admin.md"
+card = "profile.md"
+contracts = [
+  "contract-documents.md",
+  "change.md",
+  "release.md",
+  "process-change.md",
+  "model-considerations.md",
+]

@@ -1,0 +1,14 @@
+schema_version = 1
+id = "generic"
+title = "Generic"
+summary = "Ontology-free Contract-Driven Development for audits, reports, migrations, and general repositories."
+entry = "setup-admin.md"
+card = "profile.md"
+contracts = [
+  "contract-documents.md",
+  "change.md",
+  "release.md",
+  "process-change.md",
+  "migration.md",
+  "model-considerations.md",
+]

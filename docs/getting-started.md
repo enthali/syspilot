@@ -5,38 +5,51 @@ follows the Contract included in the Syspilot release you choose.
 
 ## What Your Project Setup Defines
 
-A Syspilot project is not merely an extension installation. Its setup defines:
+A Syspilot project is not merely an extension installation. Its setup selects
+one **Flight Profile** — a self-contained bundle of processes, methods, and
+skills — and defines:
 
 - the Contracts that describe how work reaches a checkable outcome;
-- the project ontology: artifact types, statuses, and relationships;
-- the specification and traceability sources that realize that ontology;
+- the project ontology and specification/traceability sources (when using a
+  specification-backed profile such as `tool-dev`, omitted by `generic`);
 - the documentation matrix for independently maintained user information; and
-- any specialist Actors the project needs beyond Syspilot's nine base roles.
+- any specialist Actors the project needs beyond Syspilot's eight base roles.
 
 The [Customization guide](customization.md) explains these four project-owned
-levels. The [product model](product-model.md) shows how Syspilot applies the
-same approach to its own development.
+levels and how Flight Profiles package them. The [product model](product-model.md)
+shows how Syspilot applies the same approach to its own development.
 
 ## First Supported Stack
 
-Syspilot currently supports one concrete realization. Backend neutrality is an
-intended direction that a future Change must establish and verify. The current
-stack is:
+Syspilot ships two Flight Profiles out of the box (and accepts external
+profiles that follow the same package interface):
 
-- VS Code with GitHub Copilot for AI-assisted work;
-- `enthali.jarvis-core` 0.32.0 or newer for persistent actors and messaging;
-  Setup can install it for you, with your consent;
+- **`tool-dev`:** Specification-Driven Development with Sphinx-Needs
+  for developer tools, VS Code extensions, CLI utilities, and libraries.
+  Backend neutrality for SDD tooling is an intended direction that a future
+  Change must establish and verify.
+- **`generic`:** Ontology-free Contract-Driven Development for audits,
+  reports, migrations, and other repositories that do not use Sphinx-Needs.
+
+Setup prerequisites for every profile are VS Code with GitHub Copilot, Git,
+`enthali.jarvis-core` 0.42.0 or newer, and the separate `enthali.jarvis-flow`
+extension. Bootstrap establishes Core and Flow in the hosting VS Code profile.
+Core supplies worktree Actors, messaging, resource locks, and shared Actor-Skills
+under `<jarvis-actors-folder>/skills/`.
+
+For `tool-dev`, the current stack also uses:
+
 - Python 3.13 or newer and `uv`;
 - Sphinx for the rendered information space; and
 - Sphinx-Needs 4.1.0 or newer for ontology-backed Needs and traceability.
 
-For this reference stack, Sphinx, Sphinx-Needs, and the project ontology are
-part of the supported Change workflow. They are not installed automatically by
-an extension. The Setup Contract preserves an existing Sphinx-Needs environment
-or installs a project-local environment when one is absent. When Setup itself has
-to bind an ontology and the environment's Sphinx-Needs is older than 4.1.0, it
-records the version and stops with a blocker; an ontology your project already
-configures is left alone whatever the version.
+Sphinx, Sphinx-Needs, and the project ontology are not installed automatically
+by an extension. For `tool-dev`, Admin Setup reuses suitable Python, `uv`, and
+Sphinx-Needs tools or asks before installing what is missing. When Admin Setup
+has to bind an ontology and the environment's Sphinx-Needs is older than 4.1.0,
+it records the version and stops with a blocker; an ontology your project
+already configures is left alone whatever the version. For `generic`, Python,
+`uv`, Sphinx-Needs, a `.venv`, and an ontology are not required.
 
 ## Install Syspilot Into Your Project
 
@@ -46,117 +59,200 @@ chat session in your own project and send this prompt:
 ```text
 Install Syspilot into this project.
 
-1. Look up the version tags of https://github.com/enthali/syspilot, tell me
-   the latest one, and ask me which version to install.
-2. Fetch `docs/Syspilot Contracts/setup.md` from that exact tag.
-3. Save it unchanged as `.syspilot/setup-contract.md` in this repository, and
-   make sure it is the only change in the working tree.
-4. Execute that Contract from top to bottom. It owns every further step,
+1. If I did not name an explicit SemVer version tag, look up the published
+   SemVer version tags of https://github.com/enthali/syspilot and select the
+   latest one automatically (stop with a concrete blocker if tags cannot be
+   queried).
+2. Fetch `profiles/bootstrap.md` from that exact tag.
+3. Save it unchanged as `.syspilot/bootstrap.md` in this project.
+4. Follow Bootstrap. It owns every further step,
    question, blocker, and the final handoff.
-
-If the Contract does not describe a step you need, consult me on how to
-proceed.
 ```
 
-That is the whole entry point, and it is deliberately this small. The prompt
-settles exactly one question — which tag — and then hands over. Everything
-version-specific lives in the Contract at that tag, so the
-prompt itself never goes out of date. A bootstrap that knew how to install
-Syspilot would have to be updated in lockstep with it forever.
+That is the whole entry point, and it is deliberately this small. When you do
+not name a specific SemVer tag, it automatically picks the latest published
+SemVer tag and hands over to Bootstrap. Everything version-specific lives in
+the Bootstrap at that tag. If an explicitly chosen older tag has no
+`profiles/bootstrap.md`, use that release's own Setup prompt without silently
+switching versions.
 
-From there, the Setup Contract guides the installation. It checks the release,
-preserves existing project content, and asks which example Contracts to include
-and whether to adopt the [Model Considerations](model-considerations.md) guide.
-It creates the Actor and Contract folders using a project name you confirm, and
-asks before resolving file conflicts. If Setup cannot proceed, it records a
-blocker and explains how to continue.
+### Switch to Admin After Bootstrap
 
-Setup checks for Jarvis Core 0.32.0 or newer in the VS Code instance hosting
-your session. If needed, it explains why Jarvis is required and asks your
-permission to install it. If Setup cannot verify or install Jarvis, it records
-a blocker and explains how to continue. If an installation it performs requires
-a reload, Setup gives you a prompt to resume in a new chat.
+Bootstrap (`profiles/bootstrap.md`) checks Git and the workspace, pins the Core
+release commit, and selects `setup/syspilot-<tag>`. Before committing Setup
+records, it commits uncommitted project changes, respecting `.gitignore`, in a
+separate pre-Setup commit. An existing `.syspilot/project.toml` requires your
+confirmation before proceeding, including before that project commit.
+Bootstrap makes `enthali.jarvis-core` 0.42.0 or newer and
+`enthali.jarvis-flow` available in the hosting VS Code profile.
+You select one qualifying Flight Profile from the pinned Core source or an
+explicitly supplied external source. On the normal path, that is Bootstrap's
+only question; conflicts and failures may require a decision.
 
-Setup confirms which coding guidelines your project will use. It keeps a
-confirmed existing guide or installs a navigable, editable copy of the
-[example guidelines](coding-guidelines.md). Setup gives each new Actor
-[starter memory](Example%20Actor%20Memory%20Seeds/index.md) with its role-card
-path and any pointers specific to its role. Existing Actor memory stays
-unchanged. If the session cannot create Actors, Setup offers two ways forward:
-enable Actor creation in the Chat tool picker or create the Actors by hand
-using the same starter text.
+Bootstrap preserves an existing root `Admin` and asks before reuse; refusal
+stops the transfer. Before handoff, it commits the selected profile's `entry`
+as `.syspilot/setup-admin-contract.md` and the `Initiator -> Admin` entry and
+Setup Decision Records in `.syspilot/bootstrap.md`. The recorded profile source
+is the pinned Core commit for shipped profiles or the validated external source
+for an external profile.
 
-An ordinary chat session does not offer the Jarvis messaging tools. In that case
-Setup creates the other eight Actors, transfers its record to the Admin actor,
-and then creates the Admin last, with the request for it as the first message.
-When an Admin already exists and you accept it, its files stay unchanged and
-Setup asks whether it may append the request to `.jarvis/messages/queue.json`
-itself; without your consent it writes nothing to the queue and gives you the
-manual prompt instead. For a newly created Admin, Setup never writes the queue:
-the request reaches it through Jarvis as the first message. In both cases Setup
-adds the Admin to `.jarvis/messages/autodelivery.json`. Jarvis does not lock
-either file. Jarvis writes `autodelivery.json` itself only when a person enables
-or disables delivery in its menu, so an overwrite needs such an action within
-the milliseconds of Setup's write. For `queue.json`, which only the existing-Admin
-path writes, Jarvis's own writers are the risk: heartbeat jobs, reminders, and
-Actors. An entry another writer adds at that moment can be overwritten, and no
-read-back can show it. Setup keeps the entries it read, states this limit to you
-and records it, and treats it as a limit, not a guarantee. The request is
-written in the language you used with the session, or in English when that
-language is ambiguous.
+After that commit, Bootstrap creates a new Admin through Jarvis, requests a
+listed Terra or Sonnet model, and supplies the continuation as its initial
+message. If an existing Admin is approved for reuse, Bootstrap gives you a
+continuation prompt to pass to it instead. Open Admin from the **ACTORS** view,
+enable its Jarvis tools if needed, and continue from the initial message or
+manual prompt. The requested model and supplied message do not prove the
+inference model or receipt.
 
-The only evidence that the Admin continued is its acknowledgement row in the
-Setup record, which Setup waits for up to 120 seconds. A queue entry that is
-still present means at most that Jarvis announced it, not that the Admin acted
-on it. Without the row, Setup reports the failure and gives you a prompt: open
-the Admin's chat from the ACTORS view and paste it. The Admin then continues
-from the first open phase. Whoever executes records each transfer, and the
-handover to the Project Manager, in the Handover log of the Setup record.
+### Complete Installation in Admin
 
-The Contract cannot claim success until every mandatory gate has passed. A gate
-is either `pending`, `passed`, or `failed`. While any gate is not `passed`,
-including Actor discovery that has not yet listed all nine Actors and a
-documentation build with warnings, the baseline stays unverified and nothing is
-handed to the Project Manager. Git integration follows the passed gates. The
-record then reads `verified` with the Project Manager named and the handoff
-pending; it reads `handed off` only after the Project Manager has acknowledged
-it, and Setup reports completion only then. If the message cannot be sent, the
-record stays unchanged and Setup tells you to give the Project Manager's chat the
-path of the record.
+Admin verifies the committed handoff and executes
+`.syspilot/setup-admin-contract.md`, the selected entry already committed by
+Bootstrap. Core release identity and `.syspilot/LICENSE` / `.syspilot/NOTICE`
+remain pinned to the Core commit. Admin's committed acknowledgement in the
+Setup record shows that it continued. If tools are missing, Admin
+records them as blockers and directs you to open the Admin workspace window and
+enable them (such as `#jarvis_core_createActor`).
 
-The documentation Setup generates is deliberately plain. Its `docs/conf.py` has
-no Syspilot project metadata, loads MyST, Sphinx-Needs, and Mermaid from the installed
-requirements, and binds the ontology with a literal `needs_from_toml`
-setting, because Syspilot's skills read that setting directly. Its
-`docs/index.rst` lists only the Actor and Contract registries, the ontology
-page when Setup installed one, and `model-considerations` when you chose to
-adopt that guide. A project without an ontology receives a copy
-of the general-purpose Example Ontology in `docs/<Project name> Ontology/`;
+After verifying continuation, Admin runs Stage 2 preflight checks (accounting for
+Bootstrap's `# BEGIN JARVIS MANAGED` `.gitignore` block, `.github/agents/*.agent.md`,
+and untracked `<jarvis-actors-folder>/Admin/` as expected Core side effects) and
+executes a `--dry-run` on the execution path. Admin commits a reviewable
+**Setup Plan** and asks you to check that committed plan once. The plan covers:
+
+- the required **project name** (proposing the target folder name);
+- under `tool-dev`, required **Python 3.13+, `uv`, and Sphinx-Needs 4.1.0+**
+  tooling and `.venv` / `Crew1/.venv` provisioning (or host tool install
+  authorization when missing);
+- **branch topology** (defaulting to the detected trunk as release branch plus
+  `development` as integration branch; new repositories start on `main`;
+  single-branch mode requires your
+  explicit choice);
+- **Contract selection**, defaulting to **all** profile Contracts (`tool-dev`: 5;
+  `generic`: 6 including `migration.md`; both include
+  `model-considerations.md`), deselectable in the plan except mandatory
+  `contract-documents.md` and `change.md`;
+- **coding guidelines** (keeping an existing `docs/coding-guidelines.md` or
+  custom confirmed path, or seeding the [example guidelines](coding-guidelines.md));
+- any additive edits or destination collisions surfaced by `--dry-run`; and
+- **up-front authorization** to execute, commit, merge the Setup branch into the
+  confirmed integration branch, synchronize `Crew1`, and hand off to the Project
+  Manager without further normal-path prompts.
+
+`model-considerations.md` is installed through the single Contract selection
+above (copied without branch-placeholder substitution as `docs/<Project name>
+Contracts/model-considerations.md`), with no separate prompt, no standalone
+guide copy in `docs/`, and no `model:` line writes for crew Actors during Setup.
+Once confirmed, Setup executes unless a failure or collision occurs. A
+material change requires approval of the revised committed plan.
+
+Setup keeps Syspilot's MIT license from the pinned Core commit at
+`.syspilot/LICENSE` and copies a notice to `.syspilot/NOTICE` only if the
+selected release includes one. It leaves your project's root `LICENSE` and
+`NOTICE` untouched, and additively ignores `.github/agents/` in `.gitignore`
+unless already tracked. See [Operations](operations.md) if Git ignores either
+`.syspilot/` destination.
+
+Setup puts the confirmed branch names into the installed `change.md` (and
+`release.md` or `generic`'s `migration.md` when installed). The
+`Integration & Crew1 Sync` Goal merges the Setup branch into the confirmed
+integration branch and leaves the main checkout there. A separate release
+branch is untouched.
+
+Admin Setup creates root Project Manager and Research alongside the root Admin
+from Bootstrap. It creates six execution Actors in `<repo>.worktrees/Crew1`,
+addressed as `Role@Crew1`. The same eight role cards and
+starter texts (`seeds/index.md` in the recorded profile source, such as
+`profiles/<selected-id>/seeds/index.md`) serve nine instances
+because Admin runs in both locations. There is no shared-checkout
+crew option. Keep all Actor chats in the main VS Code window; a separate
+worktree window does not share Jarvis messaging or locks.
+
+If the creation tool is unavailable, the **ACTORS** `+` fallback is for root
+Actors only. To create the crew Actors, enable `#jarvis_core_createActor` in
+the Admin chat tool picker and resume Setup.
+
+Setup installs profile skills once under `<jarvis-actors-folder>/skills/<name>/`
+(default `.jarvis/actors/skills/<name>/`) instead of `.github/skills/`, so
+unrelated Actor sessions are not polluted. Starter seeds reference only the
+skills each role uses via `context.md`-relative Markdown links (`../skills/...`
+for root Actors, `../../skills/...` for crew Actors). Each profile skill script
+resolves the target project root from its working directory (`--project-root`
+is also supported) rather than its installed location.
+
+Setup checks which Git worktree, if any, actually contains each Actor
+directory. A folder inside the main checkout can belong to a nested Git
+repository, and a folder outside it can belong to another worktree. See
+"Worktree Crew and Resource Locks" in [Operations](operations.md). Setup declares
+resource locks for the crew, the distinct branch names, and `release-slot`.
+If you selected `generic`, Setup checks no Python, `uv`, Sphinx-Needs, or
+ontology environment and runs no documentation build gate; after verification
+and integration, it hands off to the Project Manager without an ontology-fit
+prompt.
+
+For `tool-dev`, if your project has no
+Sphinx-Needs environment, Setup creates `Crew1/.venv` from the recorded profile
+source's dependencies (`profiles/tool-dev/scaffold/requirements.txt`). If you
+already have a shared or external
+documentation environment that `Crew1` can use directly, Setup reuses it
+unchanged. If your environment is local to the main checkout, Setup leaves it
+untouched and creates `Crew1/.venv` from your project's declared dependencies.
+After integration, Setup advances the detached `Crew1` worktree and verifies
+the recorded documentation build there.
+
+For existing Actors, Admin checks their memory without editing it and shows
+you any missing starter references. The existing Admin adds any missing
+reference to its own memory.
+Other Actors with missing references receive a request to update their own
+memory only with your consent. A queued request does not mean the Actor has
+already updated its memory.
+
+Admin keeps your confirmed coding guidelines or installs a navigable, editable
+copy of the [example guidelines](coding-guidelines.md).
+
+Admin tracks the seven Stage 2 Goals in the committed Setup Contract. The
+baseline stays `preparing` until Continuation, the User-checked Setup Plan,
+Project Installation and Actors, Crew & Resources are complete and
+verification evidence is satisfied. Missing Actor or `Crew1` registration
+evidence, or a documentation build with warnings under `tool-dev`, prevents
+verification. Registration does not verify a live Actor session's working
+directory.
+
+`Verification & Baseline` records `baseline_status = "verified"` in
+`.syspilot/project.toml`; Admin checks that the Contract agrees before
+integration. Integration failure blocks handoff without reverting a verified
+baseline. After integration and `Crew1` synchronization (including a
+zero-warning `tool-dev` build), Admin commits the handoff evidence. In one
+subsequent transfer commit, it marks `Handoff Readiness` `done @ <evidence-sha>`,
+appends the Handover log, and assigns responsibility to Project Manager.
+Notification follows; if it fails, the transfer stays unchanged and Setup gives
+you the manual chat, record path, and refresh route. Until Project Manager
+refreshes, verifies the handoff, checks the Goal, and closes the Contract in its
+ACK commit, Setup reports only sent/awaiting when sent or manual recovery when
+sending fails.
+
+In `tool-dev`, the documentation Setup generates is deliberately plain. Its
+`docs/conf.py` has no Syspilot project metadata, loads MyST, Sphinx-Needs, and
+Mermaid from the installed requirements, and binds the ontology with a literal
+`needs_from_toml` setting, because Syspilot's skills read that setting
+directly. Its `docs/index.rst` lists only the Actor and Contract registries,
+the ontology page when Setup installed it, and `coding-guidelines` when Setup
+seeded it. A project without
+an ontology receives a copy of the profile's starting ontology
+(`profiles/tool-dev/ontology/`) in `docs/<Project name> Ontology/`;
 Setup never copies Syspilot's own ontology or its hand-maintained reference
 page, and installs no automatic ontology-reference generator. Change Contracts
 stay out of the rendered site.
 
-That handoff identifies the selected ontology and its configured path. The
-Project Manager first re-reads its own context, its role card, and the Setup
-record, and checks that the committed header names it. Then it explains the
+For `tool-dev`, that handoff identifies the selected ontology and its configured
+path. The Project Manager first re-reads its own context, its role card, and the
+Setup record (`.syspilot/setup-admin-contract.md`), and checks that the committed
+header names it. Then it explains the
 ontology's artifact types, statuses, and relationships, and asks whether it fits
 the project. If the User accepts it, normal project intake
 continues without an ontology Change. If the User requests an adjustment, the
 Project Manager starts a normal Change before anyone modifies the ontology;
-the existing Ontology skill supplies technical guidance inside that Change. When you adopted `docs/model-considerations.md`, Setup writes
-`model: Claude Sonnet 5.5` into `.github/agents/Technical Writer.agent.md` and
-`.github/agents/Admin.agent.md` immediately before creating each of those two
-Actors when no such Actor existed before Setup so their first sessions run on
-that model (adding only a missing `model:` line when the agent file already
-existed without its Actor, never replacing an existing `model:` line, never
-touching the agent file of an Actor that existed before Setup, and — only on
-adoption, for an Actor created in this Setup by Jarvis or manually — adding any
-still-missing `model:` line after creation for the next session start before
-messaging the Technical Writer), sets no other `model:` line, pre-approves no
-later model switch, and sends the Technical Writer a separate task to run steps
-1 to 3 and set a monthly heartbeat, recording each `model:` line and any send
-failure without blocking the Project Manager handoff. When you decline the
-guide, Setup installs nothing and writes no `model:` line.
+the existing Ontology skill supplies technical guidance inside that Change.
 
 ## Read the Reference Implementation
 

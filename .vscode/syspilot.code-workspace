@@ -1,9 +1,15 @@
 {
 	"folders": [
 		{
+			"name": "syspilot",
 			"path": ".."
 		},
 		{
+			"name": "syspilot.worktrees",
+			"path": "../../syspilot.worktrees"
+		},
+		{
+			"name": "actor-context",
 			"path": "../../actor-context"
 		}
 	],
@@ -13,16 +19,17 @@
 		"jarvis.messages.logging": true,
 		"workbench.colorCustomizations": {
 			"titleBar.activeBackground": "#40ff1a",
-			"titleBar.activeForeground": "#111111",
-			"titleBar.inactiveBackground": "default",
-			"titleBar.inactiveForeground": "default",
-			"statusBar.background": "#1b6b0b",
-			"statusBar.foreground": "default"
+			"titleBar.activeForeground": "#111111",			
+			"titleBar.inactiveBackground": "#40ff1a",
+			"titleBar.inactiveForeground": "#111111",
+			"statusBar.background": "#40ff1a"
 		},
 		"jarvis.actors.folder": "C:\\workspace\\actor-context\\syspilot",
 		"jarvis.actor.autoProvision": true,
 		"jarvis.mcpPort": 31413,
 		"jarvis.mcp.enabled": false,
-		"powershell.cwd": "syspilot"
+		"powershell.cwd": "syspilot",
+		"jarvis.messages.deliveryMode": "steering",
+		"chat.editing.autoAcceptDelay": 1
 	}
 }

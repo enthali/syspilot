@@ -56,24 +56,29 @@ Every actor combines four pieces:
   knowledge. Other actors may read it as contextual evidence, but only its
   owner may modify it.
 
-The current base roster is deliberately compact:
+After Setup, the main checkout stays on the integration branch and hosts root
+Project Manager, Research, and Admin. The default `Crew1` worktree hosts Architect,
+Admin, Developer, Technical Writer, Tester, and Quality, addressed as
+`Role@Crew1`. Eight roles serve nine initial Actor instances because root
+Admin manages shared infrastructure and crew Admin manages its worktree.
+
+The base roles are:
 
 | Actor | Durable area of authority |
 |---|---|
-| Project Manager | Strategy, intake, portfolio, and Change closure |
+| Project Manager | Strategy, intake, portfolio, Change closure, and Release Contract ownership |
 | Architect | Architecture, specifications, and design guidance |
 | Developer | Implementation and unit verification |
 | Tester | Adversarial acceptance testing |
-| Quality | Independent judgment, backed by coverage and relationship analysis |
-| Release | Packaging and release delivery |
+| Quality | Independent judgment, coverage/relationship analysis, Goal checking, and User Validation |
 | Research | Investigation and technical due diligence |
-| Technical Writer | User-facing product documentation |
-| Admin | Tools, repository infrastructure, process maintenance |
+| Technical Writer | User-facing product documentation and release notes |
+| Admin | Tools, repository infrastructure, process maintenance, model alignment (`Model Considerations`), release preflight and publication |
 
-The Technical Writer also maintains the dated
-[model considerations](model-considerations.md). Changed recommendations
-require User agreement before the Admin updates the agent files; model choice
-does not change an actor's authority.
+For Copilot model choices, the Admin owns the `Decision` and `Agent files`
+Goals of the [Model Considerations Contract](Syspilot%20Contracts/model-considerations.md)
+and applies model assignments only after the User checks `Decision`; model
+choice does not change an actor's authority.
 
 The [actor registry](Syspilot%20Actors/index.md) and individual role cards are
 the authority for these roles. This guide explains the model; it does not get
@@ -96,24 +101,27 @@ describes how to turn such lessons into lasting changes.
 
 ## Contracts Hold the Shared State
 
-A Contract Document is the durable state of a process. It records what must
-become true, which artifacts apply, who owns them, what counts as completion,
-who currently holds responsibility, and how the work closes. Alongside those
-artifacts it records process gates, such as the User's release of the Contract.
-Each gate has exactly one owner, and only that owner may set it.
+A Contract Document is the durable state of a goal-driven agreement, structured
+around **Definitions**, **Intent**, **Goals**, and **Records**. It records the
+shared intent, each accountable `Goal` with its `Owner`, `Oracle`, `Checked by`,
+and `Status` (`open`, `done @ <sha>`, `checked @ <sha>`, `reopened`, or `n/a`),
+who currently holds responsibility, and durable records needed to check Oracles.
 
 That distinction matters:
 
-- **Ownership** is lasting authority over an artifact type and its content.
+- **Ownership (`Owner` and `Checked by`)** is lasting authority over a Goal:
+  only `Owner` sets `done @ <sha>`, only `Checked by` sets `checked @ <sha>`,
+  and `Checked by` or a blocked downstream actor may set `reopened` with a
+  reason in `## Records`.
 - **Current responsibility** is temporary authority to maintain one Contract
   instance and keep the currently active work consistent. It does not change
-  durable artifact ownership.
+  durable Goal ownership or checker authority.
 - **Messaging** gets another actor's attention. It does not replace the
   Contract or silently transfer authority.
 
 After completing work, the responsible actor selects the next included owner
-whose artifact can progress. It first updates and commits the Contract,
-evidence, responsibility, and related artifacts as one consistent state, then
+whose Goal can progress. It first updates and commits the Contract,
+records, responsibility, and owned artifacts as one consistent state, then
 sends the handoff. This brief notification gap is deliberate: the committed
 Contract remains authoritative and has only one writer.
 
@@ -131,17 +139,20 @@ by every Contract kind, which records each responsibility transition as a
 single short line: what the owner did and what changes for the next owner. The header's
 `Current responsibility` stays the only authority.
 
-Syspilot's [Change process](Syspilot%20Contracts/change.md) is the canonical
-Contract definition for modifying versioned artifacts. The archived repository
-file `docs/changes/v0.10.0/documentation-foundation.md` is a concrete instance:
-it records the real decisions, ownership, reviews, and evidence behind these
-guides. One defines the reusable agreement; the other shows that agreement doing
-actual work.
+Syspilot's [Change Contract](Syspilot%20Contracts/change.md) is the canonical
+Contract definition for modifying versioned artifacts; its other recurring
+Contracts ([Release](Syspilot%20Contracts/release.md) and
+[Model Considerations](Syspilot%20Contracts/model-considerations.md)) follow the
+same two-part `Definitions / Intent / Goals / Records` structure. The archived
+repository file `docs/changes/v0.10.0/documentation-foundation.md` is a
+historical instance: it records real decisions, ownership, reviews, and evidence
+behind these guides. One defines the reusable agreement; the other shows that
+agreement doing actual work.
 
 ## The Document Drives the Work
 
-Syspilot does not prescribe one actor sequence for every situation. Included,
-open artifacts determine which owner can progress next. Independent work can
+Syspilot does not prescribe one actor sequence for every situation. Open Goals
+determine which owner can progress next. Independent work can
 happen independently; dependent work waits for the state it needs.
 
 The result feels less like passing a baton down a fixed line and more like
@@ -150,16 +161,26 @@ open work, and who currently owes the next state change.
 
 ## Product and Instance Are Different Things
 
-Product artifacts live in their canonical repository locations: role cards,
-processes, specifications, skills, instructions, and code are developed where
-their owning structures place them. `.github/` contains the installed instance
-used to work on this project. For a pristine project, the initiating Copilot
-session executes a release-bound Setup Contract to install the relevant product
-and project-instance artifacts without creating a persistent Setup actor or a
-second source of truth in the product repository. After successful Setup, the
-Project Manager presents the selected ontology to the User for an explicit fit
+Product artifacts live in their canonical repository locations: Core Contracts,
+Bootstrap (`profiles/bootstrap.md`), self-contained Flight Profiles (`profiles/`),
+role cards, specifications, skills, instructions, and code are developed where
+their owning structures place them. In an adopting project, `.github/` holds
+installed agents and instructions, `docs/<Project name> */` holds the
+profile's role cards and Contracts (plus ontology when the profile uses one),
+and `<jarvis-actors-folder>/skills/` holds the profile's Actor-scoped skills.
+For a pristine project, the initiating Copilot session runs Bootstrap and pins
+the Core release commit. The User selects one Flight Profile (`tool-dev`,
+`generic`, or an external profile); Bootstrap records its source, commits its
+entry as `.syspilot/setup-admin-contract.md`, and prepares Admin. Admin verifies
+the handoff and runs that committed Stage 2 record. The profile source is the
+pinned Core commit for shipped profiles or the recorded external source for an
+external profile, while Core release identity and `.syspilot/LICENSE` /
+`.syspilot/NOTICE` remain pinned to the Core commit. Neither step creates a persistent
+Setup actor or a second source of truth in the product repository. After successful `tool-dev` Setup, the Project
+Manager presents the selected ontology to the User for an explicit fit
 decision. Acceptance starts normal intake; an adjustment request starts a
-normal Change before ontology modification.
+normal Change before ontology modification. After `generic` Setup, intake
+continues directly without an ontology step.
 
 Keeping that boundary visible makes updates safer. Project knowledge belongs
 in actor memory or declared project customization, not in an accidental fork

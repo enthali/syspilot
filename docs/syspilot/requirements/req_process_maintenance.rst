@@ -1,25 +1,30 @@
-Process Maintenance Example
-===========================
+Process Change Example
+======================
 
-.. req:: Process Maintenance Contract Example
+.. req:: Process Change Contract Example
    :id: SYSP_REQ_PROCESS_MAINTENANCE
    :status: approved
    :implements: SYSP_US_PROCESS_MAINTENANCE
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
-   :realized_by: docs/Example Contracts/process-maintenance.md
+   :realized_by: profiles/tool-dev/contracts/process-change.md, profiles/generic/contracts/process-change.md
 
-   Syspilot shall provide an optional Process Maintenance example that:
+   Syspilot shall provide an optional Process Change example that:
 
-   - declares the inherited method's process fields and shared rules, with
-     Operation Mode defined by the adopting project;
+   - uses ``SYSP_REQ_CONTRACT_TWO_PART``, with shared Intent stating the
+     process-document outcome and scope, and Operation Mode defined by the
+     adopting project;
+   - assigns ``Intent & Release`` to Project Manager / User, ``Changed
+     process documents`` to Admin / Quality, ``User Validation`` to Project
+     Manager / User, and ``Integration & Closure`` to Project Manager / ``—``
+     (administrative completion at ``done @ <sha>``); artifact work requires a
+     checked start Goal;
    - enumerates included templates, registry, role cards, governing instructions
      and skills, assigning changed process documents to Admin;
    - requires Admin's recorded consultation and disposition with every affected
      process owner and, for changed role cards, the described actor, without
      transferring responsibility;
-   - records the User-agreed integration target and integration commit in a
-     Version control row,
-     with the commit required at closure;
+   - records the User-agreed integration target and requires integration
+     commit evidence in Records at closure;
    - requires Quality's same-kind peer comparison for duplication, overlap,
      contradiction, missing coverage and responsibility collision, recording
      peer set, evidence, findings and limits;
@@ -33,21 +38,28 @@ Process Maintenance Example
    - names the Project Manager as the actor that presents the verified outcome
      after Quality's direct ``proceed`` judgment and evidence.
 
-   The example shall live at ``docs/Example Contracts/process-maintenance.md``
-   and be listed in that folder's documentation registry. Syspilot's own process
-   changes shall continue through Change; its Needs graph covers specification
-   and realization links, while Quality's review verifies Markdown content.
+   The template shall live at ``profiles/tool-dev/contracts/process-change.md``
+   (with its ontology-free counterpart at
+   ``profiles/generic/contracts/process-change.md``), its concrete instances
+   shall use ``docs/changes/process-change-{name}.md`` unless the adopting
+   project explicitly selects another location, and Setup shall list it in the
+   adopting project's contract registry when selected. Syspilot's own
+   process changes shall continue through Change; its Needs graph covers
+   specification and realization links, while Quality's review verifies
+   Markdown content.
 
-.. vc:: Process Maintenance is an optional adopter Contract
+.. vc:: Process Change is an optional adopter Contract
    :id: SYSP_VC_PROCESS_MAINTENANCE_1
    :status: approved
    :verifies: SYSP_REQ_PROCESS_MAINTENANCE
 
-   The example has the inherited process fields and shared rules at the stated
-   flat-folder path; links target only Contract Documents and Change. Adopter
-   registries list it only when installed, while Syspilot still uses Change.
+   Both profile templates use Definitions, Intent, Goals and Records, with
+   the required Goal authority and separate evidence, and the
+   instance pattern ``docs/changes/process-change-{name}.md``; links target
+   only Contract Documents and Change. Adopter registries list it only when
+   installed, while Syspilot still uses Change.
 
-.. vc:: Process Maintenance consultations preserve factual authority
+.. vc:: Process Change consultations preserve factual authority
    :id: SYSP_VC_PROCESS_MAINTENANCE_2
    :status: approved
    :verifies: SYSP_REQ_PROCESS_MAINTENANCE
@@ -55,7 +67,7 @@ Process Maintenance Example
    Admin's evidence enumerates affected paths and records responses and
    dispositions from each process owner and described actor, without transfer.
 
-.. vc:: Process Maintenance review states its semantic limits
+.. vc:: Process Change review states its semantic limits
    :id: SYSP_VC_PROCESS_MAINTENANCE_3
    :status: approved
    :verifies: SYSP_REQ_PROCESS_MAINTENANCE
@@ -64,7 +76,7 @@ Process Maintenance Example
    limits; automated supporting checks are separate and claim no Markdown
    consistency guarantee from the Needs graph.
 
-.. vc:: Process Maintenance has evidenced integration
+.. vc:: Process Change has evidenced integration
    :id: SYSP_VC_PROCESS_MAINTENANCE_4
    :status: approved
    :verifies: SYSP_REQ_PROCESS_MAINTENANCE
@@ -72,7 +84,7 @@ Process Maintenance Example
    Closure evidence includes the agreed integration target and actual
    integration commit.
 
-.. vc:: Process Maintenance presents Quality's direct result
+.. vc:: Process Change presents Quality's direct result
    :id: SYSP_VC_PROCESS_MAINTENANCE_5
    :status: approved
    :verifies: SYSP_REQ_PROCESS_MAINTENANCE

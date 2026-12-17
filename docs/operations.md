@@ -6,15 +6,16 @@ Setup runs; this does not establish coverage of every practical scenario.
 
 ## Current Tooling
 
-For actor model choices, see the dated
-[model considerations](model-considerations.md). The Technical Writer reviews
-them monthly; the User agrees changed recommendations before the Admin updates
-agent files. Prices and cache reuse need checking in the project's own environment.
+For actor model choices, see the
+[Model Considerations Contract](Syspilot%20Contracts/model-considerations.md).
+The Admin owns its `Decision` and `Agent files` Goals and applies model
+assignments only after the User checks `Decision`. Prices and cache reuse need
+checking in the project's own environment.
 
 For local development and documentation builds, use:
 
 - VS Code with GitHub Copilot;
-- the `enthali.jarvis-core` extension, version 0.32.0 or newer, for actor identity
+- the `enthali.jarvis-core` extension, version 0.42.0 or newer, for worktree Actors, resource locks, actor identity
   and messaging;
 - `uv` available on your `PATH`;
 - Python 3.13 or newer; and
@@ -37,39 +38,125 @@ python docs/test_docs_build.py -v
 
 ## Pristine Installation
 
-Pristine setup uses the selected release's canonical
-[Setup Contract](Syspilot%20Contracts/setup.md). A bootstrap prompt loads that
-Contract, materializes it as `.syspilot/setup-contract.md`, and asks the
-initiating Copilot session to execute it. The session is a temporary Contract
-executor; Setup is not a persistent actor. When the session lacks the Jarvis
-messaging tools, the record transfers to the Admin actor, which becomes the
-executor until the handoff to the Project Manager; only one session executes it
-at a time.
+Bootstrap (`profiles/bootstrap.md`) runs in the initiating Copilot chat and
+records its work in `.syspilot/bootstrap.md`. It verifies Git and workspace
+state, resolves the supplied or latest published SemVer tag, and selects
+`setup/syspilot-<tag>`. Before committing Setup records, it commits
+uncommitted project changes, respecting `.gitignore`, in a separate pre-Setup
+commit. An existing `.syspilot/project.toml` requires User confirmation before
+proceeding, including before that project commit. Bootstrap establishes
+`enthali.jarvis-core` 0.42.0 or newer and `enthali.jarvis-flow` in the hosting
+VS Code instance. It checks the callable `jarvis_createActor` and
+`jarvis_listModels` tools. It
+lets the User select one qualifying Flight Profile from the pinned Core source
+or an explicitly supplied external source. Conflicts and failures may require
+a decision.
 
-The Contract verifies prerequisites, including Jarvis Core 0.32.0 or newer in
-the instance that hosts the session, which Setup may install after the User's
-consent, and release identity, audits a dry run,
-preserves existing project-owned configuration, installs the Syspilot role cards,
-creates nine persistent Syspilot actors through Jarvis, validates the target
-build, and completes User-guided Git
-integration before handoff. A mandatory gate that is `pending` or `failed`, such
-as Actor discovery or a documentation build with warnings, blocks the verified
-baseline and the handoff. Setup's direct writes to the Jarvis message files are
-short but not concurrency-safe; the Contract states that limit to the adopting
-User and records it, and asks for consent before appending to an existing
-Admin's queue. It records the exact release and commit in
-`.syspilot/project.toml`, permanently pinning the project's approved baseline.
-When it asks for the Setup branch approval it opens the Contract in the User's
-editor, and the executor records each transfer of the record, to the Admin when
-it occurs and to the Project Manager, in its own Handover log. If a User decision widens the approved scope after a gate has
-passed, the executor sets the affected gates back to open and passes them again
-before sealing the project state.
+Bootstrap preserves an existing root `Admin` and asks before reuse; refusal
+stops the transfer. Bootstrap commits the selected profile's entry as
+`.syspilot/setup-admin-contract.md`, and the `Initiator -> Admin` Handover
+entry and Setup Decision Records in `.syspilot/bootstrap.md`, **before**
+creating Admin or offering continuation. Bootstrap creates a new Admin through
+Jarvis, requests a listed Terra or Sonnet model, and supplies the continuation
+as its initial message; the initiating session reports the path and requested
+model. That does not prove the inference model or receipt. If no suitable model
+is available, Bootstrap reports a blocker. For an approved existing Admin, it
+gives the User a continuation prompt for manual delivery.
+
+The User switches to Admin and enables the Jarvis tools there (the workspace
+window running Jarvis must remain open for extension LM tools to reach the Actor
+chat). Admin verifies the handoff and executes the committed
+`.syspilot/setup-admin-contract.md`, copied by Bootstrap from the selected
+profile's recorded source — the pinned Core commit for shipped profiles, or
+the recorded external source for an external profile. Core release identity
+stays pinned to the Core commit. Only Admin's committed acknowledgement in
+`.syspilot/setup-admin-contract.md` demonstrates continuation. Both records
+stay with the project; neither Setup template is installed as a project
+Contract. Setup records `flight_profile` in `.syspilot/project.toml`.
+
+Admin Setup copies Syspilot's MIT license from the pinned Core commit to
+`.syspilot/LICENSE`. If that Core commit contains a root `NOTICE`, Setup also
+copies it to `.syspilot/NOTICE`; otherwise it creates no notice. These are
+release-owned copies, separate from the project's own root `LICENSE` and
+`NOTICE`, which Setup neither creates nor changes. Admin Setup also additively
+ignores `.github/agents/` in `.gitignore` unless already tracked, and Stage 2
+clean-tree checks allow Bootstrap's Jarvis Core side effects (`# BEGIN JARVIS
+MANAGED` in `.gitignore`, `.github/agents/*.agent.md`, and untracked
+`<jarvis-actors-folder>/Admin/`).
+
+Setup retains identical files. Differing release-owned license assets block;
+other differing destinations require an approved integration. If Git would
+ignore a required destination, Setup blocks until a policy change is approved.
+After merging, Setup verifies committed license assets in the integration
+branch against the pinned Core source.
+
+Admin reports missing chat tools as blockers. Stage 2 runs preflight and
+`--dry-run` on the execution path, commits a reviewable **Setup Plan**, and
+asks the User to check it once. The plan includes the project name (and, under
+`tool-dev`, Python 3.13+, `uv`, and
+Sphinx-Needs 4.1.0+ tooling/environment confirmation, installing missing host
+tools only with that authorization and verifying in a fresh process or via a
+verified absolute executable), while proposing defaults for branch topology,
+all profile Contracts (`tool-dev`: 5; `generic`: 6 including `migration.md`; both
+include `model-considerations.md`),
+coding guidelines, any `--dry-run` additive integrations or collisions, and
+up-front authorization for commit, merge into `{integration branch}`, `Crew1`
+sync, and PM handoff. Material changes require approval of a revised committed
+plan. The baseline stays `preparing` until Continuation, the User-checked
+Setup Plan, Project Installation and Actors, Crew & Resources are complete and
+verification evidence is satisfied. `Verification & Baseline` records
+`baseline_status = "verified"` in `.syspilot/project.toml`; Admin verifies
+agreement with the Contract before integration. A later integration failure
+blocks handoff without reverting the verified baseline.
+
+After integration and `Crew1` synchronization, Admin commits the handoff
+evidence. In one subsequent transfer commit, it marks `Handoff Readiness`
+`done @ <evidence-sha>`, appends the Handover log, and assigns responsibility
+to Project Manager. Notification follows; a failed send leaves the transfer
+unchanged and provides a manual recovery route. Only the Project Manager's
+refreshed ACK checks `Handoff Readiness` and closes the Contract; until then
+Setup reports sent/awaiting when sent or manual recovery when sending fails.
+Under `generic`, Admin uses the same Goal-driven flow without Python, `uv`,
+Sphinx-Needs, `.venv`, or an ontology build gate, and hands off without an
+ontology-fit prompt.
+
+Setup installs profile skills once into `<jarvis-actors-folder>/skills/<name>/`
+(leaving `.github/skills/` free of profile skills). Starter seeds link only
+the skills used by each role via `context.md`-relative Markdown links
+(`../skills/...` for root Actors, `../../skills/...` for crew Actors), and
+profile Python scripts resolve the project root from `Path.cwd()` or
+`--project-root`.
+
+Admin Setup confirms the release and integration branches in the consolidated
+plan (defaulting to the detected trunk + `development`, or `main` +
+`development` for a new repository)
+and records both in the Admin Setup record, `.syspilot/project.toml` (as
+`release_branch` and `integration_branch`), and the Project Manager handoff.
+It substitutes only the confirmed branch placeholders when copying `change.md`
+(and `release.md` or `generic`'s `migration.md` when selected). The release tag
+and commit in `.syspilot/project.toml` still pin the approved baseline. See
+[Branching](branching.md) for how Setup preserves existing branch history.
 
 Before preparing Actor starter text, Setup confirms the project's coding
-guidelines path. It preserves a confirmed existing document or installs the
+guidelines path in the plan. It preserves an existing document (keeping
+`docs/coding-guidelines.md` or a confirmed custom path) or installs the
 [example guidelines](coding-guidelines.md) and adds the installed copy to the target
-navigation. Setup reads the [starter texts](Example%20Actor%20Memory%20Seeds/index.md)
-from the pinned release rather than installing the source folder.
+navigation. Setup reads the starter texts (`seeds/index.md` in the recorded
+profile source, such as `profiles/<selected-id>/seeds/index.md`) rather than
+installing the source folder.
+
+Once the target paths resolve, Admin Setup compares each pre-existing target
+Actor's memory with its role's starter references: the role card for every
+Actor, the Contract registry for the Project Manager, coding guidelines for
+Developer, Tester, and Quality, and expected `context.md`-relative skill links
+for roles that use profile skills. It reports missing paths without editing
+another Actor's memory. An existing Admin checks and updates its own memory
+after its role card is installed. For other
+Actors with gaps, Admin sends one onboarding request per Actor only with User
+consent (covered in the plan or requested `exception-only`). If consent is
+withheld or sending fails, Admin gives the User the missing paths for manual
+use. The `Pre-existing Actors` evidence records the gaps and the send outcome,
+not whether a recipient applied the update.
 
 Setup also installs the `syspilot.contract-statistics` skill, creates
 `.syspilot/stats/`, and prepares its Git ignore entry. That edit is additive:
@@ -80,28 +167,24 @@ The Project Manager uses the skill after validation at Contract checkout;
 see [Contract Statistics](contract-statistics.md) for running it and interpreting
 the local record.
 
-When the User adopts [model considerations](model-considerations.md), Setup
-places `docs/model-considerations.md` into the target documentation, writes
-`model: Claude Sonnet 5.5` into `.github/agents/Technical Writer.agent.md` and
-`.github/agents/Admin.agent.md` before creating each of those two Actors when no
-such Actor existed before Setup (adding only a missing `model:` line when an
-agent file existed without its Actor, never replacing an existing `model:` line,
-never touching a pre-existing Actor's agent file, adding any missing
-post-creation line for the next session start only on adoption for an Actor
-created in this Setup, and setting no other `model:` line), and tasks the
-Technical Writer with steps 1 to 3 and the monthly heartbeat. Declining the
-guide installs nothing and writes no `model:` line, and adoption pre-approves no
-later model switch.
+Stage 2 offers the selected profile's `Model Considerations` Contract
+(`model-considerations.md`) in the single Contract selection (selected by
+default and copied without branch-placeholder substitution to `docs/<Project
+name> Contracts/model-considerations.md`), without a separate prompt, standalone
+guide copy, or `model:` line writes during Setup. Syspilot itself keeps
+[Model Considerations](Syspilot%20Contracts/model-considerations.md) as its
+Contract definition and Part 2 template.
 
-The successful handoff identifies the selected ontology and its configured
-path. The Project Manager explains its artifact types, statuses, and
-relationships and asks the User whether it fits. Acceptance continues normal
+Under `tool-dev`, the successful handoff identifies the selected ontology and
+its configured path. The Project Manager explains its artifact types, statuses,
+and relationships and asks the User whether it fits. Acceptance continues normal
 project intake without an ontology Change. A requested adjustment starts a
 normal Change before modification and uses the existing Ontology skill only as
 technical guidance.
 
-One live adopting Setup in a fresh project exercised the installed example
-guidelines, the nine Actor starter contexts, and the bootstrap model. The User
+Before the split into two Contracts, one live adopting Setup in a fresh
+project exercised the installed example guidelines, the starter contexts of
+the then-nine-Actor roster, and the bootstrap model. The User
 confirmed that the first Admin session used Claude Sonnet 5.5. That run did not
 exercise declining Model Considerations or preserving existing guidelines and
 Actor memory. Deferred practical scenarios remain undemonstrated. Automated
@@ -109,6 +192,68 @@ text, scaffold, and fixture checks are not end-to-end runtime proof, and a
 reported Setup run does not establish which individual scenarios passed.
 Keep those evidence limits separate from the supported installation steps in
 [Getting Started](getting-started.md).
+
+## Worktree Crew and Resource Locks
+
+The main checkout runs Setup on a dedicated branch and stays on the confirmed
+integration branch after `Integration & Crew1 Sync`. It hosts root Project
+Manager, Research, and Admin. Setup creates `Crew1` at
+`<repo>.worktrees/Crew1`. Use `Role@Crew1` for the six crew Actors;
+`Admin` and `Admin@Crew1` share a role card but have different scopes.
+Root Admin manages repo-wide infrastructure, worktrees, and the resource
+pool; crew Admin manages its worktree and starts Release execution.
+
+Jarvis stores Actor metadata under `jarvis.actors.folder` (`.jarvis/actors/`
+by default). Setup checks registered addresses and metadata with
+`jarvis_listActors` and independently confirms that `Crew1` is registered
+with `git worktree list --porcelain`, even for pre-existing crew Actors.
+These checks do not show where a live Actor session is running.
+
+Setup identifies the actual enclosing Git worktree for every recorded Actor
+directory, including paths physically inside the main checkout that belong
+to nested repositories. If the enclosing worktree is the main checkout,
+Setup adds an ignore entry only if needed and verifies the directory is
+ignored. If there is no enclosing worktree, Setup records that the directory
+is outside Git and adds no entry. In any other worktree, including a nested
+repository or `Crew1`, Setup checks the ignore state without changing the
+rules. Setup blocks if a main-checkout path cannot be ignored or a path in
+another worktree is not ignored.
+
+If only the Actor creation tool is missing, **ACTORS** `+` is a fallback
+for root Actors only. Crew creation blocks until you enable
+`#jarvis_core_createActor` in the Admin chat tool picker and resume Setup.
+
+Setup declares `Crew1`,
+the branch names (one if shared), and `release-slot`, reusing compatible
+entries. An incompatible collision or disabled Resource Mutex blocks Setup.
+Setup reports what the User must resolve rather than changing User settings.
+
+For `tool-dev`, Setup prepares and checks the `Crew1` documentation environment
+before verification:
+
+- If no project Sphinx-Needs environment exists, Setup creates `Crew1/.venv`
+  from the recorded profile source's `profiles/tool-dev/scaffold/requirements.txt`.
+- If `Crew1` can directly use a preserved shared or external environment,
+  Setup reuses it unchanged.
+- If the preserved environment is local to the main checkout, Setup leaves
+  it untouched and creates `Crew1/.venv` from the project's declared
+  dependencies plus any User-approved Syspilot additions. Setup blocks and
+  asks for guidance if there is no reproducible dependency source or
+  provisioning fails.
+
+`Verification & Baseline` checks the build in the main checkout. After
+integration, Setup advances the detached `Crew1` worktree to the integrated
+commit and runs the project's recorded documentation build there with the
+prepared environment. A build failure or warning blocks the handoff.
+
+Keep all Actors in one main VS Code window. A separate worktree window does
+not share messaging or locks. Before editing after a crew commit, check the
+file's checkout path and reload a stale main-checkout buffer.
+
+The Project Manager holds the crew lock for the full execution Contract and
+also holds `release-slot` for a Release. Crew Actors never acquire their own
+crew lock. Record holds in `Resources`; if a request is queued, end the turn
+and wait for the Jarvis wake-up rather than polling.
 
 ## Updates Are Separate Changes
 
@@ -128,15 +273,28 @@ analysis, and the User's authorization.
 
 ## Release Responsibility
 
-The Release actor owns packaging, release delivery, preflight verification, and
-the release notes. The Technical Writer owns the guides and project portal;
-Release checks that owner's completed artifact rather than writing it. A release
-should not move because the calendar is impatient; it moves when its artifacts
-and evidence say it is ready.
+The Project Manager owns the Release Contract, including scope and closure.
+Immediately after the User checks `Release start` (`checked @ <sha>`), the
+Project Manager hands off to `Admin@<crew>`, who prepares the inventory and
+version, owns archiving, infrastructure, and preflight, and publishes in
+two-branch mode. In single-branch mode root Admin publishes from the clean main
+checkout under the shared branch lock. The Technical Writer owns the release notes as well as the
+guides and portal. Quality verifies the release independently. Checking
+`Release start` does not authorize publication; the User's separate check of
+`Release notes` combines notes review with authorization to publish after the
+technical gates pass.
+
+Admin lists and classifies every included Change and archives them all,
+including Process Change Contracts and purely internal Changes. The Project
+Manager retains scope authority; including an open Change requires a recorded
+User decision. The release notes cover only included user-facing Changes: those
+that alter what an adopter sees or does. During Release verification, Quality
+checks coverage against that classification, not against the whole inventory;
+the User checks the `Release notes` Goal for review and publication authorization.
 
 Each publication runs under a Release Contract, defined by the
-[Release process](Syspilot%20Contracts/release.md). Its preflight runs on the
-`development` commit to be released, with release notes, user documentation, and
+[Release Contract](Syspilot%20Contracts/release.md). Its preflight runs on
+`release/v{version}` in the assigned crew worktree, with release notes, user documentation, and
 the content-unchanged archive moves of shipped Change Contracts to
 `docs/changes/v{version}/` already committed. Four local checks run in order:
 documentation tests, the strict clean documentation build, release QA suites,
@@ -153,35 +311,56 @@ duplicate heading, an older heading, or inconsistent documentation metadata.
 A separate validation-only workflow run is required only when workflow inputs
 changed since the last successful tag run or Admin records an environment change
 since that run; when no successful tag run exists to compare against, both
-triggers count as fired. Release checks Admin's trigger list and environment
-evidence at release start. A triggered run needs a pushed branch and the User's
-explicit authorization. Local checks do not prove execution on the Linux runner
-or publication; platform-specific failures may first appear after the tag exists.
-The User's push authorization acknowledges that trade-off. Failed validation or
+triggers count as fired. Admin records the trigger list and environment
+evidence at release start; Quality reviews their sufficiency. A triggered run
+needs a pushed branch and the User's prior explicit permission naming that run,
+separate from `Release start` and `Release notes` authorization. Local checks do
+not prove execution on the Linux runner or publication; platform-specific
+failures may first appear after the tag exists. The User's publication
+authorization acknowledges that trade-off. Failed validation or
 documentation-build prerequisites publish nothing, but publication is not
 atomic: Pages may already be deployed when GitHub Release creation fails. Any
 failure after the tag, including partial publication, stops the release, becomes
 a recorded blocker and is escalated to the User; the tag stays in place.
 
-Commit the push authorization in the release record after the preflighted
-commit P and before merging to release commit R. The separate, write-free check
-`uv run python scripts/check_release_record.py P R v{version}` checks the
-ancestor/path rule, protected content, version, P's full SHA and required
-template headings. It does not establish evidence-only changes: Quality and
-Release must review the complete P-to-R diff before publication, including
-unprotected procedure and failure-rule text. Non-evidence changes are rejected
-or require a new preflight. Evidence unavailable in R is recorded after the tag
-in a later record-only commit, without moving the tag. Release closes only after
-merging the release state on `main` back into `development`, pushing both `main`
-and `development` so both remote branches contain the post-release evidence and
-closure record, and sending the closure outcome to the Project Manager, in that
-order. [Branching](branching.md) explains the sequence and comparison in more
-detail.
+After preflighted commit P, the Technical Writer presents both the release
+notes and Contract for the User's combined review and publication
+authorization. Before merging to release commit R, record P's full SHA in a
+`Preflighted commit P` row under `### Preflight`, then commit the User-checked
+`Release notes` Goal (`checked @ <sha>`) and explicit authorization evidence
+in `### Publication` on `release/v{version}`. The authorization covers both
+the publication branch and tag pushes after all technical gates pass. Do not
+add release content after P. Before either publication push, Admin and Quality
+each review the complete, unfiltered `git diff P R` and record their
+dispositions. R must descend from P; the diff may contain only evidence lines
+in `docs/releases/v{version}.md`, with no rename, deletion or mode change.
+Reviewers confirm that R records P's full SHA and contains the User-checked
+`Release notes` Goal and explicit publication authorization, and review the
+substance of that authorization. Non-evidence changes or another changed path
+are rejected or require a new preflight.
+Reusing preflight depends on the build excluding `docs/releases/` and no
+automated build, QA or publication step using those records as inputs.
+Candidate P must also have passing preflight and any required validation-only
+run; Quality's direct `proceed` judgment with `No findings` is separate from
+the diff review. R's SHA and tag/workflow/publication
+outcome are recorded under `### Publication` after the tag in a later
+record-only commit, without moving the tag. The publishing
+Admin then hands off to the Project Manager, who closes the `Closure` Goal by merging the release
+state on `main` back into `development` under the integration lock in
+two-branch mode, pushing both branches with the post-release evidence and
+closure record, and running `syspilot.contract-statistics`. Single-branch mode
+skips the back-merge and pushes the shared branch once at closure. The Project
+Manager records administrative `Closure` as `done @ <sha>` after all prior
+active Goals are checked; it is not self-checked.
+[Branching](branching.md) explains the sequence and comparison in more detail.
 
-Release notes remain release-facing documentation rather than part of the
-Technical Writer's documentation ownership map. The Technical Writer may still
-review linked explanations for clarity when a Change includes user
-documentation.
+Quality's five-round limit applies to findings about Release work itself, such
+as archiving or release documentation. If findings remain open after Round 5,
+Quality stops, sets `Current blocker`, and escalates a current status report of
+open and identified issues to Project Manager and User. A product or code
+defect outside Release scope instead blocks and escalates immediately to the
+Project Manager to abort the Release for remediation through a Change Contract;
+it is not fixed inside the Release.
 
 ## When the Documentation Build Fails
 
@@ -202,7 +381,8 @@ and rebuild.
 
 ### Missing or Mistyped Mandatory Links
 
-Syspilot's ontology and the Example Ontology use `[needs.warnings]` filters for
+Syspilot's ontology and the `tool-dev` starting ontology (`profiles/tool-dev/ontology/`)
+use `[needs.warnings]` filters for
 minimum link presence and `[[needs.schema_definitions.schemas]]` rules for the
 source and target types of mandatory links. Both kinds of violation fail the
 strict build. The non-quiet output names the offending Need and a rule key or
@@ -211,24 +391,25 @@ For a missing-link filter, if a quiet run shows only
 `warnings were raised [needs.warnings]`, rerun without `-q` to see the details.
 
 Stories need incoming `validates` and `implements`; requirements need incoming
-`verifies` and outgoing `implements`. In the Example Ontology, detailed designs
-also need incoming `verifies` and outgoing `details`. Each needs at least one
-link of each named kind; `includes` and `specializes` remain optional.
+`verifies` and outgoing `implements`. In the `tool-dev` starting ontology,
+detailed designs also need incoming `verifies` and outgoing `details`. Each
+needs at least one link of each named kind; `includes` and `specializes`
+remain optional.
 
 For an incoming-link warning, edit the linking Need, not a generated backlink.
 For example, a requirement missing incoming `verifies` needs a `vc` whose
 `verifies` points to that requirement. Restore meaningful traceability and rerun
 the strict build rather than adding a placeholder link to silence the warning.
 For a type violation, check both the linking Need and its target against the
-[Example Ontology's link table](Example%20Ontology/ontology.md): `validates` runs
+starting ontology's link table (`profiles/tool-dev/ontology/ontology.md`): `validates` runs
 from `ac` to `story`, `implements` from `req` to `story`, `verifies` from `vc` to
-`req` (or `design` in the Example Ontology), and `details` from `design` to `req`.
+`req` (or `design` in `tool-dev`), and `details` from `design` to `req`.
 The checks establish presence and permitted endpoint types, not semantic
 correctness. An existing project ontology gains none of these checks from Setup.
 
 ## When Actor Messaging Fails
 
-Check that Jarvis Core 0.32.0 or newer is installed in the VS Code instance and
+Check that Jarvis Core 0.42.0 or newer is installed in the VS Code instance and
 profile that host the session; an extension list read through another `code`
 command is not evidence. An installed extension does not guarantee that the
 session offers its tools; a window reload may be needed. An ordinary chat session
@@ -243,9 +424,10 @@ authorize editing another actor's memory or pretending a handoff occurred.
 - The release-bound Setup Contract owns pristine installation behavior while
    its initiating Copilot session or, after a transfer, the Admin executes the
    current instance.
-- Release owns packaging, delivery, and what the release gate checks and
-  publishes. It is the mandatory consultee on every change to a release
-  workflow definition and decides whether a gate change is acceptable.
+- The Project Manager owns what the release gate checks and publishes. Admin
+  consults the Project Manager on every proposed release workflow or gate
+  change; the Project Manager decides whether it is acceptable, and Quality
+  reviews it independently. The User still authorizes actual publication.
 - Admin owns build, test, and documentation tooling, workflow and CI
   definitions, and repository conflicts outside the development flow. That
   includes the wiring of release workflows: jobs, steps, runners, and

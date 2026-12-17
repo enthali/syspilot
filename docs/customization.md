@@ -8,6 +8,29 @@ The useful question is not "Which file can I edit?" It is "How does this project
 work, what does it know, what must it explain, and which specialists does it
 need?"
 
+## Select a Flight Profile First
+
+Syspilot separates its shared Contract-Driven Development Core from selectable
+**Flight Profiles** under `profiles/`:
+
+- **`profiles/tool-dev/`:** Specification-Driven Development with
+  Sphinx-Needs for developer tools, VS Code extensions, CLI utilities, and
+  libraries. Includes the starting 7-type ontology, Sphinx-Needs scaffold, and
+  Impact, Ontology, MECE, Trace, Contract Statistics, and Retro skills.
+- **`profiles/generic/`:** Ontology-free Contract-Driven Development for
+  audits, reports, migrations, and other repositories without Sphinx-Needs.
+  Includes neutral role cards, ontology-free Contracts (including Migration),
+  coding guidelines, Contract Statistics, Migration Map, and Retro — with no
+  Python, `uv`, Sphinx-Needs, `.venv`, or ontology gate at Setup.
+- **External profiles:** An organization or downstream project can supply a
+  self-contained profile directory following the same manifest (`profile.toml`),
+  Flight Profile Card (`profile.md`), and `setup-admin.md` interface without
+  forking Syspilot Core.
+
+Each profile is a self-contained clone-and-own package: Setup installs the
+chosen profile once and your project owns and adapts the installed Contracts,
+role cards, and ontology afterward.
+
 ## Four Levels of Project Customization
 
 ### 1. Define Project Contracts
@@ -17,31 +40,40 @@ define Contract X for one outcome and Contract Y for another, each with its own
 applicability, artifacts, owners, evidence, operation mode, and closure
 conditions.
 
+For a recurring Contract, put durable terms, sources, and standing constraints
+in Part 1 (`## Definitions`) and copy only Part 2 for each instance (`## Intent`,
+`## Goals`, and `## Records`). Set its `Definitions` header field to the
+project-root-relative path to the adopted Part 1 document so receivers can read
+the right rules. Keep single-run Setup runbooks whole.
+
 Tell the actors which Contract is active and the document supplies the shared
 state and work agreement. The same base actors can therefore behave differently
 in different projects without forking their public roles. A Contract coordinates
 declared authority; it does not silently grant an actor ownership or expertise
 that the project has never assigned.
 
-The [Process Maintenance example](Example%20Contracts/process-maintenance.md)
+The Process Change example (`profiles/<selected-id>/contracts/process-change.md`)
 shows one such Contract: how a project maintains its own process documents.
 It is an example to adopt and tailor, not a process Syspilot imposes.
 
 ### 2. Design the Project Ontology
 
-The ontology defines what the project can trace: artifact types, statuses,
-options, and named link kinds. Syspilot currently realizes its own
-ontology with Sphinx-Needs, as `ontology.toml` in the folder `docs/Syspilot Ontology/`
-that sits beside the specifications. A project keeps its ontology the same
-way, in `docs/<Project name> Ontology/` with a reader-oriented `ontology.md`.
-This is the currently supported realization.
+When using a specification-backed profile such as `tool-dev`, the ontology
+defines what the project can trace: artifact types, statuses, options, and named
+link kinds (`generic` omits an ontology altogether). Syspilot currently realizes
+its own ontology with Sphinx-Needs, as `ontology.toml` in the folder
+`docs/Syspilot Ontology/` that sits beside the specifications. A project keeps
+its ontology the same way, in `docs/<Project name> Ontology/` with a
+reader-oriented `ontology.md`. This is the currently supported realization.
 
-Syspilot's [ontology reference](Syspilot%20Ontology/ontology.md), like the Example
-Ontology's page, is tracked and maintained by hand beside its definition.
+Syspilot's [ontology reference](Syspilot%20Ontology/ontology.md), like the
+`tool-dev` profile's starting ontology page (`profiles/tool-dev/ontology/ontology.md`),
+is tracked and maintained by hand beside its definition.
 The documentation build does not rewrite it. Tests check the type and link
 inventory and, after a documentation build, compare the drawn relationships
 with the built graph to catch drift without generating the page. Setup seeds
-the Example page when needed; it installs no automatic reference generator.
+the profile's ontology page when needed; it installs no automatic reference
+generator.
 
 The `[needs]` configuration declares Need types, statuses, options, and named
 link kinds. Links stored on Needs point outward; Sphinx-Needs also exports
@@ -52,21 +84,23 @@ input. The ontology does not assign artifacts to actors: the applicable
 Contract declares ownership, Current responsibility, decisions, and evidence
 for each change.
 
-Syspilot's ontology and the Example Ontology also define minimum link checks:
+Syspilot's ontology and the `tool-dev` starting ontology also define minimum
+link checks:
 a story needs incoming `validates` and `implements`;
-a requirement needs incoming `verifies` and outgoing `implements`; the Example
-Ontology's detailed design needs incoming `verifies` and outgoing `details`.
+a requirement needs incoming `verifies` and outgoing `implements`; the
+`tool-dev` starting ontology's detailed design needs incoming `verifies` and
+outgoing `details`.
 Each named list must contain at least one link. `includes` and `specializes`
 remain optional. A missing mandatory link fails the strict build; its non-quiet
 output names the Need and the rule key or schema ID. The
-[Example Ontology](Example%20Ontology/ontology.md) explains where each link belongs.
+`tool-dev` starting ontology (`profiles/tool-dev/ontology/ontology.md`) explains where each link belongs.
 The ontology's `[needs.warnings]` filters check presence, and its
 `[[needs.schema_definitions.schemas]]` rules enforce source and target types for
-`validates`, `implements`, `verifies`, and `details` (Example only). A link to or
+`validates`, `implements`, `verifies`, and `details` (`tool-dev` only). A link to or
 from the wrong type fails the strict build too. Neither check proves semantic
 correctness.
 
-These checks travel with a copied Example Ontology. Installing Syspilot into
+These checks travel with a copied starting ontology. Installing Syspilot into
 a project with its own ontology adds no such obligations to that ontology.
 Agree project-specific obligations with the User and Architect through the
 applicable Change before adjusting them.
@@ -80,7 +114,8 @@ Treat ontology editing as technical Contract work. Preserve unrelated project
 content, change only schema surfaces represented by the current file, and run
 the strict documentation and schema build afterward. Resolve every ontology
 warning before completing the artifact. Pristine Setup preserves an existing
-ontology. When none exists it copies the [Example Ontology](Example%20Ontology/ontology.md)
+ontology. When none exists under `tool-dev`, it copies the profile's starting
+ontology (`profiles/tool-dev/ontology/ontology.md`)
 to `docs/<Project name> Ontology/`: a general-purpose starting point that adds
 a `design` level between requirements and their realization to Syspilot's
 own types. Setup does not evaluate or redesign an ontology. At handoff, the Project Manager explains the selected
@@ -113,10 +148,15 @@ assumes somebody is watching them.
 
 ### 4. Add Specialist Actors
 
-The nine persistent Syspilot actors are a reusable base roster, not a closed
+The eight Syspilot roles are a reusable base roster, not a closed
 cast. Add a project-owned specialist Actor when work needs durable expertise,
 authority, memory, and a perspective that none of the base roles should pretend
 to have.
+
+`Crew1` is the default execution crew, not a separate set of roles. Add a
+worktree crew such as `Crew2` when parallel work needs its own checkout and
+resource lock. Root Admin manages the crew and resource pool; the Project
+Manager reserves a crew before assigning a Change or Release to it.
 
 For example, a Test Hardware Actor could own safe operation of a rig and the
 evidence it produces. Project Contracts can then include that artifact and
@@ -159,6 +199,15 @@ the owner when you need action, clarification, or a decision.
 Actors describe stable responsibility. Skills bind that responsibility to a
 tool or environment. When a different tool needs a different procedure, prefer
 a focused skill variant over a second almost-identical actor.
+
+Skill placement stays binary and simple: place a skill in `.github/skills/`
+only when every Actor session needs it, and place role-specific or profile
+skills under `<jarvis-actors-folder>/skills/<name>/` (default
+`.jarvis/actors/skills/<name>/`). Only the roles that use those skills
+reference them in `context.md` via relative Markdown links (`../skills/...` for
+root Actors, `../../skills/...` for crew Actors), so unrelated Actor sessions are
+not polluted. Profile Python scripts resolve the project root from `Path.cwd()`
+or `--project-root` rather than their installed directory.
 
 Changes to shared product skills or base roles are product changes. Changes to
 a customer's Contracts, ontology, documentation matrix, or specialist Actors

@@ -5,7 +5,7 @@ Ontology Management
    :id: SYSP_REQ_ONTOLOGY_SCHEMA
    :status: approved
    :implements: SYSP_US_ONTOLOGY_MANAGEMENT
-   :realized_by: .github/skills/syspilot.ontology/SKILL.md
+   :realized_by: profiles/tool-dev/skills/syspilot.ontology/SKILL.md
 
    The Ontology skill shall explain the active project ontology, the one
    bound through ``needs_from_toml``, without naming a fixed path or a fixed
@@ -29,8 +29,8 @@ Ontology Management
    :verifies: SYSP_REQ_ONTOLOGY_SCHEMA
 
    Every skill section and example holds for both Syspilot's own ontology and
-   the Example Ontology, or names the bound ontology as its source; removed
-   types, obsolete actors and absent fields are not taught.
+   ``profiles/tool-dev/ontology/``, or names the bound ontology as its source;
+   removed types, obsolete actors and absent fields are not taught.
 
 .. vc:: Ontology guidance leaves governance with Contracts
    :id: SYSP_VC_ONTOLOGY_SCHEMA_2
@@ -45,7 +45,7 @@ Ontology Management
    :id: SYSP_REQ_ONTOLOGY_EDITING
    :status: approved
    :implements: SYSP_US_ONTOLOGY_MANAGEMENT
-   :realized_by: .github/skills/syspilot.ontology/SKILL.md
+   :realized_by: profiles/tool-dev/skills/syspilot.ontology/SKILL.md
 
    When an applicable Contract includes an ontology change, the Ontology skill
    shall provide technical instructions to:
@@ -54,7 +54,7 @@ Ontology Management
      project-configured Sphinx-Needs options represented by the current schema,
      without requiring Syspilot graph or transition metadata;
    - preserve unrelated existing project ontology content and Setup's rule that
-     installs the Example Ontology only when none exists;
+     installs ``profiles/tool-dev/ontology/`` only when none exists;
    - record the decision, responsibility, affected artifacts, and evidence in
      the applicable Contract rather than defining separate CR or migration
      governance in the skill; and
@@ -108,14 +108,14 @@ Ontology Management
    - Syspilot's own ontology is ``docs/Syspilot Ontology/``; ``docs/conf.py``
      binds its ``ontology.toml`` through ``needs_from_toml``;
    - the documentation build does not write ``docs/Syspilot Ontology/ontology.md``;
-     it is a tracked, hand-maintained page beside ``ontology.toml``, like the
-     Example Ontology's, with the type catalogue and a Mermaid link diagram
-     whose nodes are the configured types and whose edges are written in the
-     page, because ``[[needs.extra_links]]`` does not name endpoint types and
-     Syspilot defines no type-pair rule; ``ontology.toml`` carries no diagram
-     metadata and ``.gitignore`` does not exclude the page;
+     it is a tracked, hand-maintained page beside ``ontology.toml``, like
+     ``profiles/tool-dev/ontology/ontology.md``, with the type catalogue and a
+     Mermaid link diagram whose nodes are the configured types and whose edges
+     are written in the page, because ``[[needs.extra_links]]`` does not name
+     endpoint types and Syspilot defines no type-pair rule; ``ontology.toml``
+     carries no diagram metadata and ``.gitignore`` does not exclude the page;
    - an installed project's ``ontology.md`` is hand-written prose seeded from
-     the Example Ontology; and
+     ``profiles/tool-dev/ontology/``; and
    - Syspilot's repository tracks no file under ``.syspilot/`` and holds no
      ontology there, because that folder is untracked local state: in an
      installed project the baseline and Setup records, and in a working
@@ -156,22 +156,22 @@ Ontology Management
    :implements: SYSP_US_ONTOLOGY_MANAGEMENT
 
    The strict documentation build of Syspilot's own documentation and of a
-   project seeded with the Example Ontology shall fail, naming the offending
-   Need and the missing link, when a Need lacks one of these links:
+   project seeded with ``profiles/tool-dev/ontology/`` shall fail, naming the
+   offending Need and the missing link, when a Need lacks one of these links:
 
    - a ``story`` has an incoming ``validates`` from an ``ac`` and an incoming
      ``implements`` from a ``req``;
    - a ``req`` has an incoming ``verifies`` from a ``vc`` and an outgoing
      ``implements`` to a ``story``; and
-   - a ``design`` (Example Ontology only) has an incoming ``verifies`` from a
-     ``vc`` and an outgoing ``details`` to a ``req``.
+   - a ``design`` (``profiles/tool-dev/ontology/`` only) has an incoming
+     ``verifies`` from a ``vc`` and an outgoing ``details`` to a ``req``.
 
    ``doc`` to ``req`` via ``includes`` and ``req`` to ``req`` via ``specializes``
-   stay optional. The obligations apply to the Syspilot ontology and the
-   Example Ontology; an existing project ontology is user-owned and gains no
-   obligation from installing Syspilot. The checks establish that the minimum
-   links exist with the named endpoint types, not that they are semantically
-   right.
+   stay optional. The obligations apply to the Syspilot ontology and
+   ``profiles/tool-dev/ontology/``; an existing project ontology is user-owned
+   and gains no obligation from installing Syspilot. The checks establish that
+   the minimum links exist with the named endpoint types, not that they are
+   semantically right.
 
 .. vc:: A model lacking a mandatory link fails the strict build
    :id: SYSP_VC_ONTOLOGY_LINK_OBLIGATIONS_1
@@ -187,5 +187,6 @@ Ontology Management
    :status: approved
    :verifies: SYSP_REQ_ONTOLOGY_LINK_OBLIGATIONS
 
-   Syspilot's own documentation and the seeded Example Ontology project build
-   with zero warnings, and a project with its own ontology gains no obligation.
+   Syspilot's own documentation and a project seeded with
+   ``profiles/tool-dev/ontology/`` build with zero warnings, and a project with
+   its own ontology gains no obligation.

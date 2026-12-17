@@ -8,12 +8,17 @@ ownership, evidence, and current responsibility visible while work progresses.
 
 .. note::
 
-    Pristine Setup installs Syspilot into your project through the Contract in
-    the release you choose. Start with
+    Pristine Setup uses two Contracts from the release you choose: Core
+    Bootstrap (``profiles/bootstrap.md``) prepares Admin and lets you select one
+    **Flight Profile** (``tool-dev`` for Sphinx-Needs SDD, or
+    ``generic`` for ontology-free Contract-Driven Development), and the
+    profile's Admin Setup installs and verifies the project. Start with
     :doc:`getting-started` for installation, and see :doc:`operations` for the
     distinction between reported Setup runs and demonstrated scenario coverage.
 
-Nine persistent actors contribute through distinct areas of authority. They do
+Eight roles contribute through distinct areas of authority. Setup puts root
+Actors in the main checkout and an execution crew in the ``Crew1`` worktree.
+They do
 not follow one fixed relay. The included, open artifacts in a Contract determine
 which owner can make the next useful move, while the Contract always names
 exactly one currently responsible actor.
@@ -34,10 +39,6 @@ Syspilot Actors & Processes
    Syspilot Actors/index
    Syspilot Contracts/index
    Syspilot Ontology <Syspilot Ontology/ontology>
-   Example Actors/index
-   Example Actor Memory Seeds/index
-   Example Contracts <Example Contracts/index>
-   Example Ontology <Example Ontology/ontology>
 
 
 Traceability
@@ -62,7 +63,6 @@ User Guides
    change-contract
    coding-guidelines
    contract-statistics
-   model-considerations
    customization
    operations
    upgrade
@@ -89,6 +89,7 @@ Field Notes
    :caption: Field Notes
 
    experiences/index
+   experiences/research-probe-before-change
    experiences/north-star-workflow-less-actors
    experiences/beyond-agent-memory
    experiences/auto-agent-messaging

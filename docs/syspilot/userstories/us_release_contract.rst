@@ -34,7 +34,7 @@ Release Contract
 
    Given a release whose workflow inputs are unchanged since the last
    successful tag-triggered run,
-   When Release runs its preflight,
+   When Admin runs the release preflight,
    Then the four local checks suffice without a separate remote run, the
    limits of local evidence and the accepted trade-off are stated and
    acknowledged in the User's authorization to push, and a changed input

@@ -7,7 +7,7 @@ This registry contains all process checklists of this project. A Syspilot proces
 - This process registry is the single source of artifact ownership: each process declares its artifacts and owners, and each instance's artifact table states them once.
 - Every artifact in a process has a guardian. An artifact without a guardian does not belong in the process.
 
-The processes below are this project's own. Adopting projects receive generic copies from `docs/Example Contracts/` at Setup instead.
+The processes below are this project's own. Adopting projects receive the selected Flight Profile's Contract copies from `profiles/<id>/contracts/` at Setup instead.
 
 ## Processes
 
@@ -17,7 +17,7 @@ The processes below are this project's own. Adopting projects receive generic co
 contract-documents
 change
 release
-setup
+model-considerations
 ```
 
 ---

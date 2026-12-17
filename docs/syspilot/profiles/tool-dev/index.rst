@@ -1,0 +1,293 @@
+Tool Development Profile (``tool-dev``)
+=======================================
+
+User Story
+----------
+
+.. story:: Tool Development Flight Profile With Sphinx-Needs
+   :id: SYSP_US_PROFILE_TOOL_DEV
+   :status: approved
+   :tracked_by: ROOT_SYSPILOT
+
+   As a project adopter building developer tools, VS Code extensions, CLI
+   utilities, or libraries with Specification-Driven Development, I want a
+   default ``tool-dev`` Flight Profile that installs project-owned Role Cards,
+   Contracts, starter memory seeds, a Sphinx-Needs ontology and build
+   scaffold, and Actor-scoped analysis, statistics, and Retrospective skills
+   so my team can run traceable Changes and Releases from day one.
+
+.. ac:: Tool Development profile supplies a complete self-contained SDD package
+   :id: SYSP_AC_PROFILE_TOOL_DEV_1
+   :status: approved
+   :validates: SYSP_US_PROFILE_TOOL_DEV
+
+   Given ``profiles/tool-dev/``, when inspected or installed by Setup, then it
+   supplies ``profile.toml``, ``profile.md``, ``setup-admin.md``, 8 Role Cards
+   in ``actors/``, 8 single-line memory seeds in ``seeds/``, 5 flat Contracts
+   plus ``index.md`` in ``contracts/``, ``instructions/``, ``ontology/``,
+   ``scaffold/``, and 6 skills in ``skills/``
+   (``SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE``,
+   ``SYSP_REQ_PROFILE_TOOL_DEV_RETRO``,
+   ``SYSP_REQ_MODEL_CONSIDERATIONS``) with no remaining ``docs/Example */``
+   directories in the repository.
+
+.. ac:: Tool Development profile includes a working Sphinx-Needs ontology
+   :id: SYSP_AC_PROFILE_TOOL_DEV_2
+   :status: approved
+   :validates: SYSP_US_PROFILE_TOOL_DEV
+
+   Given ``profiles/tool-dev/ontology/``, when installed into a target project
+   without an existing ontology, then ``ontology.toml`` defines the 7-type
+   SDD ontology (including ``design`` and ``details``) and ``ontology.md``
+   renders cleanly under a strict Sphinx build with zero warnings.
+
+.. ac:: Tool Development profile scopes its six skills to the relevant roles
+   :id: SYSP_AC_PROFILE_TOOL_DEV_3
+   :status: approved
+   :validates: SYSP_US_PROFILE_TOOL_DEV
+
+   Given a target project installed with ``tool-dev``, when skills are
+   installed into ``<jarvis-actors-folder>/skills/``, then root
+   ``Project Manager`` links
+   ``[syspilot.contract-statistics](../skills/syspilot.contract-statistics/SKILL.md)``
+   and ``[syspilot.retro](../skills/syspilot.retro/SKILL.md)``
+   (``SYSP_REQ_PROFILE_TOOL_DEV_RETRO``), ``Architect@<Crew>`` links
+   ``syspilot.impact-python``, ``syspilot.ontology``, ``syspilot.mece``, and
+   ``syspilot.trace`` via ``../../skills/<name>/SKILL.md``, ``Quality@<Crew>``
+   links ``syspilot.mece`` and ``syspilot.trace`` via
+   ``../../skills/<name>/SKILL.md``, and ``.github/skills/`` receives no
+   profile skills.
+
+Requirements
+------------
+
+.. req:: Tool Development Flight Profile Package
+   :id: SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE
+   :status: approved
+   :implements: SYSP_US_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/profile.toml
+
+   ``profiles/tool-dev/`` shall be the default shipped Flight Profile for
+   Specification-Driven Development of software tools (prime examples: VS Code
+   extensions, CLI tools, libraries), replacing the former ``docs/Example
+   Actors/``, ``docs/Example Contracts/``, ``docs/Example Ontology/``, and
+   ``docs/Example Actor Memory Seeds/`` folders. It shall contain:
+
+   - ``profile.toml`` (``id = "tool-dev"``, ``title = "Tool Development"``,
+     ``entry = "setup-admin.md"``, ``card = "profile.md"``, and ``contracts``
+     listing the 5 installable Contracts) and ``profile.md``
+     (Flight Profile Card describing intended use, prime examples,
+     Sphinx-Needs SDD method, roles, Contracts, skills including
+     ``syspilot.retro``, prerequisites, and boundaries);
+   - ``setup-admin.md`` realizing the Stage 2 Sphinx-Needs Admin Setup rules
+     and writing ``flight_profile = "tool-dev"`` into ``.syspilot/project.toml``;
+   - ``actors/`` with ``index.md`` and 8 neutral Role Cards (``Project
+     Manager``, ``Architect``, ``Developer``, ``Tester``, ``Technical
+     Writer``, ``Quality``, ``Research``, ``Admin``) carrying no Syspilot-only
+     paths or project names;
+   - ``seeds/`` with one single-line starter memory seed per Role Card plus
+     ``index.md``, using project-root-relative code spans
+     ``{role card path}``, ``{contract registry path}`` (Project Manager), and
+     ``{coding guidelines path}`` (Developer, Tester, Quality) for repository
+     files, plus ``context.md``-relative Markdown links
+     ``[<name>]({skills relpath}/<name>/SKILL.md)`` (``{skills relpath}`` =
+     ``../skills`` for root Actors and ``../../skills`` for crew Actors;
+     read-only references to shared ``<jarvis-actors-folder>/skills/``) for
+     profile skills (Project Manager: ``syspilot.contract-statistics``,
+     ``syspilot.retro``; Architect: ``syspilot.impact-python``,
+     ``syspilot.ontology``, ``syspilot.mece``, ``syspilot.trace``; Quality:
+     ``syspilot.mece``, ``syspilot.trace``);
+   - ``contracts/`` with ``index.md`` preamble and 5 flat Contracts
+     (``contract-documents.md``, ``change.md``, ``release.md``,
+     ``process-change.md``, and ``model-considerations.md`` per
+     ``SYSP_REQ_MODEL_CONSIDERATIONS``) using ``{integration branch}`` and
+     ``{release branch}`` placeholders in ``change.md`` and ``release.md``;
+   - ``instructions/syspilot.contract-handling.instructions.md``;
+   - ``scaffold/`` containing ``docs-build.py``, ``requirements.txt``, and
+     ``coding-guidelines.md``;
+   - ``skills/`` containing Python-script skills
+     ``syspilot.contract-statistics``, ``syspilot.impact-python``,
+     ``syspilot.ontology``, ``syspilot.mece``, and ``syspilot.trace`` with
+     working-directory root resolution (``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``),
+     plus Markdown-only ``syspilot.retro``
+     (``SYSP_REQ_PROFILE_TOOL_DEV_RETRO``).
+
+.. vc:: Tool Development package layout, seeds, and neutral content are complete
+   :id: SYSP_VC_PROFILE_TOOL_DEV_PACKAGE_1
+   :status: approved
+   :verifies: SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE
+
+   ``profiles/tool-dev/`` contains the required manifest (including the
+   5-Contract ``contracts`` list), Flight Profile Card,
+   ``setup-admin.md``, 8 neutral Role Cards, 8 single-line seeds with exact
+   placeholder and skill-link bindings, 5 flat Contracts + ``index.md``,
+   instruction file, 3 scaffold files, and 6 skills per
+   ``SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE``; the former ``docs/Example */``
+   directories are absent.
+
+.. vc:: Tool Development skills and seeds obey Actor-scoped placement
+   :id: SYSP_VC_PROFILE_TOOL_DEV_PACKAGE_2
+   :status: approved
+   :verifies: SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE
+
+   ``profiles/tool-dev/setup-admin.md`` installs the 6 skills per
+   ``SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE`` into
+   ``<jarvis-actors-folder>/skills/<name>/``, installs zero profile skills into
+   ``.github/skills/``, and renders role seeds with ``context.md``-relative
+   Markdown links (``../skills/<name>/SKILL.md`` for root ``Project Manager``
+   and ``../../skills/<name>/SKILL.md`` for ``Architect@<Crew>`` and
+   ``Quality@<Crew>``) for Project Manager, Architect, and Quality only.
+
+.. req:: Tool Development Sphinx-Needs Ontology
+   :id: SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY
+   :status: approved
+   :implements: SYSP_US_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/ontology/ontology.toml
+
+   ``profiles/tool-dev/ontology/`` shall hold the project-ready Sphinx-Needs
+   ontology installed by ``tool-dev`` Setup when a target repository has no
+   existing ontology. ``ontology.toml`` shall declare the 7 Need types
+   ``root``, ``story``, ``req``, ``design``, ``ac``, ``vc``, and ``doc``, the
+   statuses ``draft``, ``approved``, ``implemented``, ``verified``, and
+   ``deprecated``, the extra option ``realized_by``, and the 7 directed extra
+   links ``tracked_by``, ``implements``, ``specializes``, ``details``,
+   ``validates``, ``verifies``, and ``includes``, with no Syspilot-only
+   metadata or paths.
+
+   ``ontology.md`` shall be a hand-written MyST Markdown page describing the
+   types, statuses, links, and options, including a ``{mermaid}`` diagram of
+   the link structure, and containing zero Sphinx-Needs directives or
+   cross-reference markup so it builds strictly with zero warnings in a target
+   project.
+
+.. vc:: Tool Development ontology schema matches the 7-type SDD model
+   :id: SYSP_VC_PROFILE_TOOL_DEV_ONTOLOGY_1
+   :status: approved
+   :verifies: SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY
+
+   Parsing ``profiles/tool-dev/ontology/ontology.toml`` confirms the 7 types
+   (including ``design``), 5 statuses, ``realized_by`` extra option, and 7
+   directed extra links (including ``details``) with valid Sphinx-Needs
+   configuration and no Syspilot-only paths.
+
+.. vc:: Tool Development ontology page renders cleanly without Needs markup
+   :id: SYSP_VC_PROFILE_TOOL_DEV_ONTOLOGY_2
+   :status: approved
+   :verifies: SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY
+
+   ``profiles/tool-dev/ontology/ontology.md`` contains a ``{mermaid}``
+   diagram, documents all 7 types, 5 statuses, and 7 links, contains no
+   Sphinx-Needs directives or ``{need}`` references, and builds with zero
+   warnings under strict Sphinx.
+
+.. vc:: Tool Development ontology builds in an isolated Sphinx-Needs fixture
+   :id: SYSP_VC_PROFILE_TOOL_DEV_ONTOLOGY_3
+   :status: approved
+   :verifies: SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY
+
+   A strict Sphinx build in a temporary target project binding
+   ``needs_from_toml = "<Project> Ontology/ontology.toml"`` succeeds with zero
+   warnings and exports valid per-ID JSON for sample ``story``, ``req``,
+   ``design``, ``ac``, ``vc``, and ``doc`` Needs.
+
+.. req:: Tool Development Project Manager Retro Skill
+   :id: SYSP_REQ_PROFILE_TOOL_DEV_RETRO
+   :status: approved
+   :implements: SYSP_US_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.retro/SKILL.md
+
+   ``profiles/tool-dev/skills/syspilot.retro/`` shall provide a Markdown-only
+   Actor-Skill for the root ``Project Manager`` consisting solely of
+   ``SKILL.md`` (YAML frontmatter ``name: syspilot.retro``, ``description``,
+   and ``requirements``, with zero Python scripts) maintained as a
+   self-contained profile copy whose Retrospective rules match
+   ``profiles/generic/skills/syspilot.retro/SKILL.md``:
+
+   - **Trigger and one-round dispatch:** ``Project Manager`` runs a
+     Retrospective on ``User`` request or after closing a batch of Changes,
+     sending a single ``jarvis_sendMessage`` whose ``session`` list addresses
+     the root ``Admin@`` and all participating crew Actors
+     (``<Role>@<Crew>``) across the participating ``<Crews>`` at once so no
+     second ``Project Manager`` broadcast is needed;
+   - **Reference prompt and three Retro steps:** naming
+     the reviewed ``<Changes>`` and participating ``<Crews>``, the prompt
+     instructs every recipient in that single round to: ``(1)`` record
+     durable lessons from ``<Changes>`` in its own ``context.md`` or
+     ``memory/`` and commit them (durable items only, one concise line per
+     entry, replacing outdated entries rather than appending logs); ``(2)``
+     peer-sync with its counterpart set: the root Admin exchanges with every
+     participating crew Admin, each crew Admin exchanges with the root Admin
+     and every other participating crew Admin, and other crew Actors exchange
+     with their same-role counterparts on the other participating crews.
+     Actors with an empty set omit step ``(2)``. All others send one
+     ``jarvis_sendMessage`` to their entire counterpart set immediately after
+     step ``(1)`` (including when step ``(1)`` needed no own-memory edit) with
+     its current-Retro lessons/commit (or ``no new lessons``) and any outdated
+     or contradictory entries spotted, ending its turn without polling if any
+     counterpart's current-Retro peer-sync message has not yet arrived, and —
+     once current-Retro messages from all counterparts have arrived — reading
+     their post-step-``(1)`` memories read-only (``git pull --no-rebase`` first when
+     shared Git is used) and reconciling missing durable peer lessons or
+     reported contradictions in only its own ``context.md`` / ``memory/``
+     (sending a direct note if a newly arrived peer lesson contains a
+     contradiction, since only the owner modifies its own memory); and ``(3)``
+     only after step ``(2)`` completes for all counterparts or is omitted,
+     reply briefly to ``Project Manager`` (at most 4 sentences) stating
+     reconciled durable lessons, open contradictions if any, and proposals for
+     cross-role rules (named only, because making them binding requires a
+     Process Change), with no Contract handoff and no Contract change;
+   - **Post-Retro compaction dispatch:** after receiving all recipients' final
+     replies and completing consolidation, ``Project Manager`` shall use
+     ``list_sessions`` to identify each participating Actor's unique existing
+     session in the expected workspace and working directory, including the
+     root Admin but not the dispatching Project Manager. Once the listing shows
+     the session is idle, pass its returned ``session`` identifier unchanged
+     to native ``send_message`` with the literal message ``/compact`` and
+     queued delivery, never steering. Do not look up nested chats or create or
+     unarchive sessions for this step. Defer non-idle sessions, report unresolved
+     targets and dispatch failures, and describe successful sends as dispatched
+     or queued, not as completed compaction;
+   - **Memory commit discipline, outcome locations, and consolidation:** when
+     Actor memory lives in a shared Git repository, the prompt states the
+     concurrent write discipline that includes newly created ``memory/`` files
+     while excluding other Actors' modified, staged, or untracked files: run
+     ``git pull --no-rebase`` before reading or editing, stage only the
+     Actor's own directory (``git add -- "<own Actor directory>"``, never bare
+     ``git add -A`` or ``git add .``), commit path-scoped
+     (``git commit --only -m "..." -- "<own Actor directory>"``), and
+     ``git push`` immediately (retrying ``git pull --no-rebase`` and
+     ``git push`` if rejected by a concurrent push); when Actor memory sits in
+     an unversioned local folder (such as the default ignored
+     ``.jarvis/actors/`` directory), Actors omit Git commands and update only
+     their own Actor directory in place. Role-specific lessons and
+     peer-reconciled updates are recorded only in each Actor's own
+     ``context.md`` or ``memory/`` (never in repository source or Contract
+     files), and ``Project Manager`` consolidates the replies by merging
+     duplicates and presenting consolidated lessons, any open contradictions,
+     and cross-role rule proposals to the ``User``, stating that cross-role
+     rules become binding only through a Process Change Contract.
+
+.. vc:: Tool Development Retro skill defines one-round single-crew and multi-crew Retro rules
+   :id: SYSP_VC_PROFILE_TOOL_DEV_RETRO_1
+   :status: approved
+   :verifies: SYSP_REQ_PROFILE_TOOL_DEV_RETRO
+
+   Automated structural checks verify that
+   ``profiles/tool-dev/skills/syspilot.retro/`` contains ``SKILL.md`` with
+   valid ``syspilot.retro`` YAML frontmatter, zero Python scripts, and Retro
+   rules identical to ``profiles/generic/skills/syspilot.retro/SKILL.md``
+   covering trigger conditions, single-call ``jarvis_sendMessage`` dispatch,
+   the three-step reference prompt with post-step-``(1)`` message exchange
+   and completion gating for each actor's counterpart set, shared-repository
+   ``git add -- "<own Actor directory>"`` plus
+   ``git commit --only -- "<own Actor directory>"`` persistence alongside
+   unversioned local Actor folders, outcome recording locations, and
+   ``Project Manager`` consolidation with the Process Change boundary; and
+   recorded adversarial checks verify reciprocal root/crew Admin exchange with
+   one and multiple crews, unequal peer completion order, three-or-more-crew
+   counterpart coverage, and first-time ``memory/`` file Git commits that
+   exclude unrelated Actor files. Compaction dispatch checks verify that after
+   consolidation only idle participating sessions are targeted with unchanged
+   ``list_sessions`` identifiers and literal ``/compact``, that busy sessions
+   are deferred and unresolved targets or send failures are reported, and that
+   dispatch is not reported as completed compaction.

@@ -1,7 +1,7 @@
 # Contract Driven Development
 
 Syspilot is built by separate actors — a project manager, an architect, a developer,
-a tester, a quality reviewer, a release actor, a researcher, a technical writer
+a tester, a quality reviewer, a researcher, a technical writer
 and an admin for tools and repository infrastructure. Each keeps its own memory
 and forms its own view of the work. That separation is
 deliberate: an actor that has not already convinced itself is the one most likely to
@@ -14,110 +14,117 @@ later.
 
 ## What a Contract Is
 
-A Contract Document is one document that binds a group of actors to a single goal for
-as long as that goal lasts. It writes down:
+A Contract Document is durable shared state for a goal-driven agreement. It
+defines what must become true, not how Actors work, around four parts:
 
-- **why the work exists** — the problem, not the solution;
-- **scope** — what belongs inside the boundary, described by what it contains rather
-  than by what it excludes;
-- **who is involved and what they deliver** — the included artifacts, their owners,
-  and the evidence that will show each one is complete;
-- **who currently holds responsibility** — exactly one actor at a time;
-- **verification and validation** — an independent quality judgment that the claims
-  hold, and the User's confirmation that the result is what was wanted.
+- **Definitions** — domain terms, sources, and standing constraints (Part 1);
+- **Intent** — the shared outcome stated once before `## Goals`;
+- **Goals** — accountable deliverables and gates (`Goal | Owner | Oracle |
+  Checked by | Status`) using five asymmetric states (`open`, `done @ <sha>`,
+  `checked @ <sha>`, `reopened`, and `n/a`); and
+- **Records** — replace-in-place durable facts and evidence needed to check
+  Oracles, plus one append-only `## Handover log` (`Date-Time | From Actor |
+  To Actor | Note`) where `Current responsibility` stays authoritative.
 
-Three kinds are defined today. A **Change Contract** governs one bounded change to
-versioned artifacts. A **Release Contract** governs one publication of a Syspilot
-version, from a closed set of Changes to the tag on `main`. A **Setup Contract** is
-bound to an exact release and governs installing Syspilot into a project. Each
-process declares its own canonical template, applicability, artifact types,
-ownership, and closure conditions in the
-[process registry](Syspilot%20Contracts/index.md).
+Consolidated multi-instance Contracts — including the
+[Change Contract](Syspilot%20Contracts/change.md),
+[Release Contract](Syspilot%20Contracts/release.md), and
+[Model Considerations Contract](Syspilot%20Contracts/model-considerations.md)
+(the canonical reference for Contract tone and compactness) — as well as the
+shipped Process Change and Migration templates — use a two-part layout: Part 1
+holds `## Definitions`, and Part 2 (`## Template (Part 2)`) is copied per
+instance with its `Definitions` header pointing back to Part 1. Single-run Setup
+Contracts stay whole as runbooks. Each process is listed in the
+[Contract registry](Syspilot%20Contracts/index.md).
 
-Five rules hold for every Contract kind, including kinds added later, and each
-canonical template carries them in its own wording. The handing-over actor
-appends one line to the Handover log in the same commit that changes the
-responsible actor, taking date and time from the system clock. The note says
-what the owner did and the facts that change the next owner's situation;
-evidence stays in the owner's section and remaining work in the open rows.
-When the approved
-intent widens after an artifact is finished, the intent returns to draft until it
-is approved again, and the owner of each affected row reopens it or records why
-its evidence still holds. A Contract names each
-artifact's owner once, in its owner table, and never in a section heading. The
-actor who asks the User to set a User-owned gate presents the Contract to the
-User in that same step, because the User reviews it before deciding. And the
-receiving actor re-reads its own context, its role card, and the Contract, and
-verifies the committed header before it acknowledges. A kind with a short fixed
-sequence of transitions, such as Setup, carries the same rules in the form that
-fits: each transition is a Handover log entry.
+Change, Release, and Migration also record `Assigned crew` and `Resources`. The
+Project Manager reserves the crew worktree for the full execution Contract
+through the Jarvis Resource Mutex. The table records the holds; it does not
+acquire them. Crew Actors use their qualified addresses and do not acquire
+their own crew lock.
 
-Syspilot also ships an adopter example in `docs/Example Contracts/`, the
-[Process Maintenance Contract](Example%20Contracts/process-maintenance.md).
+Shared rules hold across every consolidated Contract kind and are stated once
+in [Contract Documents](Syspilot%20Contracts/contract-documents.md) (summarized
+in `.github/instructions/syspilot.contract-handling.instructions.md`), rather
+than repeated inside individual Contracts: the `## Goals` table is the sole
+ownership statement; only `Owner` sets `done @ <sha>`; only `Checked by` sets
+`checked @ <sha>`; `Checked by` or a blocked downstream actor sets `reopened`
+with a reason in `## Records`; scope widening reopens affected Goals; requesting
+a `User` check presents the Contract in that step; handing-over actors commit
+Contract state, records, responsibility, and owned artifacts before `HANDOFF`
+and append one `## Handover log` line; and receiving actors re-read `context.md`,
+role card, Contract, and named `Definitions` (or `Process` on legacy records
+in flight) before verifying `Current responsibility` and sending `ACK`. A
+Contract closes when every active Goal with an assigned checker is
+`checked @ <sha>` and any terminal administrative Closure with `Checked by: —`
+is `done @ <sha>` with recorded evidence.
+
+Syspilot also ships an adopter example in its Flight Profiles
+(`profiles/<selected-id>/contracts/`), the Process Change Contract
+(`profiles/<selected-id>/contracts/process-change.md`).
 It shows how a project can maintain its own Contract templates, process
 registry, role cards, and the instructions and skills that govern them: the
-Admin changes the documents, and Quality compares each one with its peers of the
-same kind. Because that comparison is a reading and not a script, the example
-states its limits: the reviewer lists the peers, a peer that is not listed is not
-examined, the judgment rests on a recorded reading that another reader may judge
-differently, and a clean result covers the listed peers only. It is not one of
-Syspilot's own processes, and Syspilot's own process
-documents still change through the Change process.
+Admin updates the documents (`Changed process documents`, checked by Quality
+after same-kind peer comparison), and after Quality's direct `proceed`
+judgment and evidence, the Project Manager presents the verified outcome to
+the User for `User Validation` before `Integration & Closure`. Because that
+peer comparison is a reading and not a script, the example states its limits:
+the reviewer lists the peers, a peer that is not listed is not examined, the
+judgment rests on a recorded reading that another reader may judge differently,
+and a clean result covers the listed peers only. It is not one of Syspilot's
+own processes, and Syspilot's own process documents still change through the
+Change Contract.
 
-Contract kinds carry that content differently, and they are meant to. A Contract instance is a
-tailored copy: each row offers its own choice and says what that choice obliges.
-A required artifact cannot be dropped; an optional one that does not apply is
-marked with a reason, and the template says whether to delete or retain its
-section. The Release Contract retains every second-level template heading,
-including sections marked `not applicable`, because its record checker requires
-their presence. Every newly introduced artifact declares exactly one owner and
-explicit completion evidence.
-What is fixed is *what must be named*, not the shape it is named in.
+Every Contract kind carries what must be named in the shape that fits it. A
+required Goal cannot be dropped; an optional one that does not apply is
+marked `n/a (<reason>)` directly in the Goal row, with no central tailoring
+list. What is fixed is *what must be named*, not procedural boilerplate.
 
-## Ownership Is Per Artifact, Not Per Document
+## Ownership Is Per Goal, Not Per Document
 
-Inside a Contract, every included artifact has exactly one owner, and that owner
-decides whether its content is complete. The Architect judges the specification, the
-Developer judges the implementation, the Technical Writer judges the user
-documentation. Nobody approves somebody else's artifact.
+Inside a Contract, every active Goal has one `Owner` (who delivers it and sets
+`done @ <sha>`). An assigned `Checked by` actor verifies its `Oracle` and sets
+`checked @ <sha>`; a terminal Project Manager-owned administrative Closure can
+instead have `Checked by: —`. Nobody marks an independent check as `checked` for
+their own work.
 
 This matters more than it first appears. If one actor summarised everyone else's work,
 that summary is where accurate statements quietly acquire inaccurate reasons. When the
-actor who knows a thing is the actor who writes it down, a disagreement between two
-sections stays visible instead of being smoothed away by whoever held the pen.
+actor who knows a thing is the actor who writes it down, disagreements stay
+visible in `## Records` instead of being smoothed away by whoever held the pen.
 
-Current responsibility is a different thing from ownership. It is the temporary duty to
-keep one Contract instance consistent, and it never transfers authority over another
-owner's content. Before handing it on, the responsible actor commits its completed
-artifact and the current Contract state together, then names the next owner who can
-progress the work. The brief gap between commit and message is deliberate: the
-committed document stays authoritative and has one writer.
+Current responsibility is a different thing from Goal ownership. It is the
+temporary duty to keep one Contract instance consistent, and it never transfers
+authority over another owner's deliverable or checker gate. Before handing it on,
+the responsible actor commits its completed artifact, Goal status, records, and
+next responsibility together, then sends `HANDOFF`. The brief gap between commit
+and message is deliberate: the committed document stays authoritative and has one
+writer.
 
-Consultation stays outside that mechanism. Any actor may ask another for advice or a
-factual review; the consultant remains read-only for the Contract and versioned work
-artifacts and returns findings rather than edits. Questions and escalation do not move
-responsibility either. When no included owner can progress, the responsible actor
-records an actionable blocker and escalates it.
+Consultation stays outside that mechanism. Any actor may ask another for advice
+or a factual review (`CONSULT` / `CONSULTRESPOND`); the consultant remains
+read-only for the Contract and versioned work artifacts and returns findings
+rather than edits. Questions and escalation do not move responsibility either.
+When no included owner can progress, the responsible actor records an
+actionable blocker and escalates it.
 
-The boundary itself — scope, included artifacts, and the Operation Mode — is
-drafted by the actor the Contract names and released by the User, in a gate that
-only the User can set. Afterwards it can still change, but through an explicit
-revision the User releases again, never through a quiet edit.
+The boundary itself — `Intent`, active Goals, and the `Operation Mode` — is
+checked by the User in `Intent & Release` before other Goals start. Afterwards
+it can still change, but through an explicit revision that reopens affected
+Goals for renewed checking, never through a quiet edit.
 
 ## How Much the User Is in the Loop
 
-A Contract also fixes how its actors make decisions with respect to the User's
-availability. It selects exactly one Operation Mode — user-guided, autonomous, or
-unattended — agreed with the User before the Contract is released.
+Individual Contracts (not the Contract Documents method) fix how actors make
+decisions with respect to the User's availability. The Change Contract selects
+exactly one `Operation Mode` — `user-guided`, `autonomous`, or `unattended` —
+agreed with the User before start.
 
-The selected mode's rule is carried in the Contract itself. The Change template
-offers all three; other Contract kinds define their own choices. Release offers
-only user-guided and autonomous, because publication requires the User to be
-reachable. Initialization keeps the agreed rule and deletes the others, so an
-actor reading the Contract during execution finds its
-operating rule in the document already open in front of it. A link would have
-been shorter. It would also have meant leaving the active Contract in order to
-find out how to work inside it.
+The selected mode is named in the Contract header. The Release Contract offers
+only `user-guided` and `autonomous`, because publication requires the User to be
+reachable. Putting the mode on the individual Contract keeps the shared method
+independent of collaboration style while giving an actor reading an active
+Contract its exact decision rule.
 
 ## Why a Contract Rather Than a Fixed Workflow
 
@@ -187,8 +194,8 @@ supported path rather than an incidental detail.
 |---|---|
 | The roles | [docs/Syspilot Actors/](Syspilot%20Actors/index.md) |
 | The processes and their canonical templates | [docs/Syspilot Contracts/](Syspilot%20Contracts/index.md) |
-| Generic role cards, processes, and starting ontology that Setup copies into a project | [docs/Example Actors/](Example%20Actors/index.md), [docs/Example Contracts/](Example%20Contracts/index.md), [docs/Example Ontology/](Example%20Ontology/ontology.md) |
+| Self-contained Flight Profile packages that Setup installs into a project | `profiles/tool-dev/` (Sphinx-Needs SDD) and `profiles/generic/` (ontology-free CDD), with `actors/`, `contracts/`, `skills/`, and optional `ontology/` |
 | What a Contract Document must contain | [Contract Documents](Syspilot%20Contracts/contract-documents.md) |
 | One bounded change | [The Change process](Syspilot%20Contracts/change.md) |
-| Installing Syspilot into a project | [Pristine Setup](Syspilot%20Contracts/setup.md) |
+| Installing Syspilot into a project | Pristine Setup (`profiles/bootstrap.md`) |
 | The method in motion | [The Change Contract](change-contract.md) |

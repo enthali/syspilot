@@ -11,11 +11,10 @@ Requirements
    req_tester
    req_quality
    req_setup
-   req_release
+   req_flight_profiles
    req_release_contract
    req_release_version
    req_process_maintenance
-   req_examples
    req_research
    req_technical_writer
    req_admin
