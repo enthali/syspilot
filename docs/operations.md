@@ -28,7 +28,8 @@ python docs/docs-build.py clean
 ```
 
 The command runs a strict Sphinx build, validates the Needs schema, exports the
-Needs graph, and writes the site to `docs/_build/html`.
+Needs graph, and writes the site to `docs/_build/html`. Open
+`docs/_build/html/index.html` in a browser to read it locally.
 
 Run the focused documentation tests with Python's built-in test runner:
 
@@ -317,11 +318,12 @@ needs a pushed branch and the User's prior explicit permission naming that run,
 separate from `Release start` and `Release notes` authorization. Local checks do
 not prove execution on the Linux runner or publication; platform-specific
 failures may first appear after the tag exists. The User's publication
-authorization acknowledges that trade-off. Failed validation or
-documentation-build prerequisites publish nothing, but publication is not
-atomic: Pages may already be deployed when GitHub Release creation fails. Any
-failure after the tag, including partial publication, stops the release, becomes
-a recorded blocker and is escalated to the User; the tag stays in place.
+authorization acknowledges that trade-off. For Syspilot, a successful tagged
+run creates a GitHub Release after validation, the strict documentation build,
+and release QA pass; manual runs do not publish. Failed validation,
+documentation-build, or release QA prerequisites publish nothing. Any failure
+after the tag stops the release, becomes a recorded blocker and is escalated to
+the User; the tag stays in place.
 
 After preflighted commit P, the Technical Writer presents both the release
 notes and Contract for the User's combined review and publication

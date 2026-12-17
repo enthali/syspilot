@@ -63,9 +63,10 @@ an overview of the supported setup.
 | Build, update, or troubleshoot it | [Operations](docs/operations.md) |
 | Move an existing project to Contract-driven actors | [Upgrade checklist](docs/upgrade.md) |
 
-The [rendered documentation](https://enthali.github.io/syspilot/index.html)
-also includes the authoritative specifications, actor roles, process
-definitions, traceability views, and historical Field Notes.
+The [documentation source](docs/) also includes the authoritative
+specifications, actor roles, process definitions, and historical Field Notes.
+To browse the rendered documentation and traceability views locally, follow
+the [build instructions](docs/operations.md#current-tooling).
 
 ## The Short Version
 

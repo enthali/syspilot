@@ -199,9 +199,10 @@ Release Contract
    and that local evidence proves neither runner-platform execution nor
    publication; path case, line endings and runner-only tools may fail after tagging.
    Unavailable inventory shall be recorded as environment failure, not content failure.
-   It shall state that a failure of the validation or of the documentation build
-   after the tag publishes nothing, while a later failure leaves a partial
-   publication if documentation was already deployed.
+   It shall state the configured publication gates and that a failure after
+   the tag can leave a partial publication only if a target was already
+   published. For Syspilot, the publication gates and single target are
+   defined in ``SYSP_REQ_RELEASE_PUBLICATION``.
 
 .. vc:: Preflight evidence covers the exact committed candidate
    :id: SYSP_VC_RELEASE_PREFLIGHT_1
@@ -216,9 +217,9 @@ Release Contract
    :status: approved
    :verifies: SYSP_REQ_RELEASE_PREFLIGHT
 
-   The Contract distinguishes network/build failure, untested runner behavior
-   and partial publication; only failed validation/build prerequisites guarantee
-   no publication.
+   The Contract distinguishes network/build failure, untested runner behavior,
+   and partial publication where applicable. It identifies the prerequisites
+   whose failure prevents any configured target from being published.
 
 .. req:: Release Revalidation Triggers
    :id: SYSP_REQ_RELEASE_REVALIDATION
@@ -364,7 +365,7 @@ Release Contract
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_RELEASE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/release.md
+   :realized_by: docs/Syspilot Contracts/release.md, .github/workflows/release.yml
 
    Before any publication branch or tag push, the candidate P shall have
    passed preflight and any validation-only run required by
@@ -395,15 +396,22 @@ Release Contract
    separate back-merge needed).
    The tag shall satisfy ``SYSP_REQ_RELEASE_VERSION``.
 
-   The record shall contain P and push authorization before R.
-   Evidence unavailable in R (R SHA, tag, workflow run, GitHub Release, Pages
-   URL and outcome) shall be committed after the tag in a later record-only
-   commit without moving the tag.
+   Syspilot's release workflow shall create a GitHub Release only on a
+   matching tag push and only after validation, the strict documentation
+   build, and the release QA suites succeed. Manual runs shall validate and
+   build without publishing. Neither path shall deploy GitHub Pages; a
+   workflow documentation artifact is not a publication target.
 
-   Any workflow failure after tagging, including Pages deployment followed by
-   failed release creation, shall stop publication work, record a blocker and
-   escalate to the User. The tag shall remain; moving/deleting it or force-pushing
-   shall require the User's decision.
+   The record shall contain P and push authorization before R.
+   Evidence unavailable in R (R SHA, tag, workflow run, outcome, and evidence
+   for the configured publication targets) shall be committed after the tag
+   in a later record-only commit without moving the tag. For Syspilot the
+   publication target is the GitHub Release, with no Pages evidence required.
+
+   Any workflow failure after tagging, including partial publication where
+   applicable, shall stop publication work, record a blocker and escalate to
+   the User. The tag shall remain; moving/deleting it or force-pushing shall
+   require the User's decision.
 
 .. vc:: Publication follows verification on the authorized release commit
    :id: SYSP_VC_RELEASE_PUBLICATION_1
@@ -422,16 +430,17 @@ Release Contract
    :status: approved
    :verifies: SYSP_REQ_RELEASE_PUBLICATION
 
-   A later record-only commit contains R, tag, run, release, Pages and outcome
-   evidence; it does not move the tag.
+   A later record-only commit contains R, tag, run, outcome, and evidence
+   for the configured publication targets (the GitHub Release for Syspilot);
+   it does not move the tag.
 
-.. vc:: Partial publication remains a failure requiring escalation
+.. vc:: Post-tag workflow failure requires escalation
    :id: SYSP_VC_RELEASE_PUBLICATION_3
    :status: approved
    :verifies: SYSP_REQ_RELEASE_PUBLICATION
 
-   Failed post-tag runs, including documentation already deployed, have a
-   blocker/escalation disposition and an unmoved tag absent a User decision.
+   Failed post-tag runs, including partial publication where applicable, have
+   a blocker/escalation disposition and an unmoved tag absent a User decision.
 
 .. vc:: Publication pushes main before the release tag
    :id: SYSP_VC_RELEASE_PUBLICATION_4
@@ -440,6 +449,17 @@ Release Contract
 
    ``main`` is pushed first; the conforming tag sits only on release commit R
    on ``main`` and is pushed afterwards.
+
+.. vc:: Syspilot publishes only a validated tagged GitHub Release
+   :id: SYSP_VC_RELEASE_PUBLICATION_5
+   :status: approved
+   :verifies: SYSP_REQ_RELEASE_PUBLICATION
+
+   For Syspilot, a matching tag run can create the GitHub Release only if
+   validation, the strict documentation build, and release QA succeed.
+   Failure or skipping of those prerequisites prevents release creation.
+   A manual run executes validation and build but cannot create a release.
+   Neither path deploys Pages or requests Pages-specific permissions.
 
 .. req:: Release Closure
    :id: SYSP_REQ_RELEASE_CLOSURE

@@ -27,6 +27,8 @@ uv run python -m unittest discover -s tests
 
 ## Documentation & Architecture
 
-For product architecture, specifications, and user guides, see [docs/](docs/) and the published documentation at <https://enthali.github.io/syspilot>.
+For product architecture, specifications, and user guides, see [docs/](docs/).
+To browse the rendered documentation locally, follow the
+[build instructions](docs/operations.md#current-tooling).
 
 By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).

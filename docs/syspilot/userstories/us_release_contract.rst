@@ -45,7 +45,7 @@ Release Contract
    :status: approved
    :validates: SYSP_US_RELEASE_CONTRACT
 
-   Given a release whose tag, newest release-notes heading, and published
+   Given a release whose tag, newest release-notes heading, and built
    documentation version are compared,
    When the automated check runs,
    Then it passes only when the three agree, and a recorded preflight result
