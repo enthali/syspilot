@@ -6,40 +6,29 @@ Technical Writer
    :status: approved
    :implements: SYSP_US_TECHNICAL_WRITER
    :specializes: SYSP_REQ_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/Technical Writer.md
+   :realized_by: profiles/tool-dev/actors/Technical Writer.md, profiles/generic/actors/Technical Writer.md
 
    The Technical Writer shall:
 
    - own user-facing documentation assigned by the applicable process,
-     including user-facing ``Release notes`` in ``docs/releasenotes.md``
-     (covering ``user-facing`` Changes only) under the Release Contract;
-   - own one ``doc`` Need for each independently maintained user-facing
-     documentation surface, with ``:realized_by:`` pointing to the rendered
-     source and ``:includes:`` linking every requirement it contains in
-     user-oriented form;
-   - maintain the collection of ``doc`` Needs as the documentation ownership
-     map, while keeping the realized user documentation free of Needs markup;
+     including the project's release notes (covering user-facing Changes
+     only) under the Release Contract;
+   - maintain a documentation ownership map linking each independently
+     maintained surface to its realized document and governing source artifacts;
    - derive user-oriented explanations from authoritative product artifacts
      while preserving each source artifact owner's factual authority;
    - consult factual artifact owners directly for clarification and for review
      of accuracy and understandability;
    - keep consultation distinct from Contract handoff so that messaging alone
-     transfers neither current responsibility nor artifact ownership; and
-   - maintain shipped Flight Profiles under ``profiles/``
-     (``profiles/tool-dev/`` and ``profiles/generic/``) in every Syspilot
-     Change through its ``Example sync`` row, deciding for each changed role
-     card, Contract, or ontology surface whether the change also holds for one
-     or more shipped Flight Profiles under their clone-and-own boundary
-     (``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``).
+     transfers neither current responsibility nor artifact ownership.
 
 .. vc:: Technical Writer maintains complete documentation traceability
    :id: SYSP_VC_TECHNICAL_WRITER_1
    :status: approved
    :verifies: SYSP_REQ_TECHNICAL_WRITER
 
-   Each independently maintained user-facing surface has a ``doc`` Need with
-   a valid realization path and complete ``includes`` links; changed
-   requirements expose it through ``included_in``.
+   The project's ownership map identifies each independently maintained
+   surface, its realization, and its governing sources.
 
 .. vc:: Documentation preserves factual authority
    :id: SYSP_VC_TECHNICAL_WRITER_2
@@ -49,19 +38,31 @@ Technical Writer
    Documentation evidence records direct factual-owner review of accuracy and
    understandability; consultation transfers neither ownership nor responsibility.
 
-.. vc:: Documentation maintenance includes shipped Flight Profiles
+.. req:: Tool Development documentation traces to Needs
+   :id: SYSP_REQ_PROFILE_TOOL_DEV_DOCUMENTATION_TRACE
+   :status: approved
+   :implements: SYSP_US_PROFILE_TOOL_DEV
+   :specializes: SYSP_REQ_TECHNICAL_WRITER
+   :realized_by: profiles/tool-dev/actors/Technical Writer.md
+
+   The tool-dev Technical Writer maintains one ``doc`` Need per independently
+   maintained user-facing surface. ``realized_by`` points to the user document
+   and ``includes`` links the requirements that it presents. The documents
+   themselves carry user-oriented prose without Needs markup.
+
+.. vc:: Tool Development documentation links the requirements it explains
    :id: SYSP_VC_TECHNICAL_WRITER_3
    :status: approved
-   :verifies: SYSP_REQ_TECHNICAL_WRITER
+   :verifies: SYSP_REQ_PROFILE_TOOL_DEV_DOCUMENTATION_TRACE
 
-   Syspilot's role card assigns Flight Profile sync maintenance across
-   ``profiles/`` while shipped profile role cards stay project-neutral; a
-   closed Change's ``Example sync`` row records its profile disposition.
+   Each independently maintained surface has a ``doc`` Need with a valid
+   path and ``includes`` links; the requirements expose the surface through
+   ``included_in``.
 
 .. vc:: Realized user documentation remains markup-free
    :id: SYSP_VC_TECHNICAL_WRITER_4
    :status: approved
-   :verifies: SYSP_REQ_TECHNICAL_WRITER
+   :verifies: SYSP_REQ_PROFILE_TOOL_DEV_DOCUMENTATION_TRACE
 
    Realized user-facing documents contain no Needs markup.
 
@@ -70,22 +71,20 @@ Technical Writer
    :status: approved
    :implements: SYSP_US_CONTRACT_DOCUMENTS, SYSP_US_FLIGHT_PROFILES
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
-   :realized_by: docs/Syspilot Contracts/model-considerations.md, profiles/*/contracts/model-considerations.md
+   :realized_by: profiles/tool-dev/contracts/model-considerations.md, profiles/generic/contracts/model-considerations.md
 
-   Syspilot and every shipped Flight Profile (``profiles/tool-dev/`` and
+   Every shipped Flight Profile (``profiles/tool-dev/`` and
    ``profiles/generic/``, each clone-and-own under
    ``SYSP_REQ_FLIGHT_PROFILE_PACKAGE`` and linked to
    ``SYSP_REQ_CONTRACT_DOCUMENTS``) shall provide a two-part
    ``Model Considerations`` Contract at
-   ``docs/Syspilot Contracts/model-considerations.md`` and
    ``profiles/<id>/contracts/model-considerations.md``, listed in each
    profile's ``contracts/index.md`` and ``profile.toml`` ``contracts``
    inventory and installed at
    ``docs/<Project name> Contracts/model-considerations.md`` when selected
    during Setup (selected by default alongside the profile's other Contracts
-   without a separate prompt). It replaces the retired standalone
-   ``docs/model-considerations.md`` guide and serves as the canonical reference
-   example for Contract compactness and tone:
+   without a separate prompt). It serves as the reference example for
+   Contract compactness and tone:
 
    - **Part 1 (Definitions):** opens by referencing ``contract-documents.md``,
      defines the domain terms under ``## Definitions``:
@@ -123,10 +122,7 @@ Technical Writer
    :status: approved
    :verifies: SYSP_REQ_MODEL_CONSIDERATIONS
 
-   ``docs/Syspilot Contracts/model-considerations.md`` and each shipped Flight
-   Profile's ``profiles/<id>/contracts/model-considerations.md`` exist (with no
-   retired ``docs/model-considerations.md`` or
-   ``profiles/*/scaffold/model-considerations.md`` remaining), are listed in
+   Both shipped ``profiles/<id>/contracts/model-considerations.md`` files are listed in
    each profile's ``contracts/index.md`` and ``profile.toml`` ``contracts``
    array, open by referencing ``contract-documents.md``, define ``## Definitions``
    and ``## Template (Part 2)`` with ``## Handover log``, the shared refresh

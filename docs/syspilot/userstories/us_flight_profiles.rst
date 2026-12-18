@@ -4,7 +4,7 @@ Flight Profiles
 .. story:: Selectable Self-Contained Flight Profiles
    :id: SYSP_US_FLIGHT_PROFILES
    :status: approved
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    As a project adopter choosing Syspilot for a repository, I want to pick one
    self-contained Flight Profile from its Flight Profile Card during Setup

@@ -6,7 +6,7 @@ Quality
    :status: approved
    :priority: mandatory
    :tags: actor, quality, review
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a stakeholder deciding whether syspilot work may proceed,
    **I want** an independent Quality actor to judge the complete current

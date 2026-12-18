@@ -6,7 +6,7 @@ Ontology Management
    :status: approved
    :priority: mandatory
    :tags: skill, ontology, schema
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_TOOL_DEV
 
    **As** a participant maintaining a syspilot project ontology,
    **I want** current technical guidance for understanding, editing, and

@@ -6,7 +6,7 @@ Admin
    :status: approved
    :implements: SYSP_US_ADMIN
    :specializes: SYSP_REQ_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/Admin.md
+   :realized_by: profiles/tool-dev/actors/Admin.md, profiles/generic/actors/Admin.md
 
    The Admin actor shall:
 

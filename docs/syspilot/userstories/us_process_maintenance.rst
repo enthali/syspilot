@@ -6,7 +6,7 @@ Process Change Example
    :status: approved
    :priority: mandatory
    :tags: contract, process, example, adoption
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a project that adopts syspilot and keeps its own process documents
    as Markdown Contracts and role cards,

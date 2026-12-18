@@ -1,8 +1,9 @@
 User Stories
 ============
 
-This section contains the user stories — WHY syspilot needs a given
-capability. Every story links back to :doc:`../root` via ``:tracked_by:``.
+This section contains the user stories: why Syspilot needs a given
+capability. Every Story links to one Product Area via ``:tracked_by:``;
+the Product Areas link to the :doc:`../root`.
 
 .. toctree::
    :maxdepth: 2

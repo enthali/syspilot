@@ -1,13 +1,18 @@
 Tool Development Profile (``tool-dev``)
 =======================================
 
+.. toctree::
+   :maxdepth: 1
+
+   setup
+
 User Story
 ----------
 
 .. story:: Tool Development Flight Profile With Sphinx-Needs
    :id: SYSP_US_PROFILE_TOOL_DEV
    :status: approved
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_TOOL_DEV
 
    As a project adopter building developer tools, VS Code extensions, CLI
    utilities, or libraries with Specification-Driven Development, I want a
@@ -37,8 +42,8 @@ User Story
    :validates: SYSP_US_PROFILE_TOOL_DEV
 
    Given ``profiles/tool-dev/ontology/``, when installed into a target project
-   without an existing ontology, then ``ontology.toml`` defines the 7-type
-   SDD ontology (including ``design`` and ``details``) and ``ontology.md``
+   without an existing ontology, then ``ontology.toml`` defines the eight-type
+   SDD ontology (including ``area``, ``design`` and ``details``) and ``ontology.md``
    renders cleanly under a strict Sphinx build with zero warnings.
 
 .. ac:: Tool Development profile scopes its six skills to the relevant roles
@@ -146,8 +151,8 @@ Requirements
 
    ``profiles/tool-dev/ontology/`` shall hold the project-ready Sphinx-Needs
    ontology installed by ``tool-dev`` Setup when a target repository has no
-   existing ontology. ``ontology.toml`` shall declare the 7 Need types
-   ``root``, ``story``, ``req``, ``design``, ``ac``, ``vc``, and ``doc``, the
+   existing ontology. ``ontology.toml`` shall declare the eight Need types
+   ``root``, ``area``, ``story``, ``req``, ``design``, ``ac``, ``vc``, and ``doc``, the
    statuses ``draft``, ``approved``, ``implemented``, ``verified``, and
    ``deprecated``, the extra option ``realized_by``, and the 7 directed extra
    links ``tracked_by``, ``implements``, ``specializes``, ``details``,
@@ -160,13 +165,13 @@ Requirements
    cross-reference markup so it builds strictly with zero warnings in a target
    project.
 
-.. vc:: Tool Development ontology schema matches the 7-type SDD model
+.. vc:: Tool Development ontology schema matches the eight-type SDD model
    :id: SYSP_VC_PROFILE_TOOL_DEV_ONTOLOGY_1
    :status: approved
    :verifies: SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY
 
-   Parsing ``profiles/tool-dev/ontology/ontology.toml`` confirms the 7 types
-   (including ``design``), 5 statuses, ``realized_by`` extra option, and 7
+   Parsing ``profiles/tool-dev/ontology/ontology.toml`` confirms the eight types
+   (including ``area`` and ``design``), ``realized_by`` extra option, and 7
    directed extra links (including ``details``) with valid Sphinx-Needs
    configuration and no Syspilot-only paths.
 
@@ -176,7 +181,7 @@ Requirements
    :verifies: SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY
 
    ``profiles/tool-dev/ontology/ontology.md`` contains a ``{mermaid}``
-   diagram, documents all 7 types, 5 statuses, and 7 links, contains no
+   diagram, documents every configured type, status, and link, contains no
    Sphinx-Needs directives or ``{need}`` references, and builds with zero
    warnings under strict Sphinx.
 
@@ -187,8 +192,8 @@ Requirements
 
    A strict Sphinx build in a temporary target project binding
    ``needs_from_toml = "<Project> Ontology/ontology.toml"`` succeeds with zero
-   warnings and exports valid per-ID JSON for sample ``story``, ``req``,
-   ``design``, ``ac``, ``vc``, and ``doc`` Needs.
+   warnings for flat and area-grouped projects. The exports expose the
+   ``tracked_by`` chain and valid per-ID JSON for the Needs.
 
 .. req:: Tool Development Project Manager Retro Skill
    :id: SYSP_REQ_PROFILE_TOOL_DEV_RETRO

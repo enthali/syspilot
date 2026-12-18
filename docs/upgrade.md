@@ -87,7 +87,8 @@ leave before new actors arrive, for the reason given under Pitfalls.
    paths, replacing `{skills relpath}` with `../skills` for root Actors and
    `../../skills` for crew Actors. Confirm your coding guidelines first; if you
    do not have any, use the
-   [example](coding-guidelines.md) as a starting point. Each new actor's
+   selected profile's `scaffold/coding-guidelines.md` as a starting point.
+   Syspilot's [guidelines](coding-guidelines.md) are its own working copy. Each new actor's
    `context.md` points to its role card. Only the Project Manager seed points
    to the Contract registry; the Developer, Tester, and Quality seeds point to
    the coding guidelines. Enter each rendered starter paragraph on one line;

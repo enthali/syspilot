@@ -6,7 +6,7 @@ Quality Review Methods
    :status: approved
    :priority: mandatory
    :tags: quality, skill, review, method
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_TOOL_DEV
 
    **As** a stakeholder relying on a quality judgment,
    **I want** every Quality Review to apply named, inspectable analysis

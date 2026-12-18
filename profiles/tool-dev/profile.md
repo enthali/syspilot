@@ -4,9 +4,9 @@ The Syspilot Tool Development profile packages Specification-Driven Development 
 Sphinx-Needs for developer tools, VS Code extensions, CLI utilities, and
 libraries. It installs eight project-owned role cards, selectable Contract
 processes (all five included by default, including the Model Considerations
-Contract), starter seeds, a strict documentation scaffold, a seven-type
-ontology, and the Impact, Ontology, MECE, Trace, Contract Statistics, and
-Retro Actor-Skills.
+Contract), starter seeds, a strict documentation scaffold, a Sphinx-Needs
+ontology with optional Product Areas, and the Impact, Ontology, MECE, Trace,
+Contract Statistics, and Retro Actor-Skills.
 
 The root Admin exchanges Retro lessons with every participating crew Admin,
 even in a one-crew Retro. After consolidation, the Project Manager queues

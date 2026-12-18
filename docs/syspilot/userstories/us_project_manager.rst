@@ -6,7 +6,7 @@ Project Manager
    :status: approved
    :priority: mandatory
    :tags: actor, strategy, change
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a user directing syspilot,
    **I want** a Project Manager to turn product intent into prioritized,

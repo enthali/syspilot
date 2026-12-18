@@ -6,7 +6,7 @@ Impact Analysis
    :status: approved
    :priority: mandatory
    :tags: skill, impact, traceability
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_TOOL_DEV
 
    **As** a participant determining the scope of a Change,
    **I want** impact analysis to traverse the link types declared by the

@@ -141,8 +141,10 @@ and commit in `.syspilot/project.toml` still pin the approved baseline. See
 Before preparing Actor starter text, Setup confirms the project's coding
 guidelines path in the plan. It preserves an existing document (keeping
 `docs/coding-guidelines.md` or a confirmed custom path) or installs the
-[example guidelines](coding-guidelines.md) and adds the installed copy to the target
-navigation. Setup reads the starter texts (`seeds/index.md` in the recorded
+selected profile's `scaffold/coding-guidelines.md`. Tool Development Setup also
+adds the installed copy to the target navigation. Syspilot's
+[guidelines](coding-guidelines.md) are its own working copy. Setup reads the
+starter texts (`seeds/index.md` in the recorded
 profile source, such as `profiles/<selected-id>/seeds/index.md`) rather than
 installing the source folder.
 

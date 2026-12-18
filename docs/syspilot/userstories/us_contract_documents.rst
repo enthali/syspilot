@@ -6,7 +6,7 @@ Contract Documents
    :status: approved
    :priority: mandatory
    :tags: process, contract, collaboration
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a participant in a syspilot process,
    **I want** one durable Contract Document to express the currently valid

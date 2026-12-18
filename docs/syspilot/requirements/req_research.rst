@@ -6,7 +6,7 @@ Research
    :status: approved
    :implements: SYSP_US_RESEARCH
    :specializes: SYSP_REQ_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/Research.md
+   :realized_by: profiles/tool-dev/actors/Research.md, profiles/generic/actors/Research.md
 
    The Research actor shall:
 

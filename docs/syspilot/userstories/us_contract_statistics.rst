@@ -6,7 +6,7 @@ Contract Statistics
    :status: approved
    :priority: optional
    :tags: skill, statistics, contract
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_TOOL_DEV
 
    **As** a User directing Syspilot,
    **I want** the actors' credit use and running time recorded for each

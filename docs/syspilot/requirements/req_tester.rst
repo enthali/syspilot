@@ -6,7 +6,7 @@ Tester
    :status: approved
    :implements: SYSP_US_TESTER
    :specializes: SYSP_REQ_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/Tester.md
+   :realized_by: profiles/tool-dev/actors/Tester.md, profiles/generic/actors/Tester.md
 
    The Tester shall:
 

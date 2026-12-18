@@ -6,7 +6,7 @@ Research
    :status: approved
    :priority: mandatory
    :tags: actor, research, evidence
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a syspilot decision-maker facing material uncertainty,
    **I want** a Research actor to investigate what is actually true before the

@@ -6,7 +6,7 @@ Technical Writer
    :status: approved
    :priority: mandatory
    :tags: actor, documentation, users
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a user adopting or operating syspilot,
    **I want** a Technical Writer to turn authoritative product artifacts into

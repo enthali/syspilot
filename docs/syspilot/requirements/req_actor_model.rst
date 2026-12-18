@@ -5,7 +5,7 @@ Syspilot Actor Model
    :id: SYSP_REQ_ACTOR_MODEL
    :status: approved
    :implements: SYSP_US_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/index.md
+   :realized_by: profiles/tool-dev/actors/index.md, profiles/generic/actors/index.md
 
    Every Syspilot actor shall:
 
@@ -61,13 +61,13 @@ Syspilot Actor Model
    :status: approved
    :implements: SYSP_US_ACTOR_MODEL
    :specializes: SYSP_REQ_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/index.md
+   :realized_by: profiles/tool-dev/setup-admin.md, profiles/generic/setup-admin.md
 
    Syspilot shall operate on an always-worktree crew topology with no separate
    Single Flight Crew mode:
 
    - the main repository checkout (``@``) shall stay on the integration branch
-     (``development`` / ``{integration branch}``) and host root Actors:
+     (``{integration branch}``) and host root Actors:
      ``Project Manager``, ``Research`` and root ``Admin`` (repo-wide
      infrastructure, crew creation/decommissioning and Resource Mutex pool);
    - execution work shall run in Git worktree crews at

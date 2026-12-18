@@ -6,7 +6,7 @@ Syspilot Actor Model
    :status: approved
    :priority: mandatory
    :tags: architecture, actor, model
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a participant in a syspilot process,
    **I want** every Syspilot actor to expose its distinct role through one

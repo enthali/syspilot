@@ -6,7 +6,7 @@ Architect
    :status: approved
    :priority: mandatory
    :tags: actor, architecture, specification
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a stakeholder in a syspilot change,
    **I want** an Architect to maintain coherent product architecture and

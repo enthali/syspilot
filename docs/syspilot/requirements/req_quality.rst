@@ -6,7 +6,7 @@ Quality
    :status: approved
    :implements: SYSP_US_QUALITY
    :specializes: SYSP_REQ_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/Quality.md
+   :realized_by: profiles/tool-dev/actors/Quality.md, profiles/generic/actors/Quality.md
 
    The Quality actor shall:
 
@@ -31,11 +31,11 @@ Quality
    :id: SYSP_REQ_CODING_GUIDELINES
    :status: approved
    :implements: SYSP_US_QUALITY
-   :realized_by: docs/coding-guidelines.md
+   :realized_by: profiles/tool-dev/scaffold/coding-guidelines.md, profiles/generic/scaffold/coding-guidelines.md
 
-   Syspilot shall publish ``docs/coding-guidelines.md`` as a visible page of its
-   documentation navigation, so that contributors and reviewers use the same
-   rules instead of private reviewer memory:
+   Each shipped profile shall provide a project-neutral coding guidelines
+   starter so contributors and reviewers can cite the same rules. Setup
+   preserves an existing project page; the adopter owns its installed copy:
 
    - the page opens with an ownership statement that names Quality as owner,
      states that Quality changes the guidelines only after agreement with the
@@ -45,35 +45,25 @@ Quality
      rules, and no other artifact restates them;
    - contributors follow the guidelines whenever they change code or tests,
      whether or not their starter context mentions them;
-   - the page is generic: it contains no Needs markup and no reference to a
-     Syspilot folder, Need, tool or process, because Setup copies it unchanged
-     as the adaptable starting guidelines of an adopting project, which owns its
-     copy after handoff; and
-   - the page of Syspilot and the example copied by Setup are one file, so the
-     pilot and the released source share one baseline.
-
-   The first content of the page is the wording the approved Intent of the
-   Change ``coding-guidelines-and-actor-seeds`` records; the Quality row of
-   that Contract verifies it. This requirement fixes the structure, not the
-   rules, because the rules change by Quality and User agreement alone.
+   - the shipped starter contains no Needs markup and no reference to a
+     Syspilot folder, Need, tool or process, so either profile can copy it
+     unchanged into an adopting project.
 
 .. vc:: Guidelines page is visible, owned and citable
    :id: SYSP_VC_CODING_GUIDELINES_1
    :status: approved
    :verifies: SYSP_REQ_CODING_GUIDELINES
 
-   The page is listed in the navigation of the documentation build, opens with
-   the ownership statement naming Quality and User agreement, and has at least
-   one numbered rule; a Quality finding can cite that rule by its number.
+   Both shipped starters open with the ownership statement naming Quality and
+   User agreement, and contain numbered rules that a finding can cite.
 
 .. vc:: Guidelines page is copyable without Syspilot content
    :id: SYSP_VC_CODING_GUIDELINES_2
    :status: approved
    :verifies: SYSP_REQ_CODING_GUIDELINES
 
-   The page contains no Needs markup and no reference to a Syspilot folder,
-   Need, tool or process, and the documentation build including it reports zero
-   warnings.
+   Both shipped starters contain no Needs markup or Syspilot-specific
+   references. Setup keeps an existing project page unchanged.
 
 .. vc:: Quality records an independent current judgment
    :id: SYSP_VC_QUALITY_1

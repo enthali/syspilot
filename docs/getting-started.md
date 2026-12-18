@@ -133,7 +133,7 @@ executes a `--dry-run` on the execution path. Admin commits a reviewable
   `model-considerations.md`), deselectable in the plan except mandatory
   `contract-documents.md` and `change.md`;
 - **coding guidelines** (keeping an existing `docs/coding-guidelines.md` or
-  custom confirmed path, or seeding the [example guidelines](coding-guidelines.md));
+  custom confirmed path, or seeding the selected profile's guidelines starter);
 - any additive edits or destination collisions surfaced by `--dry-run`; and
 - **up-front authorization** to execute, commit, merge the Setup branch into the
   confirmed integration branch, synchronize `Crew1`, and hand off to the Project
@@ -207,8 +207,10 @@ Other Actors with missing references receive a request to update their own
 memory only with your consent. A queued request does not mean the Actor has
 already updated its memory.
 
-Admin keeps your confirmed coding guidelines or installs a navigable, editable
-copy of the [example guidelines](coding-guidelines.md).
+Admin keeps your confirmed coding guidelines or installs an editable copy of
+the selected profile's `scaffold/coding-guidelines.md`. Tool Development Setup
+also adds the installed copy to navigation. Syspilot's own
+[guidelines](coding-guidelines.md) are its local working copy.
 
 Admin tracks the seven Stage 2 Goals in the committed Setup Contract. The
 baseline stays `preparing` until Continuation, the User-checked Setup Plan,
@@ -271,8 +273,9 @@ python docs/docs-build.py clean
 Open `docs/_build/html/index.html` after the build succeeds. The most useful
 first stops are:
 
-1. **Syspilot Actors** for the roster and shared actor model.
-2. **Syspilot Contracts** for Contract Documents and the Change process.
+1. **Syspilot Specification** for shared Core rules and shipped profile promises.
+2. **Syspilot Actors** and **Syspilot Contracts** for this project's working
+   role cards and processes, not the profile copies installed in a new project.
 3. **Traceability** for the graph connecting stories, requirements, criteria,
    documentation, and realized artifacts.
 

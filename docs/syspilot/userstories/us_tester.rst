@@ -6,7 +6,7 @@ Tester
    :status: approved
    :priority: mandatory
    :tags: actor, acceptance, testing
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a stakeholder evaluating a syspilot change,
    **I want** a Tester to challenge the specified behavior independently of

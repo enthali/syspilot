@@ -6,7 +6,7 @@ Change Contract
    :status: approved
    :priority: mandatory
    :tags: change, contract, traceability
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a stakeholder of a change to versioned source code or documentation,
    **I want** every change to have a Change Contract that connects its intent,

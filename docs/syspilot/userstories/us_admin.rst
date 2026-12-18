@@ -6,7 +6,7 @@ Admin
    :status: approved
    :priority: mandatory
    :tags: actor, admin, tools
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a project team using syspilot,
    **I want** an Admin actor to own the project's tools, repository

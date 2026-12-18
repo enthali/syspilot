@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OWN = ROOT / "docs" / "Syspilot Ontology"
 PROFILE = ROOT / "profiles" / "tool-dev" / "ontology"
+IMPACT = ROOT / ".github" / "skills" / "syspilot.impact-python" / "scripts" / "get_need_links.py"
 
 SAMPLE = """Sample
 ======
@@ -63,10 +64,10 @@ def directive(kind, title, ident, **links):
     return "\n".join(lines) + "\n\n"
 
 
-def sample_project(folder, spec=SAMPLE):
+def sample_project(folder, spec=SAMPLE, ontology=PROFILE):
     root = Path(folder)
     docs = root / "docs"
-    shutil.copytree(PROFILE, docs / "Acme Ontology")
+    shutil.copytree(ontology, docs / "Acme Ontology")
     (docs / "conf.py").write_text(
         "project = 'Sample'\n"
         "extensions = ['myst_parser', 'sphinx_needs', 'sphinxcontrib.mermaid']\n"
@@ -92,16 +93,36 @@ def build(root):
     )
 
 
+def incoming_impact(root, depth):
+    return subprocess.run(
+        [
+            sys.executable, str(IMPACT), "SAMPLE_ROOT", "--flat", "--direction", "in",
+            "--depth", str(depth), "--ontology",
+            str(root / "docs" / "Acme Ontology" / "ontology.toml"),
+            "--needs-dir", str(root / "build" / "needs_id"), "--no-build",
+        ],
+        capture_output=True,
+        text=True,
+    )
+
+
 def load(path):
     return tomllib.loads(path.read_text(encoding="utf-8"))
 
 
+def schema_failures(output):
+    return set(re.findall(
+        r"(?m)^\s*Need path: +(\w+)[^\n]*\n\s*Schema path: +(\w+)\[",
+        output,
+    ))
+
+
 class OntologySchemaTests(unittest.TestCase):
-    def test_profile_schema_is_the_complete_seven_type_model(self):
+    def test_profile_schema_is_the_complete_eight_type_model(self):
         needs = load(PROFILE / "ontology.toml")["needs"]
         self.assertEqual(
             {entry["directive"] for entry in needs["types"]},
-            {"root", "story", "req", "design", "ac", "vc", "doc"},
+            {"root", "area", "story", "req", "design", "ac", "vc", "doc"},
         )
         self.assertEqual(
             {entry["option"] for entry in needs["extra_links"]},
@@ -112,7 +133,7 @@ class OntologySchemaTests(unittest.TestCase):
     def test_profile_page_describes_schema_without_needs_directives(self):
         page = (PROFILE / "ontology.md").read_text(encoding="utf-8")
         self.assertIn("```{mermaid}", page)
-        self.assertNotRegex(page, r"(?m)^\s*\.\. (?:story|req|design|ac|vc|doc)::")
+        self.assertNotRegex(page, r"(?m)^\s*\.\. (?:area|story|req|design|ac|vc|doc)::")
         self.assertNotIn("SYSP_REQ_", page)
         edges = {
             (source, link, target)
@@ -123,6 +144,8 @@ class OntologySchemaTests(unittest.TestCase):
         }
         expected = {
             ("story", "tracked_by", "root"),
+            ("story", "tracked_by", "area"),
+            ("area", "tracked_by", "root"),
             ("req", "implements", "story"),
             ("req", "specializes", "req"),
             ("design", "details", "req"),
@@ -141,6 +164,67 @@ class OntologySchemaTests(unittest.TestCase):
 
 
 class SeededOntologyBuildTests(unittest.TestCase):
+    def test_product_area_membership_in_both_ontologies(self):
+        area = directive("area", "Product Area", "SAMPLE_AREA", tracked_by="SAMPLE_ROOT")
+        expected = {
+            "SMP_US_MISSING": "tracked_by_exactly_one_parent",
+            "SMP_US_MULTIPLE": "tracked_by_exactly_one_parent",
+            "SMP_US_WRONG": "tracked_by_story_parent",
+            "SMP_AREA_MISSING": "tracked_by_exactly_one_parent",
+            "SMP_AREA_MULTIPLE": "tracked_by_exactly_one_parent",
+            "SMP_AREA_WRONG": "tracked_by_area_parent",
+            "SMP_DOC_WRONG": "tracked_by_from_story_or_area",
+        }
+        malformed = [
+            directive("area", "Missing parent", "SMP_AREA_MISSING"),
+            directive("area", "Two parents", "SMP_AREA_MULTIPLE", tracked_by="SAMPLE_ROOT, SAMPLE_AREA"),
+            directive("area", "Nested area", "SMP_AREA_WRONG", tracked_by="SAMPLE_AREA"),
+            directive("doc", "Invalid source", "SMP_DOC_WRONG", tracked_by="SAMPLE_ROOT"),
+        ]
+        for case, parent in (("MISSING", ""), ("MULTIPLE", "SAMPLE_ROOT, SAMPLE_AREA"), ("WRONG", "SAMPLE_REQ")):
+            story = f"SMP_US_{case}"
+            req = f"SMP_REQ_{case}"
+            malformed.extend((
+                directive("story", case, story, **({"tracked_by": parent} if parent else {})),
+                directive("req", case, req, implements=story),
+                directive("ac", case, f"SMP_AC_{case}", validates=story),
+                directive("vc", case, f"SMP_VC_{case}", verifies=req),
+            ))
+        for ontology in (OWN, PROFILE):
+            with self.subTest(ontology=ontology), tempfile.TemporaryDirectory() as folder:
+                flat = SAMPLE
+                if ontology == OWN:
+                    flat = re.sub(r"(?m)^\.\. (?:design:: Design|vc:: Design verification)\n(?: +[^\n]+\n)+\n", "", flat)
+                root = sample_project(folder, flat, ontology)
+                result = build(root)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                result = incoming_impact(root, 1)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout), ["SAMPLE_US"])
+
+                grouped = flat.replace(":tracked_by: SAMPLE_ROOT", ":tracked_by: SAMPLE_AREA")
+                spec = root / "docs" / "spec.rst"
+                spec.write_text(grouped + "\n" + area, encoding="utf-8")
+                result = build(root)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                payload = json.loads((root / "build" / "needs.json").read_text(encoding="utf-8"))
+                needs = next(iter(payload["versions"].values()))["needs"]
+                self.assertEqual(needs["SAMPLE_ROOT"]["tracked_by_back"], ["SAMPLE_AREA"])
+                self.assertEqual(needs["SAMPLE_AREA"]["tracked_by_back"], ["SAMPLE_US"])
+                for depth, expected_ids in (
+                    (1, ["SAMPLE_AREA"]),
+                    (2, ["SAMPLE_AREA", "SAMPLE_US"]),
+                ):
+                    result = incoming_impact(root, depth)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(json.loads(result.stdout), expected_ids)
+
+                spec.write_text(grouped + "\n" + area + "".join(malformed), encoding="utf-8")
+                result = build(root)
+                output = result.stdout + result.stderr
+                self.assertNotEqual(result.returncode, 0, output)
+                self.assertEqual(expected.items() - schema_failures(output), set(), output)
+
     def test_seeded_build_and_batched_failures_share_one_fixture(self):
         with tempfile.TemporaryDirectory() as folder:
             root = sample_project(folder)
@@ -227,38 +311,25 @@ class SeededOntologyBuildTests(unittest.TestCase):
                 "design_lacks_outgoing_details",
             }
             lines = output.splitlines()
+            failures = schema_failures(output)
             for diagnostic, need_id in expected.items():
                 with self.subTest(diagnostic=diagnostic, need_id=need_id):
                     if diagnostic not in warning_names:
-                        start = next(
+                        self.assertIn((need_id, diagnostic), failures, output)
+                        continue
+                    start = next(
+                        index for index, line in enumerate(lines)
+                        if line.startswith(f"{diagnostic}:")
+                    )
+                    end = next(
+                        (
                             index
-                            for index, line in enumerate(lines)
-                            if f"Need '{need_id}'" in line and "ERROR:" in line
-                        )
-                        end = next(
-                            (
-                                index
-                                for index in range(start + 1, len(lines))
-                                if lines[index].startswith("ERROR: Need ")
-                                or lines[index].startswith("build finished")
-                            ),
-                            len(lines),
-                        )
-                    else:
-                        start = next(
-                            index
-                            for index, line in enumerate(lines)
-                            if line.startswith(f"{diagnostic}:")
-                        )
-                        end = next(
-                            (
-                                index
-                                for index in range(start + 1, len(lines))
-                                if re.match(r"^[A-Za-z_]+: (?:failed|passed)$", lines[index])
-                                or lines[index].startswith("Needs successfully")
-                            ),
-                            len(lines),
-                        )
+                            for index in range(start + 1, len(lines))
+                            if re.match(r"^[A-Za-z_]+: (?:failed|passed)$", lines[index])
+                            or lines[index].startswith("Needs successfully")
+                        ),
+                        len(lines),
+                    )
                     block = "\n".join(lines[start:end])
                     self.assertIn(need_id, block)
                     self.assertIn(diagnostic, block)
@@ -272,6 +343,31 @@ class BuiltNeedsGraphTests(unittest.TestCase):
             raise unittest.SkipTest("strict documentation build not present")
         cls.data = json.loads(cls.path.read_text(encoding="utf-8"))
         cls.needs = cls.data["versions"][cls.data["current_version"]]["needs"]
+
+    def test_product_stories_are_grouped_under_product_areas(self):
+        areas = {"AREA_CORE", "AREA_TOOL_DEV", "AREA_GENERIC"}
+        self.assertEqual(set(self.needs["ROOT_SYSPILOT"]["tracked_by_back"]), areas)
+        stories = {need_id for need_id, need in self.needs.items() if need["type"] == "story"}
+        grouped = set()
+        for area_id in areas:
+            area = self.needs[area_id]
+            self.assertEqual(area["type"], "area")
+            self.assertEqual(area["tracked_by"], ["ROOT_SYSPILOT"])
+            children = set(area["tracked_by_back"])
+            self.assertTrue(children)
+            self.assertLessEqual(children, stories)
+            for story_id in children:
+                self.assertEqual(self.needs[story_id]["tracked_by"], [area_id])
+            grouped.update(children)
+        self.assertEqual(grouped, stories)
+
+    def test_product_requirements_do_not_realize_local_working_copies(self):
+        local_paths = ("docs/Syspilot Actors/", "docs/Syspilot Contracts/")
+        for need_id, need in self.needs.items():
+            if need["type"] == "req":
+                target = (need.get("realized_by") or "").replace("\\", "/")
+                with self.subTest(need_id=need_id):
+                    self.assertFalse(any(path in target for path in local_paths), target)
 
     def test_realized_by_targets_exist_or_are_profile_paths(self):
         missing = []

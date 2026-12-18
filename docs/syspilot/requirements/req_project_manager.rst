@@ -6,7 +6,7 @@ Project Manager
    :status: approved
    :implements: SYSP_US_PROJECT_MANAGER
    :specializes: SYSP_REQ_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/Project Manager.md
+   :realized_by: profiles/tool-dev/actors/Project Manager.md, profiles/generic/actors/Project Manager.md
 
    The Project Manager shall:
 

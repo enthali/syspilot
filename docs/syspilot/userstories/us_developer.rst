@@ -6,7 +6,7 @@ Developer
    :status: approved
    :priority: mandatory
    :tags: actor, implementation, verification
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a stakeholder in a syspilot change,
    **I want** a Developer to realize the specification and prove the

@@ -5,7 +5,7 @@ Contract Documents
    :id: SYSP_REQ_CONTRACT_DOCUMENTS
    :status: approved
    :implements: SYSP_US_CONTRACT_DOCUMENTS
-   :realized_by: docs/Syspilot Contracts/contract-documents.md
+   :realized_by: profiles/tool-dev/contracts/contract-documents.md, profiles/generic/contracts/contract-documents.md
 
    A Contract Document shall be the durable shared state of a goal-driven
    agreement, organized around **Definitions**, **Intent**, **Goals**, and **Records** —
@@ -17,8 +17,7 @@ Contract Documents
    status. The Goals are the individually accountable, verifiable deliverables
    and gates that realize the Intent. Records keep evidence, not the Intent.
 
-   ``docs/Syspilot Contracts/contract-documents.md`` (and each Flight Profile's
-   ``contracts/contract-documents.md``) shall state the shared Contract method
+   Each Flight Profile's ``contracts/contract-documents.md`` shall state the shared Contract method
    rules once and cite ``model-considerations.md`` as the canonical reference
    example for Contract tone, structure, and compactness. Each individual
    Contract kind shall reference ``contract-documents.md`` in its opening line
@@ -47,7 +46,7 @@ Contract Documents
    :status: approved
    :implements: SYSP_US_CONTRACT_DOCUMENTS
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
-   :realized_by: docs/Syspilot Contracts/contract-documents.md
+   :realized_by: profiles/tool-dev/contracts/contract-documents.md, profiles/generic/contracts/contract-documents.md
 
    Every Contract shall express its deliverables and gates in one ``## Goals``
    table with columns ``Goal | Owner | Oracle | Checked by | Status``. That
@@ -111,7 +110,7 @@ Contract Documents
    :status: approved
    :implements: SYSP_US_CONTRACT_DOCUMENTS
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
-   :realized_by: docs/Syspilot Contracts/contract-documents.md
+   :realized_by: profiles/tool-dev/contracts/contract-documents.md, profiles/generic/contracts/contract-documents.md
 
    A Contract shall retain durable current state and ``## Records`` (inspectable
    facts and outcomes needed to verify Oracles or preserve otherwise untracked
@@ -152,7 +151,7 @@ Contract Documents
    :status: approved
    :implements: SYSP_US_CONTRACT_DOCUMENTS
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
-   :realized_by: docs/Syspilot Contracts/contract-documents.md
+   :realized_by: profiles/tool-dev/contracts/contract-documents.md, profiles/generic/contracts/contract-documents.md
 
    Every multi-instance Contract kind (canonical and Flight Profile templates,
    including ``change.md``, ``model-considerations.md``, ``release.md``,

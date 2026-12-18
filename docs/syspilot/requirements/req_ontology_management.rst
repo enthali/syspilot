@@ -100,26 +100,22 @@ Ontology Management
    :id: SYSP_REQ_ONTOLOGY_LOCATION
    :status: approved
    :implements: SYSP_US_ONTOLOGY_MANAGEMENT
-   :realized_by: docs/conf.py
+   :realized_by: profiles/tool-dev/setup-admin.md, profiles/tool-dev/ontology/ontology.md
 
    Each ontology shall be a folder ``docs/<Name> Ontology/`` that holds its
    ``ontology.toml`` and a reader-oriented ``ontology.md``:
 
-   - Syspilot's own ontology is ``docs/Syspilot Ontology/``; ``docs/conf.py``
-     binds its ``ontology.toml`` through ``needs_from_toml``;
-   - the documentation build does not write ``docs/Syspilot Ontology/ontology.md``;
-     it is a tracked, hand-maintained page beside ``ontology.toml``, like
-     ``profiles/tool-dev/ontology/ontology.md``, with the type catalogue and a
+   - ``docs/conf.py`` binds the project's ``ontology.toml`` through
+     ``needs_from_toml``;
+   - the documentation build leaves the tracked, hand-maintained
+     ``ontology.md`` beside ``ontology.toml`` unchanged. The page has a type catalogue and a
      Mermaid link diagram whose nodes are the configured types and whose edges
      are written in the page, because ``[[needs.extra_links]]`` does not name
-     endpoint types and Syspilot defines no type-pair rule; ``ontology.toml``
+     endpoint types; ``ontology.toml``
      carries no diagram metadata and ``.gitignore`` does not exclude the page;
-   - an installed project's ``ontology.md`` is hand-written prose seeded from
-     ``profiles/tool-dev/ontology/``; and
-   - Syspilot's repository tracks no file under ``.syspilot/`` and holds no
-     ontology there, because that folder is untracked local state: in an
-     installed project the baseline and Setup records, and in a working
-     checkout the statistics records.
+   - an installed project's ``ontology.md`` is seeded from the profile
+     when Setup installs a new ontology. ``.syspilot/`` is local installation
+     and runtime state, not the ontology location.
 
 .. vc:: Syspilot binds its ontology in the specification tree
    :id: SYSP_VC_ONTOLOGY_LOCATION_1
@@ -145,10 +141,11 @@ Ontology Management
    :status: approved
    :verifies: SYSP_REQ_ONTOLOGY_LOCATION
 
-   The page's Mermaid diagram has one node per configured type; every edge
-   names a configured link and configured types, every configured link has an
-   edge, and the edges equal the (type, link, type) triples observed in the
-   built Needs data. ``ontology.toml`` holds no ``[[syspilot.diagram_edges]]``.
+   The page's Mermaid diagram has one node per configured type and every
+   configured link has an edge between configured types. Its edges match the
+   (type, link, type) triples observed across the strict product build and
+   flat and grouped fixtures, because one project need not exercise both
+   Story parent types. ``ontology.toml`` holds no ``[[syspilot.diagram_edges]]``.
 
 .. req:: Mandatory Link Obligations Fail The Strict Build
    :id: SYSP_REQ_ONTOLOGY_LINK_OBLIGATIONS
@@ -157,30 +154,36 @@ Ontology Management
 
    The strict documentation build of Syspilot's own documentation and of a
    project seeded with ``profiles/tool-dev/ontology/`` shall fail, naming the
-   offending Need and the missing link, when a Need lacks one of these links:
+   affected Need path and failed check, when any of these obligations is unmet:
 
+   - an ``area`` has exactly one outgoing ``tracked_by`` to a ``root``;
    - a ``story`` has an incoming ``validates`` from an ``ac`` and an incoming
-     ``implements`` from a ``req``;
+     ``implements`` from a ``req``, and exactly one outgoing ``tracked_by`` to
+     a ``root`` or an ``area``;
    - a ``req`` has an incoming ``verifies`` from a ``vc`` and an outgoing
      ``implements`` to a ``story``; and
    - a ``design`` (``profiles/tool-dev/ontology/`` only) has an incoming
      ``verifies`` from a ``vc`` and an outgoing ``details`` to a ``req``.
 
+   Only a ``story`` or ``area`` can originate ``tracked_by``. A model with no
+   ``area`` is valid when every Story points directly to its Root.
+
    ``doc`` to ``req`` via ``includes`` and ``req`` to ``req`` via ``specializes``
    stay optional. The obligations apply to the Syspilot ontology and
    ``profiles/tool-dev/ontology/``; an existing project ontology is user-owned
    and gains no obligation from installing Syspilot. The checks establish that
-   the minimum links exist with the named endpoint types, not that they are
-   semantically right.
+   the required links exist with the specified cardinality and endpoint types,
+   not that they are semantically right.
 
 .. vc:: A model lacking a mandatory link fails the strict build
    :id: SYSP_VC_ONTOLOGY_LINK_OBLIGATIONS_1
    :status: approved
    :verifies: SYSP_REQ_ONTOLOGY_LINK_OBLIGATIONS
 
-   For each obligation, a model that omits the link fails the strict build
-   with a message naming the Need and the link; the same model with the link
-   present builds with zero warnings.
+   Strict fixtures reject missing mandatory links and wrong endpoint types.
+   They also reject multiple ``tracked_by`` parents. The diagnostic identifies
+   the corresponding Need path and check. Valid flat and grouped fixtures
+   build with zero warnings.
 
 .. vc:: Existing intended builds satisfy the obligations
    :id: SYSP_VC_ONTOLOGY_LINK_OBLIGATIONS_2

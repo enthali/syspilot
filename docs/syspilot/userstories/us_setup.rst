@@ -6,7 +6,7 @@ Pristine Syspilot Setup
    :status: approved
    :priority: mandatory
    :tags: setup, bootstrap, installation
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_CORE
 
    **As** a project lead adopting syspilot in a new project,
    **I want** a minimal bootstrap prompt to load, materialize, and execute the
@@ -24,11 +24,8 @@ Pristine Syspilot Setup
    resolved to the latest published SemVer tag when omitted),
    When the initiating session establishes Jarvis, the User selects a Flight
    Profile, Bootstrap commits its Admin Setup Contract on the Setup branch,
-   and Admin verifies the handoff and runs the committed Contract, including
-   preflight and ``--dry-run``
-   before one consolidated Stage 2 plan confirmation, then verify or provision
-   tools, install and verify the project, root Actors, default ``Crew1``
-   worktree crew and Resource Mutex declarations,
+   and Admin verifies the handoff and runs the selected profile's committed
+   Contract with its consolidated Stage 2 plan confirmation,
    Then the installed project records and verifies the supplied release and
    commit, preserves existing project work and documentation infrastructure,
    and completes the pre-approved commit and merge into the confirmed
@@ -53,7 +50,7 @@ Pristine Syspilot Setup
 .. ac:: Setup creates usable Actors and a building documentation
    :id: SYSP_AC_SETUP_3
    :status: approved
-   :validates: SYSP_US_SETUP
+   :validates: SYSP_US_PROFILE_TOOL_DEV
 
    Given a pristine project, possibly with some of the target Actors present,
    When Setup completes,
@@ -77,7 +74,7 @@ Pristine Syspilot Setup
 .. ac:: Setup claims only what its Goal evidence shows
    :id: SYSP_AC_SETUP_4
    :status: approved
-   :validates: SYSP_US_SETUP
+   :validates: SYSP_US_PROFILE_TOOL_DEV
 
    Given incomplete Actor discovery or a warning in the pre-integration
    Tool Development documentation build,

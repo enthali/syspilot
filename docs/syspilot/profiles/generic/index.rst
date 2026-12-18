@@ -7,7 +7,7 @@ User Story
 .. story:: Generic Ontology-Free Flight Profile
    :id: SYSP_US_PROFILE_GENERIC
    :status: approved
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: AREA_GENERIC
 
    As a project adopter running Contract-Driven Development without
    Sphinx-Needs (for example audits, reports, migrations, or general

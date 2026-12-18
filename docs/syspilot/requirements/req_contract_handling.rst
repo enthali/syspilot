@@ -6,7 +6,7 @@ Contract Handling
    :status: approved
    :implements: SYSP_US_CONTRACT_DOCUMENTS
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
-   :realized_by: .github/instructions/syspilot.contract-handling.instructions.md
+   :realized_by: profiles/tool-dev/contracts/contract-documents.md, profiles/generic/contracts/contract-documents.md
 
    Every actor shall receive one concise workspace-shared instruction that:
 

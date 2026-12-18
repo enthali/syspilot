@@ -6,7 +6,7 @@ Architect
    :status: approved
    :implements: SYSP_US_ARCHITECT
    :specializes: SYSP_REQ_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/Architect.md
+   :realized_by: profiles/tool-dev/actors/Architect.md, profiles/generic/actors/Architect.md
 
    The Architect shall:
 

@@ -6,7 +6,7 @@ Developer
    :status: approved
    :implements: SYSP_US_DEVELOPER
    :specializes: SYSP_REQ_ACTOR_MODEL
-   :realized_by: docs/Syspilot Actors/Developer.md
+   :realized_by: profiles/tool-dev/actors/Developer.md, profiles/generic/actors/Developer.md
 
    The Developer shall:
 

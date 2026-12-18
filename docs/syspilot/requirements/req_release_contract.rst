@@ -6,20 +6,20 @@ Release Contract
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_CONTRACT_HANDLING
-   :realized_by: docs/Syspilot Contracts/release.md
+   :realized_by: profiles/tool-dev/contracts/release.md, profiles/generic/contracts/release.md
 
    Every publication shall use a Release Contract initialized by Project Manager
-   from the canonical template at ``docs/releases/v{version}.md`` after
+   from the selected profile's template at the project's release record path after
    acquiring ``release-slot`` and an assigned crew lock via the Jarvis Resource
    Mutex, creating and checking out a distinct release preparation branch
-   ``release/v{version}`` from ``development`` / ``{integration branch}``
+   ``release/v{version}`` from ``{integration branch}``
    inside ``<repo>.worktrees/<crew>``, recording ``**Assigned crew:**`` and
    ``## Resources`` (covering ``release-slot``, the assigned crew,
    ``{integration branch}`` and ``{release branch}``, deduplicated in
    single-branch mode), and committing before first handoff to
    ``Admin@<crew>``. Release preparation work shall execute on
    ``release/v{version}`` inside the assigned crew worktree without switching
-   the main checkout off ``development`` / ``{integration branch}``.
+   the main checkout off ``{integration branch}``.
    Project Manager shall own the Contract, what the release gate checks and
    publishes, and mandatory-consultee
    acceptance decisions on release workflow or gate changes (while Admin owns
@@ -31,8 +31,8 @@ Release Contract
    Only the User checking ``Release start`` as ``checked @ <sha>`` shall
    authorize release work.
 
-   The canonical template and both Flight Profiles shall use
-   ``SYSP_REQ_CONTRACT_TWO_PART``. Intent shall state the release outcome,
+   Both Flight Profiles shall use ``SYSP_REQ_CONTRACT_TWO_PART``.
+   Intent shall state the release outcome,
    included scope and known limitations. Immediately after the User checks
    ``Release start``, Project Manager hands off to ``Admin@<crew>`` on
    ``release/v{version}`` inside the assigned crew worktree. The Goals table
@@ -71,8 +71,8 @@ Release Contract
    (``Round | Severity | Goal | Owner | Finding or approval | Commit``),
    authorizations and publication/closure evidence. Profile commands and
    publication destinations shall stay project-specific; Generic shall not
-   require Syspilot's toolchain. Technical Writer shall be the sole writer of
-   ``docs/releasenotes.md`` and user-facing documentation.
+   require tool-dev's toolchain. Technical Writer shall own the project's
+   release notes and user-facing documentation.
 
 .. vc:: Release initialization establishes an authorized Contract
    :id: SYSP_VC_RELEASE_CONTRACT_1
@@ -124,7 +124,7 @@ Release Contract
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_RELEASE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/release.md
+   :realized_by: profiles/tool-dev/contracts/release.md, profiles/generic/contracts/release.md
 
    Project Manager shall retain scope and open-Change inclusion authority,
    requiring each included Change closed or a recorded User decision for its
@@ -145,9 +145,8 @@ Release Contract
    ``Change Inventory`` shall explicitly distinguish user-facing Changes from
    Process Change contracts and purely internal Changes (those with no
    user-facing product impact). All included Changes stay in ``Change Inventory``
-   and are archived under ``docs/changes/v{version}/``, while user-facing
-   release notes (``docs/releasenotes.md`` in Syspilot, ``{release notes file}``
-   in Flight Profile templates) cover only user-facing Changes in integration order
+   and are archived under ``docs/changes/v{version}/``, while the project's
+   release notes cover only user-facing Changes in integration order
    and exclude Process Change contracts and purely internal Changes. Quality's
    independent release verification shall check release-notes coverage only for
    user-facing entries.
@@ -174,7 +173,7 @@ Release Contract
    :status: approved
    :verifies: SYSP_REQ_RELEASE_INVENTORY
 
-   The canonical and Flight Profile Release templates distinguish user-facing
+   The Flight Profile Release templates distinguish user-facing
    Changes from Process Change and purely internal Changes in ``Change Inventory``,
    archive every included Change under ``docs/changes/v{version}/``, require
    release-notes entries only for user-facing Changes, and instruct Quality to
@@ -185,31 +184,28 @@ Release Contract
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_RELEASE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/release.md
+   :realized_by: profiles/tool-dev/contracts/release.md, profiles/generic/contracts/release.md
 
    Preflight shall run on the intended commit P on the release preparation
-   branch ``release/v{version}`` (branched from ``development`` /
-   ``{integration branch}`` inside the assigned crew worktree) after notes,
+   branch ``release/v{version}`` (branched from ``{integration branch}``
+   inside the assigned crew worktree) after notes,
    version heading, documentation and archived Changes are committed.
-   It shall record commands, commit and results for exactly four local checks:
-   build-runner tests, strict clean documentation build, release QA suites and
-   the shared automated version check of ``SYSP_REQ_RELEASE_VERSION``.
+   It shall record the project's protected local checks, commands, commit and
+   results, including the version check in ``SYSP_REQ_RELEASE_VERSION``.
+   Tool Development supplies slots for documentation build checks, a strict
+   documentation build, release QA, and the version check; Generic uses the
+   checks defined by the project.
 
-   The Contract shall state the build's external-inventory network requirement
-   and that local evidence proves neither runner-platform execution nor
-   publication; path case, line endings and runner-only tools may fail after tagging.
-   Unavailable inventory shall be recorded as environment failure, not content failure.
-   It shall state the configured publication gates and that a failure after
-   the tag can leave a partial publication only if a target was already
-   published. For Syspilot, the publication gates and single target are
-   defined in ``SYSP_REQ_RELEASE_PUBLICATION``.
+   Local evidence proves neither runner-platform execution nor publication.
+   The Contract identifies configured publication gates and, where applicable,
+   records which targets succeeded before a failure.
 
 .. vc:: Preflight evidence covers the exact committed candidate
    :id: SYSP_VC_RELEASE_PREFLIGHT_1
    :status: approved
    :verifies: SYSP_REQ_RELEASE_PREFLIGHT
 
-   Four local check records identify P, commands and results after all release
+   The applicable local check records identify P, commands and results after all release
    content and archive moves are final.
 
 .. vc:: Preflight evidence states its platform and publication limits
@@ -226,7 +222,7 @@ Release Contract
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_RELEASE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/release.md
+   :realized_by: profiles/tool-dev/contracts/release.md, profiles/generic/contracts/release.md
 
    A validation-only workflow run on a pushed branch of P shall be required
    only when an input path differs from the last successful tag run or Admin
@@ -235,11 +231,9 @@ Release Contract
    branch, the Contract shall record the User's explicit authorization naming
    that run.
 
-   The trigger list shall include workflow definition, version checker,
-   dependency/lock files, installed Python/Sphinx versions and all documentation
-   configuration inputs except release notes. The notes exception shall hold
-   only while heading parsing stays in the checker and configuration; a new
-   parser file shall join the list.
+   The trigger list shall cover the adopting project's workflow and protected
+   inputs. Its environment comparison uses the runner and tools relevant to
+   that project.
 
    Admin shall record workflow facts, the trigger path list, the
    environment-change statement and which triggers fired, and Quality shall
@@ -256,13 +250,13 @@ Release Contract
    path and environment conditions; when no successful tag run exists, both
    are recorded as fired; no unconditional extra run is required.
 
-.. vc:: Revalidation paths preserve the notes exception boundary
+.. vc:: Revalidation paths cover project workflow inputs
    :id: SYSP_VC_RELEASE_REVALIDATION_2
    :status: approved
    :verifies: SYSP_REQ_RELEASE_REVALIDATION
 
-   The recorded list contains the required inputs; release notes are excepted
-   only under the two-parser condition, with new parser paths included.
+   The recorded list identifies the project's workflow and protected input
+   paths used to assess whether previous evidence is still applicable.
 
 .. vc:: Revalidation evidence is recorded by Admin and reviewed by Quality
    :id: SYSP_VC_RELEASE_REVALIDATION_3
@@ -294,24 +288,20 @@ Release Contract
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_RELEASE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/release.md
+   :realized_by: profiles/tool-dev/contracts/release.md, profiles/generic/contracts/release.md
 
    Before either publication push, Quality and Admin shall each review the
    complete, unfiltered ``git diff P R`` between the preflighted commit P and
    the exact release commit R, and record their dispositions. R shall descend
    from P. The diff shall show only evidence lines in
-   ``docs/releases/v{version}.md``, with no rename, deletion, or mode change.
+   the project's release record, with no rename, deletion, or mode change.
    Reviewers shall confirm that R records P's full SHA and contains the
    User-checked ``Release notes`` Goal and explicit publication authorization
    required by ``SYSP_REQ_RELEASE_AUTHORIZATION``. Non-evidence changes,
    including any other changed path, shall be rejected or require new preflight.
 
-   The record-only exception shall hold only while the build excludes
-   ``docs/releases/`` and no automated build, QA, or publication step uses
-   those records as inputs.
-   The introducing Change and any later Change adding a reader shall evidence
-   this with the configuration exclusion and a build/QA run using an altered
-   record, not a reference scan alone.
+   The record-only exception applies only to evidence that does not change
+   any input protected by the recorded preflight.
 
 .. vc:: Manual record review gates publication on evidence-only changes
    :id: SYSP_VC_RELEASE_RECORD_REVIEW_1
@@ -327,19 +317,18 @@ Release Contract
    :status: approved
    :verifies: SYSP_REQ_RELEASE_RECORD_REVIEW
 
-   Configuration excludes release and archived Change records. Evidence for
-   the introducing/reader-adding Change includes altered-record build and QA,
-   with no automated build, QA, or publication dependency on the release record.
+   Evidence shows the changed record is independent of the project's
+   protected release inputs; a change to any such input requires new evidence.
 
 .. req:: Release Notes Review And Publication Authorization
    :id: SYSP_REQ_RELEASE_AUTHORIZATION
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_RELEASE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/release.md
+   :realized_by: profiles/tool-dev/contracts/release.md, profiles/generic/contracts/release.md
 
    Publication shall require the User's review of the candidate's release
-   notes and explicit authorization to push ``main`` (``{release branch}``)
+   notes and explicit authorization to push ``{release branch}``
    and the tag once all technical gates pass, recorded as the User-checked
    ``Release notes`` Goal (``checked @ <sha>``) distinct from
    ``Release start``. When requesting this check, Technical Writer shall
@@ -365,7 +354,7 @@ Release Contract
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_RELEASE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/release.md, .github/workflows/release.yml
+   :realized_by: profiles/tool-dev/contracts/release.md, profiles/generic/contracts/release.md
 
    Before any publication branch or tag push, the candidate P shall have
    passed preflight and any validation-only run required by
@@ -381,8 +370,8 @@ Release Contract
    distinct from ``{integration branch}``), ``Admin@<crew>`` shall acquire the
    ``{release branch}`` Resource Mutex lock, check out ``{release branch}``
    inside the assigned crew worktree, merge ``release/v{version}`` to form R,
-   push ``main`` / ``{release branch}``
-   before the tag, place the tag only on R on ``main`` / ``{release branch}``,
+   push ``{release branch}``
+   before the tag, place the tag only on R on ``{release branch}``,
    and release the lock. In single-branch mode (``{release branch}`` equals
    ``{integration branch}``, which remains checked out in the main checkout),
    ``Admin@<crew>`` shall hand off Publication to root ``Admin`` (so no crew
@@ -396,17 +385,10 @@ Release Contract
    separate back-merge needed).
    The tag shall satisfy ``SYSP_REQ_RELEASE_VERSION``.
 
-   Syspilot's release workflow shall create a GitHub Release only on a
-   matching tag push and only after validation, the strict documentation
-   build, and the release QA suites succeed. Manual runs shall validate and
-   build without publishing. Neither path shall deploy GitHub Pages; a
-   workflow documentation artifact is not a publication target.
-
    The record shall contain P and push authorization before R.
    Evidence unavailable in R (R SHA, tag, workflow run, outcome, and evidence
    for the configured publication targets) shall be committed after the tag
-   in a later record-only commit without moving the tag. For Syspilot the
-   publication target is the GitHub Release, with no Pages evidence required.
+   in a later record-only commit without moving the tag.
 
    Any workflow failure after tagging, including partial publication where
    applicable, shall stop publication work, record a blocker and escalate to
@@ -431,7 +413,7 @@ Release Contract
    :verifies: SYSP_REQ_RELEASE_PUBLICATION
 
    A later record-only commit contains R, tag, run, outcome, and evidence
-   for the configured publication targets (the GitHub Release for Syspilot);
+   for the configured publication targets;
    it does not move the tag.
 
 .. vc:: Post-tag workflow failure requires escalation
@@ -442,36 +424,34 @@ Release Contract
    Failed post-tag runs, including partial publication where applicable, have
    a blocker/escalation disposition and an unmoved tag absent a User decision.
 
-.. vc:: Publication pushes main before the release tag
+.. vc:: Publication pushes the release branch before the release tag
    :id: SYSP_VC_RELEASE_PUBLICATION_4
    :status: approved
    :verifies: SYSP_REQ_RELEASE_PUBLICATION
 
-   ``main`` is pushed first; the conforming tag sits only on release commit R
-   on ``main`` and is pushed afterwards.
+   ``{release branch}`` is pushed first; the conforming tag sits only on
+   release commit R and is pushed afterwards.
 
-.. vc:: Syspilot publishes only a validated tagged GitHub Release
+.. vc:: Publication confirms the configured target
    :id: SYSP_VC_RELEASE_PUBLICATION_5
    :status: approved
    :verifies: SYSP_REQ_RELEASE_PUBLICATION
 
-   For Syspilot, a matching tag run can create the GitHub Release only if
-   validation, the strict documentation build, and release QA succeed.
-   Failure or skipping of those prerequisites prevents release creation.
-   A manual run executes validation and build but cannot create a release.
-   Neither path deploys Pages or requests Pages-specific permissions.
+   The publication evidence corresponds to the project's recorded target and
+   authorized tag. Validation-only runs are not evidence of publication.
 
 .. req:: Release Closure
    :id: SYSP_REQ_RELEASE_CLOSURE
    :status: approved
    :implements: SYSP_US_RELEASE_CONTRACT
    :specializes: SYSP_REQ_RELEASE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/release.md
+   :realized_by: profiles/tool-dev/contracts/release.md, profiles/generic/contracts/release.md
 
    Project Manager shall complete administrative ``Closure`` (``Checked by: —``,
    set to ``done @ <sha>``) only when all other active Goals are
    ``checked @ <sha>`` and publication evidence is recorded. In two-branch mode
-   the release state on ``main`` shall be merged back into ``development``
+   the release state on ``{release branch}`` shall be merged back into
+   ``{integration branch}``
    before both branches are pushed with the post-release evidence and closure
    record. In single-branch mode the shared branch shall be pushed without a
    back-merge. At checkout the Project Manager runs statistics and releases

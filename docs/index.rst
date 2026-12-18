@@ -5,6 +5,9 @@ Syspilot gives AI collaborators a traceable product model and durable process
 state. Needs describe why the product exists and what it must do, realized
 artifacts supply the implementation, and Contract Documents keep intent,
 ownership, evidence, and current responsibility visible while work progresses.
+The product specification groups shared Core rules and the two shipped Flight
+Profiles separately; Syspilot's own working Actors and Contracts are project
+artifacts, not the profile copies installed into another project.
 
 .. note::
 

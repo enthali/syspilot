@@ -12,13 +12,17 @@ of explicit intent, authority, realization, and evidence.
 
 ## Start with the Graph
 
-The live specification has three important layers:
+Following incoming links from the Root, the live specification groups Stories
+under Product Areas:
 
 ```text
-Graph Root -> User Stories (why) -> Requirements (what)
-                                      |
-                                      +-> realized_by -> the file that does it
+Graph Root -> Product Areas -> User Stories (why) -> Requirements (what)
+                                                        |
+                                                        +-> realized_by -> the file that does it
 ```
+
+The starting ontology also permits a flat project whose Stories point directly
+to its Root.
 
 Acceptance criteria ask whether the right outcome was built. Verification
 criteria ask whether a requirement was implemented correctly. User
@@ -161,10 +165,15 @@ open work, and who currently owes the next state change.
 
 ## Product and Instance Are Different Things
 
-Product artifacts live in their canonical repository locations: Core Contracts,
-Bootstrap (`profiles/bootstrap.md`), self-contained Flight Profiles (`profiles/`),
-role cards, specifications, skills, instructions, and code are developed where
-their owning structures place them. In an adopting project, `.github/` holds
+The [product specification](syspilot/index.rst) distinguishes shared Core
+rules from the Tool Development and Generic Flight Profiles. Core covers the
+shared Actor and Contract method and the Bootstrap and package interfaces;
+each self-contained profile owns the content and procedures it ships. Syspilot's
+own `docs/Syspilot Actors/` and `docs/Syspilot Contracts/` are working project
+artifacts, not the profile copies installed in an adopting project.
+
+Bootstrap (`profiles/bootstrap.md`) and the shipped profiles (`profiles/`) live
+in the product repository. In an adopting project, `.github/` holds
 installed agents and instructions, `docs/<Project name> */` holds the
 profile's role cards and Contracts (plus ontology when the profile uses one),
 and `<jarvis-actors-folder>/skills/` holds the profile's Actor-scoped skills.

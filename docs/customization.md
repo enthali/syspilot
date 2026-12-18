@@ -15,7 +15,7 @@ Syspilot separates its shared Contract-Driven Development Core from selectable
 
 - **`profiles/tool-dev/`:** Specification-Driven Development with
   Sphinx-Needs for developer tools, VS Code extensions, CLI utilities, and
-  libraries. Includes the starting 7-type ontology, Sphinx-Needs scaffold, and
+  libraries. Includes the starting eight-type ontology, Sphinx-Needs scaffold, and
   Impact, Ontology, MECE, Trace, Contract Statistics, and Retro skills.
 - **`profiles/generic/`:** Ontology-free Contract-Driven Development for
   audits, reports, migrations, and other repositories without Sphinx-Needs.
@@ -86,18 +86,22 @@ for each change.
 
 Syspilot's ontology and the `tool-dev` starting ontology also define minimum
 link checks:
-a story needs incoming `validates` and `implements`;
+an optional area needs exactly one `tracked_by` to a root;
+a story needs exactly one `tracked_by` to a root or area, plus incoming
+`validates` and `implements`;
 a requirement needs incoming `verifies` and outgoing `implements`; the
 `tool-dev` starting ontology's detailed design needs incoming `verifies` and
 outgoing `details`.
-Each named list must contain at least one link. `includes` and `specializes`
-remain optional. A missing mandatory link fails the strict build; its non-quiet
-output names the Need and the rule key or schema ID. The
+Flat projects can link every story directly to the root. When areas are used,
+stories grouped under them are two incoming hops from the root, not one.
+`includes` and `specializes` remain optional. A missing mandatory link fails
+the strict build; its non-quiet output names the Need and the rule key or schema ID. The
 `tool-dev` starting ontology (`profiles/tool-dev/ontology/ontology.md`) explains where each link belongs.
 The ontology's `[needs.warnings]` filters check presence, and its
 `[[needs.schema_definitions.schemas]]` rules enforce source and target types for
-`validates`, `implements`, `verifies`, and `details` (`tool-dev` only). A link to or
-from the wrong type fails the strict build too. Neither check proves semantic
+`tracked_by`, `validates`, `implements`, `verifies`, and `details` (`tool-dev`
+only); they also enforce `tracked_by` parent cardinality. A link to or from the
+wrong type fails the strict build too. Neither check proves semantic
 correctness.
 
 These checks travel with a copied starting ontology. Installing Syspilot into

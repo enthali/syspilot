@@ -6,7 +6,7 @@ Change Contract
    :status: approved
    :implements: SYSP_US_CHANGE_CONTRACT
    :specializes: SYSP_REQ_CONTRACT_DOCUMENTS, SYSP_REQ_CONTRACT_HANDLING
-   :realized_by: docs/Syspilot Contracts/change.md, profiles/tool-dev/contracts/change.md, profiles/generic/contracts/change.md
+   :realized_by: profiles/tool-dev/contracts/change.md, profiles/generic/contracts/change.md
 
    Every modification to versioned source code or documentation shall use a
    two-part Change Contract structured per ``SYSP_REQ_CONTRACT_DOCUMENTS``
@@ -27,11 +27,11 @@ Change Contract
      the User's editor when requesting release.
    - ``Execution topology``: Project Manager acquires an available crew lock
      via the Jarvis Resource Mutex, creates the feature branch inside
-     ``<repo>.worktrees/<crew>`` (keeping the main checkout on ``development``
-     or ``{integration branch}`` in Flight Profiles), holds the crew lock
+     ``<repo>.worktrees/<crew>`` (keeping the main checkout on
+     ``{integration branch}``), holds the crew lock
      until closure, and acquires the integration-branch lock only for
      squash-integration and push. Crew Actors (``Role@<crew>``) never acquire
-     their own crew lock. Promotion to ``main`` remains exclusively in a
+     their own crew lock. Promotion to a distinct ``{release branch}`` remains in a
      Release Contract.
 
    Part 2 ``## Intent`` shall open with a concise user story stating the
@@ -57,38 +57,32 @@ Change Contract
    4. ``Implementation`` (``Developer`` / ``Quality``) — optional (``n/a``
       with reason); realized code/templates match the specification.
    5. ``User Documentation`` (``Technical Writer`` / ``Quality``) — optional
-      (``n/a`` with reason); affected guides and ``doc``/``includes`` links
-      updated with factual-owner review, clean docs build, and no Needs markup
-      in rendered guides.
-   6. ``Example Sync`` (``Technical Writer`` / ``Quality``) — included by
-      default in Syspilot's own Change Contract for ``profiles/tool-dev/`` and
-      ``profiles/generic/`` within clone-and-own boundaries
-      (``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``), optional (``n/a`` with reason);
-      omitted in installed Flight Profile templates.
-   7. ``Acceptance Testing`` (``Tester`` / ``Quality``) — optional (``n/a``
+      (``n/a``       with reason); affected guides updated with factual-owner review and
+      applicable project documentation checks. Tool Development also checks
+      the ``doc``/``includes`` links; Generic uses its project documentation map.
+   6. ``Acceptance Testing`` (``Tester`` / ``Quality``) — optional (``n/a``
       with reason); domain requirement checks, adversarial walkthroughs for
       unautomated Markdown behavior, and the Change's single full-suite gate.
-   8. ``User Validation`` (``Quality`` / ``User``) — observable outcome
+   7. ``User Validation`` (``Quality`` / ``User``) — observable outcome
       presented from the crew worktree and accepted directly by the User
       (``n/a`` only via explicit User delegation).
-   9. ``Integration & Closure`` (``Project Manager`` / ``—``) — administrative
+   8. ``Integration & Closure`` (``Project Manager`` / ``—``) — administrative
       closure completed with ``done @ <sha>`` once all prior active Goals are
-      ``checked @ <sha>``: squash-integration into ``development``
-      (``{integration branch}``), remote push, contract statistics, and mutex
+      ``checked @ <sha>``: squash-integration into ``{integration branch}``,
+      remote push, applicable contract statistics, and mutex
       release.
 
-.. vc:: Change Contract uses declarative Definitions and nine Goals
+.. vc:: Change Contract uses declarative Definitions and eight Goals
    :id: SYSP_VC_CHANGE_CONTRACT_1
    :status: approved
    :verifies: SYSP_REQ_CHANGE_CONTRACT
 
-   Canonical ``change.md`` and both Flight Profile templates follow
+   Both Flight Profile ``change.md`` templates follow
    ``SYSP_REQ_CONTRACT_DOCUMENTS`` with concise ``## Definitions``
    (``Operation Mode``, ``Start gate``, ``Execution topology``), no repeated
    shared handling or Goal-state prose, and a user story, scope boundary, and
-   observable outcome in ``## Intent`` immediately before the ``## Goals`` table
-   (9 Goals in canonical, 8 in installed Flight Profiles without
-   ``Example Sync``).
+   observable outcome in ``## Intent`` immediately before the eight-Goal
+   ``## Goals`` table.
 
 .. vc:: Change start authorization and unattended ownership remain unambiguous
    :id: SYSP_VC_CHANGE_CONTRACT_2
@@ -107,7 +101,7 @@ Change Contract
    :status: approved
    :implements: SYSP_US_CHANGE_CONTRACT
    :specializes: SYSP_REQ_CHANGE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/change.md, profiles/tool-dev/contracts/change.md, profiles/generic/contracts/change.md
+   :realized_by: profiles/tool-dev/contracts/change.md, profiles/generic/contracts/change.md
 
    Part 2 ``## Records`` shall capture durable proof-of-work tables, with
    every substantive entry anchored to a Git commit hash:
@@ -147,7 +141,7 @@ Change Contract
    Executable and machine-checkable structural verification (per
    ``SYSP_REQ_CODING_GUIDELINES``) shall be automated; missing applicable
    automation remains an open finding. As ``Checked by`` on all technical
-   Goals, ``Quality`` shall review recorded evidence and MECE/Trace results
+   Goals, ``Quality`` shall review recorded evidence and applicable analysis results
    first (running its own checks only with a recorded insufficiency reason),
    guard Contracts against procedural workflow-prose creep, mark passing Goals
    ``checked @ <sha>``, and mark any failing Goal ``reopened`` back to its
@@ -159,8 +153,8 @@ Change Contract
    :verifies: SYSP_REQ_CHANGE_VERIFICATION
 
    Part 2 ``## Records`` provides ``Impact`` (disposition for every
-   impact-script ID and separate direct artifact entries in canonical and
-   ``tool-dev``, omitted in ``generic``), ``ADR`` (Architect), ``DDR``
+   impact-script ID and separate direct artifact entries in ``tool-dev``,
+   omitted in ``generic``), ``ADR`` (Architect), ``DDR``
    (Developer), ``Infrastructure & Tooling`` (Admin), ``Verification``,
    and ``Findings & Final Approval`` (explicit ``No findings`` row when clean
    plus final approval), each anchored with Git commit hashes.
@@ -181,7 +175,7 @@ Change Contract
    :status: approved
    :implements: SYSP_US_CHANGE_CONTRACT
    :specializes: SYSP_REQ_CHANGE_CONTRACT
-   :realized_by: docs/Syspilot Contracts/change.md, profiles/tool-dev/contracts/change.md, profiles/generic/contracts/change.md
+   :realized_by: profiles/tool-dev/contracts/change.md, profiles/generic/contracts/change.md
 
    ``Quality`` shall own ``User Validation`` inside the assigned crew
    worktree, where the feature branch and built environment are active, and
@@ -195,15 +189,14 @@ Change Contract
    ``Project Manager`` shall complete ``Integration & Closure`` only when all
    other non-``n/a`` Goals are ``checked @ <sha>``. Closure shall:
 
-   - squash-integrate the feature branch into ``development`` (or
-     ``{integration branch}`` in Flight Profiles) under the
+   - squash-integrate the feature branch into ``{integration branch}`` under the
      integration-branch Resource Mutex lock (unless ``Branch`` is recorded
      ``n/a`` with reason),
-   - commit the closure record and push ``development`` (``{integration
-     branch}``) to its configured remote (recording local-only when no remote
+   - commit the closure record and push ``{integration branch}``
+     to its configured remote (recording local-only when no remote
      is configured; a failed push blocks closure; feature branches stay
      local),
-   - record ``syspilot.contract-statistics`` in ``.syspilot/stats/``, and
+   - record the applicable profile's contract statistics, and
    - release the integration-branch and crew Resource Mutex locks.
 
 .. vc:: User Validation occurs in the crew worktree with direct User acceptance
