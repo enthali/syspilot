@@ -1,6 +1,6 @@
 # Change Contract: Separate the Product Specification from Syspilot's Working Artifacts
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager@<br>
@@ -38,8 +38,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | Not held |
+| Crew1 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -61,9 +61,19 @@
 | **Example Sync** | Technical Writer | Affected profile artifacts and their descriptions agree with the specification; both package layouts remain unchanged. | Quality | checked @ 0000469 |
 | **Acceptance Testing** | Tester | Targeted checks and one full-suite gate show that flat projects remain valid, component-based projects are navigable, malformed hierarchies are rejected, and both profiles still satisfy the existing package and Setup checks. | Quality | checked @ 50b5344 |
 | **User Validation** | Quality | User accepts the rendered specification and the distinction between local and shipped artifacts as presented from the crew worktree. | User | checked @ 359e64d |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; the feature is squash-integrated, pushed with User approval, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; the feature is squash-integrated, pushed with User approval, statistics recorded, and locks released. | — | done @ f75ff3c |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `bf74c20`. Squash integration `f75ff3c`
+has the same tree as the accepted commit and was pushed to
+`origin/development` with User approval. Acceptance evidence covers the
+strict documentation build and all 76 tests; Setup verification was
+structural and tabletop, not an end-to-end installation. Usage statistics
+were recorded locally in `.syspilot/stats/core-profile-boundary-stat.md`
+(start gate `a120988`).
 
 ### Impact
 
