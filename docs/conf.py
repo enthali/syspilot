@@ -107,6 +107,10 @@ myst_enable_extensions = [
     "html_image",
 ]
 
+# Resolve intra-document Markdown heading links such as update.md's
+# #governing-references anchor (level 3).
+myst_heading_anchors = 3
+
 # -- Intersphinx Configuration -----------------------------------------------
 
 intersphinx_mapping = {
