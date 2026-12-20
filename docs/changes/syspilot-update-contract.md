@@ -1,6 +1,6 @@
 # Change Contract: Ship an Update Contract in the Flight Profiles
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager@<br>
@@ -37,8 +37,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -65,9 +65,20 @@ The specification states the promise; `docs/operations.md` ("Updates Are Separat
 | **Example Sync** | Technical Writer | Both profile descriptions list the Update Contract and agree with the specification within clone-and-own boundaries. | Quality | checked @ d8733cc |
 | **Acceptance Testing** | Tester | Domain checks, tabletop Updates against both profiles, and one full-suite gate prove the outcome. Walkthroughs cover the approved pinned pair when either local governing file is absent, the stop when a target governing file is absent, and no installation or registry edits before delta approval. | Quality | checked @ 229b7d8 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 89173ad |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 93eb710 |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `89173ad` and handed off at `4df0f3e`.
+Squash integration `93eb710` has the same diff as `a3abb1b..4df0f3e`
+and was pushed to `origin/development` with User approval. Acceptance
+evidence covers the strict documentation build, all 77 tests (no skips),
+and tabletop Update traces for both profiles, including the pinned
+first-Update governing-reference rule. Usage statistics were recorded
+locally in `.syspilot/stats/syspilot-update-contract-stat.md` (start
+gate `1ef7415`; 1870.7 AIU, 457 calls, 96m 57s active time).
 
 ### Impact
 
