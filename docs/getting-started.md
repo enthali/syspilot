@@ -128,8 +128,8 @@ executes a `--dry-run` on the execution path. Admin commits a reviewable
   `development` as integration branch; new repositories start on `main`;
   single-branch mode requires your
   explicit choice);
-- **Contract selection**, defaulting to **all** profile Contracts (`tool-dev`: 5;
-  `generic`: 6 including `migration.md`; both include
+- **Contract selection**, defaulting to **all** profile Contracts (`tool-dev`: 6;
+  `generic`: 7 including `migration.md`; both include `update.md` and
   `model-considerations.md`), deselectable in the plan except mandatory
   `contract-documents.md` and `change.md`;
 - **coding guidelines** (keeping an existing `docs/coding-guidelines.md` or
@@ -299,8 +299,8 @@ human reads them.
 - [Customization](customization.md) shows where project knowledge belongs.
 - [Operations](operations.md) collects build and maintenance guidance.
 
-Later Syspilot updates are not routine setup work. Each update requires a
-separate project-specific Change that records the old and proposed baselines,
-impact analysis, revalidation scope, authorization, and technical executor.
+Later Syspilot updates are not routine setup work. The shipped profiles provide
+an Update Contract for a separate, reviewed update; see [Operations](operations.md)
+under "Updates Are Separate Changes".
 A project moving from an earlier setup to Contract-driven actors finds a
 starting checklist in [the upgrade guide](upgrade.md).

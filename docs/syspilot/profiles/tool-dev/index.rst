@@ -80,7 +80,7 @@ Requirements
 
    - ``profile.toml`` (``id = "tool-dev"``, ``title = "Tool Development"``,
      ``entry = "setup-admin.md"``, ``card = "profile.md"``, and ``contracts``
-     listing the 5 installable Contracts) and ``profile.md``
+     listing its installable Contracts) and ``profile.md``
      (Flight Profile Card describing intended use, prime examples,
      Sphinx-Needs SDD method, roles, Contracts, skills including
      ``syspilot.retro``, prerequisites, and boundaries);
@@ -102,10 +102,11 @@ Requirements
      ``syspilot.retro``; Architect: ``syspilot.impact-python``,
      ``syspilot.ontology``, ``syspilot.mece``, ``syspilot.trace``; Quality:
      ``syspilot.mece``, ``syspilot.trace``);
-   - ``contracts/`` with ``index.md`` preamble and 5 flat Contracts
+   - ``contracts/`` with ``index.md`` preamble and flat Contracts
      (``contract-documents.md``, ``change.md``, ``release.md``,
-     ``process-change.md``, and ``model-considerations.md`` per
-     ``SYSP_REQ_MODEL_CONSIDERATIONS``) using ``{integration branch}`` and
+     ``process-change.md``, ``model-considerations.md`` per
+     ``SYSP_REQ_MODEL_CONSIDERATIONS``, and ``update.md`` per
+     ``SYSP_REQ_PROFILE_TOOL_DEV_UPDATE``) using ``{integration branch}`` and
      ``{release branch}`` placeholders in ``change.md`` and ``release.md``;
    - ``instructions/syspilot.contract-handling.instructions.md``;
    - ``scaffold/`` containing ``docs-build.py``, ``requirements.txt``, and
@@ -123,12 +124,34 @@ Requirements
    :verifies: SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE
 
    ``profiles/tool-dev/`` contains the required manifest (including the
-   5-Contract ``contracts`` list), Flight Profile Card,
+   ``contracts`` inventory), Flight Profile Card,
    ``setup-admin.md``, 8 neutral Role Cards, 8 single-line seeds with exact
-   placeholder and skill-link bindings, 5 flat Contracts + ``index.md``,
+   placeholder and skill-link bindings, the listed flat Contracts + ``index.md``,
    instruction file, 3 scaffold files, and 6 skills per
    ``SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE``; the former ``docs/Example */``
    directories are absent.
+
+.. req:: Tool Development Update Contract
+   :id: SYSP_REQ_PROFILE_TOOL_DEV_UPDATE
+   :status: approved
+   :implements: SYSP_US_PROFILE_TOOL_DEV
+   :specializes: SYSP_REQ_UPDATE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/update.md
+
+   Tool Development shall supply its own ``contracts/update.md`` with the
+   shared Update structure, listed in ``profile.toml`` and the Contract
+   registry. Its delta and revalidation account for the installed ontology,
+   specification checks and tooling when affected.
+
+.. vc:: Tool Development registers its reviewed Update Contract
+   :id: SYSP_VC_PROFILE_TOOL_DEV_UPDATE_1
+   :status: approved
+   :verifies: SYSP_REQ_PROFILE_TOOL_DEV_UPDATE
+
+   The manifest and registry reference the shipped two-part template, a
+   project can open an instance from it, and its Goals and Records expose
+   the authorization, application, and verification required by the shared
+   method.
 
 .. vc:: Tool Development skills and seeds obey Actor-scoped placement
    :id: SYSP_VC_PROFILE_TOOL_DEV_PACKAGE_2

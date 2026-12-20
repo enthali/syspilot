@@ -10,20 +10,24 @@ Check the [release notes](releasenotes.md) before starting your upgrade.
 The checklist is distilled from one completed migration. The adopter who made
 that migration reviewed it for accuracy. That review did not include running
 the migrated skills, and nobody who has not migrated has read it cold, so treat
-it as a guide, not as a proven procedure. It feeds the project-specific update Change described in
-[Operations](operations.md) under "Updates Are Separate Changes"; it does not
-replace that Change. The Change still owns the old and proposed baselines, the impact
-analysis, the revalidation scope, the User's authorization, and the named
-technical executor.
+it as a guide, not as a proven procedure. It informs the separate Update
+Contract described in [Operations](operations.md) under "Updates Are Separate
+Changes"; it does not replace the Contract or authorize target edits. Use only checklist
+steps applicable to the approved delta.
 
 ## Before You Start
 
-1. Open the update as a normal Change on its own feature branch.
-2. Record the old baseline and the proposed baseline from the selected release
-   in the Contract.
-3. Make a list of everything the old setup placed in the repository: agent
-   files, role and process definitions, skills, instructions, actor memory, and
-   ontology configuration. Steps 2, 3, and 10 use this list.
+1. Follow [Operations](operations.md) to establish the Update Contract's
+   governing references and open an instance on its own branch. If either local
+   governing file is missing, the guide explains how the User can approve a
+   pinned read-only pair. An independently maintained profile chooses its own
+   update policy.
+2. Record the installed baseline and the exact target release tag and commit.
+   Inventory what the old setup placed in the repository: agent files, role and
+   process definitions, skills, instructions, actor memory, and ontology
+   configuration. Compare installed artifacts and target additions, including
+   dependent checks, in the Contract's delta table.
+3. Obtain the User's approval of the complete delta before target edits.
 
 ## Steps
 
@@ -127,7 +131,7 @@ leave before new actors arrive, for the reason given under Pitfalls.
    [statistics skill](contract-statistics.md) instead reads the local Copilot
    session store and Git history; its record goes in the ignored
    `.syspilot/stats/` folder. This upgrade runs no Setup, so include preparation
-   of that folder and its additive Git ignore entry in the update Change.
+   of that folder and its additive Git ignore entry in the Update Contract.
 8. **Move the ontology** (when using `tool-dev`) out of `conf.py` into its own
    TOML file that `conf.py` reads through a top-level literal string
    `needs_from_toml` binding.

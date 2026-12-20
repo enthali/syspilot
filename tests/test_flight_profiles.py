@@ -25,6 +25,7 @@ CONTRACTS = {
     "index.md",
     "contract-documents.md",
     "change.md",
+    "update.md",
     "release.md",
     "process-change.md",
     "model-considerations.md",
@@ -116,12 +117,21 @@ class ProfilePackageTests(unittest.TestCase):
                 [
                     "contract-documents.md",
                     "change.md",
+                    "update.md",
                     "release.md",
                     "process-change.md",
                     *([MIGRATION_CONTRACT] if name == "generic" else []),
                     MODEL_CONSIDERATIONS,
                 ],
             )
+            registry = text(folder / "contracts" / "index.md")
+            toctree = re.search(r"(?ms)^```\{toctree\}\s*\n(.*?)^```", registry)
+            self.assertIsNotNone(toctree)
+            entries = [
+                line.strip() for line in toctree.group(1).splitlines()
+                if line.strip() and not line.strip().startswith(":")
+            ]
+            self.assertEqual(entries, [Path(contract).stem for contract in manifest["contracts"]])
             self.assertEqual({item.name for item in (folder / "scaffold").iterdir()}, layout["scaffold"])
             self.assertEqual({item.name for item in (folder / "skills").iterdir()}, layout["skills"])
         self.assertTrue((PROFILES / "tool-dev" / "ontology" / "ontology.toml").is_file())
@@ -580,11 +590,11 @@ class GenericMigrationStructureTests(unittest.TestCase):
         self.assertIn("name: syspilot.migration-map", value)
         self.assertIn("requirements: [SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP]", value)
 
-    def test_profile_has_six_contracts_and_all_actor_skills(self):
+    def test_profile_has_seven_contracts_and_all_actor_skills(self):
         contracts = {path.name for path in (GENERIC / "contracts").glob("*.md")}
         self.assertEqual(contracts, {
             "change.md", "contract-documents.md", "index.md", "migration.md",
-            "process-change.md", "release.md", MODEL_CONSIDERATIONS,
+            "process-change.md", "release.md", "update.md", MODEL_CONSIDERATIONS,
         })
         skills = {path.name for path in (GENERIC / "skills").iterdir() if path.is_dir()}
         self.assertEqual(skills, {

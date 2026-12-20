@@ -81,7 +81,7 @@ Requirements
 
    - ``profile.toml`` (``id = "generic"``, ``title = "Generic"``,
      ``entry = "setup-admin.md"``, ``card = "profile.md"``, and ``contracts``
-     listing the 6 installable Contracts) and ``profile.md``
+     listing its installable Contracts) and ``profile.md``
      (Flight Profile Card stating intended use, prime examples, ontology-free
      CDD method, roles, Contracts including optional ``migration.md`` and
      ``model-considerations.md``,
@@ -110,11 +110,12 @@ Requirements
      ``Project Manager``, and
      ``[syspilot.migration-map]({skills relpath}/syspilot.migration-map/SKILL.md)``
      in ``Architect``, ``Developer``, and ``Quality``;
-   - ``contracts/`` with ``index.md`` preamble and 6 flat ontology-free
+   - ``contracts/`` with ``index.md`` preamble and flat ontology-free
      Contracts (``contract-documents.md``, ``change.md``, ``release.md``,
      ``process-change.md``, ``migration.md`` per
-     ``SYSP_REQ_PROFILE_GENERIC_MIGRATION``, and ``model-considerations.md``
-     per ``SYSP_REQ_MODEL_CONSIDERATIONS``), with ``{integration branch}`` in
+     ``SYSP_REQ_PROFILE_GENERIC_MIGRATION``, ``model-considerations.md``
+     per ``SYSP_REQ_MODEL_CONSIDERATIONS``, and ``update.md`` per
+     ``SYSP_REQ_PROFILE_GENERIC_UPDATE``), with ``{integration branch}`` in
      ``change.md``, ``release.md``, and ``migration.md``, and
      ``{release branch}`` in ``release.md``;
    - ``instructions/syspilot.contract-handling.instructions.md``;
@@ -134,11 +135,32 @@ Requirements
 
    ``profiles/generic/`` satisfies the complete file inventory and single-line
    seed placeholder and skill-link bindings defined by
-   ``SYSP_REQ_PROFILE_GENERIC_PACKAGE`` (including 6 Contracts + ``index.md``,
+   ``SYSP_REQ_PROFILE_GENERIC_PACKAGE`` (including its listed Contracts + ``index.md``,
    matching ``profile.toml`` ``contracts``, ``scaffold/coding-guidelines.md``,
    and ``skills/{syspilot.contract-statistics,syspilot.migration-map,syspilot.retro}/``),
    and ``ontology/``, ``docs-build.py``, ``requirements.txt``,
    ``scaffold/model-considerations.md``, and Sphinx-Needs skills are absent.
+
+.. req:: Generic Update Contract
+   :id: SYSP_REQ_PROFILE_GENERIC_UPDATE
+   :status: approved
+   :implements: SYSP_US_PROFILE_GENERIC
+   :specializes: SYSP_REQ_UPDATE_CONTRACT
+   :realized_by: profiles/generic/contracts/update.md
+
+   Generic shall supply its own ontology-free ``contracts/update.md`` with
+   the shared Update structure, listed in ``profile.toml`` and the Contract
+   registry. Its delta and revalidation use the project's affected artifacts
+   and checks without requiring a specification graph or an SDD toolchain.
+
+.. vc:: Generic registers its reviewed Update Contract
+   :id: SYSP_VC_PROFILE_GENERIC_UPDATE_1
+   :status: approved
+   :verifies: SYSP_REQ_PROFILE_GENERIC_UPDATE
+
+   The manifest and registry reference the shipped two-part template, a
+   project can open an instance from it, and its Goals and Records expose
+   the shared method without ontology obligations.
 
 .. vc:: Generic Role Cards, seeds, and Contracts omit Sphinx-Needs obligations
    :id: SYSP_VC_PROFILE_GENERIC_PACKAGE_2
@@ -184,9 +206,9 @@ Requirements
      ``main`` when present and creating ``main`` and ``development``),
      coding-guidelines source (preserve existing ``docs/coding-guidelines.md``
      or install ``scaffold/coding-guidelines.md``), Contracts (defaulting to
-     all 6 profile Contracts — ``contract-documents.md`` + ``change.md``
+     all manifest-listed profile Contracts — ``contract-documents.md`` + ``change.md``
      mandatory; ``release.md``, ``process-change.md``, ``migration.md``, and
-     ``model-considerations.md`` included by default and deselectable in the
+     ``model-considerations.md`` and ``update.md`` included by default and deselectable in the
      plan, substituting ``{integration branch}`` in ``change.md``,
      ``release.md``, and ``migration.md``, and ``{release branch}`` in
      ``release.md``), any ``--dry-run`` additive integration or collision

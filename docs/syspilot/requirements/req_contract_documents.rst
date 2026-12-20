@@ -155,7 +155,7 @@ Contract Documents
 
    Every multi-instance Contract kind (canonical and Flight Profile templates,
    including ``change.md``, ``model-considerations.md``, ``release.md``,
-   ``process-change.md``, ``migration.md``, and any future multi-instance kind)
+   ``process-change.md``, ``migration.md``, ``update.md``, and any future multi-instance kind)
    shall follow a two-part structure:
 
    - **Part 1 (Definitions)** opens by referencing ``contract-documents.md``,

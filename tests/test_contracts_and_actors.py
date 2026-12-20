@@ -145,6 +145,58 @@ class ContractStructureTests(unittest.TestCase):
             else:
                 self.assertIn("### Impact", value)
 
+    def test_profile_update_contracts_expose_review_gates_and_delta_records(self):
+        expected_goals = {
+            "**Intent & Release**": ("Project Manager", "User"),
+            "**Delta and Pin Check**": ("Admin", "User"),
+            "**Apply Update**": ("Developer", "Quality"),
+            "**Revalidation**": ("Tester", "Quality"),
+            "**Verified Baseline**": ("Admin", "Quality"),
+            "**Integration & Closure**": ("Project Manager", "—"),
+        }
+        headings = []
+        for profile in ("tool-dev", "generic"):
+            with self.subTest(profile=profile):
+                value = text(ROOT / "profiles" / profile / "contracts" / "update.md")
+                part1, part2 = value.split("## Template (Part 2)", 1)
+                self.assertIn("[Contract Documents](contract-documents.md)", part1)
+                self.assertIn("## Definitions", part1)
+                self.assertIn("# Update Contract: {NAME}", part2)
+                self.assertRegex(
+                    part2,
+                    r"(?m)^\*\*Definitions:\*\*.*\[Governing References\]\(#governing-references\)",
+                )
+                self.assertIn("**Contract owner:** Project Manager", part2)
+                for heading in ("## Handover log", "## Intent", "## Goals", "## Records"):
+                    self.assertIn(heading, part2)
+                self.assertLess(part2.index("## Intent"), part2.index("## Goals"))
+                goals = self.goals(part2)
+                self.assertEqual(list(goals), list(expected_goals))
+                for name, (owner, checker) in expected_goals.items():
+                    self.assertEqual((goals[name][1], goals[name][3], goals[name][4]),
+                                     (owner, checker, "open"))
+                binding = part2.split("\n### Governing References\n", 1)[1].split(
+                    "\n### ", 1
+                )[0]
+                self.assertIn(
+                    "| Target repository | Tag | Resolved commit | update.md source path | "
+                    "contract-documents.md source path | User approval |",
+                    binding,
+                )
+                self.assertIn(
+                    "| Artifact / destination | Installed upstream state | Current state | "
+                    "Target upstream state | Impact / dependent checks | Recommendation | "
+                    "User decision / deviation reason |",
+                    part2,
+                )
+                self.assertIn(
+                    "| Failure / check | Exact branch base and comparable conditions | "
+                    "Base result / evidence | Classification | Project Manager disposition |",
+                    part2,
+                )
+                headings.append(re.findall(r"(?m)^#{2,3} .+$", value))
+        self.assertEqual(headings[0], headings[1])
+
     def test_setup_contracts_are_single_run_and_not_installed_as_contracts(self):
         bootstrap = text(ROOT / "profiles" / "bootstrap.md")
         expected = {

@@ -2,11 +2,14 @@
 
 This profile packages ontology-free Contract-Driven Development for audits,
 reports, migrations, and other repositories that do not use Sphinx-Needs.
-It installs eight neutral role cards, selectable Contract processes (all six
-included by default, including optional Migration and Model Considerations
+It installs eight neutral role cards, selectable Contract processes (all seven
+included by default, including Update, Migration and Model Considerations
 Contracts), starter seeds, coding guidelines, the Contract Statistics
 Actor-Skill (`syspilot.contract-statistics`), Migration Map Actor-Skill
 (`syspilot.migration-map`), and Retro Actor-Skill (`syspilot.retro`).
+
+Its own Update Contract covers reviewed updates without requiring an ontology
+or specification toolchain.
 
 The root Admin exchanges Retro lessons with every participating crew Admin,
 even in a one-crew Retro. After consolidation, the Project Manager queues

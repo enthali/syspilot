@@ -98,8 +98,8 @@ asks the User to check it once. The plan includes the project name (and, under
 Sphinx-Needs 4.1.0+ tooling/environment confirmation, installing missing host
 tools only with that authorization and verifying in a fresh process or via a
 verified absolute executable), while proposing defaults for branch topology,
-all profile Contracts (`tool-dev`: 5; `generic`: 6 including `migration.md`; both
-include `model-considerations.md`),
+all profile Contracts (`tool-dev`: 6; `generic`: 7 including `migration.md`; both
+include `update.md` and `model-considerations.md`),
 coding guidelines, any `--dry-run` additive integrations or collisions, and
 up-front authorization for commit, merge into `{integration branch}`, `Crew1`
 sync, and PM handoff. Material changes require approval of a revised committed
@@ -261,18 +261,40 @@ and wait for the Jarvis wake-up rather than polling.
 ## Updates Are Separate Changes
 
 A project does not routinely track the newest Syspilot version. Its approved
-baseline remains pinned for the project lifetime. A later update requires a
-separate project-specific Change containing the old and proposed baselines,
-impact analysis, revalidation scope, User authorization, and an assigned
-technical executor.
+baseline stays pinned until a separately reviewed update. Both shipped profiles
+provide an Update Contract (`profiles/tool-dev/contracts/update.md` or
+`profiles/generic/contracts/update.md`). Use the installed `update.md` and
+`contract-documents.md` when both exist. If either is missing, the User may
+approve both files from the corresponding profile at the same trusted target
+repository, tag and resolved commit as read-only governing references. Record
+the pin, both repository-relative source paths and the User's approval in the
+Update instance's `Governing References` table, and point its `Definitions`
+field to that table. The pinned `update.md` resolves its method link at the
+same source.
+
+For the pinned pair, stop if either target file is missing or the User has not
+approved the binding; do not silently switch releases or profiles. Binding
+approval does not authorize installing or replacing either file or changing
+the project registry: those edits require Delta and Pin Check approval. An
+independently maintained profile decides its own update policy.
+
+The Update Contract records the installed baseline and exact target tag and
+commit, compares each installed artifact and target addition, and identifies
+affected checks and proposed deviations. The User approves the complete delta
+before target edits. Shipped content is adopted unchanged by default, with
+approved deviations and their reasons recorded; historical Contracts and
+Release records remain untouched. Revalidation checks the result, and the
+verified baseline records the target only after agreed checks succeed. A
+suspected inherited failure is checked on the exact update branch base under
+comparable conditions and, if reproduced, recorded separately and sent to the
+Project Manager for disposition.
 
 Jarvis installation, compatibility, and extension updates have their own
 lifecycle and are outside Syspilot's project-update policy.
 
 A project moving from an earlier setup to Contract-driven actors can use the
-[upgrade checklist](upgrade.md) as input for that Change. The checklist does
-not replace the Change: the Change still owns the baselines, the impact
-analysis, and the User's authorization.
+[upgrade checklist](upgrade.md) as input to its Update Contract. The checklist
+does not replace the Contract or its User authorization.
 
 ## Release Responsibility
 

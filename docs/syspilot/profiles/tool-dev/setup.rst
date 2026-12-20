@@ -1054,16 +1054,16 @@ installation steps.
    :status: approved
    :implements: SYSP_US_PROFILE_TOOL_DEV
    :specializes: SYSP_REQ_SETUP
-   :realized_by: profiles/tool-dev/setup-admin.md
+   :realized_by: profiles/tool-dev/contracts/update.md
 
-   A later technical update shall require a separate project-specific Change
-   recording old/proposed baselines, impact, revalidation scope, authorization
-   and assigned technical executor.
+   A later profile update is a separate project-specific Change using the
+   Tool Development Update Contract (``SYSP_REQ_PROFILE_TOOL_DEV_UPDATE``),
+   not a continuation of Pristine Setup.
 
 .. vc:: Baseline updates have separate project authorization
    :id: SYSP_VC_SETUP_UPDATES_1
    :status: approved
    :verifies: SYSP_REQ_SETUP_UPDATES
 
-   Update guidance assigns the six required decisions/evidence items to a
-   separate Change, not continued pristine Setup.
+   Tool Development update guidance points to the separate Update Contract;
+   Pristine Setup does not reopen or replace an approved baseline.
