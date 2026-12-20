@@ -20,7 +20,7 @@ the offering changes.
 | Technical Writer | 50 | User-facing prose with strict source fidelity. |
 | Developer | 50 | Specification-driven implementation. |
 | Tester | 50 | Requirement-based tests. |
-| Subagents | 35 | Short, bounded helper runs. |
+| Subagents | 30 | Short, bounded helper runs. |
 
 - **Index:** recorded headline Artificial Analysis index at highest effort.
   A model without an index is ineligible; no API key is committed.
