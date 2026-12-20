@@ -1,6 +1,6 @@
 # Update Contract: syspilot-profile-update
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** [Governing References](#governing-references). Read the selected reference first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager@<br>
@@ -29,8 +29,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -47,7 +47,7 @@
 | **Apply Update** | Developer | Approved decisions are applied against the target, deviations have reasons, dependent checks are migrated, and historical records remain unchanged. | Quality | checked @ 9863d0c |
 | **Revalidation** | Tester | Agreed checks pass; failures and exact-base comparisons are recorded and unresolved failures block. | Quality | checked @ d37a2d8 |
 | **Verified Baseline** | Admin | After Apply Update and Revalidation are checked and agreed checks succeed, the installed baseline records the exact verified target pin and approved selections. | Quality | checked @ 858e86f |
-| **Integration & Closure** | Project Manager | All other Goals are checked; integration, remote disposition and resource release are recorded. | — | open |
+| **Integration & Closure** | Project Manager | All other Goals are checked; integration, remote disposition and resource release are recorded. | — | done @ e9df9a5 |
 
 ## Records
 
@@ -165,3 +165,4 @@ the Subagents threshold 30 matches `93af963` on `development`.
 
 | Verified baseline commit | Integration / remote disposition | Resource release | Evidence |
 |---|---|---|---|
+| `37a2b193bb32950b8de722c36a22034d7ebb931e` (pre-`v0.14.0` `development`, no tag; recorded in `.syspilot/project.toml` at `858e86f`) | Squash commit `e9df9a5` (identical diff to `37a2b19..c5b4e23`) pushed to `origin/development` with User approval; closure commit follows on `development`. | `Crew1` and `development` released after closure push. | All prior Goals checked (`3a8ff8d`, `1f178c7`, `9863d0c`, `d37a2d8`, `858e86f`), strict docs build (91 sources, 0 warnings), 4/4 `test_docs_build.py`, 77/77 full test suite (0 skips). Local statistics in `.syspilot/stats/syspilot-profile-update-stat.md` (start gate `22c37e4`; 447.1 AIU, 113 calls, 30m 06s active time). |
