@@ -115,7 +115,9 @@ because it writes into a project that does not know Syspilot yet:
 publication reacts to. Pushing a `vMAJOR.MINOR.PATCH` tag creates the GitHub
 Release only after validation, the strict documentation build, and release QA
 pass; manual workflow runs validate and build without publishing anything.
-Documentation can be [rendered locally](operations.md).
+Documentation can be [rendered locally](operations.md), and a separate manual
+workflow (`.github/workflows/pages.yml`) deploys a chosen `vMAJOR.MINOR.PATCH`
+release tag to GitHub Pages outside release execution.
 
 That is why `main` is never a working branch. Its history is meant to read as a
 list of releases and nothing else.

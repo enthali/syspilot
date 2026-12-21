@@ -349,6 +349,16 @@ documentation-build, or release QA prerequisites publish nothing. Any failure
 after the tag stops the release, becomes a recorded blocker and is escalated to
 the User; the tag stays in place.
 
+A separate manual workflow (`.github/workflows/pages.yml`, triggered only by
+`workflow_dispatch`) builds and deploys a chosen `vMAJOR.MINOR.PATCH` release
+tag to GitHub Pages on demand. It validates the tag input before checkout, runs
+the strict documentation build, and restricts `pages: write` and
+`id-token: write` to the `deploy` job, using full commit-SHA-pinned actions
+across both workflows. It is decoupled from `.github/workflows/release.yml` and
+is not Release Contract evidence. Because the `github-pages` environment policy
+allows only `main` and `v*` tags, manual dispatch runs from `main` after the
+workflow reaches `main`.
+
 After preflighted commit P, the Technical Writer presents both the release
 notes and Contract for the User's combined review and publication
 authorization. Before merging to release commit R, record P's full SHA in a

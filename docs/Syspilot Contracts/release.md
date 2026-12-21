@@ -28,7 +28,9 @@ It governs publication of a prepared integration state.
 - **Syspilot publication target:** the tagged workflow creates only a GitHub
   Release after validation, the strict documentation build, and release QA
   pass. Manual runs do not publish; there is no Pages deployment or Pages
-  evidence for future releases.
+  evidence in a Release Contract. A separate manual GitHub Pages workflow
+  (`.github/workflows/pages.yml`) may deploy a chosen release tag on demand
+  outside release execution.
 - **Execution:** immediately after Release start, `Admin@<crew>` prepares
   `release/v{version}` and executes two-branch publication inside the assigned
   crew worktree. Single-branch publication remains with root Admin on a clean
