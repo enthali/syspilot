@@ -1,6 +1,6 @@
 # Change Contract: Separate GitHub Pages Dispatch Workflow and SHA-Pinned Actions
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager@<br>
@@ -30,8 +30,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -51,9 +51,22 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries, or marked `n/a` with reason. | Quality | n/a (neither shipped profile ships Syspilot's GitHub Actions workflows) |
 | **Acceptance Testing** | Tester | Domain checks, YAML/workflow walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ a7bbfb3 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ bfec505 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 559f4a5 |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `bfec505` and handed off at `361a8a8`.
+Squash integration `559f4a5` has the same diff as `e079d8e..361a8a8`
+and was pushed to `origin/development` with User approval. Acceptance
+evidence covers the strict documentation build (91 sources, 0 warnings),
+`test_docs_build.py` (4/4), the full test suite (79/79, 0 skips), and
+YAML/SHA/tag-regex walkthroughs; live `workflow_dispatch` execution
+waits until `.github/workflows/pages.yml` reaches `main` with `v0.14.0`.
+Usage statistics were recorded locally in
+`.syspilot/stats/pages-dispatch-workflow-stat.md` (start gate `612e989`;
+556.7 AIU, 124 calls, 19m 51s wall clock).
 
 ### Impact
 
