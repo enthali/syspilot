@@ -1,6 +1,6 @@
 # Change Contract: Ship an Optional Needs-Check Oracle Skill for Tool Development
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -38,8 +38,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -59,9 +59,21 @@
 | **Example Sync** | Technical Writer | `profiles/tool-dev/profile.md` lists the new skill consistently with the specification; `profiles/generic/` remains unchanged. | Quality | checked @ 22befbc |
 | **Acceptance Testing** | Tester | Domain checks, adversarial walkthroughs covering both target modes and failure exit codes, and one full-suite gate prove the outcome. | Quality | checked @ 954889f |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ b5da977 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 66071df |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `b5da977` and handed off at `f276d66`.
+Squash integration `66071df` has the same diff as `e079d8e..f276d66`
+and was pushed to `origin/development` with User approval. Acceptance
+evidence covers the strict documentation build (0 warnings), 3 rounds of
+adversarial testing and Quality review, and the full test suite (86/86,
+0 skips); `profiles/generic/` and default starter seeds remain unchanged.
+Usage statistics were recorded locally in
+`.syspilot/stats/needs-oracle-skill-stat.md` (start gate `fc9212a`;
+710.3 AIU, 255 calls, 65m 38s active time, 58m 48s wall clock).
 
 ### Impact
 
