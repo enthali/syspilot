@@ -83,6 +83,7 @@ class ProfilePackageTests(unittest.TestCase):
                     "syspilot.contract-statistics",
                     "syspilot.impact-python",
                     "syspilot.mece",
+                    "syspilot.needs-check",
                     "syspilot.ontology",
                     RETRO_SKILL,
                     "syspilot.trace",

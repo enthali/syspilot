@@ -120,12 +120,13 @@ leave before new actors arrive, for the reason given under Pitfalls.
    [Customization](customization.md) describes.
 7. **Replace old skills** with the selected Flight Profile's skills
    (`profiles/tool-dev/skills/` for impact, MECE, trace, the ontology,
-   Contract statistics, and Retro; `profiles/generic/skills/` for Contract
-   statistics, Migration Map, and Retro). Install them under `<jarvis-actors-folder>/skills/` (default
+   Contract statistics, Retro, and optional Needs-Check;
+   `profiles/generic/skills/` for Contract statistics, Migration Map, and
+   Retro). Install them under `<jarvis-actors-folder>/skills/` (default
    `.jarvis/actors/skills/`) so `.github/skills/` stays free of profile skills,
    and remove any superseded workspace copies from `.github/skills/`. Copy
    each skill's `SKILL.md` (and runtime scripts where present) only. You can copy them before
-   step 8; Impact, MECE and Trace run only once that step's binding exists
+   step 8; Impact, MECE, Trace, and Needs-Check run only once that step's binding exists
    (resolved from `Path.cwd()` or `--project-root`), or when you pass
    `--ontology` with a path to an existing TOML file. The
    [statistics skill](contract-statistics.md) instead reads the local Copilot
@@ -143,7 +144,7 @@ leave before new actors arrive, for the reason given under Pitfalls.
    `profiles/tool-dev/ontology/` is a ready starting point if you want a `design`
    level.
    The ontology skill describes the format. The Impact, MECE,
-   and Trace scripts read `docs/conf.py`, take the ontology path from that
+   Trace, and Needs-Check scripts read `docs/conf.py`, take the ontology path from that
    literal, and resolve a relative path against the directory of `conf.py`. If
    your binding is computed, pass `--ontology` explicitly; `--ontology` always
    bypasses the discovery. The first check below proves that the move changed
