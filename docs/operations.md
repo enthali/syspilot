@@ -265,12 +265,14 @@ baseline stays pinned until a separately reviewed update. Both shipped profiles
 provide an Update Contract (`profiles/tool-dev/contracts/update.md` or
 `profiles/generic/contracts/update.md`). Use the installed `update.md` and
 `contract-documents.md` when both exist. If either is missing, the User may
-approve both files from the corresponding profile at the same trusted target
-repository, tag and resolved commit as read-only governing references. Record
-the pin, both repository-relative source paths and the User's approval in the
-Update instance's `Governing References` table, and point its `Definitions`
-field to that table. The pinned `update.md` resolves its method link at the
-same source.
+approve both files from the corresponding profile at the same configured
+trusted target repository (never a local sibling checkout), tag and resolved
+commit as read-only governing references. Record the pin, both
+repository-relative source paths and the User's approval in the Update
+instance's `Governing References` table, and point its `Definitions` field to
+that table. Read governing references and baseline sources from their pinned
+commit objects (`git show` / `git archive`), never from an unchecked working
+tree; the pinned `update.md` resolves its method link at the same source.
 
 For the pinned pair, stop if either target file is missing or the User has not
 approved the binding; do not silently switch releases or profiles. Binding
@@ -278,16 +280,31 @@ approval does not authorize installing or replacing either file or changing
 the project registry: those edits require Delta and Pin Check approval. An
 independently maintained profile decides its own update policy.
 
-The Update Contract records the installed baseline and exact target tag and
-commit, compares each installed artifact and target addition, and identifies
-affected checks and proposed deviations. The User approves the complete delta
-before target edits. Shipped content is adopted unchanged by default, with
-approved deviations and their reasons recorded; historical Contracts and
-Release records remain untouched. Revalidation checks the result, and the
-verified baseline records the target only after agreed checks succeed. A
-suspected inherited failure is checked on the exact update branch base under
-comparable conditions and, if reproduced, recorded separately and sent to the
-Project Manager for disposition.
+The Update Contract records the installed baseline and exact target pin
+(configured trusted repository, tag, and resolved 40-character commit; an
+untagged target pin requires explicit User approval, records `source_tag = ""`,
+and verifies which branch or ref contains the commit). The delta starts with
+`git diff --stat <baseline> <target> -- profiles/<id>`, summarizes non-profile
+changes in one line, compares each installed artifact and target addition,
+distinguishes `project-owned equivalent` artifacts with a short behavior
+comparison, allows grouping unchanged-upstream items with retained local
+deviations, and identifies affected checks and proposed deviations.
+
+Admin walks the User through every non-mechanical decision in chat with
+background, diff context, concrete implications, and a clear recommendation
+(one by one when several exist), rather than dumping only a raw delta table or
+bulk approval form. `Delta and Pin Check` = `checked @ <sha>` by the User is
+the single authoritative approval gate before target edits and handoff to
+Developer, with per-row decisions and deviation reasons recorded in the table.
+Shipped content is adopted unchanged by default, with approved deviations and
+their reasons recorded; upstream changes to User-owned parameters (such as
+`Min Index` in `model-considerations.md`) always require an explicit User
+decision, never a default 1:1 adoption. Historical Contracts and Release
+records remain untouched. Revalidation checks the result, and the verified
+baseline records the target only after agreed checks succeed. A suspected
+inherited failure is checked on the exact update branch base under comparable
+conditions and, if reproduced, recorded separately and sent to the Project
+Manager for disposition.
 
 Jarvis installation, compatibility, and extension updates have their own
 lifecycle and are outside Syspilot's project-update policy.

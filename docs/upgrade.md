@@ -22,12 +22,18 @@ steps applicable to the approved delta.
    governing file is missing, the guide explains how the User can approve a
    pinned read-only pair. An independently maintained profile chooses its own
    update policy.
-2. Record the installed baseline and the exact target release tag and commit.
-   Inventory what the old setup placed in the repository: agent files, role and
-   process definitions, skills, instructions, actor memory, and ontology
-   configuration. Compare installed artifacts and target additions, including
-   dependent checks, in the Contract's delta table.
-3. Obtain the User's approval of the complete delta before target edits.
+2. Record the installed baseline and the exact target pin from the configured
+   trusted repository (tag and 40-character commit, or an approved untagged pin
+   with `source_tag = ""` and verified containing branch/ref). Read baseline
+   sources from their commit objects (`git show` / `git archive`). Inventory
+   what the old setup placed in the repository: agent files, role and process
+   definitions, skills, instructions, actor memory, and ontology configuration.
+   Start the delta with `git diff --stat <baseline> <target> -- profiles/<id>`
+   and compare installed artifacts, target additions, and `project-owned
+   equivalent` items, including dependent checks, in the Contract's delta table.
+3. After Admin walks through any non-mechanical decisions in chat, record the
+   User's approval at `Delta and Pin Check` = `checked @ <sha>` before target
+   edits.
 
 ## Steps
 

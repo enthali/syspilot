@@ -155,16 +155,32 @@ class ContractStructureTests(unittest.TestCase):
             "**Integration & Closure**": ("Project Manager", "—"),
         }
         headings = []
-        for profile in ("tool-dev", "generic"):
-            with self.subTest(profile=profile):
-                value = text(ROOT / "profiles" / profile / "contracts" / "update.md")
+        paths = [
+            ROOT / "profiles" / "tool-dev" / "contracts" / "update.md",
+            ROOT / "profiles" / "generic" / "contracts" / "update.md",
+            ROOT / "docs" / "Syspilot Contracts" / "update.md",
+        ]
+        for path in paths:
+            with self.subTest(path=path):
+                value = text(path)
                 part1, part2 = value.split("## Template (Part 2)", 1)
                 self.assertIn("[Contract Documents](contract-documents.md)", part1)
                 self.assertIn("## Definitions", part1)
+                for marker in (
+                    "`git show` / `git archive`",
+                    "configured trusted",
+                    '`source_tag = ""`',
+                    "`git diff --stat <baseline> <target> -- profiles/<id>`",
+                    "`project-owned equivalent`",
+                    "`Delta and Pin Check` = `checked @ <sha>`",
+                    "`Min Index`",
+                    "in chat",
+                ):
+                    self.assertIn(marker, part1)
                 self.assertIn("# Update Contract: {NAME}", part2)
                 self.assertRegex(
                     part2,
-                    r"(?m)^\*\*Definitions:\*\*.*\[Governing References\]\(#governing-references\)",
+                    r"(?m)^\*\*Definitions:\*\*.*docs/<Project name> Contracts/update\.md.*\[Governing References\]\(#governing-references\)",
                 )
                 self.assertIn("**Contract owner:** Project Manager", part2)
                 for heading in ("## Handover log", "## Intent", "## Goals", "## Records"):
@@ -196,6 +212,9 @@ class ContractStructureTests(unittest.TestCase):
                 )
                 headings.append(re.findall(r"(?m)^#{2,3} .+$", value))
         self.assertEqual(headings[0], headings[1])
+        self.assertEqual(headings[0], headings[2])
+        self.assertEqual(paths[0].read_bytes(), paths[1].read_bytes())
+        self.assertEqual(paths[0].read_bytes(), paths[2].read_bytes())
 
     def test_setup_contracts_are_single_run_and_not_installed_as_contracts(self):
         bootstrap = text(ROOT / "profiles" / "bootstrap.md")

@@ -22,27 +22,39 @@ Update Contract
      same trusted target repository, tag and resolved commit as read-only
      governing references. Record that pin, both repository-relative source
      paths and the approval in the Update instance. Its ``Definitions``
-     pointer identifies this recorded binding, so both files can be read
-     without installing them in the target checkout. If either file is
-     absent at the pinned target, stop; neither a different release nor a
-     different profile is an implicit fallback. Approval of the binding
-     does not authorize installing or replacing either file or changing
-     the project registry; those edits require Delta and Pin Check approval.
+     pointer identifies either the installed ``docs/<Project name>
+     Contracts/update.md`` path or this recorded binding, so both files can
+     be read directly from the pinned commit object without installing them
+     in the target checkout. If either file is absent at the pinned target,
+     stop; neither a different release nor a different profile is an implicit
+     fallback. Approval of the binding does not authorize installing or
+     replacing either file or changing the project registry; those edits
+     require Delta and Pin Check approval.
    - **Delta and Pin Check:** Before any target edits, Admin records the
-     installed baseline, the target tag and the exact commit to which it
-     resolves, and the complete delta for the recorded profile. Use the
-     trusted recorded source for the installed profile and the selected
-     release's corresponding profile, not a floating branch or implicit
-     profile switch. For each installed artifact and each addition offered by
-     the target, record the installed upstream state, current state, target
-     upstream state and destination, impact, recommendation, and User decision.
-     Include selected Contracts, role cards, skills, instructions, scaffold
-     and ontology where applicable, plus baseline metadata and license assets.
-     Distinguish installed artifacts from package-only files and intentional
-     omissions. Name affected tests, parsers, and workflows. Missing old
-     upstream evidence is uncertainty, not proof that a file is unmodified.
-     The User approves the complete table and intended deviations before
-     target edits; a new deviation needs approval before it is applied.
+     installed baseline, the target pin, and the complete delta for the
+     recorded profile. Use the configured trusted repository (never a
+     convenient local sibling checkout) for both the installed profile and
+     the target's corresponding profile; an untagged target pin requires
+     explicit User approval, records an empty tag alongside the exact
+     40-character commit, and verifies which branch or ref contains it. Read
+     baseline sources and pinned governing references from their commit
+     objects, never from an unchecked working tree. Scope the delta from
+     ``git diff --stat <baseline> <target> -- profiles/<id>``, summarizing
+     non-profile changes in one line. Account for each installed artifact and
+     each target addition (installed, package-only, intentionally omitted, or
+     ``project-owned equivalent`` with a short behavior comparison), plus
+     affected tests, parsers, and workflows. Group unchanged-upstream items
+     with retained local deviations where practical. Missing old upstream
+     evidence is uncertainty, not proof that a file is unmodified. Upstream
+     changes to User-owned parameters (such as ``Min Index`` in
+     ``model-considerations.md``) always require an explicit User decision,
+     never a default 1:1 adoption. Admin walks the User through every
+     non-mechanical decision in chat with background, diff context,
+     implications, and a clear recommendation (one by one when several
+     exist), and records the User's decisions and deviation reasons per row.
+     ``Delta and Pin Check`` = ``checked @ <sha>`` by the User is the single
+     authoritative approval gate before Admin hands off to Developer; a new
+     deviation requires User approval before application.
    - **Apply Update:** Developer applies the approved decisions against the
      exact target, adopting shipped content unchanged by default, using any
      prescribed profile substitutions, and recording the reason for each
@@ -63,10 +75,15 @@ Update Contract
    :status: approved
    :verifies: SYSP_REQ_UPDATE_CONTRACT
 
-   In a walkthrough with a project-local edit, a missing old-source artifact,
-   an upstream addition and a dependent layout check, the table exposes each
-   case and the exact target. Target edits begin only after User approval;
-   the applied state agrees with the decisions and leaves archived records intact.
+   In a walkthrough with a project-local edit, a ``project-owned equivalent``,
+   a missing old-source artifact, a User-owned parameter change, an untagged
+   target pin, an upstream addition and a dependent layout check, the delta
+   starts from the profile diff, summarizes non-profile changes in one line,
+   reads baseline sources from commit objects, uses the configured trusted
+   repository, and exposes each decision and the exact target. Admin walks
+   the User through non-mechanical decisions in chat; target edits begin only
+   after ``Delta and Pin Check`` is ``checked @ <sha>`` by the User, and the
+   applied state agrees with the decisions and leaves archived records intact.
 
 .. vc:: Update verifies the exact target and separates inherited failures
    :id: SYSP_VC_UPDATE_CONTRACT_2

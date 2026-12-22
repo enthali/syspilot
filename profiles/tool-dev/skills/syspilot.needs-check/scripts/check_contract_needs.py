@@ -551,9 +551,10 @@ def check_contract(
 
     # 3. after-validation target mode checks
     if mode == "after-validation":
-        waived = bool(re.match(r"^n/a(?:\s*\(.*\))?$", user_validation_status, re.IGNORECASE))
+        # Require a non-empty reason in parentheses with no nested parens.
+        waived = bool(re.match(r"^n/a\s*\([^()]*\S[^()]*\)$", user_validation_status, re.IGNORECASE))
         checked = bool(
-            re.match(r"^checked\s*@\s*[0-9a-f]{7,40}$", user_validation_status, re.IGNORECASE)
+            re.match(r"^checked\s*@\s*[0-9a-f]{7,40}$", user_validation_status)
         )
         if not waived:
             for need_id in changed_ids:

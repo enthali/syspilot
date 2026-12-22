@@ -472,6 +472,48 @@ name = "verified"
         )
         self.assertEqual(waived.returncode, 0, waived.stdout + waived.stderr)
 
+        # Invalid waivers (bare, empty, whitespace-only, nested parens) must be rejected
+        for invalid_waiver in ("n/a", "n/a ()", "n/a (   )", "n/a (outer (inner))"):
+            with self.subTest(waiver=invalid_waiver):
+                bad_contract = _write_contract(
+                    self.root / "bad-waiver.md",
+                    goals_status=invalid_waiver,
+                    impact_rows=[("`APP_US_1`", "updated", "Invalid waiver")],
+                )
+                res = self.run_cli(
+                    "--contract", str(bad_contract),
+                    "--base-needs", str(base_path),
+                    "--head-needs", str(clean_head_path),
+                    "--mode", "after-validation",
+                )
+                self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
+                self.assertIn("APP_US_1: missing-user-verification:", res.stdout)
+
+        # checked @ <sha> requires 7 to 40 lowercase hex characters
+        for sha, expected_rc in (
+            ("abcdef0", 0),
+            ("0123456789abcdef0123456789abcdef01234567", 0),
+            ("abcde1", 1),
+            ("0123456789abcdef0123456789abcdef012345678", 1),
+            ("ABCDEF0", 1),
+        ):
+            with self.subTest(sha=sha):
+                sha_contract = _write_contract(
+                    self.root / "sha-check.md",
+                    goals_status=f"checked @ {sha}",
+                    impact_rows=[("`APP_US_1`", "updated", "SHA check")],
+                    verification_rows=[("User", "Walkthrough `APP_US_1`", "accepted")],
+                )
+                res = self.run_cli(
+                    "--contract", str(sha_contract),
+                    "--base-needs", str(base_path),
+                    "--head-needs", str(clean_head_path),
+                    "--mode", "after-validation",
+                )
+                self.assertEqual(res.returncode, expected_rc, res.stdout + res.stderr)
+                if expected_rc == 1:
+                    self.assertIn("APP_US_1: user-validation-not-checked:", res.stdout)
+
     def test_operational_errors_exit_2_with_stderr_diagnostics(self):
         base_path = self.write_snapshot("base.json", {})
         head_path = self.write_snapshot("head.json", {})

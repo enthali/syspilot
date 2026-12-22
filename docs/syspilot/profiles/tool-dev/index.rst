@@ -397,12 +397,14 @@ Requirements
      types are checked for Impact existence and coverage without an assumed
      status lifecycle.
    - **Target mode ``after-validation`` (default):** unless the ``User
-     Validation`` row in ``## Goals`` is waived (``n/a`` with optional
-     parenthesized reason), every changed ``story`` must be named in a
-     ``User``-owned ``### Verification`` row, and every changed ``story`` or
-     ``ac`` named in a ``User``-owned row must have an ``Outcome`` starting
-     with ``accepted`` (case-insensitive) plus ``User Validation`` status
-     ``checked @ <sha>``.
+     Validation`` row in ``## Goals`` is waived (``n/a (<reason>)`` with a
+     non-empty reason and no nested parentheses; bare ``n/a``, empty
+     ``n/a ()``, and nested parentheses are rejected), every changed ``story``
+     must be named in a ``User``-owned ``### Verification`` row, and every
+     changed ``story`` or ``ac`` named in a ``User``-owned row must have an
+     ``Outcome`` starting with ``accepted`` (case-insensitive) plus
+     ``User Validation`` status ``checked @ <sha>`` (7 to 40 lowercase hex
+     characters).
    - **Target mode ``verification-only``:** applies the same Impact, wildcard,
      type-to-status, and Verification-row ``ac``/``vc`` checks without requiring
      changed ``story`` Needs in ``User``-owned rows, ``accepted`` User
@@ -433,7 +435,9 @@ Requirements
    Automated and adversarial tests exercise both ``--mode after-validation``
    and ``--mode verification-only`` across fixtures covering mismatched
    ``story``/``req``/``design``/``ac``/``vc`` statuses, Verification-row
-   ``ac``/``vc`` cross-checks, ``n/a`` waiver handling, unaccepted or
+   ``ac``/``vc`` cross-checks, ``n/a (<reason>)`` waiver acceptance versus
+   rejection of bare ``n/a``, empty ``n/a ()``, and nested parentheses,
+   ``checked @ <sha>`` length/format expectations, unaccepted or
    unvalidated ``User`` rows (failing in ``after-validation``, passing in
    ``verification-only``), and malformed Contracts missing ``## Goals`` or
    ``Status``.
