@@ -128,7 +128,7 @@ class ContractStructureTests(unittest.TestCase):
 
     def test_canonical_and_profile_change_templates_keep_goals_and_records_shape(self):
         cases = (
-            (ROOT / "docs" / "Syspilot Contracts" / "change.md", 9),
+            (ROOT / "docs" / "Syspilot Contracts" / "change.md", 10),
             (ROOT / "profiles" / "tool-dev" / "contracts" / "change.md", 8),
             (ROOT / "profiles" / "generic" / "contracts" / "change.md", 8),
         )
