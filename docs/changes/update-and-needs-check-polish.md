@@ -1,6 +1,6 @@
 # Change Contract: Update Contract UX/Mechanics Polish and Needs-Check Waiver Parity
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager@<br>
@@ -30,8 +30,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -63,9 +63,21 @@ Update affected specification requirements, documentation, and existing domain t
 | **Example Sync** | Technical Writer | Both profile descriptions and `profiles/tool-dev/` / `profiles/generic/` Update templates agree with the specification within clone-and-own boundaries. | Quality | checked @ 314f86c |
 | **Acceptance Testing** | Tester | Domain checks, adversarial waiver/pin/walkthrough tests, and one full-suite gate prove the outcome. | Quality | checked @ f61d168 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 8baff3d |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 6616d7e |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `8baff3d` and handed off at `6a81c37`.
+Squash integration `6616d7e` has the same diff as `a4d75e6..6a81c37`
+and was pushed to `origin/development` with User approval. Shared files
+with concurrent K46 (`docs/operations.md` and
+`docs/syspilot/profiles/tool-dev/index.rst`) auto-merged cleanly on
+disjoint hunks; combined strict documentation build and full test suite
+passed (88/88, 0 skips). Usage statistics were recorded locally in
+`.syspilot/stats/update-and-needs-check-polish-stat.md` (start gate
+`156bec3`; 613.1 AIU, 108 calls, 25m 06s active time).
 
 ### Impact
 

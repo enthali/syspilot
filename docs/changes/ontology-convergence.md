@@ -1,6 +1,6 @@
 # Change Contract: Ontology Convergence (Mandatory Area, doc_lacks_includes, Optional relates_to)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -33,8 +33,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -59,9 +59,21 @@ Update affected specification requirements, documentation, and ontology tests (i
 | **Example Sync** | Technical Writer | `profiles/tool-dev/ontology/` and `profiles/tool-dev/profile.md` agree with the specification; `profiles/generic/` remains unchanged. | Quality | checked @ ca68353 |
 | **Acceptance Testing** | Tester | Domain checks, negative schema/warning walkthroughs (direct `story -> root`, `doc` missing `:includes:`), and one full-suite gate prove the outcome. | Quality | checked @ d7cbce3 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ b88f783 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ ef261d2 |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `b88f783` and handed off at `9241fe5`.
+Squash integration `ef261d2` has the same diff as `a4d75e6..9241fe5`
+and was pushed to `origin/development` with User approval. Shared files
+with concurrent K45 (`docs/operations.md` and
+`docs/syspilot/profiles/tool-dev/index.rst`) auto-merged cleanly on
+disjoint hunks; combined strict documentation build and full test suite
+passed (88/88, 0 skips). Usage statistics were recorded locally in
+`.syspilot/stats/ontology-convergence-stat.md` (start gate `93b6754`;
+502.7 AIU, 136 calls, 37m 35s active time).
 
 ### Impact
 
