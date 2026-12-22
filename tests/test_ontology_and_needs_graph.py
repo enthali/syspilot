@@ -21,10 +21,15 @@ SAMPLE = """Sample
    :id: SAMPLE_ROOT
    :status: approved
 
+.. area:: Core
+   :id: AREA_CORE
+   :status: approved
+   :tracked_by: SAMPLE_ROOT
+
 .. story:: Story
    :id: SAMPLE_US
    :status: approved
-   :tracked_by: SAMPLE_ROOT
+   :tracked_by: AREA_CORE
 
 .. req:: Requirement
    :id: SAMPLE_REQ
@@ -126,7 +131,7 @@ class OntologySchemaTests(unittest.TestCase):
         )
         self.assertEqual(
             {entry["option"] for entry in needs["extra_links"]},
-            {"tracked_by", "implements", "specializes", "details", "validates", "verifies", "includes"},
+            {"tracked_by", "implements", "specializes", "details", "validates", "verifies", "includes", "relates_to"},
         )
         self.assertIn("realized_by", needs["extra_options"])
 
@@ -143,8 +148,8 @@ class OntologySchemaTests(unittest.TestCase):
             )
         }
         expected = {
-            ("story", "tracked_by", "root"),
             ("story", "tracked_by", "area"),
+            ("story", "relates_to", "story"),
             ("area", "tracked_by", "root"),
             ("req", "implements", "story"),
             ("req", "specializes", "req"),
@@ -166,10 +171,17 @@ class OntologySchemaTests(unittest.TestCase):
 class SeededOntologyBuildTests(unittest.TestCase):
     def test_product_area_membership_in_both_ontologies(self):
         area = directive("area", "Product Area", "SAMPLE_AREA", tracked_by="SAMPLE_ROOT")
+        related_story = (
+            directive("story", "Related Story", "SAMPLE_US_REL", tracked_by="AREA_CORE", relates_to="SAMPLE_US")
+            + directive("req", "Related Req", "SAMPLE_REQ_REL", implements="SAMPLE_US_REL")
+            + directive("ac", "Related AC", "SAMPLE_AC_REL", validates="SAMPLE_US_REL")
+            + directive("vc", "Related VC", "SAMPLE_VC_REL", verifies="SAMPLE_REQ_REL")
+        )
         expected = {
             "SMP_US_MISSING": "tracked_by_exactly_one_parent",
             "SMP_US_MULTIPLE": "tracked_by_exactly_one_parent",
             "SMP_US_WRONG": "tracked_by_story_parent",
+            "SMP_US_ROOT_DIRECT": "tracked_by_story_parent",
             "SMP_AREA_MISSING": "tracked_by_exactly_one_parent",
             "SMP_AREA_MULTIPLE": "tracked_by_exactly_one_parent",
             "SMP_AREA_WRONG": "tracked_by_area_parent",
@@ -179,9 +191,15 @@ class SeededOntologyBuildTests(unittest.TestCase):
             directive("area", "Missing parent", "SMP_AREA_MISSING"),
             directive("area", "Two parents", "SMP_AREA_MULTIPLE", tracked_by="SAMPLE_ROOT, SAMPLE_AREA"),
             directive("area", "Nested area", "SMP_AREA_WRONG", tracked_by="SAMPLE_AREA"),
-            directive("doc", "Invalid source", "SMP_DOC_WRONG", tracked_by="SAMPLE_ROOT"),
+            directive("doc", "Invalid source", "SMP_DOC_WRONG", tracked_by="SAMPLE_ROOT", includes="SAMPLE_REQ"),
+            directive("doc", "Doc missing includes", "SMP_DOC_NO_INCLUDES"),
         ]
-        for case, parent in (("MISSING", ""), ("MULTIPLE", "SAMPLE_ROOT, SAMPLE_AREA"), ("WRONG", "SAMPLE_REQ")):
+        for case, parent in (
+            ("MISSING", ""),
+            ("MULTIPLE", "SAMPLE_ROOT, SAMPLE_AREA"),
+            ("WRONG", "SAMPLE_REQ"),
+            ("ROOT_DIRECT", "SAMPLE_ROOT"),
+        ):
             story = f"SMP_US_{case}"
             req = f"SMP_REQ_{case}"
             malformed.extend((
@@ -195,35 +213,61 @@ class SeededOntologyBuildTests(unittest.TestCase):
                 flat = SAMPLE
                 if ontology == OWN:
                     flat = re.sub(r"(?m)^\.\. (?:design:: Design|vc:: Design verification)\n(?: +[^\n]+\n)+\n", "", flat)
-                root = sample_project(folder, flat, ontology)
-                result = build(root)
-                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                result = incoming_impact(root, 1)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(json.loads(result.stdout), ["SAMPLE_US"])
-
-                grouped = flat.replace(":tracked_by: SAMPLE_ROOT", ":tracked_by: SAMPLE_AREA")
-                spec = root / "docs" / "spec.rst"
-                spec.write_text(grouped + "\n" + area, encoding="utf-8")
+                root = sample_project(folder, flat + "\n" + related_story, ontology)
                 result = build(root)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 payload = json.loads((root / "build" / "needs.json").read_text(encoding="utf-8"))
                 needs = next(iter(payload["versions"].values()))["needs"]
-                self.assertEqual(needs["SAMPLE_ROOT"]["tracked_by_back"], ["SAMPLE_AREA"])
-                self.assertEqual(needs["SAMPLE_AREA"]["tracked_by_back"], ["SAMPLE_US"])
+                self.assertEqual(needs["SAMPLE_US_REL"]["relates_to"], ["SAMPLE_US"])
+                self.assertEqual(needs["SAMPLE_US"]["relates_to_back"], ["SAMPLE_US_REL"])
                 for depth, expected_ids in (
-                    (1, ["SAMPLE_AREA"]),
-                    (2, ["SAMPLE_AREA", "SAMPLE_US"]),
+                    (1, ["AREA_CORE"]),
+                    (2, ["AREA_CORE", "SAMPLE_US", "SAMPLE_US_REL"]),
                 ):
                     result = incoming_impact(root, depth)
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(json.loads(result.stdout), expected_ids)
 
-                spec.write_text(grouped + "\n" + area + "".join(malformed), encoding="utf-8")
+                # Multi-area build: SAMPLE_AREA tracks SAMPLE_US, AREA_CORE tracks SAMPLE_US_REL
+                grouped = flat.replace(":tracked_by: AREA_CORE", ":tracked_by: SAMPLE_AREA")
+                spec = root / "docs" / "spec.rst"
+                spec.write_text(grouped + "\n" + area + "\n" + related_story, encoding="utf-8")
+                result = build(root)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                payload = json.loads((root / "build" / "needs.json").read_text(encoding="utf-8"))
+                needs = next(iter(payload["versions"].values()))["needs"]
+                self.assertEqual(set(needs["SAMPLE_ROOT"]["tracked_by_back"]), {"AREA_CORE", "SAMPLE_AREA"})
+                self.assertEqual(needs["SAMPLE_AREA"]["tracked_by_back"], ["SAMPLE_US"])
+                self.assertEqual(needs["AREA_CORE"]["tracked_by_back"], ["SAMPLE_US_REL"])
+                for depth, expected_ids in (
+                    (1, ["AREA_CORE", "SAMPLE_AREA"]),
+                    (2, ["AREA_CORE", "SAMPLE_AREA", "SAMPLE_US", "SAMPLE_US_REL"]),
+                ):
+                    result = incoming_impact(root, depth)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(json.loads(result.stdout), expected_ids)
+
+                spec.write_text(grouped + "\n" + area + "\n" + related_story + "".join(malformed), encoding="utf-8")
                 result = build(root)
                 output = result.stdout + result.stderr
                 self.assertNotEqual(result.returncode, 0, output)
                 self.assertEqual(expected.items() - schema_failures(output), set(), output)
+                lines = output.splitlines()
+                start = next(
+                    (index for index, line in enumerate(lines) if line.startswith("doc_lacks_includes:")),
+                    None,
+                )
+                self.assertIsNotNone(start, output)
+                end = next(
+                    (
+                        index
+                        for index in range(start + 1, len(lines))
+                        if re.match(r"^[A-Za-z_]+: (?:failed|passed)$", lines[index])
+                        or lines[index].startswith("Needs successfully")
+                    ),
+                    len(lines),
+                )
+                self.assertIn("SMP_DOC_NO_INCLUDES", "\n".join(lines[start:end]))
 
     def test_seeded_build_and_batched_failures_share_one_fixture(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -235,11 +279,12 @@ class SeededOntologyBuildTests(unittest.TestCase):
             needs = next(iter(payload["versions"].values()))["needs"]
             self.assertEqual(
                 {need["type"] for need in needs.values()},
-                {"root", "story", "req", "design", "ac", "vc", "doc"},
+                {"root", "area", "story", "req", "design", "ac", "vc", "doc"},
             )
             per_id = root / "build" / "needs_id"
             for need_id in (
                 "SAMPLE_ROOT",
+                "AREA_CORE",
                 "SAMPLE_US",
                 "SAMPLE_REQ",
                 "SAMPLE_DES",
@@ -251,10 +296,10 @@ class SeededOntologyBuildTests(unittest.TestCase):
                 exported_need = next(iter(exported["versions"].values()))["needs"][need_id]
                 self.assertEqual(exported_need["id"], need_id)
             negatives = [
-                directive("story", "Story missing validates", "SMP_US_VALIDATE", tracked_by="SAMPLE_ROOT")
+                directive("story", "Story missing validates", "SMP_US_VALIDATE", tracked_by="AREA_CORE")
                 + directive("req", "Req", "SMP_REQ_VALIDATE", implements="SMP_US_VALIDATE")
                 + directive("vc", "VC", "SMP_VC_VALIDATE", verifies="SMP_REQ_VALIDATE"),
-                directive("story", "Story missing implements", "SMP_US_IMPLEMENT", tracked_by="SAMPLE_ROOT")
+                directive("story", "Story missing implements", "SMP_US_IMPLEMENT", tracked_by="AREA_CORE")
                 + directive("ac", "AC", "SMP_AC_IMPLEMENT", validates="SMP_US_IMPLEMENT"),
                 directive("req", "Req missing verifies", "SMP_REQ_VERIFIES", implements="SAMPLE_US"),
                 directive("req", "Req missing implements", "SMP_REQ_IMPLEMENTS")
@@ -262,6 +307,7 @@ class SeededOntologyBuildTests(unittest.TestCase):
                 directive("design", "Design missing verifies", "SMP_DES_VERIFIES", details="SAMPLE_REQ"),
                 directive("design", "Design missing details", "SMP_DES_DETAILS")
                 + directive("vc", "VC", "SMP_VC_DETAILS", verifies="SMP_DES_DETAILS"),
+                directive("doc", "Doc missing includes", "SMP_DOC_INCLUDES"),
                 directive("vc", "Wrong validates source", "SMP_VC_VALIDATE_SOURCE",
                           validates="SAMPLE_US", verifies="SAMPLE_REQ"),
                 directive("ac", "Wrong validates target", "SMP_AC_VALIDATE_TARGET",
@@ -286,6 +332,7 @@ class SeededOntologyBuildTests(unittest.TestCase):
                 "req_lacks_outgoing_implements": "SMP_REQ_IMPLEMENTS",
                 "design_lacks_incoming_verifies": "SMP_DES_VERIFIES",
                 "design_lacks_outgoing_details": "SMP_DES_DETAILS",
+                "doc_lacks_includes": "SMP_DOC_INCLUDES",
                 "validates_from_ac": "SMP_VC_VALIDATE_SOURCE",
                 "validates_to_story": "SMP_AC_VALIDATE_TARGET",
                 "implements_from_req": "SMP_DES_IMPLEMENT_SOURCE",
@@ -309,6 +356,7 @@ class SeededOntologyBuildTests(unittest.TestCase):
                 "req_lacks_outgoing_implements",
                 "design_lacks_incoming_verifies",
                 "design_lacks_outgoing_details",
+                "doc_lacks_includes",
             }
             lines = output.splitlines()
             failures = schema_failures(output)

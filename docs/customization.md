@@ -87,15 +87,16 @@ for each change.
 
 Syspilot's ontology and the `tool-dev` starting ontology also define minimum
 link checks:
-an optional area needs exactly one `tracked_by` to a root;
-a story needs exactly one `tracked_by` to a root or area, plus incoming
+an area needs exactly one `tracked_by` to a root;
+a story needs exactly one `tracked_by` to an area, plus incoming
 `validates` and `implements`;
 a requirement needs incoming `verifies` and outgoing `implements`; the
 `tool-dev` starting ontology's detailed design needs incoming `verifies` and
-outgoing `details`.
-Flat projects can link every story directly to the root. When areas are used,
-stories grouped under them are two incoming hops from the root, not one.
-`includes` and `specializes` remain optional. A missing mandatory link fails
+outgoing `details`; a documentation surface (`doc`) needs outgoing `includes`.
+Small or flat projects place every story under a single `AREA_CORE` node, so
+stories are always two incoming hops from the root.
+`specializes` and optional `relates_to` (`story -> story`) carry no warning
+obligation. A missing mandatory link fails
 the strict build; its non-quiet output names the Need and the rule key or schema ID. The
 `tool-dev` starting ontology (`profiles/tool-dev/ontology/ontology.md`) explains where each link belongs.
 The ontology's `[needs.warnings]` filters check presence, and its

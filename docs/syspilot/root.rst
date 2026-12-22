@@ -4,7 +4,8 @@ Graph Root
 The single entry point of the Syspilot product specification. Follow
 ``tracked_by`` backlinks through each Product Area to its Stories. The areas
 organize the specification; they do not define runtime modules or profile
-inheritance. A flat project can link its Stories directly to its Root.
+inheritance. A small or flat project uses a single ``AREA_CORE`` node between its Root
+and Stories.
 
 .. root:: syspilot
    :id: ROOT_SYSPILOT

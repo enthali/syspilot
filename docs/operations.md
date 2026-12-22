@@ -428,8 +428,9 @@ For a missing-link filter, if a quiet run shows only
 
 Stories need incoming `validates` and `implements`; requirements need incoming
 `verifies` and outgoing `implements`. In the `tool-dev` starting ontology,
-detailed designs also need incoming `verifies` and outgoing `details`. Each
-needs at least one link of each named kind; `includes` and `specializes`
+detailed designs also need incoming `verifies` and outgoing `details`, and
+documentation surfaces (`doc`) need outgoing `includes`. Each
+needs at least one link of each named kind; `specializes` and `relates_to`
 remain optional.
 
 For an incoming-link warning, edit the linking Need, not a generated backlink.

@@ -118,6 +118,7 @@ realized documents remain free of Sphinx-Needs markup.
    :id: SYSP_DOC_CODING_GUIDELINES
    :status: implemented
    :realized_by: docs/coding-guidelines.md
+   :includes: SYSP_REQ_CODING_GUIDELINES
 
    The Quality-owned guidelines used by Syspilot itself.
 

@@ -144,8 +144,8 @@ Ontology Management
    The page's Mermaid diagram has one node per configured type and every
    configured link has an edge between configured types. Its edges match the
    (type, link, type) triples observed across the strict product build and
-   flat and grouped fixtures, because one project need not exercise both
-   Story parent types. ``ontology.toml`` holds no ``[[syspilot.diagram_edges]]``.
+   small/flat (single ``AREA_CORE``) and multi-area fixtures. ``ontology.toml``
+   holds no ``[[syspilot.diagram_edges]]``.
 
 .. req:: Mandatory Link Obligations Fail The Strict Build
    :id: SYSP_REQ_ONTOLOGY_LINK_OBLIGATIONS
@@ -159,30 +159,35 @@ Ontology Management
    - an ``area`` has exactly one outgoing ``tracked_by`` to a ``root``;
    - a ``story`` has an incoming ``validates`` from an ``ac`` and an incoming
      ``implements`` from a ``req``, and exactly one outgoing ``tracked_by`` to
-     a ``root`` or an ``area``;
+     an ``area``;
    - a ``req`` has an incoming ``verifies`` from a ``vc`` and an outgoing
-     ``implements`` to a ``story``; and
+     ``implements`` to a ``story``;
    - a ``design`` (``profiles/tool-dev/ontology/`` only) has an incoming
-     ``verifies`` from a ``vc`` and an outgoing ``details`` to a ``req``.
+     ``verifies`` from a ``vc`` and an outgoing ``details`` to a ``req``; and
+   - a ``doc`` has at least one outgoing ``includes`` (``doc_lacks_includes``).
 
-   Only a ``story`` or ``area`` can originate ``tracked_by``. A model with no
-   ``area`` is valid when every Story points directly to its Root.
+   Only a ``story`` or ``area`` can originate ``tracked_by``. A small or flat
+   project uses a single ``AREA_CORE`` node between ``root`` and its Stories;
+   direct ``story`` to ``root`` links fail ``tracked_by_story_parent``.
 
-   ``doc`` to ``req`` via ``includes`` and ``req`` to ``req`` via ``specializes``
-   stay optional. The obligations apply to the Syspilot ontology and
-   ``profiles/tool-dev/ontology/``; an existing project ontology is user-owned
-   and gains no obligation from installing Syspilot. The checks establish that
-   the required links exist with the specified cardinality and endpoint types,
-   not that they are semantically right.
+   ``req`` to ``req`` via ``specializes`` and ``story`` to ``story`` via
+   ``relates_to`` stay optional with no warning obligation. The obligations
+   apply to the Syspilot ontology and ``profiles/tool-dev/ontology/``; an
+   existing project ontology is user-owned and gains no obligation from
+   installing Syspilot. The checks establish that the required links exist with
+   the specified cardinality and endpoint types, not that they are semantically
+   right.
 
 .. vc:: A model lacking a mandatory link fails the strict build
    :id: SYSP_VC_ONTOLOGY_LINK_OBLIGATIONS_1
    :status: approved
    :verifies: SYSP_REQ_ONTOLOGY_LINK_OBLIGATIONS
 
-   Strict fixtures reject missing mandatory links and wrong endpoint types.
-   They also reject multiple ``tracked_by`` parents. The diagnostic identifies
-   the corresponding Need path and check. Valid flat and grouped fixtures
+   Strict fixtures reject missing mandatory links (including a ``doc`` without
+   ``includes``), wrong endpoint types (including direct ``story`` to ``root``),
+   and multiple ``tracked_by`` parents. The diagnostic identifies the
+   corresponding Need path and check. Valid single-``AREA_CORE`` and multi-area
+   fixtures, with and without optional ``relates_to`` links between Stories,
    build with zero warnings.
 
 .. vc:: Existing intended builds satisfy the obligations

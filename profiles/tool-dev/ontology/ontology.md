@@ -16,7 +16,7 @@ decisions, and evidence for each change.
 Most work follows one chain from the reason for the work to its evidence. Each
 arrow names a link that points from the first type to the second:
 
-- `story` tracked_by `root` or `area`
+- `story` tracked_by `area` (small or flat projects use a single `AREA_CORE` node)
 - `area` tracked_by `root`
 - `req` implements `story`
 - `design` details `req`
@@ -24,7 +24,8 @@ arrow names a link that points from the first type to the second:
 - `vc` verifies `req` or `design`
 - `doc` includes `req`
 
-A `req` may also specialize another `req`.
+A `req` may also specialize another `req`, and a `story` may optionally reference
+another `story` via `relates_to`.
 
 ```{mermaid}
 flowchart BT
@@ -37,8 +38,8 @@ flowchart BT
     vc["vc: Verification Criterion"]
     doc["doc: User Documentation"]
 
-    story -->|tracked_by| root
     story -->|tracked_by| area
+    story -->|relates_to| story
     area -->|tracked_by| root
     req -->|implements| story
     req -->|specializes| req
@@ -56,7 +57,7 @@ Arrows show stored outgoing links.
 | Type | Prefix | Question it answers | Meaning |
 |---|---|---|---|
 | `root` | `ROOT_` | Where does the graph start? | The single graph anchor. Exactly one exists per project. Every story traces to it, so impact analysis and orphan detection start from one deterministic node. |
-| `area` | `AREA_` | Which part of the product do these stories describe? | An optional grouping below the Root, not a software module or installable package. |
+| `area` | `AREA_` | Which part of the product do these stories describe? | A mandatory grouping below the Root, not a software module or installable package. Small or flat projects use a single `AREA_CORE` node. |
 | `story` | `US_` | Why? | The user need a requirement serves. |
 | `req` | `REQ_` | What? | An observable obligation of the product. |
 | `design` | `DES_` | How, in detail? | The detailed design that realizes one requirement. |
@@ -73,8 +74,9 @@ exports the incoming side, so every link can be followed in both directions.
 
 | Link | From | To | Incoming name | Meaning |
 |---|---|---|---|---|
-| `tracked_by` | `story` | `root` or `area` | `tracks` | The story declares its immediate parent. |
+| `tracked_by` | `story` | `area` | `tracks` | The story declares its mandatory parent product area (use a single `AREA_CORE` node for small or flat projects). |
 | `tracked_by` | `area` | `root` | `tracks` | The area belongs directly to the graph root. |
+| `relates_to` | `story` | `story` | `is related to` | Optional cross-reference between related user stories. |
 | `implements` | `req` | `story` | `is implemented by` | The requirement realizes the story's reason. |
 | `specializes` | `req` | `req` | `is specialized by` | A concrete requirement applies a more general one. It always points from concrete to general, never sideways between two unrelated concrete requirements. |
 | `details` | `design` | `req` | `is detailed by` | The design elaborates how one requirement is realized. |
@@ -89,18 +91,19 @@ The strict documentation build fails when any of these minimum links is missing:
 | Need | Required incoming links | Required outgoing links |
 |---|---|---|
 | `area` | None | Exactly one `tracked_by` to a `root` |
-| `story` | At least one `validates` from an `ac` and at least one `implements` from a `req` | Exactly one `tracked_by` to a `root` or `area` |
+| `story` | At least one `validates` from an `ac` and at least one `implements` from a `req` | Exactly one `tracked_by` to an `area` |
 | `req` | At least one `verifies` from a `vc` | At least one `implements` to a `story` |
 | `design` | At least one `verifies` from a `vc` | At least one `details` to a `req` |
+| `doc` | None | At least one `includes` |
 
-`includes` and `specializes` are optional. Specializing another requirement
+`specializes` and `relates_to` are optional. Specializing another requirement
 does not replace a requirement's own `implements` or incoming `verifies` link.
 
 The ontology file combines two checks: `[needs.warnings]` filters detect missing
-links, and `[[needs.schema_definitions.schemas]]` rules check the source and
+links (including `doc_lacks_includes`), and `[[needs.schema_definitions.schemas]]` rules check the source and
 target types of `tracked_by`, `validates`, `implements`, `verifies`, and `details`,
 as well as the number of `tracked_by` parents. A wrong-type
-link also fails the strict build; for example, a `vc` cannot supply a story's
+link (including direct `story -> root`) also fails the strict build; for example, a `vc` cannot supply a story's
 required `validates` link, because only an `ac` can be its source.
 
 The non-quiet build output names the offending Need and the rule key or schema

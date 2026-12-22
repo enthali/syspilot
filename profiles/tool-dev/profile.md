@@ -5,7 +5,7 @@ Sphinx-Needs for developer tools, VS Code extensions, CLI utilities, and
 libraries. It installs eight project-owned role cards, selectable Contract
 processes (all six included by default, including Update and Model Considerations),
 starter seeds, a strict documentation scaffold, a Sphinx-Needs
-ontology with optional Product Areas, and the Impact, Ontology, MECE, Trace,
+ontology with Product Areas, and the Impact, Ontology, MECE, Trace,
 Contract Statistics, Retro, and optional Needs-Check (`syspilot.needs-check`)
 Actor-Skills.
 

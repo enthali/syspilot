@@ -180,10 +180,10 @@ Requirements
    existing ontology. ``ontology.toml`` shall declare the eight Need types
    ``root``, ``area``, ``story``, ``req``, ``design``, ``ac``, ``vc``, and ``doc``, the
    statuses ``draft``, ``approved``, ``implemented``, ``verified``, and
-   ``deprecated``, the extra option ``realized_by``, and the 7 directed extra
-   links ``tracked_by``, ``implements``, ``specializes``, ``details``,
-   ``validates``, ``verifies``, and ``includes``, with no Syspilot-only
-   metadata or paths.
+   ``deprecated``, the extra option ``realized_by``, and the 8 directed extra
+   links ``tracked_by``, ``relates_to``, ``implements``, ``specializes``,
+   ``details``, ``validates``, ``verifies``, and ``includes``, with no
+   Syspilot-only metadata or paths.
 
    ``ontology.md`` shall be a hand-written MyST Markdown page describing the
    types, statuses, links, and options, including a ``{mermaid}`` diagram of
@@ -197,9 +197,9 @@ Requirements
    :verifies: SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY
 
    Parsing ``profiles/tool-dev/ontology/ontology.toml`` confirms the eight types
-   (including ``area`` and ``design``), ``realized_by`` extra option, and 7
-   directed extra links (including ``details``) with valid Sphinx-Needs
-   configuration and no Syspilot-only paths.
+   (including ``area`` and ``design``), ``realized_by`` extra option, and 8
+   directed extra links (including ``details`` and optional ``relates_to``) with
+   valid Sphinx-Needs configuration and no Syspilot-only paths.
 
 .. vc:: Tool Development ontology page renders cleanly without Needs markup
    :id: SYSP_VC_PROFILE_TOOL_DEV_ONTOLOGY_2
@@ -218,8 +218,8 @@ Requirements
 
    A strict Sphinx build in a temporary target project binding
    ``needs_from_toml = "<Project> Ontology/ontology.toml"`` succeeds with zero
-   warnings for flat and area-grouped projects. The exports expose the
-   ``tracked_by`` chain and valid per-ID JSON for the Needs.
+   warnings for small/flat (single ``AREA_CORE``) and multi-area projects. The
+   exports expose the ``tracked_by`` chain and valid per-ID JSON for the Needs.
 
 .. req:: Tool Development Project Manager Retro Skill
    :id: SYSP_REQ_PROFILE_TOOL_DEV_RETRO

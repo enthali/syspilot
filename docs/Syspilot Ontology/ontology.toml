@@ -120,11 +120,17 @@ description = "Deprecated - No longer used"
 # Extra Link Types
 # ---------------------------------------------------------------------------
 
-# Story -> root or area; area -> root. Self-declared graph membership.
+# Story -> area; area -> root. Self-declared graph membership.
 [[needs.extra_links]]
 option = "tracked_by"
 incoming = "tracks"
 outgoing = "tracked_by"
+
+# Story -> Story. Optional cross-reference between related user stories.
+[[needs.extra_links]]
+option = "relates_to"
+incoming = "is related to"
+outgoing = "relates to"
 
 # REQ -> US. A requirement implements the user story's WHY.
 [[needs.extra_links]]
@@ -167,6 +173,7 @@ story_lacks_incoming_validates = "type == 'story' and not validates_back"
 story_lacks_incoming_implements = "type == 'story' and not implements_back"
 req_lacks_incoming_verifies = "type == 'req' and not verifies_back"
 req_lacks_outgoing_implements = "type == 'req' and not implements"
+doc_lacks_includes = "type == 'doc' and not includes"
 
 # Endpoint types of the obligation links. A filter above sees only one Need, so presence
 # is checked there; these schemas fix the type at each end of the link. A link can only
@@ -187,9 +194,9 @@ validate = { local = { required = ["tracked_by"], properties = { tracked_by = { 
 
 [[needs.schema_definitions.schemas]]
 id = "tracked_by_story_parent"
-message = "a story must be tracked by a root or product area"
+message = "a story must be tracked by a product area"
 select = { properties = { type = { const = "story" } } }
-validate = { network = { tracked_by = { items = { local = { properties = { type = { enum = ["root", "area"] } } } } } } }
+validate = { network = { tracked_by = { items = { local = { properties = { type = { const = "area" } } } } } } }
 
 [[needs.schema_definitions.schemas]]
 id = "tracked_by_area_parent"
