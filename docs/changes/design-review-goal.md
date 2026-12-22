@@ -1,6 +1,6 @@
 # Process Change Contract: Design Review, Round-3 Look-back & Retained Findings Prototype (K48)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/process-change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Admin<br>
 **Current responsibility:** Project Manager@<br>
@@ -18,6 +18,7 @@
 | 2026-12-23 00:27 | Quality@Crew1 | Admin@Crew1 | Reopened `Changed process documents` (Round 1 Minor): condition `Look-back` in `docs/Syspilot Contracts/change.md` on open findings in review round 3 per `Research@Lab:syspilot` / `Project Manager@` wording correction. |
 | 2026-12-23 00:27 | Admin@Crew1 | Quality@Crew1 | Round 1 fixed at `59d85d1` (`Look-back` conditioned on open findings in review round 3). `tests.test_contracts_and_actors` 15/15 passed; please re-check `Changed process documents` (`done @ 59d85d1`). |
 | 2026-12-23 00:29 | Quality@Crew1 | Project Manager@ | Checked `Changed process documents` (`checked @ 59d85d1`, reviewed at `c870219`). Proceed with `User Validation`. |
+| 2026-12-23 00:29 | Project Manager | — | User accepted `User Validation` (`checked @ f692210`) and approved push. Squash `5a83dd7` pushed to `origin/development`; `Crew1` and `development` released. |
 
 ## Intent
 
@@ -38,8 +39,8 @@
 |---|---|---|---|---|
 | **Intent & Release** | Project Manager | Intent, integration target, mode, and affected paths are recorded and released by User. | User | checked @ ee1480d (expanded with Look-back + retained findings on 2026-12-23) |
 | **Changed process documents** | Admin | Every included path, rationale, check, and required consultation disposition is recorded. | Quality | checked @ 59d85d1 |
-| **User Validation** | Project Manager | Quality's direct proceed and evidence are presented; User accepts the observable outcome. | User | open |
-| **Integration & Closure** | Project Manager | Integration target and actual commit are recorded; all other active Goals are checked. | — | open |
+| **User Validation** | Project Manager | Quality's direct proceed and evidence are presented; User accepts the observable outcome. | User | checked @ f692210 |
+| **Integration & Closure** | Project Manager | Integration target and actual commit are recorded; all other active Goals are checked. | — | done @ 5a83dd7 |
 
 ## Records
 
@@ -47,7 +48,7 @@
 
 **Target:** `enthali/syspilot` branch `development`<br>
 **Working branch:** `feature/design-review-goal` in `Crew1` (from `0e89a4e`)<br>
-**Integration commit:** pending
+**Integration commit:** `5a83dd7` (pushed to `origin/development`; `Crew1` and `development` released)
 
 ### Changed Process Documents
 
