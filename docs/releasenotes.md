@@ -12,7 +12,7 @@
 
 ### Changes
 
-14 Change Contracts integrated and thoroughly tested in this release.
+14 Change Contracts bringing reviewed updates and Design Review before implementation.
 
 **How your team works**
 
@@ -57,7 +57,7 @@
 
 ### Changes
 
-21 Change Contracts integrated and thoroughly tested in this release.
+21 Change Contracts making Syspilot extensible — create your own Flight Profiles alongside the two provided by Syspilot.
 
 **How your team works**
 
