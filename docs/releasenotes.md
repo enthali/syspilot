@@ -12,6 +12,13 @@
 
 ### Changes
 
+**How your team works**
+
+- **Design Review before implementation:** Before writing code or changing templates, the Developer checks for simpler alternatives in a short, one-round Design Review that the Architect decides on.
+- **Round-3 look-back when reviews stall:** If findings are still open in review round 3, Quality pauses to step back with a fresh look at the real problem, root cause, and simpler options before handing work back.
+- **Resolved findings stay visible:** Resolved findings remain in the Change Contract marked `resolved`, so review history is not lost when a feature branch is squash-merged.
+- **Shorter handoff messages:** The contract-handling instructions in both profiles now show a one-line handoff example sent to the single next owner, keeping messages brief and avoiding unnecessary wake-ups.
+
 **Updating an existing project**
 
 - **A reviewed update path:** Both shipped profiles now include an Update Contract, so moving to a newer Syspilot release happens as a reviewed change with a visible diff before anything is touched. If an older setup is missing the update files, you can approve read-only copies from the target release to get started.
@@ -27,11 +34,9 @@
 - **Smoother first-time setup:** Setup now puts `Research` in its own `Lab` worktree, checks for deferred Jarvis tools before stopping on a missing actor-creation tool, and adds one optional note reminding the Project Manager that model choices can be refreshed after your first change.
 - **Shorter install prompt:** The README and Getting Started guide now give a simpler prompt for setting up a new project.
 - **Lower minimum score for subagents:** Both shipped Model Considerations templates lower the default minimum score for subagents from `35` to `30`, opening up more cost-effective model choices.
-- **Shorter handoff messages:** The contract-handling instructions in both profiles now show a one-line handoff example sent to the single next owner, keeping messages brief and avoiding unnecessary wake-ups.
 
-**Better reviews and checks**
+**Better checks and migrations**
 
-- **Simpler designs and calmer reviews:** Change Contracts in both profiles now include a short Design Review before implementation to look for simpler options, a Round-3 look-back if findings stay open, and kept `resolved` findings so review history stays visible after merging.
 - **Optional check for changed requirements:** The Tool Development profile now ships `syspilot.needs-check`, an optional read-only skill that checks whether changed specification items match the active Change Contract before merge.
 - **Easier migrations in the Generic profile:** The migration map now allows explicitly declared empty target files (`#67`), a lightweight script checks committed handoffs and goal transitions (`#68`), and the Migration Contract adds a short evidence matrix to agree on comparisons before work starts (`#69`).
 
