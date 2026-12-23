@@ -105,6 +105,8 @@ class ContractStructureTests(unittest.TestCase):
         self.assertEqual(goals["**Intent & Release**"][1:4], [
             "Project Manager", goals["**Intent & Release**"][2], "User",
         ])
+        self.assertEqual(goals["**Design Review**"][1], "Developer")
+        self.assertEqual(goals["**Design Review**"][3], "Architect")
         self.assertEqual(goals["**Implementation**"][1], "Developer")
         self.assertEqual(goals["**Implementation**"][3], "Quality")
         self.assertEqual(goals["**Acceptance Testing**"][1], "Tester")
@@ -113,11 +115,17 @@ class ContractStructureTests(unittest.TestCase):
         for record in (
             "### Architecture Decision Records (ADR)",
             "### Design Decision Records (DDR)",
+            "### Design Review",
             "### Infrastructure & Tooling",
             "### Verification",
             "### Findings & Final Approval",
         ):
             self.assertIn(record, value)
+        design_review = value.split("\n### Design Review\n", 1)[1]
+        self.assertIn(
+            "| Suggestion | Drops | Architect decision | Reason | Commit |",
+            design_review.split("\n### ", 1)[0],
+        )
         tooling = value.split("\n### Infrastructure & Tooling\n", 1)[1]
         self.assertIn(
             "| Surface | Change or assessment | Rationale | Commit |",
@@ -129,8 +137,8 @@ class ContractStructureTests(unittest.TestCase):
     def test_canonical_and_profile_change_templates_keep_goals_and_records_shape(self):
         cases = (
             (ROOT / "docs" / "Syspilot Contracts" / "change.md", 10),
-            (ROOT / "profiles" / "tool-dev" / "contracts" / "change.md", 8),
-            (ROOT / "profiles" / "generic" / "contracts" / "change.md", 8),
+            (ROOT / "profiles" / "tool-dev" / "contracts" / "change.md", 9),
+            (ROOT / "profiles" / "generic" / "contracts" / "change.md", 9),
         )
         for path, expected_count in cases:
             with self.subTest(path=path):

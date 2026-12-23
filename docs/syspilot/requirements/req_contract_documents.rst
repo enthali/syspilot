@@ -114,8 +114,9 @@ Contract Documents
 
    A Contract shall retain durable current state and ``## Records`` (inspectable
    facts and outcomes needed to verify Oracles or preserve otherwise untracked
-   state), replacing resolved blockers and findings in place rather than
-   accumulating an event log; Git preserves history.
+   state), replacing resolved blockers and stale facts in place rather than
+   accumulating an event log; Git preserves history. Resolved findings are an
+   explicit exception below so finding history survives squash integration.
 
    Only ``## Handover log`` (``Date-Time | From Actor | To Actor | Note``)
    shall be append-only. ``Current responsibility`` in the header remains
@@ -126,23 +127,28 @@ Contract Documents
    ``## Records`` with columns
    ``Round | Severity | Goal | Owner | Finding or approval | Commit``
    (``Severity``: ``blocker | major | minor``, or ``—`` on ``No findings`` and
-   final approval rows). Resolved findings leave the active table while open
-   findings retain their discovery round. Quality review shall run for at most
-   five rounds; if open findings remain after Round 5, Quality shall stop the
-   loop, set ``Current blocker``, and escalate with a current status report of
-   open and identified issues to ``Project Manager`` and ``User`` (who may
-   authorize additional rounds, adjust scope, or abort).
+   final approval rows). Resolved findings stay in the table marked
+   ``resolved @ <sha>`` in their existing row (no new column), where ``<sha>``
+   is the commit on the working branch that resolves the finding (not the
+   re-check commit), because squash integration does not reliably preserve
+   cited commits. Open findings retain their discovery round. Quality review
+   shall run for at most five rounds; if open findings remain after Round 5,
+   Quality shall stop the loop, set ``Current blocker``, and escalate with a
+   current status report of open and identified issues to ``Project Manager``
+   and ``User`` (who may authorize additional rounds, adjust scope, or abort).
 
-.. vc:: Contract state replaces resolved fields and bounds append-only history to Handover log
+.. vc:: Contract state replaces stale fields, retains resolved findings, and bounds append-only history
    :id: SYSP_VC_CONTRACT_STATE_1
    :status: approved
    :verifies: SYSP_REQ_CONTRACT_STATE
 
-   Blockers and findings are replaced in place, ``## Records`` holds only
+   Blockers and stale facts are replaced in place, ``## Records`` holds only
    durable facts/outcomes, ``### Findings & Final Approval`` uses the uniform
-   ``Round | Severity | Goal | Owner | Finding or approval | Commit`` schema
-   and enforces the max-5 Quality review rounds escalation to Project Manager
-   and User, ``## Handover log`` uses
+   ``Round | Severity | Goal | Owner | Finding or approval | Commit`` schema,
+   retains resolved findings marked ``resolved @ <sha>`` in their row (citing
+   the resolving working-branch commit, not the re-check commit, with no new
+   column), and enforces the max-5 Quality review rounds escalation to Project
+   Manager and User, ``## Handover log`` uses
    ``Date-Time | From Actor | To Actor | Note`` as the sole append-only table,
    and ``Current responsibility`` remains authoritative.
 

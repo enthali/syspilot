@@ -24,11 +24,6 @@ It governs every versioned source, specification, or documentation change.
   or a requirement?"*. Quality revises its findings accordingly and records the
   outcome as a `Look-back:` row in `### Findings & Final Approval`. Intent stays
   fixed unless changed by User; the max-5 rounds limit is unchanged.
-- **Retained findings:** resolved findings stay in
-  `### Findings & Final Approval`, marked `resolved @ <sha>` in their row (no
-  new column), because squash integration does not reliably preserve cited
-  commits. Prototype local to `change.md`; `contract-documents.md` stays
-  unchanged until promoted.
 
 ## Template (Part 2)
 
@@ -68,7 +63,7 @@ It governs every versioned source, specification, or documentation change.
 |---|---|---|---|---|
 | **Intent & Release** | Project Manager | Goal, Value, Scope, Observable Outcome, mode, and feature branch are recorded; User releases the Contract. | User | open |
 | **Architecture & Specification** | Architect | The project's impact skill script is authoritative for discovered Need IDs: `### Impact` records the query and a disposition for every reported ID, with directly identified artifacts outside the script's reach recorded separately. Affected Needs/artifacts and architecture match the settled intent; available strict build and graph checks pass. | Quality | open / n/a (reason) |
-| **Design Review** | Developer | One round before `Implementation`: `### Design Review` records up to 3 simpler alternatives (or `none`) with what each drops, and Architect records accept/reject decisions with reasons. Prototype deviation: checked by Architect rather than Quality. | Architect | open / n/a (reason) |
+| **Design Review** | Developer | One round before `Implementation` (independent of `Infrastructure Impact`, sequential under single-writer `Current responsibility`): `### Design Review` records up to 3 simpler alternatives (or one row reading `"none"` when none are proposed) with what each drops, and Architect records accept/reject decisions with reasons. `n/a (reason)` is reserved for skipping the Goal itself. Exception: checked by Architect rather than Quality. | Architect | open / n/a (reason) |
 | **Infrastructure Impact** | Admin | `### Infrastructure & Tooling` records directly confirmed changes or no-change assessments for affected infrastructure and tooling. | Quality | open / n/a (reason) |
 | **Implementation** | Developer | Code/templates realize the specification. | Quality | open / n/a (reason) |
 | **User Documentation** | Technical Writer | Affected guides and `doc`/`includes` links are coherent, reviewed, and build cleanly; rendered guides contain no Needs markup. | Quality | open / n/a (reason) |

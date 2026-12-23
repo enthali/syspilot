@@ -23,8 +23,10 @@ defines what must become true, not how Actors work, around four parts:
   Checked by | Status`) using five asymmetric states (`open`, `done @ <sha>`,
   `checked @ <sha>`, `reopened`, and `n/a`); and
 - **Records** — replace-in-place durable facts and evidence needed to check
-  Oracles, plus one append-only `## Handover log` (`Date-Time | From Actor |
-  To Actor | Note`) where `Current responsibility` stays authoritative.
+  Oracles (resolved findings are an explicit exception retained in
+  `### Findings & Final Approval` marked `resolved @ <sha>`), plus one
+  append-only `## Handover log` (`Date-Time | From Actor | To Actor | Note`)
+  where `Current responsibility` stays authoritative.
 
 Consolidated multi-instance Contracts — including the
 [Change Contract](Syspilot%20Contracts/change.md),

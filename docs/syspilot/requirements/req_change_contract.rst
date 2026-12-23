@@ -33,6 +33,14 @@ Change Contract
      squash-integration and push. Crew Actors (``Role@<crew>``) never acquire
      their own crew lock. Promotion to a distinct ``{release branch}`` remains in a
      Release Contract.
+   - ``Look-back``: if findings remain open in review round 3, before handing
+     back, ``Quality`` shall commission a fresh subagent with the ``Intent``,
+     handover log, findings history, and current diff asking *"What is the
+     actual problem? Do we know the root cause? Is there a simpler way,
+     including dropping a part or a requirement?"*. ``Quality`` revises its
+     findings accordingly and records the outcome as a ``Look-back:`` row in
+     ``### Findings & Final Approval``. ``Intent`` stays fixed unless changed
+     by ``User``; the max-5 review rounds limit is unchanged.
 
    Part 2 ``## Intent`` shall open with a concise user story stating the
    intended change and its value, followed by the scope boundary and
@@ -51,38 +59,50 @@ Change Contract
       the project's impact skill script as authoritative for discovered Need
       IDs and require dispositions in ``### Impact``. Ontology-free
       ``generic`` omits the impact-script and ontology build gates.
-   3. ``Infrastructure Impact`` (``Admin`` / ``Quality``) — optional (``n/a``
+   3. ``Design Review`` (``Developer`` / ``Architect``) — optional (``n/a``
+      with reason reserved for skipping the Goal itself); one round before
+      ``Implementation``, independent of ``Infrastructure Impact`` (either may
+      run first, sequentially under single-writer ``Current responsibility``).
+      ``### Design Review`` records up to three simpler alternatives (or one
+      row reading ``"none"`` when none are proposed) with what each drops, and
+      ``Architect`` records ``accept``/``reject`` decisions with reasons.
+      Explicit exception to ``Quality`` checking technical Goals.
+   4. ``Infrastructure Impact`` (``Admin`` / ``Quality``) — optional (``n/a``
       with reason); direct CI, workflow, packaging, runtime, and tooling
       confirmation in ``### Infrastructure & Tooling``, not Needs-only inference.
-   4. ``Implementation`` (``Developer`` / ``Quality``) — optional (``n/a``
+   5. ``Implementation`` (``Developer`` / ``Quality``) — optional (``n/a``
       with reason); realized code/templates match the specification.
-   5. ``User Documentation`` (``Technical Writer`` / ``Quality``) — optional
-      (``n/a``       with reason); affected guides updated with factual-owner review and
+   6. ``User Documentation`` (``Technical Writer`` / ``Quality``) — optional
+      (``n/a`` with reason); affected guides updated with factual-owner review and
       applicable project documentation checks. Tool Development also checks
       the ``doc``/``includes`` links; Generic uses its project documentation map.
-   6. ``Acceptance Testing`` (``Tester`` / ``Quality``) — optional (``n/a``
+   7. ``Acceptance Testing`` (``Tester`` / ``Quality``) — optional (``n/a``
       with reason); domain requirement checks, adversarial walkthroughs for
       unautomated Markdown behavior, and the Change's single full-suite gate.
-   7. ``User Validation`` (``Quality`` / ``User``) — observable outcome
+   8. ``User Validation`` (``Quality`` / ``User``) — observable outcome
       presented from the crew worktree and accepted directly by the User
       (``n/a`` only via explicit User delegation).
-   8. ``Integration & Closure`` (``Project Manager`` / ``—``) — administrative
+   9. ``Integration & Closure`` (``Project Manager`` / ``—``) — administrative
       closure completed with ``done @ <sha>`` once all prior active Goals are
       ``checked @ <sha>``: squash-integration into ``{integration branch}``,
       remote push, applicable contract statistics, and mutex
       release.
 
-.. vc:: Change Contract uses declarative Definitions and eight Goals
+.. vc:: Change Contract uses declarative Definitions and nine Goals
    :id: SYSP_VC_CHANGE_CONTRACT_1
    :status: approved
    :verifies: SYSP_REQ_CHANGE_CONTRACT
 
    Both Flight Profile ``change.md`` templates follow
    ``SYSP_REQ_CONTRACT_DOCUMENTS`` with concise ``## Definitions``
-   (``Operation Mode``, ``Start gate``, ``Execution topology``), no repeated
-   shared handling or Goal-state prose, and a user story, scope boundary, and
-   observable outcome in ``## Intent`` immediately before the eight-Goal
-   ``## Goals`` table.
+   (``Operation Mode``, ``Start gate``, ``Execution topology``, ``Look-back``),
+   no repeated shared handling or Goal-state prose, and a user story, scope
+   boundary, and observable outcome in ``## Intent`` immediately before the
+   nine-Goal ``## Goals`` table. ``Design Review`` assigns
+   ``Owner: Developer`` and ``Checked by: Architect`` (explicit exception),
+   runs before ``Implementation`` independently of ``Infrastructure Impact``,
+   and reserves ``n/a (reason)`` for skipping the Goal while an empty table
+   uses one row reading ``"none"``.
 
 .. vc:: Change start authorization and unattended ownership remain unambiguous
    :id: SYSP_VC_CHANGE_CONTRACT_2
@@ -119,7 +139,13 @@ Change Contract
      or typed links).
    - ``### Design Decision Records (DDR)`` — ``Developer``'s durable
      implementation and design decisions with rationale and Git hash.
-   - ``### Infrastructure & Tooling`` — follows DDR and records ``Admin``'s
+   - ``### Design Review`` — records the one-round pre-``Implementation``
+     simplicity review as
+     ``Suggestion | Drops | Architect decision | Reason | Commit`` (up to
+     three simpler alternatives, or one row reading ``"none"`` when none are
+     proposed; ``n/a (reason)`` on the Goal row is reserved for skipping the
+     Goal itself).
+   - ``### Infrastructure & Tooling`` — follows ``Design Review`` and records ``Admin``'s
      directly confirmed changes or no-change assessments as
      ``Surface | Change or assessment | Rationale | Commit``; left empty when
      ``Infrastructure Impact`` is ``n/a``.
@@ -134,14 +160,16 @@ Change Contract
    - ``### Findings & Final Approval`` — ``Quality``'s findings table using
      the uniform ``Round | Severity | Goal | Owner | Finding or approval |
      Commit`` schema and max-5 review rounds escalation from
-     ``SYSP_REQ_CONTRACT_STATE`` (listing currently open ``reopened`` items,
-     or one explicit ``No findings`` row when clean) and ``Quality``'s final
+     ``SYSP_REQ_CONTRACT_STATE`` (retaining resolved findings marked
+     ``resolved @ <sha>`` with ``<sha>`` being the working-branch commit that
+     resolves the finding, recording any Round-3 ``Look-back:`` outcome, or
+     one explicit ``No findings`` row when clean) and ``Quality``'s final
      approval record, both with Git hash.
 
    Executable and machine-checkable structural verification (per
    ``SYSP_REQ_CODING_GUIDELINES``) shall be automated; missing applicable
    automation remains an open finding. As ``Checked by`` on all technical
-   Goals, ``Quality`` shall review recorded evidence and applicable analysis results
+   Goals except ``Design Review`` (checked by ``Architect``), ``Quality`` shall review recorded evidence and applicable analysis results
    first (running its own checks only with a recorded insufficiency reason),
    guard Contracts against procedural workflow-prose creep, mark passing Goals
    ``checked @ <sha>``, and mark any failing Goal ``reopened`` back to its
@@ -155,9 +183,12 @@ Change Contract
    Part 2 ``## Records`` provides ``Impact`` (disposition for every
    impact-script ID and separate direct artifact entries in ``tool-dev``,
    omitted in ``generic``), ``ADR`` (Architect), ``DDR``
-   (Developer), ``Infrastructure & Tooling`` (Admin), ``Verification``,
-   and ``Findings & Final Approval`` (explicit ``No findings`` row when clean
-   plus final approval), each anchored with Git commit hashes.
+   (Developer), ``Design Review`` (Developer suggestions / Architect decisions,
+   with ``"none"`` row when empty), ``Infrastructure & Tooling`` (Admin),
+   ``Verification``, and ``Findings & Final Approval`` (retaining resolved
+   findings as ``resolved @ <sha>`` with the resolving working-branch commit,
+   Round-3 ``Look-back:`` row when triggered, explicit ``No findings`` row when
+   clean, and final approval), each anchored with Git commit hashes.
 
 .. vc:: Tiered verification and Quality Goal checking remain distinct
    :id: SYSP_VC_CHANGE_VERIFICATION_2
@@ -165,8 +196,9 @@ Change Contract
    :verifies: SYSP_REQ_CHANGE_VERIFICATION
 
    Developer runs targeted checks, Tester runs domain checks, adversarial
-   walkthroughs, and the single full-suite gate, and Quality acts as
-   ``Checked by`` on technical Goals — reviewing recorded results first,
+   walkthroughs, and the single full-suite gate, Architect checks
+   ``Design Review`` (explicit exception), and Quality acts as
+   ``Checked by`` on the remaining technical Goals — reviewing recorded results first,
    reopening failing Goals directly to their Owners, and guarding against
    workflow prose.
 
