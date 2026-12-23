@@ -1,6 +1,6 @@
 # Change Contract: Add One-Line Positive HANDOFF Example
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager@<br>
@@ -32,8 +32,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -54,9 +54,25 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ e96a339 |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ 02248ee |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ e099dc4 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 71e6334 |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `e099dc4` and handed off at `c16948d`.
+Squash integration `71e6334` has the same diff as `b8fdb05..c16948d`
+and was pushed to `origin/development` with User approval. Acceptance
+evidence covers the strict documentation build (91 sources, 0 warnings),
+`test_docs_build.py` (4/4), the full test suite (88/88, 0 skips), and
+byte-identical updates across `.github/instructions/` and both profile
+copies (enforced by `test_profile_instruction_copies_are_identical`).
+This was the first live trial of K48's `Design Review` Goal; both of
+`Developer@Crew1`'s simplification suggestions were accepted at
+`4058070`. Usage statistics were recorded locally in
+`.syspilot/stats/handoff-positive-example-stat.md` (start gate
+`674216d`; 729.8 AIU, 120 calls, 42m 07s active time, 27m 22s wall
+clock).
 
 ### Impact
 
