@@ -48,45 +48,47 @@
 ### Limits
 
 - Setup requires Jarvis Core 0.42.0 or newer and the separate Jarvis Flow extension.
-- Because the release workflow changed since `v0.13.0` and `v0.13.0` did not have a passing tag run, this release needs a revalidation decision before publishing.
-- The manual GitHub Pages workflow can be run only after `v0.14.0` reaches `main`.
-- Issues `#67`, `#68`, and `#69` stay open until `v0.14.0` is published.
 
-## v0.13.0 - Flight Profiles and goal-driven Contracts
+## v0.13.0 - Flight Profiles and Goal-Driven Contracts
 
-### Summary
+*2026-12-17*
 
-This minor release introduces selectable Flight Profiles, goal-driven Setup
-and Contracts, and a shared Retrospective skill.
+### Changes
 
-### Changes, in integration order
+**How your team works**
 
-- **Worktree statistics** — Contract statistics include active Git worktrees and historical sessions in the repository's Jarvis worktree namespace while excluding unrelated sibling repositories.
-- **Process Change and release notes** — Process Change replaces Process Maintenance; release inventories retain all included Changes while release notes cover user-facing Changes.
-- **Modular Setup** — Bootstrap prepares the handoff to Admin, which continues installation under the selected profile's Setup Contract.
-- **Branches and existing Actors** — Setup discovers and records project branches and respects existing Actors' ownership of their own memory.
-- **License installation** — Setup installs the pinned Core license and any supplied notice under `.syspilot/`, preserving the project's root license and notice.
-- **Change closure push** — After squash integration, closure pushes the integration branch when a remote is configured; a failed push blocks closure, and local-only projects record the absence of a remote.
-- **Two-part Contracts** — Reusable Contracts separate their Definitions from an instance template, reducing duplication; single-run Setup Contracts remain self-contained.
-- **Release responsibilities** — The dedicated Release Actor is retired; existing Actors share release preparation, documentation, verification, and publication responsibilities.
-- **Worktree crews** — Setup establishes `Crew1` as the default execution crew, with root Actors in the main checkout and resource locks coordinating shared work.
-- **Crew-filtered statistics** — Contract statistics can select the assigned or an explicit crew while retaining main-checkout sessions; an unfiltered mode remains available. Selection is by working directory, not Actor identity.
-- **Flight Profiles** — Choose the shipped `tool-dev` or `generic` profile, or a qualifying external profile, to install a project-owned combination of Contracts, methods, and skills.
-- **Verification practice** — Shipped Actor and Contract guidance distinguishes executable or structural tests from adversarial walkthroughs of Markdown processes, with a single full-suite gate at Tester.
-- **Generic migration** — The Generic profile offers an optional Migration Contract and dependency-order helper for planned, behavior-checked migrations.
-- **Retrospectives** — Both shipped profiles provide the Project Manager's Retro skill for durable lessons and same-role peer reconciliation.
-- **Fewer Setup questions** — Setup uses a consolidated plan confirmation and defaults, while preserving decisions needed for conflicts or failures.
-- **Model Considerations** — Each shipped profile provides a project-owned Model Considerations Contract for selecting and reviewing Actor models.
-- **Goal-driven Contracts** — A single Goals table records each Goal's owner, oracle, checker, and status alongside shared Intent, Definitions, and Records. The User's Release notes check authorizes publication; Release start and permission for a triggered validation-only run remain separate.
-- **Goal-driven Setup** — Bootstrap preserves pending project changes in a separate pre-Setup commit respecting `.gitignore` and hands off to Admin. Stage 2 commits a plan for the User to check, verifies the baseline before integration and crew sync, and closes after the Project Manager acknowledges the committed handoff.
-- **Retro Admin sync and compaction** — Root and crew Admins exchange lessons; after consolidation, the Project Manager dispatches compaction to observed-idle recipient sessions without claiming it completed.
+- **Choose a Flight Profile:** Pick the shipped `tool-dev` or `generic` profile — or a qualifying external profile — to install a project-owned mix of Contracts, methods, and skills.
+- **One clear Goals table:** Contracts now use a single Goals table with owner, oracle, checker, and status alongside shared Intent, Definitions, and Records. Checking the release notes authorizes publication, while release start and any triggered validation-only run stay separate approvals.
+- **Shorter, reusable Contracts:** Reusable Contracts keep their Definitions separate from the per-instance template to cut duplication; single-run Setup Contracts stay self-contained.
+- **A default execution crew:** Setup creates `Crew1` as the default execution crew, keeps root Actors in the main checkout, and uses resource locks to coordinate shared work.
+- **Shared release duties:** The dedicated Release Actor is retired; existing Actors share release preparation, documentation, verification, and publication.
+- **Right-sized verification:** Actor and Contract guidance separates executable or structural tests from adversarial walkthroughs of Markdown processes, with one full-suite gate at Tester.
+- **Process Change and focused release notes:** Process Change replaces Process Maintenance. Release inventories keep every included Change, while release notes cover only user-facing ones.
+- **Changes push on closure:** After squash integration, closure pushes the integration branch when a remote is configured; a failed push blocks closure, and local-only projects note that no remote exists.
 
-### Known limitations
+**Setup that stays out of your way**
+
+- **Two-step Setup:** Bootstrap prepares the handoff to Admin, which finishes installation under the selected profile's Setup Contract.
+- **Safer Setup handoffs:** Bootstrap saves pending project changes in a separate pre-Setup commit respecting `.gitignore`. Stage 2 commits one plan for you to check, verifies the baseline before integration and crew sync, and closes once the Project Manager acknowledges the handoff.
+- **Consolidated Setup plan:** Setup asks once with a consolidated plan and sensible defaults, stopping only for conflicts or failures.
+- **Respects existing branches and memory:** Setup discovers and records your project branches and leaves existing Actors' own memory to them.
+- **Keeps your root license untouched:** Setup installs the pinned Core license and any notice under `.syspilot/`, preserving your project's own root license and notice.
+
+**Skills, models, and migrations**
+
+- **Shared Retrospectives:** Both shipped profiles include the Project Manager's Retro skill for capturing durable lessons and comparing notes across same-role peers.
+- **Admin lesson exchange and compaction:** Root and crew Admins exchange lessons during a Retro, and after consolidation the Project Manager queues compaction for idle recipient sessions without claiming it finished.
+- **Project-owned model choices:** Each shipped profile includes a Model Considerations Contract for choosing and reviewing Actor models.
+- **Generic migration support:** The Generic profile adds an optional Migration Contract and dependency-order helper for planned, behavior-checked migrations.
+- **Statistics across worktrees:** Contract statistics include active Git worktrees and historical sessions in the repository's Jarvis worktree namespace, while leaving out unrelated sibling repositories.
+- **Filter statistics by crew:** Contract statistics can filter to the assigned or a named crew while keeping main-checkout sessions, or run unfiltered. Selection matches working directory, not Actor identity.
+
+### Limits
 
 - Setup requires Jarvis Core 0.42.0 or newer and the separate Jarvis Flow extension.
-- Bootstrap supports pristine Setup, including in an existing project; existing Syspilot installations need a separate update Change rather than an automated upgrade.
-- The redesigned Setup was checked with structural tests and adversarial walkthroughs, but no live end-to-end Setup or Actor creation was run for that Change.
-- Publication is not atomic: Pages can be deployed before GitHub Release creation fails. Local preflight alone does not prove hosted execution or publication.
+- Bootstrap handles fresh Setup, including in an existing project; older Syspilot installations need a separate update rather than an automatic upgrade.
+- The redesigned Setup was checked with structural tests and walkthroughs, not a live end-to-end Setup or Actor-creation run.
+- Publication is not atomic: Pages can deploy before GitHub Release creation fails, and local preflight alone does not prove hosted execution or publication.
 
 ## v0.12.0 - Tested Setup and complete release closure
 
