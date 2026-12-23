@@ -67,9 +67,12 @@ Syspilot Actor Model
    Single Flight Crew mode:
 
    - the main repository checkout (``@``) shall stay on the integration branch
-     (``{integration branch}``) and host root Actors:
-     ``Project Manager``, ``Research`` and root ``Admin`` (repo-wide
-     infrastructure, crew creation/decommissioning and Resource Mutex pool);
+     (``{integration branch}``) and host two root Actors:
+     ``Project Manager`` and root ``Admin`` (repo-wide infrastructure, crew
+     creation/decommissioning and Resource Mutex pool);
+   - ``Research`` shall run in its own isolated Git worktree at
+     ``<repo>.worktrees/Lab`` (addressed ``Research@Lab``) without a Resource
+     Mutex lock;
    - execution work shall run in Git worktree crews at
      ``<repo>.worktrees/<crew>`` (with ``Crew1`` installed by default and
      ``Crew2``+ added by identical mechanics), each hosting six execution
@@ -93,11 +96,12 @@ Syspilot Actor Model
    :status: approved
    :verifies: SYSP_REQ_ACTOR_WORKTREES
 
-   The main checkout hosts root ``Project Manager``, ``Research`` and ``Admin``
-   on the integration branch; execution runs in ``<repo>.worktrees/<crew>``
-   with six ``Role@<crew>`` Actors sharing the eight role cards; Project
-   Manager holds the crew Resource Mutex lock and crew Actors never acquire
-   their own crew.
+   The main checkout hosts two root Actors (``Project Manager`` and ``Admin``)
+   on the integration branch; ``Research@Lab`` runs in
+   ``<repo>.worktrees/Lab`` without a Resource Mutex lock; execution runs in
+   ``<repo>.worktrees/<crew>`` with six ``Role@<crew>`` Actors sharing the
+   eight role cards; Project Manager holds the crew Resource Mutex lock and
+   crew Actors never acquire their own crew.
 
 .. vc:: Single-main-window rule and stale-buffer caution are documented
    :id: SYSP_VC_ACTOR_WORKTREES_2

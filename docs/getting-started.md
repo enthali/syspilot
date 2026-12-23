@@ -159,17 +159,21 @@ Setup puts the confirmed branch names into the installed `change.md` (and
 integration branch and leaves the main checkout there. A separate release
 branch is untouched.
 
-Admin Setup creates root Project Manager and Research alongside the root Admin
-from Bootstrap. It creates six execution Actors in `<repo>.worktrees/Crew1`,
-addressed as `Role@Crew1`. The same eight role cards and
+Admin Setup creates root Project Manager alongside the root Admin from
+Bootstrap, `Research@Lab` in `<repo>.worktrees/Lab` (no `Lab` mutex or docs
+env), and six execution Actors in `<repo>.worktrees/Crew1`, addressed as
+`Role@Crew1`. The same eight role cards and
 starter texts (`seeds/index.md` in the recorded profile source, such as
 `profiles/<selected-id>/seeds/index.md`) serve nine instances
 because Admin runs in both locations. There is no shared-checkout
 crew option. Keep all Actor chats in the main VS Code window; a separate
 worktree window does not share Jarvis messaging or locks.
 
-If the creation tool is unavailable, the **ACTORS** `+` fallback is for root
-Actors only. To create the crew Actors, enable `#jarvis_core_createActor` in
+Stage 2 checks deferred tools (e.g. via tool search) before blocking on any
+missing Jarvis tool, and uses `jarvis_core_createActor` (legacy alias:
+`jarvis_createActor`). If the creation tool is unavailable, the **ACTORS** `+`
+fallback is for root Actors (`Admin` and `Project Manager`) only. To create
+`Research@Lab` and the `Crew1` Actors, enable `#jarvis_core_createActor` in
 the Admin chat tool picker and resume Setup.
 
 Setup installs profile skills once under `<jarvis-actors-folder>/skills/<name>/`
@@ -228,7 +232,10 @@ zero-warning `tool-dev` build), Admin commits the handoff evidence. In one
 subsequent transfer commit, it marks `Handoff Readiness` `done @ <evidence-sha>`,
 appends the Handover log, and assigns responsibility to Project Manager.
 Notification follows; if it fails, the transfer stays unchanged and Setup gives
-you the manual chat, record path, and refresh route. Until Project Manager
+you the manual chat, record path, and refresh route. When
+`model-considerations.md` is installed, the handoff includes one optional note
+suggesting a refresh after the first Change with own statistics, or when model
+drift or offering changes occur. Until Project Manager
 refreshes, verifies the handoff, checks the Goal, and closes the Contract in its
 ACK commit, Setup reports only sent/awaiting when sent or manual recovery when
 sending fails.

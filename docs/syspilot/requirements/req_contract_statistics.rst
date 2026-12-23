@@ -40,7 +40,7 @@ Contract Statistics
      is given without a located Contract file; and
    - when filtered to crew ``<name>``, a session matches only when its
      normalized ``cwd`` is the main repository checkout (retaining root Actors
-     such as ``Project Manager``, ``Research`` and root ``Admin``), an active
+     such as ``Project Manager`` and root ``Admin``), an active
      linked Git worktree from ``git worktree list --porcelain`` whose directory
      name matches ``<name>`` case-insensitively, or inside
      ``<repo>.worktrees/<name>`` matched by path-segment boundary (including

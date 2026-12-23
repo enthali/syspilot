@@ -61,8 +61,9 @@ Every actor combines four pieces:
   owner may modify it.
 
 After Setup, the main checkout stays on the integration branch and hosts root
-Project Manager, Research, and Admin. The default `Crew1` worktree hosts Architect,
-Admin, Developer, Technical Writer, Tester, and Quality, addressed as
+Project Manager and Admin. `Research@Lab` runs in `<repo>.worktrees/Lab`
+(without a `Lab` mutex or docs environment). The default `Crew1` worktree hosts
+Architect, Admin, Developer, Technical Writer, Tester, and Quality, addressed as
 `Role@Crew1`. Eight roles serve nine initial Actor instances because root
 Admin manages shared infrastructure and crew Admin manages its worktree.
 

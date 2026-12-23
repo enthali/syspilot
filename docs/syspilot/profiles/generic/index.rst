@@ -228,11 +228,14 @@ Requirements
      ``flight_profile = "generic"``, ``release_branch``,
      ``integration_branch``, ``project_name``, ``source_repo``,
      ``source_tag``, ``source_commit``, and ``installed_contracts``;
-   - it shall create or reuse the 3 root Actors (``Project Manager``,
-     ``Research``, root ``Admin``), the 6 worktree crew Actors (``Role@Crew1``
-     via ``jarvis_createActor``; missing ``jarvis_createActor`` offers manual
-     ACTORS ``+`` only for root Actors and stops with a concrete blocker for
-     ``Crew1`` Actors instructing the User to enable
+   - it shall create or reuse the 2 root Actors (``Project Manager``,
+     root ``Admin``), ``Research@Lab`` in its own isolated Git worktree at
+     ``<repo>.worktrees/Lab`` (without a ``Lab`` Resource Mutex lock), the 6
+     worktree crew Actors (``Role@Crew1`` via ``jarvis_core_createActor`` —
+     legacy alias ``jarvis_createActor`` — checking deferred tools before
+     blocking; missing ``jarvis_core_createActor`` offers manual ACTORS ``+``
+     only for root Actors and stops with a concrete blocker for worktree
+     Actors ``Research@Lab`` and ``Crew1`` instructing the User to enable
      ``#jarvis_core_createActor`` with the workspace window open), and the
      Jarvis Resource Mutex resources (``Crew1``, ``{integration branch}``,
      ``{release branch}``, ``release-slot``), writing each created Actor's
@@ -259,7 +262,10 @@ Requirements
      ``Crew1``, and hand off to ``Project Manager`` with
      ``Installation complete, welcome to this project``, naming the profile
      (``generic``), branches, and installed Contracts, with no ontology-fit
-     prompt.
+     prompt. When ``model-considerations.md`` is installed, it includes one
+     optional sentence noting that Project Manager can offer it after Setup
+     (best run after the first Change with own statistics, or when model drift
+     or offering changes occur).
 
 .. vc:: Generic Setup omits Python, uv, Sphinx-Needs, and ontology steps
    :id: SYSP_VC_PROFILE_GENERIC_SETUP_1
@@ -289,10 +295,12 @@ Requirements
    ``.github/skills/`` free of profile skills), installs ``.syspilot/LICENSE``
    (plus conditional ``NOTICE``) and verifies committed-tree persistence after
    integration, additively ignores ``.github/agents/`` unless pre-tracked, and
-   creates the 3 root + 6 ``Role@Crew1`` Actors via ``jarvis_createActor`` (with
-   root-only manual fallback and ``exception-only`` onboarding consent for
-   pre-existing Actors) with rendered seeds matching
-   ``SYSP_REQ_PROFILE_GENERIC_PACKAGE``.
+   creates the 2 root Actors, ``Research@Lab`` in ``<repo>.worktrees/Lab``
+   (without a ``Lab`` Resource Mutex lock), and 6 ``Role@Crew1`` Actors via
+   ``jarvis_core_createActor`` (legacy alias ``jarvis_createActor``; checking
+   deferred tools before blocking, with root-only manual fallback and
+   ``exception-only`` onboarding consent for pre-existing Actors) with
+   rendered seeds matching ``SYSP_REQ_PROFILE_GENERIC_PACKAGE``.
 
 .. vc:: Generic Setup handoff matches ontology-free completion
    :id: SYSP_VC_PROFILE_GENERIC_SETUP_3
@@ -302,7 +310,9 @@ Requirements
    ``profiles/generic/setup-admin.md`` integrates into ``{integration branch}``
    before sending ``Installation complete, welcome to this project`` to
    ``Project Manager`` with ``flight_profile = "generic"``, confirmed
-   branches, and installed Contracts, and without an ontology-fit prompt.
+   branches, and installed Contracts, without an ontology-fit prompt, and
+   (when installed) with the optional one-sentence ``model-considerations``
+   note.
 
 .. req:: Generic Optional Migration Contract
    :id: SYSP_REQ_PROFILE_GENERIC_MIGRATION

@@ -75,11 +75,14 @@ leave before new actors arrive, for the reason given under Pitfalls.
    worktree's ignore policy. Verify the
    Resource Mutex entries for `Crew1`, the distinct branch names, and
    `release-slot`; use the main VS Code window for all Actors.
-5. **Create missing Actors in the right checkout.** Keep root Project Manager,
-   Research, and Admin in the main checkout. Put the six execution Actors in
-   `Crew1`, addressed as `Role@Crew1`. If the creation tool is unavailable,
-   **ACTORS** `+` can create only root Actors. Enable
-   `jarvis_core_createActor` in the tool picker before creating crew Actors.
+5. **Create missing Actors in the right checkout.** Keep root Project Manager
+   and Admin in the main checkout. Put `Research@Lab` in
+   `<repo>.worktrees/Lab` (no `Lab` mutex or docs env), and put the six
+   execution Actors in `Crew1`, addressed as `Role@Crew1`. Check deferred tools
+   before blocking on any missing Jarvis tool. If the creation tool is
+   unavailable, **ACTORS** `+` can create only root Actors (`Admin` and
+   `Project Manager`). Enable `jarvis_core_createActor` in the tool picker
+   before creating `Research@Lab` and crew Actors.
    Check registered Actor addresses and metadata separately from
    `Crew1`'s registration in `git worktree list --porcelain`. Neither
    listing shows a live session's working directory. If configuring the

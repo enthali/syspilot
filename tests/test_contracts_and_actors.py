@@ -293,7 +293,7 @@ class ContractStructureTests(unittest.TestCase):
                 self.assertIn("`checked @ <plan-sha>`", definitions)
                 creation_rule = next(
                     part for part in actor_rules.split(". ")
-                    if "`jarvis_createActor`" in part
+                    if "`jarvis_core_createActor`" in part
                 )
                 for marker in ("without", "`initialMessage`", "opening chats"):
                     self.assertIn(marker, creation_rule)

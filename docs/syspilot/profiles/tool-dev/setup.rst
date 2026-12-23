@@ -278,12 +278,15 @@ installation steps.
    :realized_by: profiles/tool-dev/setup-admin.md
 
    At the start of Admin Setup, Admin shall check its own required session
-   tools (Jarvis Actor/messaging tools — callable ``jarvis_createActor``,
-   picker ``#jarvis_core_createActor`` — and host file/terminal tools needed
-   for Setup) and surface any missing tool as a concrete blocker with guidance
-   for the User to enable it in the Admin session (noting that the VS Code
-   workspace window running Jarvis must remain open for extension LM tools to
-   reach the Actor chat) and resume.
+   tools (Jarvis Actor/messaging tools — exact tool name
+   ``jarvis_core_createActor``, legacy alias ``jarvis_createActor``, picker
+   ``#jarvis_core_createActor`` — and host file/terminal tools needed for
+   Setup). Before blocking on a missing Jarvis tool, Admin shall search
+   deferred tools (for example via tool search). Any tool still missing shall
+   surface as a concrete blocker with guidance for the User to enable it in
+   the Admin session (noting that the VS Code workspace window running Jarvis
+   must remain open for extension LM tools to reach the Actor chat) and
+   resume.
 
    Before installation work, Admin shall check Python 3.13 or newer, ``uv`` and
    Sphinx-Needs in the actual execution host and environment, recording exact
@@ -344,10 +347,14 @@ installation steps.
    topology (``SYSP_REQ_ACTOR_WORKTREES``) across the eight persistent roles,
    with no Setup actor and unrelated Actors preserved:
 
-   - three root Actors on the main repository checkout: root ``Admin`` in
-     Bootstrap, plus ``Project Manager`` and ``Research`` in Admin Setup; and
+   - two root Actors on the main repository checkout: root ``Admin`` in
+     Bootstrap, plus ``Project Manager`` in Admin Setup;
+   - ``Research@Lab`` in its own isolated Git worktree at
+     ``<repo>.worktrees/Lab`` (created via ``jarvis_core_createActor`` with
+     ``worktree: "Lab"`` and ``createWorktree: true``; no ``Lab`` Resource
+     Mutex lock and no dedicated documentation environment); and
    - six execution Actors in the default ``Crew1`` Git worktree at
-     ``<repo>.worktrees/Crew1`` (created via ``jarvis_createActor``
+     ``<repo>.worktrees/Crew1`` (created via ``jarvis_core_createActor``
      with ``worktree: "Crew1"`` and ``createWorktree: true``; adding ``Crew2``+
      later uses identical mechanics): ``Architect@Crew1``, ``Admin@Crew1``,
      ``Developer@Crew1``, ``Technical Writer@Crew1``, ``Tester@Crew1`` and
@@ -382,7 +389,8 @@ installation steps.
    with a concrete blocker instructing the User to enable the setting without
    editing User or project settings, and never silently skip Resource Mutex
    setup.
-   Creation shall use ``jarvis_createActor`` once per non-manually-created
+   Creation shall use ``jarvis_core_createActor`` (legacy alias
+   ``jarvis_createActor``) once per non-manually-created
    Actor, with exact name and summary, and no ``initialMessage`` except for
    root ``Admin`` in Bootstrap under ``SYSP_REQ_SETUP_ADMIN_DELIVERY``.
    Setup shall write no other Actor's ``actor.yaml`` or ``context.md``.
@@ -477,24 +485,27 @@ installation steps.
    ``Role@Crew1``) and metadata paths under configured ``jarvis.actors.folder``
    (without assuming crew Actor metadata directories sit inside
    ``<repo>.worktrees/Crew1``), and shall independently verify via
-   ``git worktree list --porcelain`` that ``<repo>.worktrees/Crew1`` exists as
-   a registered Git worktree of the repository (including when crew Actors were
-   pre-existing). Setup shall state as an evidence limit that creation return
+   ``git worktree list --porcelain`` that ``<repo>.worktrees/Lab`` and
+   ``<repo>.worktrees/Crew1`` exist as registered Git worktrees of the
+   repository (including when those Actors were pre-existing). Setup shall
+   state as an evidence limit that creation return
    values and ``jarvis_listActors`` confirm metadata and registration only and
    do not establish an observed live session working directory until an Actor
    session runs. Resumed Setup shall retain its before scan.
 
-   When ``jarvis_createActor`` is missing: for root Actors (root ``Admin``
-   in Bootstrap; root ``Project Manager`` and ``Research`` in Admin Setup),
-   Setup shall offer ACTORS ``+`` with the exact name and rendered summary text
-   as a manual fallback. For ``Crew1`` worktree Actors (``Role@Crew1``),
-   because ACTORS ``+`` in Jarvis Core invokes ``jarvis.newActor`` without a
-   worktree parameter and rejects ``@`` in names, Setup shall not offer ACTORS
-   ``+`` for ``Crew1`` Actors; instead, missing ``jarvis_createActor`` shall
-   stop with a concrete blocker instructing the User to enable
-   ``#jarvis_core_createActor`` in the Admin chat tool picker (with the
-   workspace window running Jarvis open) and resume so ``Crew1`` Actors are
-   created through ``jarvis_createActor`` with ``worktree: "Crew1"`` and
+   When ``jarvis_core_createActor`` (legacy alias ``jarvis_createActor``) is
+   still missing after checking deferred tools: for root Actors (root
+   ``Admin`` in Bootstrap; root ``Project Manager`` in Admin Setup), Setup
+   shall offer ACTORS ``+`` with the exact name and rendered summary text as a
+   manual fallback. For worktree Actors (``Research@Lab`` and
+   ``Role@Crew1``), because ACTORS ``+`` in Jarvis Core invokes
+   ``jarvis.newActor`` without a worktree parameter and rejects ``@`` in names,
+   Setup shall not offer ACTORS ``+`` for worktree Actors; instead, missing
+   ``jarvis_core_createActor`` shall stop with a concrete blocker instructing
+   the User to enable ``#jarvis_core_createActor`` in the Admin chat tool
+   picker (with the workspace window running Jarvis open) and resume so
+   ``Research@Lab`` and ``Crew1`` Actors are created through
+   ``jarvis_core_createActor`` with ``worktree: "Lab"`` / ``"Crew1"`` and
    ``createWorktree: true``.
    Manual creation of root Actors shall count only expected root names absent
    before, every path its rendered summary names (in Admin Setup) and explicit
@@ -542,18 +553,19 @@ installation steps.
    The configured-folder before scan precedes tool checks and survives resume;
    it is not claimed as an equivalent Jarvis listing.
 
-.. vc:: Manual Actor creation applies only to root Actors and blocks missing Crew1 creation tools
+.. vc:: Manual Actor creation applies only to root Actors and blocks missing worktree creation tools
    :id: SYSP_VC_SETUP_ACTORS_4
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
    Manual ACTORS ``+`` fallback applies only to root Actors (``Admin``,
-   ``Project Manager``, ``Research``) with User confirmation, before-scan
+   ``Project Manager``) with User confirmation, before-scan
    absence and every path of the rendered summary; ambiguity or missing paths
-   blocks without Setup writing Actor files. Missing ``jarvis_createActor``
-   for ``Crew1`` worktree Actors does not offer ACTORS ``+`` and blocks with
-   guidance to enable ``#jarvis_core_createActor`` (with the workspace window
-   open) and resume.
+   blocks without Setup writing Actor files. Missing ``jarvis_core_createActor``
+   (legacy alias ``jarvis_createActor``) after checking deferred tools for
+   worktree Actors (``Research@Lab`` and ``Role@Crew1``) does not offer ACTORS
+   ``+`` and blocks with guidance to enable ``#jarvis_core_createActor`` (with
+   the workspace window open) and resume.
 
 .. vc:: Actor creation sends only declared continuation and consented onboarding messages
    :id: SYSP_VC_SETUP_ACTORS_5
@@ -628,20 +640,25 @@ installation steps.
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   Jarvis discovery lists all nine installed Actors (three root Actors:
-   ``Project Manager``, ``Research``, ``Admin``; and six ``Crew1`` Actors:
+   Jarvis discovery lists all nine installed Actors (two root Actors:
+   ``Project Manager``, ``Admin``; ``Research@Lab`` in
+   ``<repo>.worktrees/Lab``; and six ``Crew1`` Actors:
    ``Architect@Crew1``, ``Admin@Crew1``, ``Developer@Crew1``,
    ``Technical Writer@Crew1``, ``Tester@Crew1``, ``Quality@Crew1``) within the
    allowed 60-second wait, accepting unrelated Actors.
 
-.. vc:: Setup creates the Crew1 worktree crew and declares Resource Mutex resources
+.. vc:: Setup creates the Lab and Crew1 worktrees and declares Resource Mutex resources
    :id: SYSP_VC_SETUP_ACTORS_12
    :status: approved
    :verifies: SYSP_REQ_SETUP_ACTORS
 
-   Admin Setup creates the six ``Role@Crew1`` Actors via
-   ``jarvis_createActor`` with ``worktree: "Crew1"`` and
-   ``createWorktree: true`` at ``<repo>.worktrees/Crew1``, prepares the
+   Admin Setup creates ``Research@Lab`` via ``jarvis_core_createActor`` with
+   ``worktree: "Lab"`` and ``createWorktree: true`` at
+   ``<repo>.worktrees/Lab`` (without a ``Lab`` Resource Mutex lock or
+   dedicated documentation environment), creates the six ``Role@Crew1`` Actors
+   via ``jarvis_core_createActor`` (legacy alias ``jarvis_createActor``) with
+   ``worktree: "Crew1"`` and ``createWorktree: true`` at
+   ``<repo>.worktrees/Crew1``, prepares the
    ``Crew1`` environment per ``SYSP_REQ_SETUP_ONTOLOGY`` (from the pinned
    release's ``profiles/tool-dev/scaffold/requirements.txt`` for a pristine
    target, or preserving an existing environment by reusing a shared one or
@@ -1017,6 +1034,10 @@ installation steps.
    ``{integration branch}``, selected ontology/path, installed
    Contracts and first-project guidance to explain ontology artifact types,
    statuses and relationships and ask whether they fit.
+   When ``model-considerations.md`` is installed, the handoff includes one
+   optional sentence noting that Project Manager can offer it after Setup and
+   ontology review (best run after the first Change with own statistics, or
+   when model drift or offering changes occur).
    Acceptance shall continue normal intake without an ontology Change;
    requested adjustment shall require a normal Change before modification,
    using the existing Ontology skill only as technical guidance.
@@ -1047,7 +1068,8 @@ installation steps.
 
    The completion message carries the installation summary, confirmed
    ``{release branch}`` and ``{integration branch}``, selected ontology
-   and path, installed Contracts and first-project guidance.
+   and path, installed Contracts, first-project guidance, and (when
+   installed) the optional one-sentence ``model-considerations`` note.
 
 .. req:: Later Setup Baseline Updates
    :id: SYSP_REQ_SETUP_UPDATES

@@ -176,7 +176,10 @@ default and copied without branch-placeholder substitution to `docs/<Project
 name> Contracts/model-considerations.md`), without a separate prompt, standalone
 guide copy, or `model:` line writes during Setup. Syspilot itself keeps
 [Model Considerations](Syspilot%20Contracts/model-considerations.md) as its
-Contract definition and Part 2 template.
+Contract definition and Part 2 template. When `model-considerations.md` is
+installed, the Project Manager handoff includes one optional note suggesting a
+refresh after the first Change with own statistics, or when model drift or
+offering changes occur.
 
 Under `tool-dev`, the successful handoff identifies the selected ontology and
 its configured path. The Project Manager explains its artifact types, statuses,
@@ -200,7 +203,8 @@ Keep those evidence limits separate from the supported installation steps in
 
 The main checkout runs Setup on a dedicated branch and stays on the confirmed
 integration branch after `Integration & Crew1 Sync`. It hosts root Project
-Manager, Research, and Admin. Setup creates `Crew1` at
+Manager and Admin. Setup places `Research@Lab` in `<repo>.worktrees/Lab` (with
+no `Lab` mutex or docs environment) and creates `Crew1` at
 `<repo>.worktrees/Crew1`. Use `Role@Crew1` for the six crew Actors;
 `Admin` and `Admin@Crew1` share a role card but have different scopes.
 Root Admin manages repo-wide infrastructure, worktrees, and the resource
@@ -208,9 +212,10 @@ pool; crew Admin manages its worktree and starts Release execution.
 
 Jarvis stores Actor metadata under `jarvis.actors.folder` (`.jarvis/actors/`
 by default). Setup checks registered addresses and metadata with
-`jarvis_listActors` and independently confirms that `Crew1` is registered
-with `git worktree list --porcelain`, even for pre-existing crew Actors.
-These checks do not show where a live Actor session is running.
+`jarvis_listActors` and independently confirms that the `Lab` and `Crew1`
+worktrees are registered with `git worktree list --porcelain`, even for
+pre-existing worktree Actors. These checks do not show where a live Actor
+session is running.
 
 Setup identifies the actual enclosing Git worktree for every recorded Actor
 directory, including paths physically inside the main checkout that belong
@@ -218,12 +223,15 @@ to nested repositories. If the enclosing worktree is the main checkout,
 Setup adds an ignore entry only if needed and verifies the directory is
 ignored. If there is no enclosing worktree, Setup records that the directory
 is outside Git and adds no entry. In any other worktree, including a nested
-repository or `Crew1`, Setup checks the ignore state without changing the
-rules. Setup blocks if a main-checkout path cannot be ignored or a path in
+repository, `Lab`, or `Crew1`, Setup checks the ignore state without changing
+the rules. Setup blocks if a main-checkout path cannot be ignored or a path in
 another worktree is not ignored.
 
-If only the Actor creation tool is missing, **ACTORS** `+` is a fallback
-for root Actors only. Crew creation blocks until you enable
+Stage 2 checks deferred tools (e.g. via tool search) before blocking on any
+missing Jarvis tool, and creates Actors through `jarvis_core_createActor`
+(legacy alias: `jarvis_createActor`). If only the Actor creation tool is
+missing, **ACTORS** `+` is a fallback for root Actors (`Admin` and `Project
+Manager`) only. `Research@Lab` and `Crew1` creation blocks until you enable
 `#jarvis_core_createActor` in the Admin chat tool picker and resume Setup.
 
 Setup declares `Crew1`,
