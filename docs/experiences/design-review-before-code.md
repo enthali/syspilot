@@ -1,4 +1,4 @@
-# Design Review Before Code: Letting the Developer Ask "What Can We Drop?"
+# What Can We Drop?
 
 **Topic:** Adding one short simplicity round before implementation, a Round-3 look-back when reviews stall, and keeping resolved findings visible
 
