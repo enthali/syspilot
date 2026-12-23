@@ -1,6 +1,6 @@
 # Change Contract: Generic Migration Contract Improvements (#67, #68, #69)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -39,8 +39,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -64,9 +64,21 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ c2bdbc1 |
 | **Acceptance Testing** | Tester | Domain checks, adversarial walkthroughs covering #67/#68/#69, and one full-suite gate prove the outcome. | Quality | checked @ 125f994 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ ae8fbdc |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ e9389eb |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `ae8fbdc` and handed off at `79b810d`.
+Squash integration `e9389eb` has the same diff as `f2ccdc1..79b810d`
+and was pushed to `origin/development` with User approval. Acceptance
+evidence covers the strict docs build (91 sources, 0 warnings), 3 rounds
+of adversarial review (including the first live K48 Round-3 `Look-back`
+via subagent), and the full test suite (93/93, 0 skips). Usage
+statistics were recorded locally in
+`.syspilot/stats/generic-migration-issues-stat.md` (start gate
+`4d0ab46`; 686.1 AIU, 197 calls, 59m 14s active time, 3 sub-agent calls).
 
 ### Impact
 

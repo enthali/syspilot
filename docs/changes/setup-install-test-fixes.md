@@ -1,6 +1,6 @@
 # Change Contract: Setup Fixes from Live Install Test (K50)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager@<br>
@@ -32,8 +32,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -57,9 +57,20 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ b2d8832 |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ 7f2734d |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ b7c2ede |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 49deb90 |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `b7c2ede` and handed off at `87d71b2`.
+Squash integration `49deb90` has the same diff as `f2ccdc1..87d71b2`
+and was pushed to `origin/development` with User approval. Combined
+strict docs build passed; `docs/getting-started.md` was synced to the
+simplified install prompt from `b05ace4` so
+`ContractStructureTests` passes cleanly alongside K51. Usage statistics
+were recorded locally in `.syspilot/stats/setup-install-test-fixes-stat.md`
+(start gate `142d88c`; 744.2 AIU, 130 calls, 37m 13s active time).
 
 ### Impact
 

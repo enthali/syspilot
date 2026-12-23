@@ -59,14 +59,11 @@ chat session in your own project and send this prompt:
 ```text
 Install Syspilot into this project.
 
-1. If I did not name an explicit SemVer version tag, look up the published
-   SemVer version tags of https://github.com/enthali/syspilot and select the
-   latest one automatically (stop with a concrete blocker if tags cannot be
-   queried).
+1. Look up the published SemVer version tags of https://github.com/enthali/syspilot and select the
+   latest one.
 2. Fetch `profiles/bootstrap.md` from that exact tag.
 3. Save it unchanged as `.syspilot/bootstrap.md` in this project.
-4. Follow Bootstrap. It owns every further step,
-   question, blocker, and the final handoff.
+4. Follow the steps in the Bootstrap. 
 ```
 
 That is the whole entry point, and it is deliberately this small. When you do
