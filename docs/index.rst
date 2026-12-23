@@ -27,29 +27,6 @@ the big picture, :doc:`change-contract` for the process in motion,
 and maintenance.
 
 
-Syspilot Actors & Processes
----------------------------
-
-.. toctree::
-   :maxdepth: 2
-   :caption: SYSPILOT
-
-   Syspilot Specification <syspilot/index>
-   Syspilot Actors/index
-   Syspilot Contracts/index
-   Syspilot Ontology <Syspilot Ontology/ontology>
-
-
-Traceability
-------------
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Traceability
-
-   traceability/index
-
-
 User Guides
 -----------
 
@@ -67,6 +44,32 @@ User Guides
    upgrade
    methodology
    branching
+
+
+Syspilot Actors & Processes
+---------------------------
+
+How Syspilot itself works as a project: its working roles, its processes and
+Contract templates, and the ontology behind them.
+
+.. toctree::
+   :maxdepth: 2
+   :caption: SYSPILOT
+
+   Syspilot Actors/index
+   Syspilot Contracts/index
+   Syspilot Ontology <Syspilot Ontology/ontology>
+
+
+Specification & Traceability
+----------------------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Specification & Traceability
+
+   Syspilot Specification <syspilot/index>
+   traceability/index
 
 
 Reference
