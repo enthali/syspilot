@@ -11,8 +11,15 @@ The processes below are this project's own. Adopting projects receive the select
 
 ## Processes
 
+- [Contract Documents](contract-documents.md)
+- [Change Contract](change.md)
+- [Update Contract](update.md)
+- [Release Contract](release.md)
+- [Process Change Contract](process-change.md)
+- [Model Considerations Contract](model-considerations.md)
+
 ```{toctree}
-:maxdepth: 1
+:hidden:
 
 contract-documents
 change
