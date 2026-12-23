@@ -1,6 +1,6 @@
 # Change Contract: Promote Design Review, Round-3 Look-back, and Retained Findings
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager@<br>
@@ -32,8 +32,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | release after closure push |
+| development | Project Manager | held for integration and push; release after closure push |
 
 ## Intent
 
@@ -60,9 +60,23 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ a556b08 |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ cf1b1cb |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ f1dc2ec |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 4d6d050 |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `f1dc2ec` and handed off at `6ec87a4`.
+Squash integration `4d6d050` has the same diff as `d2ded33..6ec87a4`
+and was pushed to `origin/development` with User approval. Acceptance
+evidence covers the strict documentation build (91 sources, 0 warnings,
+`doc_lacks_includes: passed`), `test_docs_build.py` (4/4), the full test
+suite (93/93, 0 skips), byte-identical `contract-documents.md` across
+all three locations, and `(10, 9, 9)` Goal counts across canonical and
+profile `change.md` templates. Usage statistics were recorded locally in
+`.syspilot/stats/promote-change-review-rules-stat.md` (start gate
+`f3a6402`; 738.2 AIU, 100 calls, 26m 02s active time, 28m 47s wall
+clock).
 
 ### Impact
 
