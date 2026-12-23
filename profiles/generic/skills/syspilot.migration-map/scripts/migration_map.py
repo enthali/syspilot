@@ -25,6 +25,23 @@ def _path_list(unit, field):
     return values
 
 
+def _optional_path_list(unit, field):
+    if field not in unit:
+        return []
+    value = unit[field]
+    if isinstance(value, str) and value:
+        values = [value]
+    elif isinstance(value, list) and all(isinstance(item, str) and item for item in value):
+        values = value
+    else:
+        raise MigrationMapError(f"unit {unit.get('id')!r}: {field} must be a string or string list")
+    if any("\x00" in item for item in values):
+        raise MigrationMapError(f"unit {unit.get('id')!r}: {field} paths cannot contain NUL")
+    if len(set(values)) != len(values):
+        raise MigrationMapError(f"unit {unit.get('id')!r}: duplicate path in {field}")
+    return values
+
+
 def _resolve_paths(root, unit_id, values):
     resolved = []
     for value in values:
@@ -74,8 +91,18 @@ def load_units(root, map_path):
 
         source = _path_list(raw, "source")
         target = _path_list(raw, "target")
+        allow_empty = _optional_path_list(raw, "allow_empty")
         source_paths = _resolve_paths(root, unit_id, source)
         target_paths = _resolve_paths(root, unit_id, target)
+        allow_empty_paths = _resolve_paths(root, unit_id, allow_empty)
+        target_set = set(target_paths)
+        if len(set(allow_empty_paths)) != len(allow_empty_paths):
+            raise MigrationMapError(f"unit {unit_id!r}: duplicate resolved path in allow_empty")
+        for empty_raw, empty_path in zip(allow_empty, allow_empty_paths):
+            if empty_path not in target_set:
+                raise MigrationMapError(
+                    f"unit {unit_id!r}: allow_empty path is not a declared target of this unit: {empty_raw}"
+                )
         for source_path in source_paths:
             if not source_path.is_file():
                 raise MigrationMapError(f"unit {unit_id!r}: source file does not exist: {source_path}")
@@ -84,9 +111,11 @@ def load_units(root, map_path):
             "id": unit_id,
             "source": source,
             "target": target,
+            "allow_empty": sorted(allow_empty),
             "deps": deps,
             "_source_paths": source_paths,
             "_target_paths": target_paths,
+            "_allow_empty_paths": set(allow_empty_paths),
         }
 
     for unit_id, unit in units.items():
@@ -147,12 +176,14 @@ def strongly_connected_components(units):
     return components
 
 
-def classify_status(paths):
+def classify_status(paths, allow_empty_paths=frozenset()):
     if any(not path.is_file() for path in paths):
         return "missing"
-    contents = [path.read_bytes() for path in paths]
-    if any(not content.strip() for content in contents):
-        return "empty"
+    for path in paths:
+        if path in allow_empty_paths:
+            continue
+        if not path.read_bytes().strip():
+            return "empty"
     return "done"
 
 
@@ -189,7 +220,7 @@ def build_report(root, units):
                 heapq.heappush(ready_components, (components[dependent], dependent))
 
     statuses = {
-        unit_id: classify_status(unit["_target_paths"])
+        unit_id: classify_status(unit["_target_paths"], unit["_allow_empty_paths"])
         for unit_id, unit in units.items()
     }
     manifest = []
@@ -206,6 +237,7 @@ def build_report(root, units):
             "id": unit_id,
             "source": unit["source"],
             "target": unit["target"],
+            "allow_empty": unit["allow_empty"],
             "deps": sorted(unit["deps"]),
             "wave": waves[own],
             "cyclic": len(components[own]) >= 2,

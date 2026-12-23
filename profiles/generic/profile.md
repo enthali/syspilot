@@ -17,7 +17,10 @@ even in a one-crew Retro. After consolidation, the Project Manager queues
 deferral, or failure; dispatch does not prove compaction completed.
 
 In the Migration Contract, the crew Architect owns feasibility assessment;
-Research may contribute through a read-only consultation.
+Research may contribute through a read-only consultation. Its template
+includes a pre-implementation `### Evidence Matrix`, and `syspilot.migration-map`
+supports per-unit `allow_empty` target declarations plus a handoff and
+Goal-transition check (`check_migration_contract.py`).
 
 Git, GitHub Copilot, Jarvis Core 0.42.0 or newer, and Jarvis Flow are required.
 Python, `uv`, Sphinx-Needs, a `.venv`, an ontology, and a documentation build

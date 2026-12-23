@@ -13,7 +13,12 @@ behavioral oracle.
 - **Oracle:** byte-capable differential harness over the external interface that
   passes on the original and rejects an intentional defect.
 - **Migration map:** dependency-wave manifest consumed by
-  `syspilot.migration-map`; a unit is complete only at `done`.
+  `syspilot.migration-map`; a unit is complete only at `done`. Structural
+  target completion (including explicitly declared `allow_empty` files) is
+  distinct from behavioral verification.
+- **Evidence matrix:** pre-implementation agreement in `### Evidence Matrix`
+  distinguishing original-side oracle, target-side interface, and acceptance
+  verification scopes before implementation begins.
 - **Escalation:** immediately record a blocker and ask the Project Manager for a
   User decision when feasibility is not `migrate`, a drop exceeds approved
   scope, or behavioral divergence is unapproved.
@@ -94,6 +99,18 @@ behavioral oracle.
 
 | Wave / unit | Target | Translation / dependency evidence | Status |
 |---|---|---|---|
+
+### Evidence Matrix
+
+Agree before implementation starts. Distinguish original-side oracle,
+target-side interface, and acceptance scopes without mandating a single test
+framework.
+
+| Scope | Comparison method (`exact` / `shape-only` / `error-only`) & limits | Nondeterministic fields & approved normalization | Test environment | Approved divergences | Decision owner |
+|---|---|---|---|---|---|
+| Original-side oracle | | | | | |
+| Target-side interface | | | | | |
+| Acceptance | | | | | |
 
 ### Port And Acceptance Verification
 
