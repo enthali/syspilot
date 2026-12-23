@@ -12,6 +12,8 @@
 
 ### Changes
 
+14 Change Contracts integrated and thoroughly tested in this release.
+
 **How your team works**
 
 - **Design Review before implementation:** Before writing code or changing templates, the Developer checks for simpler alternatives in a short, one-round Design Review that the Architect decides on.
@@ -54,6 +56,8 @@
 *2026-12-17*
 
 ### Changes
+
+21 Change Contracts integrated and thoroughly tested in this release.
 
 **How your team works**
 
