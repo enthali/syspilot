@@ -6,38 +6,46 @@
 > consistent; CalVer was a brief interlude, reverted per the Release Agent
 > Tailoring Workflow (see `release-agent-tailoring-semver`).
 
-## v0.14.0 - Reviewed updates, Core/profile boundary, and promoted review rules
+## v0.14.0 - Reviewed Updates, Clearer Product Boundaries, and Simpler Reviews
 
-### Summary
+*2026-12-23*
 
-This minor release decouples GitHub Pages from release publication, separates
-Core and Flight Profile specifications from Syspilot's local working artifacts,
-ships the `update.md` Update Contract and optional `syspilot.needs-check` oracle
-skill, converges both ontologies, promotes the validated Change review rules,
-and resolves Setup and generic Migration issues.
+### Changes
 
-### Changes, in integration order
+**Updating an existing project**
 
-- **Release workflow without Pages** — The release workflow publishes only a GitHub Release after validation, the strict documentation build, and release QA pass; Pages deployment is no longer part of release publication.
-- **Core and Flight Profile specification boundary** — The product specification groups Stories under Core, Tool Development, and Generic Product Areas (`area` / `AREA_`) and traces product requirements to shared or shipped artifacts rather than Syspilot's local working copies, while keeping flat `tool-dev` projects valid.
-- **Subagents minimum index** — Both shipped `model-considerations.md` templates lower the `Subagents` minimum Artificial Analysis Intelligence Index from `35` to `30`.
-- **Update Contract** — Both shipped Flight Profiles include a two-part `update.md` Update Contract registered in `profile.toml` and `contracts/index.md` for reviewed baseline updates with a per-artifact delta, User approval before edits, inherited-failure separation, and approved read-only pinned governing references when either local governing file is absent.
-- **Standalone manual Pages workflow and SHA pinning** — A separate `workflow_dispatch`-only workflow (`.github/workflows/pages.yml`) builds and deploys a chosen `vMAJOR.MINOR.PATCH` tag to GitHub Pages outside release execution; all third-party actions in both `.github/workflows/pages.yml` and `.github/workflows/release.yml` are pinned to full 40-character commit SHAs.
-- **Optional Needs-Check oracle skill** — The `tool-dev` profile ships the read-only `syspilot.needs-check` Actor-Skill (`check_contract_needs.py`), dynamically reading the active ontology to compare changed Sphinx-Needs against the active Change Contract in `after-validation` or `verification-only` mode.
-- **Ontology convergence** — Both the active Syspilot ontology and the shipped `tool-dev` ontology require Stories to point to a Product Area (with `AREA_CORE` as the Core home), enable `doc_lacks_includes` enforcement, and add the optional `relates_to` link.
-- **Update Contract polish and waiver parity** — The `update.md` templates and guides add trusted-repository pinning, untagged-pin approval (`source_tag = ""`), commit-object reads, `project-owned equivalent` artifacts, profile-scoped delta diffs, explicit decisions for User-owned parameters, guided walkthroughs, and the single `Delta and Pin Check` approval gate; `syspilot.needs-check` enforces non-empty parenthesized `n/a (<reason>)` waivers and documents 7–40 lowercase hex SHAs.
-- **One-line positive HANDOFF example** — `.github/instructions/syspilot.contract-handling.instructions.md` and both shipped profile copies include a minimal one-line `HANDOFF` example targeting the single Actor assigned in `Current responsibility`.
-- **Generic Migration Contract improvements (`#67`, `#68`, `#69`)** — `migration_map.py` supports explicitly declared empty target files (`allow_empty`), `check_migration_contract.py` mechanically checks committed Migration Contract handoffs and Goal transitions with strict input rejection, and `profiles/generic/contracts/migration.md` adds a pre-implementation `### Evidence Matrix`.
-- **Live Setup fixes** — Both `setup-admin.md` templates and roster files place `Research@Lab` in `<repo>.worktrees/Lab` (without a mutex or docs environment), check deferred tools before blocking on missing `jarvis_core_createActor` (noting the legacy alias once and restricting `ACTORS +` fallback to root `Admin` and `Project Manager`), and include an optional one-sentence `model-considerations.md` refresh note in the Project Manager handoff when installed.
-- **Simplified install prompt** — `README.md` and `docs/getting-started.md` streamline the initial installation prompt.
-- **Promoted Change review rules** — Both shipped `change.md` templates, `contract-documents.md` copies, product specification, and guides promote the one-round `Design Review` Goal before `Implementation` (`Developer` / `Architect` exception, `"none"` row vs `n/a (<reason>)`, independent of `Infrastructure Impact`), the Round-3 `Look-back` when findings remain open, and retained `resolved @ <sha>` findings (citing the resolving working-branch commit).
+- **A reviewed update path:** Both shipped profiles now include an Update Contract, so moving to a newer Syspilot release happens as a reviewed change with a visible diff before anything is touched. If an older setup is missing the update files, you can approve read-only copies from the target release to get started.
+- **Clearer, safer update decisions:** Updates now start from your configured trusted repository, read baseline files from pinned commits, and focus the review on your profile's changes. Admin walks you through non-mechanical choices in chat before one approval gate, and changes to your own settings (such as minimum model scores) always wait for your decision. The optional needs-check skill also requires a clear reason for waivers.
 
-### Known limitations
+**Clearer product specification and ontologies**
+
+- **Product promises separated from Syspilot's own setup:** The specification now groups what Syspilot promises under Core, Tool Development, and Generic instead of mixing them with Syspilot's own working process. Flat projects remain valid, while larger ones can organize stories by product area.
+- **Aligned specification rules:** Syspilot's own ontology and the Tool Development starting ontology now follow the same structure: stories belong to a product area, every documentation page must link to the requirements it explains, and an optional link connects related items.
+
+**Setup and everyday work**
+
+- **Smoother first-time setup:** Setup now puts `Research` in its own `Lab` worktree, checks for deferred Jarvis tools before stopping on a missing actor-creation tool, and adds one optional note reminding the Project Manager that model choices can be refreshed after your first change.
+- **Shorter install prompt:** The README and Getting Started guide now give a simpler prompt for setting up a new project.
+- **Lower minimum score for subagents:** Both shipped Model Considerations templates lower the default minimum score for subagents from `35` to `30`, opening up more cost-effective model choices.
+- **Shorter handoff messages:** The contract-handling instructions in both profiles now show a one-line handoff example sent to the single next owner, keeping messages brief and avoiding unnecessary wake-ups.
+
+**Better reviews and checks**
+
+- **Simpler designs and calmer reviews:** Change Contracts in both profiles now include a short Design Review before implementation to look for simpler options, a Round-3 look-back if findings stay open, and kept `resolved` findings so review history stays visible after merging.
+- **Optional check for changed requirements:** The Tool Development profile now ships `syspilot.needs-check`, an optional read-only skill that checks whether changed specification items match the active Change Contract before merge.
+- **Easier migrations in the Generic profile:** The migration map now allows explicitly declared empty target files (`#67`), a lightweight script checks committed handoffs and goal transitions (`#68`), and the Migration Contract adds a short evidence matrix to agree on comparisons before work starts (`#69`).
+
+**Release and documentation publishing**
+
+- **Releases publish only the GitHub Release:** Creating a release no longer deploys GitHub Pages in the same run, so a Pages issue can no longer leave a release half-finished.
+- **Manual Pages publishing and pinned actions:** A separate manual workflow lets you build and deploy any release tag to GitHub Pages whenever you want, and every action in both workflows is pinned to an exact commit for safer runs.
+
+### Limits
 
 - Setup requires Jarvis Core 0.42.0 or newer and the separate Jarvis Flow extension.
-- `.github/workflows/release.yml` changed since `v0.13.0` and `v0.13.0` had no comparable passing tag run (`deploy-pages` failed); revalidation triggers fire for this release.
-- Manual `workflow_dispatch` execution of `.github/workflows/pages.yml` is available only after `v0.14.0` reaches `main`, because the `github-pages` environment policy allows only `main` and `v*` tags.
-- Open GitHub issues `#67`, `#68`, and `#69` close once `v0.14.0` is published.
+- Because the release workflow changed since `v0.13.0` and `v0.13.0` did not have a passing tag run, this release needs a revalidation decision before publishing.
+- The manual GitHub Pages workflow can be run only after `v0.14.0` reaches `main`.
+- Issues `#67`, `#68`, and `#69` stay open until `v0.14.0` is published.
 
 ## v0.13.0 - Flight Profiles and goal-driven Contracts
 
