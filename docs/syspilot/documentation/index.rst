@@ -32,6 +32,16 @@ realized documents remain free of Sphinx-Needs markup.
    The shortest supported path from prerequisites to a working Syspilot
    project and first actor interaction.
 
+.. doc:: Flight Profiles Guide
+   :id: SYSP_DOC_PROFILES
+   :status: implemented
+   :realized_by: docs/profiles.md
+   :includes: SYSP_REQ_FLIGHT_PROFILE_PACKAGE, SYSP_REQ_ACTOR_SKILLS_PLACEMENT, SYSP_REQ_PROFILE_TOOL_DEV_PACKAGE, SYSP_REQ_PROFILE_TOOL_DEV_ONTOLOGY, SYSP_REQ_PROFILE_GENERIC_PACKAGE, SYSP_REQ_UPDATE_CONTRACT
+
+   How Flight Profiles package roles, Contracts, skills, and optional ontology,
+   comparing ``tool-dev`` and ``generic`` and explaining how to create an
+   external profile.
+
 .. doc:: Product Model Guide
    :id: SYSP_DOC_PRODUCT_MODEL
    :status: verified

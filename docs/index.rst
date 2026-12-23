@@ -35,6 +35,7 @@ User Guides
    :caption: User Guides
 
    getting-started
+   profiles
    product-model
    change-contract
    coding-guidelines
