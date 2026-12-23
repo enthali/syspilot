@@ -137,6 +137,13 @@ process. That gives the actor continuity without duplicating its entire
 definition. For tool-specific procedures, use [Actor-Skills](actor-skills.md)
 instead of duplicating a role.
 
+A useful pattern as memory grows is **contract-scoped memory**: put recurring,
+role-specific lessons for one Contract kind in files such as
+`memory/contract-change.md` or `memory/contract-release.md` and link them from
+`context.md` (for example, your project's lint gate, closure steps, or review
+preferences). That keeps starter seeds and Contract templates lean without
+losing habits that matter every time you run that Contract.
+
 Changes to shared product skills or base roles are product changes; changes to
 your profile's Contracts, ontology, documentation matrix, or specialist Actors
 are profile changes. Run either through the applicable Contract so ownership,
