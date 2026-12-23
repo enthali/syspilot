@@ -11,28 +11,23 @@ need?"
 ## Select a Flight Profile First
 
 Syspilot separates its shared Contract-Driven Development Core from selectable
-**Flight Profiles** under `profiles/`:
+**Flight Profiles** under `profiles/`. Before customizing individual files,
+pick the shipped profile that comes closest to your project and use it as the
+base for your own profile — or install it directly and tailor the copy:
 
 - **`profiles/tool-dev/`:** Specification-Driven Development with
   Sphinx-Needs for developer tools, VS Code extensions, CLI utilities, and
-  libraries. Includes the starting eight-type ontology, Sphinx-Needs scaffold, and
-  Impact, Ontology, MECE, Trace, Contract Statistics, Retro, and optional
-  Needs-Check (`syspilot.needs-check`) skills.
+  libraries.
 - **`profiles/generic/`:** Ontology-free Contract-Driven Development for
   audits, reports, migrations, and other repositories without Sphinx-Needs.
-  Includes neutral role cards, ontology-free Contracts (including Migration),
-  coding guidelines, Contract Statistics, Migration Map, and Retro — with no
-  Python, `uv`, Sphinx-Needs, `.venv`, or ontology gate at Setup.
-- **External profiles:** An organization or downstream project can supply a
-  self-contained profile directory following the same manifest (`profile.toml`),
-  Flight Profile Card (`profile.md`), and `setup-admin.md` interface without
-  forking Syspilot Core.
 
-Each profile is a self-contained clone-and-own package: Setup installs the
-chosen profile once and your project owns and adapts the installed Contracts,
-role cards, and ontology afterward.
+Each profile is a self-contained clone-and-own package. You can copy one to a
+directory or repository you control, adjust its role count, Contracts, skills,
+and optional ontology, and point Bootstrap to it without forking Syspilot Core.
+See [Flight Profiles](profiles.md) for the full comparison, package structure,
+and external-profile setup.
 
-## Four Levels of Project Customization
+## Four Levels of Profile Customization
 
 ### 1. Define Project Contracts
 
