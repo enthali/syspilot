@@ -134,27 +134,14 @@ the answer determines who gets to read an actor's working notes later.
 An actor's public role should stay lean and reusable. Project-specific facts
 belong in local actor memory, linked back to the public role and applicable
 process. That gives the actor continuity without duplicating its entire
-definition.
+definition. For tool-specific procedures, use [Actor-Skills](actor-skills.md)
+instead of duplicating a role.
 
-Do not edit another actor's memory. Read it for context if needed, then message
-the owner when you need action, clarification, or a decision.
-
-### Skills Carry Tool-Specific Behavior
-
-Actors describe stable responsibility; skills bind that responsibility to a tool
-or environment. Prefer a focused skill variant over a second almost-identical
-actor.
-
-See [Actor-Skills](actor-skills.md) for where skills live, how Actors index
-them in `context.md`, and how helper scripts resolve the project root.
-
-Changes to shared product skills or base roles are product changes. Changes to
+Changes to shared product skills or base roles are product changes; changes to
 your profile's Contracts, ontology, documentation matrix, or specialist Actors
 are profile changes. Run either through the applicable Contract so ownership,
-impact, and update behavior stay visible.
-
-The distinction is not paperwork. It decides who has to agree before the change
-lands, and whether the next update will quietly take it away again.
+impact, and update behavior stay visible. That decides who has to agree before
+the change lands, and whether the next update will quietly take it away again.
 
 ## Build a Learning Organization, Not a Memory Heap
 
