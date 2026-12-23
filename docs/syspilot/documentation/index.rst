@@ -79,6 +79,15 @@ realized documents remain free of Sphinx-Needs markup.
    Practical guidance for tailoring project Contracts, ontology, documentation,
    specialist Actors, local memory, and skills without losing clean updates.
 
+.. doc:: Actor-Skills Guide
+   :id: SYSP_DOC_ACTOR_SKILLS
+   :status: implemented
+   :realized_by: docs/actor-skills.md
+   :includes: SYSP_REQ_ACTOR_SKILLS_PLACEMENT
+
+   How normal skills are scoped to specific Actors under
+   ``<jarvis-actors-folder>/skills/`` and indexed in ``context.md``.
+
 .. doc:: Operations Guide
    :id: SYSP_DOC_OPERATIONS
    :status: verified

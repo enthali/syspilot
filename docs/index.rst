@@ -41,6 +41,7 @@ User Guides
    change-contract
    branching
    customization
+   actor-skills
    operations
    upgrade
    coding-guidelines

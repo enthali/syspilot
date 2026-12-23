@@ -211,7 +211,9 @@ root Actors, `../../skills/...` for crew Actors), so unrelated Actor sessions ar
 not polluted. Profile Python scripts resolve the project root from `Path.cwd()`
 or `--project-root` rather than their installed directory.
 
-Changes to shared product skills or base roles are product changes. Changes to
+Changes to shared product skills or base roles are product changes. See
+[Actor-Skills](actor-skills.md) for how skills are placed under
+`<jarvis-actors-folder>/skills/` and indexed in `context.md`. Changes to
 a customer's Contracts, ontology, documentation matrix, or specialist Actors
 are project changes. Run either through the applicable project Contract so
 ownership, impact, and update behavior stay visible.
