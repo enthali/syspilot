@@ -76,8 +76,9 @@ without forking Syspilot Core:
    `profiles/*/profile.toml` and accepts any external path that conforms to the
    same manifest and `setup-admin.md` contract.
 
-Your profile also decides its own update policy (shipped profiles provide
-`contracts/update.md` for reviewed updates — see
+Your profile may define a different number of Actors — add or remove roles to
+match the specialists your project needs. It also decides its own update policy
+(shipped profiles provide `contracts/update.md` for reviewed updates — see
 [Operations](operations.md) under "Updates Are Separate Changes").
 
 ## Next Steps
