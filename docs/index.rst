@@ -37,14 +37,14 @@ User Guides
    getting-started
    profiles
    product-model
+   methodology
    change-contract
-   coding-guidelines
-   contract-statistics
+   branching
    customization
    operations
    upgrade
-   methodology
-   branching
+   coding-guidelines
+   contract-statistics
 
 
 Syspilot Actors & Processes
