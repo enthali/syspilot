@@ -155,9 +155,10 @@ authority, memory, and a perspective that none of the base roles should pretend
 to have.
 
 `Crew1` is the default execution crew, not a separate set of roles. Add a
-worktree crew such as `Crew2` when parallel work needs its own checkout and
-resource lock. Root Admin manages the crew and resource pool; the Project
-Manager reserves a crew before assigning a Change or Release to it.
+worktree crew such as `Crew2` if you want to scale your team and run flights
+(Contracts) in parallel — simply ask root Admin to set it up. Root Admin
+manages the crew and resource pool; the Project Manager reserves a crew before
+assigning a Change or Release to it.
 
 For example, a Test Hardware Actor could own safe operation of a rig and the
 evidence it produces. Project Contracts can then include that artifact and
