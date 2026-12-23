@@ -93,6 +93,7 @@ Field Notes
    :caption: Field Notes
 
    experiences/index
+   experiences/design-review-before-code
    experiences/research-probe-before-change
    experiences/north-star-workflow-less-actors
    experiences/beyond-agent-memory
