@@ -29,7 +29,7 @@ and external-profile setup.
 
 ## Four Levels of Profile Customization
 
-### 1. Define Project Contracts
+### 1. Define Profile Contracts
 
 Contracts are the main way a project customizes actor behavior. A project can
 define Contract X for one outcome and Contract Y for another, each with its own
@@ -52,7 +52,7 @@ The Process Change example (`profiles/<selected-id>/contracts/process-change.md`
 shows one such Contract: how a project maintains its own process documents.
 It is an example to adopt and tailor, not a process Syspilot imposes.
 
-### 2. Design the Project Ontology
+### 2. Design the Profile Ontology
 
 When using a specification-backed profile such as `tool-dev`, the ontology
 defines what the project can trace: artifact types, statuses, options, and named
