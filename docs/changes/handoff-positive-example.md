@@ -27,6 +27,9 @@
 | 2026-12-23 08:10 | Quality@Crew1 | Tester@Crew1 | Checked `User Documentation` and `Example Sync` (`checked @ e96a339`, reviewed at `15717d1`). Proceed with `Acceptance Testing`. |
 | 2026-12-23 08:12 | Tester@Crew1 | Quality@Crew1 | Review `Acceptance Testing` at `02248ee`; strict build (0 warnings), `test_docs_build.py` (4/4), full suite (88/88, 0 skips), and instruction byte-identity pass. |
 | 2026-12-23 08:16 | Quality@Crew1 | Project Manager@ | Checked `Acceptance Testing` (`checked @ 02248ee`) and User accepted `User Validation` (`checked @ e099dc4`). Handing off for `Integration & Closure`. |
+| 2026-12-23 08:26 | Project Manager | Developer@Crew1 | Reopened on post-validation User feedback: keep the `HANDOFF:` prefix in all three byte-identical `syspilot.contract-handling.instructions.md` copies (`Example (to the single Actor in \`Current responsibility\`): \`HANDOFF: docs/changes/example.md at abc12345\``). Reopened `Implementation` and `Example Sync`; Quality re-checks after update. |
+| 2026-12-23 08:28 | Developer@Crew1 | Quality@Crew1 | Restored `HANDOFF:` prefix in all three byte-identical `syspilot.contract-handling.instructions.md` copies at `4083967`. 42/42 targeted tests pass and `git diff --check` is clean. Ready for Quality re-check of `Implementation` and `Example Sync`. |
+| 2026-12-23 08:30 | Quality@Crew1 | Project Manager@ | Re-checked `Implementation` and `Example Sync` (`checked @ 4083967`), and User accepted `User Validation` (`checked @ 92538aa`). Handing off for `Integration & Closure`. |
 
 ## Resources
 
@@ -49,30 +52,26 @@
 | **Architecture & Specification** | Architect | The project's impact skill script is authoritative for discovered Need IDs: `### Impact` records the query and a disposition for every reported ID, with directly identified artifacts outside the script's reach recorded separately. Affected Needs/artifacts and architecture match the settled intent; available strict build and graph checks pass. | Quality | checked @ 8313cce |
 | **Design Review** | Developer | One round before `Implementation`: `### Design Review` records up to 3 simpler alternatives (or `none`) with what each drops, and Architect records accept/reject decisions with reasons. Prototype deviation: checked by Architect rather than Quality. | Architect | checked @ 4058070 |
 | **Infrastructure Impact** | Admin | `### Infrastructure & Tooling` records directly confirmed changes or no-change assessments for affected infrastructure and tooling. | Quality | checked @ 195d48c |
-| **Implementation** | Developer | Code/templates realize the specification. | Quality | checked @ e96a339 |
+| **Implementation** | Developer | Code/templates realize the specification. | Quality | checked @ 4083967 |
 | **User Documentation** | Technical Writer | Affected guides and `doc`/`includes` links are coherent, reviewed, and build cleanly; rendered guides contain no Needs markup. | Quality | checked @ e96a339 |
-| **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ e96a339 |
+| **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ 4083967 |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ 02248ee |
-| **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ e099dc4 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 71e6334 |
+| **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 92538aa |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 3a2ae24 |
 
 ## Records
 
 ### Closure
 
-User acceptance is recorded at `e099dc4` and handed off at `c16948d`.
-Squash integration `71e6334` has the same diff as `b8fdb05..c16948d`
-and was pushed to `origin/development` with User approval. Acceptance
-evidence covers the strict documentation build (91 sources, 0 warnings),
-`test_docs_build.py` (4/4), the full test suite (88/88, 0 skips), and
-byte-identical updates across `.github/instructions/` and both profile
-copies (enforced by `test_profile_instruction_copies_are_identical`).
-This was the first live trial of K48's `Design Review` Goal; both of
-`Developer@Crew1`'s simplification suggestions were accepted at
-`4058070`. Usage statistics were recorded locally in
-`.syspilot/stats/handoff-positive-example-stat.md` (start gate
-`674216d`; 729.8 AIU, 120 calls, 42m 07s active time, 27m 22s wall
-clock).
+Initial closure: User acceptance `e099dc4`, squash `71e6334`, closure
+`a9589ec` (729.8 AIU, 120 calls, 42m 07s active time, 27m 22s wall
+clock). Reopened at `94a6446` on post-validation User feedback to keep
+the `HANDOFF:` prefix: `Developer@Crew1` updated all three
+byte-identical `syspilot.contract-handling.instructions.md` copies at
+`4083967`, `Quality@Crew1` re-approved at `7e1d196` (42/42 tests and
+strict build passing), and User accepted at `92538aa` (handed off at
+`4435264`). Delta commit `3a2ae24` restores `HANDOFF:` across all three
+instruction copies on `development`.
 
 ### Impact
 
@@ -117,7 +116,7 @@ Directly identified artifacts outside the graph:
 
 | Decision | Rationale | Commit |
 |---|---|---|
-| Accepted wording directly under `HANDOFF (SEND)`: ``Example (to the single Actor in `Current responsibility`): `docs/changes/example.md at abc12345` `` | Updated per accepted `Design Review` suggestion: matches actual crew handoff messages and the existing "send only the Contract path and commit" rule without adding prohibitions. | — |
+| Accepted wording directly under `HANDOFF (SEND)`: ``Example (to the single Actor in `Current responsibility`): `HANDOFF: docs/changes/example.md at abc12345` `` | Revised on post-validation User feedback (2026-12-23): keep the `HANDOFF:` label so handoff messages remain immediately distinguishable; keep the `at` form and no prohibitions. | — |
 | Keep `.github/instructions/syspilot.contract-handling.instructions.md` and both profile copies byte-identical. | Required by `CodingGuidelineStructureTests.test_profile_instruction_copies_are_identical` in `tests/test_contracts_and_actors.py`. | — |
 | Do not add a standalone `tests/test_*.py` file. | Existing durable domain module `tests/test_contracts_and_actors.py` already covers the instruction invariants and profile byte equality. | — |
 
@@ -151,6 +150,9 @@ Directly identified artifacts outside the graph:
 | Tester | At `13d8efc`, `git diff --stat` and `--check 8bd4c2c..HEAD`; `git diff --no-index` across all three `syspilot.contract-handling.instructions.md` copies; `python docs/docs-build.py clean`; `python docs/test_docs_build.py -v`; one `python -m unittest discover -s tests -v`. | All three instruction copies are byte-identical (`exit_codes=0,0`), adding only the accepted one-line positive `HANDOFF` example without prohibitions; `diff --check` clean. Strict build passed (91 sources, 0 schema warnings, `doc_lacks_includes: passed`); `test_docs_build.py` passed 4/4 in 0.009s; full suite passed 88/88 in 45.371s (0 skips, 0 failures). Per accepted `Design Review` and Coding Guideline #3, no prose-wording test was added; live agent compliance with the example format is outside automated checks. | `13d8efc` |
 | Quality | Review Tester's full-suite (`88/88` pass, 0 skips), `test_docs_build.py` (`4/4`), strict build (91 sources, 0 schema warnings), three-copy byte-identity, and `git diff --check` records at `54b6280`. | Recorded evidence is complete, consistent with Quality's prior checks, and explicitly bounds automated-check limits; `Acceptance Testing` approved. | `54b6280` |
 | User | User Validation of one-line positive `HANDOFF` example in `.github/instructions/syspilot.contract-handling.instructions.md` and synchronized profile copies from Crew1 worktree. | Accepted (`checked @ e099dc4`). | `e099dc4` |
+| Developer | Post-validation feedback: `python -m unittest tests.test_contracts_and_actors tests.test_flight_profiles -v`; `git diff --check`. | 42/42 targeted tests passed in 3.351 s; `git diff --check` clean. Restored `HANDOFF:` prefix across all three byte-identical `syspilot.contract-handling.instructions.md` copies (`Example (to the single Actor in \`Current responsibility\`): \`HANDOFF: docs/changes/example.md at abc12345\``). | `4083967` |
+| Quality | Post-validation re-check: `git show 4083967`; `git diff --no-index` across all 3 `syspilot.contract-handling.instructions.md` copies; `python -m unittest tests.test_contracts_and_actors tests.test_flight_profiles -v`; `python docs/docs-build.py clean`; `git diff --check` at `7e1d196`. | All 3 instruction copies are byte-identical with `HANDOFF: docs/changes/example.md at abc12345`; 42/42 targeted tests and strict build (0 warnings, `doc_lacks_includes: passed`) pass; `git diff --check` clean; `Implementation` and `Example Sync` re-approved. | `7e1d196` |
+| User | Post-validation User Validation of restored `HANDOFF:` prefix across all three byte-identical `syspilot.contract-handling.instructions.md` copies from Crew1 worktree. | Accepted (`checked @ 92538aa`). | `92538aa` |
 
 ### Findings & Final Approval
 
@@ -162,3 +164,5 @@ Directly identified artifacts outside the graph:
 | 3 | Approval | User Documentation | Quality | Approved (`checked @ e96a339`). Five linked guides remain coherent unchanged; strict build passes (91 sources, 0 warnings, 0 schema warnings, `doc_lacks_includes: passed`) with 0 Needs markup in rendered HTML. | `15717d1` |
 | 3 | Approval | Example Sync | Quality | Approved (`checked @ e96a339`). Both profile copies (`profiles/tool-dev/instructions/`, `profiles/generic/instructions/`) are byte-identical to `.github/instructions/syspilot.contract-handling.instructions.md`. | `15717d1` |
 | 4 | Approval | Acceptance Testing | Quality | Approved (`checked @ 02248ee`). Full suite (`88/88` in 45.371s, 0 skips), `test_docs_build.py` (`4/4`), strict build (`0` schema warnings, `doc_lacks_includes: passed`), three-copy byte-identity, and `git diff --check` pass. | `54b6280` |
+| 5 | Post-validation feedback | Implementation, Example Sync | Project Manager | User requested keeping the `HANDOFF:` prefix (overriding the earlier `Design Review` drop): ``Example (to the single Actor in `Current responsibility`): `HANDOFF: docs/changes/example.md at abc12345` `` across all three byte-identical `syspilot.contract-handling.instructions.md` copies. Returned to `Developer@Crew1` with Quality re-approval required. (`resolved @ 4083967`) | `c16948d` |
+| 6 | Approval | Implementation, Example Sync | Quality | Re-approved (`checked @ 4083967`). All three `syspilot.contract-handling.instructions.md` copies are byte-identical with `Example (to the single Actor in \`Current responsibility\`): \`HANDOFF: docs/changes/example.md at abc12345\``; 42/42 tests and strict build pass. | `7e1d196` |
