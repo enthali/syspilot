@@ -54,82 +54,25 @@ It is an example to adopt and tailor, not a process Syspilot imposes.
 
 ### 2. Design the Profile Ontology
 
-When using a specification-backed profile such as `tool-dev`, the ontology
-defines what the project can trace: artifact types, statuses, options, and named
-link kinds (`generic` omits an ontology altogether). Syspilot currently realizes
-its own ontology with Sphinx-Needs, as `ontology.toml` in the folder
-`docs/Syspilot Ontology/` that sits beside the specifications. A project keeps
-its ontology the same way, in `docs/<Project name> Ontology/` with a
-reader-oriented `ontology.md`. This is the currently supported realization.
+In a specification-backed profile such as `tool-dev`, the ontology defines what
+you can trace: artifact types, statuses, options, and named links (`generic`
+omits an ontology altogether). Syspilot currently realizes this with
+Sphinx-Needs (`ontology.toml` plus a hand-maintained `ontology.md` in
+`docs/<Project name> Ontology/`). The ontology describes the graph shape —
+ownership, decisions, and evidence live in the Contract.
 
-Syspilot's [ontology reference](Syspilot%20Ontology/ontology.md), like the
-`tool-dev` profile's starting ontology page (`profiles/tool-dev/ontology/ontology.md`),
-is tracked and maintained by hand beside its definition.
-The documentation build does not rewrite it. Tests check the type and link
-inventory and, after a documentation build, compare the drawn relationships
-with the built graph to catch drift without generating the page. Setup seeds
-the profile's ontology page when needed; it installs no automatic reference
-generator.
+This is the level worth slowing down for: changing the ontology reaches
+backward through everything already recorded. Treat changes as technical
+Contract work, run the strict documentation and schema build afterward, and
+resolve every warning before closing.
 
-The `[needs]` configuration declares Need types, statuses, options, and named
-link kinds. Links stored on Needs point outward; Sphinx-Needs also exports
-incoming backlinks for traversal. Neither Syspilot type-pair rules nor status
-transition metadata is required to navigate those relationships. The
-`[syspilot]` schema version is a descriptive baseline label, not a graph
-input. The ontology does not assign artifacts to actors: the applicable
-Contract declares ownership, Current responsibility, decisions, and evidence
-for each change.
-
-Syspilot's ontology and the `tool-dev` starting ontology also define minimum
-link checks:
-an area needs exactly one `tracked_by` to a root;
-a story needs exactly one `tracked_by` to an area, plus incoming
-`validates` and `implements`;
-a requirement needs incoming `verifies` and outgoing `implements`; the
-`tool-dev` starting ontology's detailed design needs incoming `verifies` and
-outgoing `details`; a documentation surface (`doc`) needs outgoing `includes`.
-Small or flat projects place every story under a single `AREA_CORE` node, so
-stories are always two incoming hops from the root.
-`specializes` and optional `relates_to` (`story -> story`) carry no warning
-obligation. A missing mandatory link fails
-the strict build; its non-quiet output names the Need and the rule key or schema ID. The
-`tool-dev` starting ontology (`profiles/tool-dev/ontology/ontology.md`) explains where each link belongs.
-The ontology's `[needs.warnings]` filters check presence, and its
-`[[needs.schema_definitions.schemas]]` rules enforce source and target types for
-`tracked_by`, `validates`, `implements`, `verifies`, and `details` (`tool-dev`
-only); they also enforce `tracked_by` parent cardinality. A link to or from the
-wrong type fails the strict build too. Neither check proves semantic
-correctness.
-
-These checks travel with a copied starting ontology. Installing Syspilot into
-a project with its own ontology adds no such obligations to that ontology.
-Agree project-specific obligations with the User and Architect through the
-applicable Change before adjusting them.
-
-This is the one level worth slowing down for. The ontology decides what the
-project is able to say about its artifacts, including the ones already written.
-Changing it is never a local edit — it reaches backwards through everything the
-project has recorded so far.
-
-Treat ontology editing as technical Contract work. Preserve unrelated project
-content, change only schema surfaces represented by the current file, and run
-the strict documentation and schema build afterward. Resolve every ontology
-warning before completing the artifact. Pristine Setup preserves an existing
-ontology. When none exists under `tool-dev`, it copies the profile's starting
-ontology (`profiles/tool-dev/ontology/ontology.md`)
-to `docs/<Project name> Ontology/`: a general-purpose starting point that adds
-a `design` level between requirements and their realization to Syspilot's
-own types. Setup does not evaluate or redesign an ontology. At handoff, the Project Manager explains the selected
-ontology's artifact types, statuses, and relationships and asks the User whether
-it fits. Acceptance continues normal intake without an ontology Change. A
-requested adjustment starts a normal Change before modification, with the
-Ontology skill used only as technical guidance inside that Change.
-
-A project can model different elements within this realization. Backend
-neutrality is an intended direction, but another backend is not currently a
-supported Syspilot capability; a future Change must establish and verify it.
-Whatever the realization, actors need explicit relationships and a validated
-model instead of reconstructing structure from prose and search results.
+See [Syspilot Ontology Reference](Syspilot%20Ontology/ontology.md) for
+Syspilot's types, links, and required checks (and
+`profiles/tool-dev/ontology/ontology.md` for the starting `tool-dev` ontology,
+which adds a `design` layer). For how Setup preserves or seeds an ontology and
+checks fit at handoff, see [Getting Started](getting-started.md). Backend
+neutrality is an intended direction; Sphinx-Needs is the currently supported
+realization.
 
 ### 3. Build the Documentation Matrix
 
@@ -198,25 +141,17 @@ the owner when you need action, clarification, or a decision.
 
 ### Skills Carry Tool-Specific Behavior
 
-Actors describe stable responsibility. Skills bind that responsibility to a
-tool or environment. When a different tool needs a different procedure, prefer
-a focused skill variant over a second almost-identical actor.
+Actors describe stable responsibility; skills bind that responsibility to a tool
+or environment. Prefer a focused skill variant over a second almost-identical
+actor.
 
-Skill placement stays binary and simple: place a skill in `.github/skills/`
-only when every Actor session needs it, and place role-specific or profile
-skills under `<jarvis-actors-folder>/skills/<name>/` (default
-`.jarvis/actors/skills/<name>/`). Only the roles that use those skills
-reference them in `context.md` via relative Markdown links (`../skills/...` for
-root Actors, `../../skills/...` for crew Actors), so unrelated Actor sessions are
-not polluted. Profile Python scripts resolve the project root from `Path.cwd()`
-or `--project-root` rather than their installed directory.
+See [Actor-Skills](actor-skills.md) for where skills live, how Actors index
+them in `context.md`, and how helper scripts resolve the project root.
 
-Changes to shared product skills or base roles are product changes. See
-[Actor-Skills](actor-skills.md) for how skills are placed under
-`<jarvis-actors-folder>/skills/` and indexed in `context.md`. Changes to
-a customer's Contracts, ontology, documentation matrix, or specialist Actors
-are project changes. Run either through the applicable project Contract so
-ownership, impact, and update behavior stay visible.
+Changes to shared product skills or base roles are product changes. Changes to
+your profile's Contracts, ontology, documentation matrix, or specialist Actors
+are profile changes. Run either through the applicable Contract so ownership,
+impact, and update behavior stay visible.
 
 The distinction is not paperwork. It decides who has to agree before the change
 lands, and whether the next update will quietly take it away again.
