@@ -55,10 +55,8 @@ behavioral oracle.
 
 ## Intent
 
-**Source baseline and target stack:** {original system, version, target stack}.<br>
-**External interface boundary:** {oracle-visible interface}.<br>
-**Approved intentional drops:** {none or explicit User-approved exclusions}.<br>
-**Observable parity outcome:** {build, oracle, edge-case, and full-suite evidence}.
+**Intent:** Port the original system to the target stack using the original as behavioral oracle.<br>
+**Oracle:** Build, differential oracle, edge-case, and full-suite evidence prove behavioral parity against approved decisions.
 
 ## Goals
 
@@ -78,6 +76,10 @@ behavioral oracle.
 ## Records
 
 ### Baseline And Decisions
+
+**Source baseline and target stack:** {original system, version, target stack}.<br>
+**External interface boundary:** {oracle-visible interface}.<br>
+**Approved intentional drops:** {none or explicit User-approved exclusions}.
 
 | Decision / drop / disposition | Owner | Evidence | Commit |
 |---|---|---|---|

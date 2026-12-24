@@ -45,11 +45,10 @@ worktree. The main checkout stays on `development`. The Contract at
 and `Resources`. The Project Manager keeps the crew lock through closure and
 hands off to the first active Goal's owner (typically `Architect@<crew>` when
 architecture or specification work is in scope). The shared `## Intent` section
-directly before `## Goals` opens with:
+directly before `## Goals` contains only two fields:
 
-- a concise **user story** stating who needs which changed truth and why;
-- the **scope** boundary; and
-- the **observable outcome** proving the shared Intent.
+- **Intent:** what needs to change and why, without prescribing a solution; and
+- **Oracle:** what observable result proves the shared Intent.
 
 The Contract selects one `Operation Mode` — `user-guided`, `autonomous`, or
 `unattended` — agreed with the User beforehand, and retains only that mode's

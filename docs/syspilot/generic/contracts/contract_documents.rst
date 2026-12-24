@@ -49,10 +49,12 @@ Contract Structure & Two-Part Rules
    never a step-by-step workflow or procedural runbook.
 
    A Contract shall state its shared outcome in a concise ``## Intent``
-   immediately before ``## Goals``. The Intent explains what the actors aim to
-   achieve together; it is not a Goal row or a second source of ownership or
-   status. The Goals are the individually accountable, verifiable deliverables
-   and gates that realize the Intent. Records keep evidence, not the Intent.
+   immediately before ``## Goals``, containing only ``**Intent:**`` and
+   ``**Oracle:**`` (leaving the solution space open for better or global
+   designs). The Intent explains what the actors aim to achieve together; it is
+   not a Goal row or a second source of ownership or status. The Goals are the
+   individually accountable, verifiable deliverables and gates that realize the
+   Intent. Records keep evidence, not the Intent.
 
    Each Flight Profile's ``contracts/contract-documents.md`` shall state the shared Contract method
    rules once and cite ``model-considerations.md`` as the canonical reference
@@ -71,7 +73,8 @@ Contract Structure & Two-Part Rules
    :verifies: SYSP_REQ_GEN_CONTRACT_DOCUMENTS
 
    ``contract-documents.md`` defines the shared method rules once, places
-   ``## Intent`` immediately before ``## Goals``, does not duplicate Intent
+   ``## Intent`` (only ``**Intent:**`` and ``**Oracle:**``) immediately before
+   ``## Goals``, does not duplicate Intent
    as a Goal row or under Records, preserves the composition boundary
    without method-level operation modes, and
    cites ``model-considerations.md`` as the compactness reference; individual

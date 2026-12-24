@@ -79,10 +79,10 @@ Requirements
      ``### Findings & Final Approval``. ``Intent`` stays fixed unless changed
      by ``User``; the max-5 review rounds limit is unchanged.
 
-   Part 2 ``## Intent`` shall open with a concise user story stating the
-   intended change and its value, followed by the scope boundary and
-   observable outcome. ``Intent & Release`` checks that the Intent and
-   execution context are ready; it does not duplicate the Intent.
+   Part 2 ``## Intent`` shall contain only ``**Intent:**`` (what needs to
+   change and why, leaving the solution space open) and ``**Oracle:**`` (the
+   observable result proving the Intent). ``Intent & Release`` checks that the
+   Intent and execution context are ready; it does not duplicate the Intent.
 
    ``## Goals`` (``Goal | Owner | Oracle | Checked by | Status``) shall carry
    the Change Goals:
@@ -133,8 +133,8 @@ Requirements
    Both Flight Profile ``change.md`` templates follow
    ``SYSP_REQ_CONTRACT_DOCUMENTS`` with concise ``## Definitions``
    (``Operation Mode``, ``Start gate``, ``Execution topology``, ``Look-back``),
-   no repeated shared handling or Goal-state prose, and a user story, scope
-   boundary, and observable outcome in ``## Intent`` immediately before the
+   no repeated shared handling or Goal-state prose, and only ``**Intent:**``
+   and ``**Oracle:**`` in ``## Intent`` immediately before the
    nine-Goal ``## Goals`` table. ``Design Review`` assigns
    ``Owner: Developer`` and ``Checked by: Architect`` (explicit exception),
    runs before ``Implementation`` independently of ``Infrastructure Impact``,

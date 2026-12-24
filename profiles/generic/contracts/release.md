@@ -53,9 +53,8 @@ Syspilot's toolchain.
 
 ## Intent
 
-**Release outcome:** {what this version makes available}.<br>
-**Included scope:** {closed Changes and publication target}.<br>
-**Known limitations:** {remaining constraints}.
+**Intent:** {what this version makes available}.<br>
+**Oracle:** {verified release candidate, publication target, and post-tag evidence}.
 
 ## Goals
 
@@ -84,6 +83,9 @@ evidence later under `### Publication` and `### Closure`; those fields are
 post-R evidence, not preflight-protected version inputs.
 
 ### Change Inventory
+
+**Included Changes and publication target:** {closed Changes and publication target}.<br>
+**Known limitations:** {remaining constraints}.
 
 | Change | Integrated commit | Closed or User decision | Release notes classification |
 |---|---|---|---|

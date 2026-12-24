@@ -90,9 +90,8 @@ It governs a reviewed update of an installed Flight Profile.
 
 ## Intent
 
-**Installed profile:** {profile and recorded baseline}.<br>
-**Target release:** {source, tag and exact commit}.<br>
-**Observable outcome:** {reviewed update and verified project behavior}.
+**Intent:** {why this profile update is being performed}.<br>
+**Oracle:** {reviewed update and verified project behavior}.
 
 ## Goals
 

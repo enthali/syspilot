@@ -65,9 +65,8 @@ It governs publication of a prepared integration state.
 
 ## Intent
 
-**Release outcome:** {what this version makes available}.<br>
-**Included scope:** {closed Changes and publication target}.<br>
-**Known limitations:** {constraints that remain true}.
+**Intent:** {what this version makes available}.<br>
+**Oracle:** {verified release candidate, publication target, and post-tag evidence}.
 
 ## Goals
 
@@ -96,6 +95,9 @@ evidence later under `### Publication` and `### Closure`; those fields are
 post-R evidence, not preflight-protected version inputs.
 
 ### Change Inventory
+
+**Included Changes and publication target:** {closed Changes and publication target}.<br>
+**Known limitations:** {constraints that remain true}.
 
 | Change | Integrated commit | Closed or User decision | Release notes classification | Example Sync |
 |---|---|---|---|---|

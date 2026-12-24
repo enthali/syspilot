@@ -2,8 +2,10 @@
 
 ## Intent
 
-Install Syspilot from the start prompt's source repository into this workspace
-and hand off profile installation to a root Admin Actor.
+**Intent:** Install Syspilot from the start prompt's source repository into this workspace and hand off profile installation to a root Admin Actor.<br>
+**Oracle:** Bootstrap records, Setup branch, selected Flight Profile entry, and Admin handoff prompt are committed and reported.
+
+## Setup Procedure
 
 Materialize this file as `.syspilot/bootstrap.md` at the target project root.
 The initiating Copilot session owns every Goal and records pre-handoff progress

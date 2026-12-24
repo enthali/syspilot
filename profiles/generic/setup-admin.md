@@ -118,8 +118,8 @@
 
 ## Intent
 
-Install the selected Generic profile and transfer the verified project and
-Crew1 to Project Manager.
+**Intent:** Install the selected Generic profile and transfer the verified project and Crew1 to Project Manager.<br>
+**Oracle:** Installed profile artifacts, Actors, Crew1, and verified baseline are committed and handed off to Project Manager.
 
 ## Goals
 

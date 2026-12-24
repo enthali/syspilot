@@ -31,8 +31,10 @@ Contract kinds reference this document in their opening line.
 
 ## Intent
 
-State the shared outcome once, immediately before `## Goals`. Intent explains
-what the actors aim to achieve together; it is neither a Goal nor evidence.
+State the shared outcome once, immediately before `## Goals`, using only
+`**Intent:**` and `**Oracle:**`. Intent explains what the actors aim to
+achieve together and the observable condition proving it; it is neither a Goal
+nor evidence.
 
 ## Goals
 

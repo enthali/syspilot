@@ -51,8 +51,8 @@ the offering changes.
 
 ## Intent
 
-Keep every actor on the most cost-effective current GitHub Copilot option that
-meets its Min Index. Refresh regularly, especially when the offering changes.
+**Intent:** Keep every actor on the most cost-effective current GitHub Copilot option that meets its Min Index. Refresh regularly, especially when the offering changes.<br>
+**Oracle:** Every actor's Decision model meets Min Index and cost rules (Quality uses a different family) and every `<actor>.agent.md` matches Applied and Decision.
 
 ## Goals
 

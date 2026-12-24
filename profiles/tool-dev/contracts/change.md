@@ -52,9 +52,8 @@ It governs every versioned source, specification, or documentation change.
 
 ## Intent
 
-**User story:** {who needs which changed truth, and why}.<br>
-**Scope:** {included boundary}.<br>
-**Observable outcome:** {observable result proving the shared Intent}.
+**Intent:** {what needs to change and why}.<br>
+**Oracle:** {observable result proving the shared Intent}.
 
 ## Goals
 

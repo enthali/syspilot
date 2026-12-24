@@ -98,8 +98,10 @@ Release Contract Rules
    authorize release work.
 
    Both Flight Profiles shall use ``SYSP_REQ_CONTRACT_TWO_PART``.
-   Intent shall state the release outcome,
-   included scope and known limitations. Immediately after the User checks
+   Intent shall contain only ``**Intent:**`` (what this version makes
+   available) and ``**Oracle:**`` (verified release candidate, publication
+   target, and post-tag evidence); included scope and known limitations are
+   recorded under ``## Records`` (``### Change Inventory``). Immediately after the User checks
    ``Release start``, Project Manager hands off to ``Admin@<crew>`` on
    ``release/v{version}`` inside the assigned crew worktree. The Goals table
    shall assign these Owner / Checked by pairs (11 Goals):

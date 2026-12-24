@@ -28,9 +28,14 @@ Migration Contract
      feasibility verdict is not ``migrate``, source capabilities would be
      dropped outside approved ``Intent``, or unapproved behavioral
      divergences from the original system arise;
-   - **Part 2** shall use the shared headers and ``## Intent`` (source
-     baseline, target stack, external interface boundary, approved intentional
-     drops, observable parity outcome). ``## Goals`` shall assign ``Intent &
+   - **Part 2** shall use the shared headers and ``## Intent`` containing only
+     ``**Intent:**`` (porting the original system to the target stack using the
+     original as behavioral oracle) and ``**Oracle:**`` (build, differential
+     oracle, edge-case, and full-suite parity evidence). Source baseline and
+     target stack, external interface boundary, and approved intentional drops
+     shall be recorded under ``## Records`` (``### Baseline And Decisions``)
+     and remain subject to User approval at ``Intent & Release``. ``## Goals``
+     shall assign ``Intent &
      Release`` and ``User Validation`` to Project Manager / User and
      ``Integration & Closure`` to Project Manager / ``—`` (administrative
      completion at ``done @ <sha>``), with

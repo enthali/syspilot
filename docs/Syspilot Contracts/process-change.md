@@ -38,9 +38,8 @@ when installed and tailored by an adopting project.
 
 ## Intent
 
-**User story:** {which process state needs to change, for whom, and why}.<br>
-**Scope:** {enumerated templates, registry, role cards, instructions, and skills}.<br>
-**Observable outcome:** {inspectable documents and evidence demonstrating the change}.
+**Intent:** {which process truth needs to change and why}.<br>
+**Oracle:** {inspectable documents and evidence demonstrating the change}.
 
 ## Goals
 

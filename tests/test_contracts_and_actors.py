@@ -607,6 +607,78 @@ class ContractStructureTests(unittest.TestCase):
                     value,
                 )
 
+    def test_all_contract_templates_use_intent_and_oracle_only(self):
+        templates = [
+            ROOT / "docs" / "Syspilot Contracts" / name
+            for name in ("change.md", "release.md", "update.md", "process-change.md", "model-considerations.md")
+        ] + [
+            ROOT / "profiles" / "tool-dev" / "contracts" / name
+            for name in ("change.md", "release.md", "update.md", "process-change.md", "model-considerations.md")
+        ] + [
+            ROOT / "profiles" / "generic" / "contracts" / name
+            for name in (
+                "change.md", "release.md", "update.md", "process-change.md",
+                "model-considerations.md", "migration.md",
+            )
+        ] + [
+            ROOT / "profiles" / "bootstrap.md",
+            ROOT / "profiles" / "tool-dev" / "setup-admin.md",
+            ROOT / "profiles" / "generic" / "setup-admin.md",
+        ]
+        for path in templates:
+            with self.subTest(template=path.relative_to(ROOT).as_posix()):
+                value = text(path)
+                section = value.split("\n## Intent\n", 1)[1].split("\n## ", 1)[0].strip()
+                lines = [line.strip() for line in section.splitlines() if line.strip()]
+                self.assertEqual(len(lines), 2, f"Expected exactly Intent and Oracle lines in {path}: {lines}")
+                self.assertTrue(lines[0].startswith("**Intent:** "), lines[0])
+                self.assertTrue(lines[0].endswith("<br>"), lines[0])
+                self.assertTrue(lines[1].startswith("**Oracle:** "), lines[1])
+                for forbidden in (
+                    "**User story:**",
+                    "**Scope:**",
+                    "**Observable outcome:**",
+                    "**Release outcome:**",
+                    "**Included scope:**",
+                    "**Known limitations:**",
+                    "**Installed profile:**",
+                    "**Target release:**",
+                    "**Source baseline and target stack:**",
+                    "**External interface boundary:**",
+                    "**Approved intentional drops:**",
+                    "**Observable parity outcome:**",
+                ):
+                    self.assertNotIn(forbidden, section)
+
+        for path in (
+            ROOT / "docs" / "Syspilot Contracts" / "contract-documents.md",
+            ROOT / "profiles" / "tool-dev" / "contracts" / "contract-documents.md",
+            ROOT / "profiles" / "generic" / "contracts" / "contract-documents.md",
+        ):
+            with self.subTest(method=path.relative_to(ROOT).as_posix()):
+                section = text(path).split("\n## Intent\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn("`**Intent:**`", section)
+                self.assertIn("`**Oracle:**`", section)
+
+        for path in (
+            ROOT / "docs" / "Syspilot Contracts" / "release.md",
+            ROOT / "profiles" / "tool-dev" / "contracts" / "release.md",
+            ROOT / "profiles" / "generic" / "contracts" / "release.md",
+        ):
+            records = text(path).split("\n### Change Inventory\n", 1)[1].split("\n### ", 1)[0]
+            self.assertIn("**Included Changes and publication target:**", records)
+            self.assertIn("**Known limitations:**", records)
+
+        migration_records = text(ROOT / "profiles" / "generic" / "contracts" / "migration.md").split(
+            "\n### Baseline And Decisions\n", 1
+        )[1].split("\n### ", 1)[0]
+        for label in (
+            "**Source baseline and target stack:**",
+            "**External interface boundary:**",
+            "**Approved intentional drops:**",
+        ):
+            self.assertIn(label, migration_records)
+
 
 class CodingGuidelineStructureTests(unittest.TestCase):
     def test_guideline_copies_keep_numbered_structure_and_canonical_genericity(self):
