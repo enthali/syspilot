@@ -19,7 +19,7 @@
 - **Design Review before implementation:** Before writing code or changing templates, the Developer checks for simpler alternatives in a short, one-round Design Review that the Architect decides on.
 - **Round-3 look-back when reviews stall:** If findings are still open in review round 3, Quality pauses to step back with a fresh look at the real problem, root cause, and simpler options before handing work back.
 - **Resolved findings stay visible:** Resolved findings remain in the Change Contract marked `resolved`, so review history is not lost when a feature branch is squash-merged.
-- **Simpler Contract Intent:** `Scope:` is removed from Contract templates so `## Intent` stays focused on the goal and its observable outcome instead of duplicating boundaries.
+- **Simpler Contract Intent:** Change Contract templates replace `User story:`, `Scope:`, and `Observable outcome:` with just `Intent:` and `Oracle:`, keeping what needs to change and how you verify it in one place.
 - **Shorter handoff messages:** The contract-handling instructions in both profiles now show a one-line handoff example sent to the single next owner, keeping messages brief and avoiding unnecessary wake-ups.
 
 **Updating an existing project**
