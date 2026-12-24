@@ -1,7 +1,7 @@
 # Naming Conventions
 
 Syspilot uses descriptive, human-readable IDs for specification elements:
-`SYSP_REQ_IMPACT_QUERY` rather than `REQ_042`. This page explains why, what the
+`SYSP_REQ_TD_IMPACT_QUERY` rather than `REQ_042`. This page explains why, what the
 ontology actually enforces, and what this repository does by convention.
 
 The distinction matters more than it sounds. Some of what follows is a rule the
@@ -10,7 +10,7 @@ project is free to keep a different one.
 
 ## Why Descriptive IDs?
 
-| Aspect | Sequential (`REQ_042`) | Descriptive (`SYSP_REQ_IMPACT_QUERY`) |
+| Aspect | Sequential (`REQ_042`) | Descriptive (`SYSP_REQ_TD_IMPACT_QUERY`) |
 |--------|------------------------|---------------------------------------|
 | Self-documenting | No — you have to look it up | Yes — readable where it appears |
 | Inserting new items | Renumber, or leave gaps and hope | Just pick a name |
@@ -42,14 +42,26 @@ begins with its type prefix.
 Every active non-root ID in this repository follows one shape:
 
 ```
-SYSP_<TYPE>_<SLUG>
+SYSP_<TYPE>_<SLUG>           # Core (shared, profile-independent)
+SYSP_<TYPE>_<AREA>_<SLUG>    # Flight Profile clone-and-own (e.g., TD_, GEN_)
 ```
 
-for example `SYSP_US_SETUP`, `SYSP_REQ_CONTRACT_HANDLING`, `SYSP_AC_SETUP_1`,
-`SYSP_VC_RELEASE_1`, and `SYSP_DOC_README`. All 67 of them, without exception.
+Examples:
+
+- Core: `SYSP_US_SETUP`, `SYSP_REQ_CONTRACT_HANDLING`, `SYSP_AC_SETUP_1`,
+  `SYSP_VC_RELEASE_1`, and `SYSP_DOC_README`.
+- Product Area / Flight Profile (`TD_` for `tool-dev`, `GEN_` for `generic`):
+  `SYSP_US_GEN_DEVELOPER`, `SYSP_REQ_GEN_CONTRACT_DOCUMENTS`,
+  `SYSP_REQ_TD_CHANGE_CONTRACT`.
+
+Putting the short area code immediately after `<TYPE>_` prevents ID collisions
+when Flight Profiles clone-and-own specifications (such as the same actor role
+or Contract template in both `tool-dev` and `generic`), while keeping the type
+prefix recognizable to tooling such as `syspilot.needs-check`.
 
 The graph root is the one different-looking ID: `ROOT_SYSPILOT` puts the type
-first. It names the graph's single deterministic root anchor.
+first, and Product Areas use `AREA_<NAME>` (`AREA_CORE`, `AREA_TOOL_DEV`,
+`AREA_GENERIC`).
 
 This shape is the current convention of the Syspilot product repository. It is
 not a requirement, and no validator checks it.

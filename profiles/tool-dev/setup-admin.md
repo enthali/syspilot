@@ -16,7 +16,7 @@
   Core license assets come from the pinned Core commit. The profile's
   `profile.toml` defines its Card, entry and installable Contracts. Detailed
   installation and preservation requirements are in
-  `docs/syspilot/requirements/req_setup.rst` in the pinned Core source.
+  `docs/syspilot/core/lifecycle/setup.rst` in the pinned Core source.
 - **Status:** `open` is pending, `done @ <sha>` cites the Owner's evidence
   commit, `checked @ <sha>` records the named checker's acceptance, `reopened`
   records a finding, and `n/a` requires a reason. The Contract is `active`,

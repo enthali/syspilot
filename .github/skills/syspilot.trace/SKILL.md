@@ -4,7 +4,7 @@ description: >
   Relationship and chain analysis using Impact discovery and configured
   Sphinx-Needs links. Reports depth-bounded typed neighborhoods, unresolved
   targets, and semantic-review limits. USE FOR: every Syspilot Quality Review.
-requirements: [SYSP_REQ_TRACE_ANALYSIS]
+requirements: [SYSP_REQ_TD_TRACE_ANALYSIS]
 ---
 
 # Trace Relationship And Chain Analysis

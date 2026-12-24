@@ -10,7 +10,7 @@ Design Spec level, referenced via ``:realized_by:`` on the Requirement (see
    :maxdepth: 2
 
    root
-   userstories/index
-   requirements/index
-   profiles/index
+   core/index
+   tool-dev/index
+   generic/index
    documentation/index

@@ -430,22 +430,22 @@ class BuiltNeedsGraphTests(unittest.TestCase):
 
     def test_expected_verification_diet_needs_are_resolved(self):
         expected = {
-            "SYSP_REQ_DEVELOPER",
-            "SYSP_REQ_TESTER",
+            "SYSP_REQ_TD_DEVELOPER",
+            "SYSP_REQ_TD_TESTER",
             "SYSP_REQ_CHANGE_VERIFICATION",
-            "SYSP_REQ_CODING_GUIDELINES",
-            "SYSP_VC_DEVELOPER_1",
-            "SYSP_VC_TESTER_1",
+            "SYSP_REQ_TD_CODING_GUIDELINES",
+            "SYSP_VC_TD_DEVELOPER_1",
+            "SYSP_VC_TD_TESTER_1",
             "SYSP_VC_CHANGE_VERIFICATION_1",
         }
         self.assertEqual(expected - set(self.needs), set())
 
     def test_core_requirements_have_verification_and_implementation_links(self):
         for need_id in (
-            "SYSP_REQ_DEVELOPER",
-            "SYSP_REQ_TESTER",
+            "SYSP_REQ_TD_DEVELOPER",
+            "SYSP_REQ_TD_TESTER",
             "SYSP_REQ_CHANGE_VERIFICATION",
-            "SYSP_REQ_CODING_GUIDELINES",
+            "SYSP_REQ_TD_CODING_GUIDELINES",
         ):
             with self.subTest(need_id=need_id):
                 need = self.needs[need_id]

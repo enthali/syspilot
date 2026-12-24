@@ -15,7 +15,7 @@ or the latest published SemVer tag if none was supplied, to its full commit SHA.
 
 Shipped Flight Profiles are under `profiles/<id>/` in the pinned Core source.
 Profiles conform to the package interface in
-`docs/syspilot/requirements/req_flight_profiles.rst` in that source.
+`docs/syspilot/core/flight-profiles/flight_profiles.rst` in that source.
 
 ## Goals
 

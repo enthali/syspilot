@@ -310,7 +310,7 @@ class ProfilePackageTests(unittest.TestCase):
             )
             value = text(skill)
             self.assertRegex(value, r"(?m)^name: syspilot\.retro$")
-            self.assertIn("requirements: [SYSP_REQ_PROFILE_TOOL_DEV_RETRO, SYSP_REQ_PROFILE_GENERIC_RETRO]", value)
+            self.assertIn("requirements: [SYSP_REQ_TD_PROFILE_TOOL_DEV_RETRO, SYSP_REQ_GEN_PROFILE_GENERIC_RETRO]", value)
 
 
 class InstalledSkillTests(unittest.TestCase):
@@ -1095,7 +1095,7 @@ class GenericMigrationStructureTests(unittest.TestCase):
         self.assertTrue(CHECK_MIGRATION_SCRIPT.is_file())
         value = text(skill)
         self.assertIn("name: syspilot.migration-map", value)
-        self.assertIn("requirements: [SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP]", value)
+        self.assertIn("requirements: [SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP]", value)
 
     def test_profile_has_seven_contracts_and_all_actor_skills(self):
         contracts = {path.name for path in (GENERIC / "contracts").glob("*.md")}

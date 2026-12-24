@@ -4,7 +4,7 @@ description: >
   Ontology-driven horizontal coverage analysis for impacted objects. Discovers
   exact same-type peer sets and reports overlap, contradiction, coverage, and
   responsibility-boundary evidence. USE FOR: every Syspilot Quality Review.
-requirements: [SYSP_REQ_MECE_ANALYSIS]
+requirements: [SYSP_REQ_TD_MECE_ANALYSIS]
 ---
 
 # MECE Horizontal Coverage Analysis

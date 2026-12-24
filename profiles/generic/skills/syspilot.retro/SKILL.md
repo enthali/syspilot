@@ -6,7 +6,7 @@ description: >
   own-memory lessons, reconciles peers across crews, consolidates replies for
   the User, and dispatches compaction to idle recipient sessions after the Retro.
   USE FOR: User-requested Retrospectives or after closing a batch of Changes.
-requirements: [SYSP_REQ_PROFILE_TOOL_DEV_RETRO, SYSP_REQ_PROFILE_GENERIC_RETRO]
+requirements: [SYSP_REQ_TD_PROFILE_TOOL_DEV_RETRO, SYSP_REQ_GEN_PROFILE_GENERIC_RETRO]
 ---
 
 # Crew Retrospective
