@@ -1,6 +1,6 @@
 # Process Change Contract: Optional Manual Pages Dispatch in Release Closure
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/process-change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Admin<br>
 **Current responsibility:** Project Manager<br>
@@ -18,6 +18,7 @@
 | 2026-12-24 04:11 | Quality@Crew2 | Admin@Crew2 | Confirmed workflow separation and the local-only scope. Returned for an explicit, non-blocking disposition when the optional dispatch is attempted but not accepted, and a reference to the existing dispatch prerequisites. |
 | 2026-12-24 04:12 | Admin@Crew2 | Quality@Crew2 | Resolved Round 1 (`fcfc86e`): added non-blocking `failed` disposition alongside `dispatched` and `skipped`, distinguished accepted dispatch from deployment/publication evidence, referenced `docs/operations.md` dispatch prerequisites (from `main`, `vMAJOR.MINOR.PATCH`), and verified all three dispositions without a live deployment. `ContractStructureTests` passed (`10 tests in 0.104s`, `OK`). Ready for Round 2 review. |
 | 2026-12-24 04:13 | Quality@Crew2 | Project Manager | Verified all three non-blocking Pages dispositions and unchanged workflow separation. Quality proceeds; present the outcome for direct User Validation. |
+| 2026-12-24 04:53 | Project Manager | — | User accepted `User Validation` (`checked @ 56e817e`) and approved push. Squash `0af3f94` pushed to `origin/development`; `Crew2` and `development` released. |
 
 ## Intent
 
@@ -30,8 +31,8 @@
 |---|---|---|---|---|
 | **Intent & Release** | Project Manager | Intent, integration target, mode, and affected paths are recorded and released by User. | User | checked @ 8f093c5 |
 | **Changed process documents** | Admin | Every included path, rationale, check, and required consultation disposition is recorded. | Quality | checked @ fcfc86e |
-| **User Validation** | Project Manager | Quality's direct proceed and evidence are presented; User accepts the observable outcome. | User | open |
-| **Integration & Closure** | Project Manager | Integration target and actual commit are recorded; all other active Goals are checked. | — | open |
+| **User Validation** | Project Manager | Quality's direct proceed and evidence are presented; User accepts the observable outcome. | User | checked @ 56e817e |
+| **Integration & Closure** | Project Manager | Integration target and actual commit are recorded; all other active Goals are checked. | — | done @ 0af3f94 |
 
 ## Records
 
@@ -39,7 +40,7 @@
 
 **Target:** `enthali/syspilot` branch `development`<br>
 **Working branch:** `feature/release-closure-pages-step` in `Crew2` (from `a2c61d9`)<br>
-**Integration commit:** pending
+**Integration commit:** `0af3f94` (pushed to `origin/development`; `Crew2` and `development` released)
 
 ### Changed Process Documents
 
