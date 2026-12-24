@@ -1,6 +1,6 @@
 # Change Contract: Restructure Specification Documentation by Product Area
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -51,8 +51,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held until closure |
-| development | Project Manager | not held (integration target is `release/v0.14.0`, back-merged at `v0.14.0` Closure) |
+| Crew2 | Project Manager | released after closure |
+| development | Project Manager | not held (integrated into `release/v0.14.0`, back-merged at `v0.14.0` Closure) |
 
 ## Intent
 
@@ -73,9 +73,21 @@
 | **Example Sync** | Technical Writer | Updated references in `profiles/bootstrap.md`, `profiles/{tool-dev,generic}/setup-admin.md`, and the 12 `SKILL.md` frontmatters match the Round 3 specification paths and Need IDs. | Quality | checked @ 98ca7b6 |
 | **Acceptance Testing** | Tester | Domain checks, link/path/ID searches, and one full-suite gate on the final content commit (`555d65a` or later) prove the outcome. | Quality | checked @ e086e2f |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 474d989 (direct User acceptance in Quality chat, 2026-12-24) |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is integrated into `release/v0.14.0`, verified, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is integrated into `release/v0.14.0`, verified, statistics recorded, and locks released. | — | done @ 84ba1cb |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `474d989` and handed off at `1766091`.
+Squash integration `84ba1cb` into `release/v0.14.0` has the same diff
+as `f81ca2f..1766091` (to be back-merged to `development` at `v0.14.0`
+Closure). Evidence covers the strict documentation build (121 sources,
+0 warnings, 0 schema warnings, all 5 `sphinx-needs` checks passed),
+614-Need source-area prefix census (0 violations across Core `160`,
+`tool-dev` `265`, `generic` `167`), zero cross-profile obligations in
+cloned files, and the full test suite (93/93, 0 skips). Usage statistics
+were recorded locally in `.syspilot/stats/docs-by-product-area-stat.md`.
 
 ### Impact
 
