@@ -27,10 +27,20 @@ It governs publication of a prepared integration state.
   publication remains a failure requiring User escalation.
 - **Syspilot publication target:** the tagged workflow creates only a GitHub
   Release after validation, the strict documentation build, and release QA
-  pass. Manual runs do not publish; there is no Pages deployment or Pages
-  evidence in a Release Contract. A separate manual GitHub Pages workflow
+  pass. Manual runs do not publish; there is no Pages deployment in the tagged
+  release workflow. A separate manual GitHub Pages workflow
   (`.github/workflows/pages.yml`) may deploy a chosen release tag on demand
   outside release execution.
+- **Optional Pages dispatch (Closure):** after the release tag exists and
+  `Publication` is checked, Project Manager may optionally dispatch
+  `.github/workflows/pages.yml` manually following the dispatch prerequisites
+  in `docs/operations.md` (from `main` with the released `vMAJOR.MINOR.PATCH`
+  tag input) and record the disposition (`dispatched`, `skipped`, or `failed`
+  when an attempted dispatch is not accepted) in `### Closure`. An accepted
+  dispatch confirms only that the manual request was queued, not that Pages
+  deployment succeeded or that it constitutes release publication evidence.
+  This step stays decoupled from `.github/workflows/release.yml` and never
+  blocks publication or closure.
 - **Execution:** immediately after Release start, `Admin@<crew>` prepares
   `release/v{version}` and executes two-branch publication inside the assigned
   crew worktree. Single-branch publication remains with root Admin on a clean
@@ -82,7 +92,7 @@ It governs publication of a prepared integration state.
 | **Documentation** | Technical Writer | Release-facing docs and version evidence are coherent and strictly build. | Quality | open |
 | **Release verification** | Quality | Preflight, revalidation, inventory, notes, and no-open-issue judgment support publication. | Admin | open |
 | **Publication** | Admin@<crew> | Admin and Quality record passing full P-to-R diff reviews; two-branch publication runs in the assigned crew; release branch is pushed before the tag; tagged workflow and targets are verified. | Project Manager | open |
-| **Closure** | Project Manager | Post-tag evidence, integration-branch back-merge/push or single-branch disposition, statistics, and lock release are recorded. | — | open |
+| **Closure** | Project Manager | Post-tag evidence, integration-branch back-merge/push or single-branch disposition, statistics, lock release, and optional manual Pages dispatch disposition (`dispatched`, `skipped`, or `failed`; never blocking, and distinct from deployment/publication evidence) are recorded. | — | open |
 
 ## Records
 
