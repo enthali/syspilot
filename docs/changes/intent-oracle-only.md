@@ -1,6 +1,6 @@
 # Change Contract: Simplify Contract Intent Section to Intent and Oracle
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -34,8 +34,8 @@
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held until closure |
-| development | Project Manager | not held (integration target is `release/v0.14.0`, back-merged at `v0.14.0` Closure) |
+| Crew2 | Project Manager | released after closure |
+| development | Project Manager | not held (integrated into `release/v0.14.0`, back-merged at `v0.14.0` Closure) |
 
 ## Intent
 
@@ -55,9 +55,20 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ 0f7c9f0 |
 | **Acceptance Testing** | Tester | Domain checks, walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ 1d1bff7 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 23f910b (direct User acceptance in Quality chat, 2026-12-24) |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is integrated into `release/v0.14.0`, verified, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is integrated into `release/v0.14.0`, verified, statistics recorded, and locks released. | — | done @ 5841836 |
 
 ## Records
+
+### Closure
+
+User acceptance is recorded at `23f910b` and handed off at `3a9f803`.
+Squash integration `5841836` into `release/v0.14.0` has the same diff
+as `caab948..3a9f803` (to be back-merged to `development` at `v0.14.0`
+Closure). Evidence covers the strict documentation build (121 sources,
+0 warnings, 0 schema warnings, all 5 `sphinx-needs` checks passed),
+all 19 Contract templates and 3 `contract-documents.md` method docs
+updated, and the full test suite (94/94, 0 skips). Usage statistics
+were recorded locally in `.syspilot/stats/intent-oracle-only-stat.md`.
 
 ### Impact
 
