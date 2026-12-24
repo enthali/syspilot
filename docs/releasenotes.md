@@ -8,17 +8,18 @@
 
 ## v0.14.0 - Reviewed Updates, Clearer Product Boundaries, and Simpler Reviews
 
-*2026-12-23*
+*2026-12-24*
 
 ### Changes
 
-14 Change Contracts bringing reviewed updates and Design Review before implementation.
+16 Change Contracts bringing reviewed updates, Design Review before implementation, and a Product Area specification layout.
 
 **How your team works**
 
 - **Design Review before implementation:** Before writing code or changing templates, the Developer checks for simpler alternatives in a short, one-round Design Review that the Architect decides on.
 - **Round-3 look-back when reviews stall:** If findings are still open in review round 3, Quality pauses to step back with a fresh look at the real problem, root cause, and simpler options before handing work back.
 - **Resolved findings stay visible:** Resolved findings remain in the Change Contract marked `resolved`, so review history is not lost when a feature branch is squash-merged.
+- **Simpler Contract Intent:** `Scope:` is removed from Contract templates so `## Intent` stays focused on the goal and its observable outcome instead of duplicating boundaries.
 - **Shorter handoff messages:** The contract-handling instructions in both profiles now show a one-line handoff example sent to the single next owner, keeping messages brief and avoiding unnecessary wake-ups.
 
 **Updating an existing project**
@@ -29,7 +30,9 @@
 **Clearer product specification and ontologies**
 
 - **Product promises separated from Syspilot's own setup:** The specification now groups what Syspilot promises under Core, Tool Development, and Generic instead of mixing them with Syspilot's own working process. Flat projects remain valid, while larger ones can organize stories by product area.
+- **Specification organized by Product Area:** The specification tree under `docs/syspilot/` now follows the `core`, `tool-dev`, and `generic` Product Areas directly, and the traceability view lists each area with its grouped stories.
 - **Aligned specification rules:** Syspilot's own ontology and the Tool Development starting ontology now follow the same structure: stories belong to a product area, every documentation page must link to the requirements it explains, and an optional link connects related items.
+- **New guides and Field Note:** Dedicated guides now cover **Flight Profiles** (comparing `tool-dev`, `generic`, and custom profiles) and **Actor-Skills** (role-scoped skills under `<jarvis-actors-folder>/skills/`), the portal puts User Guides first, and a new Field Note (*What Can We Drop?*) captures the first live Design Review and look-back results.
 
 **Setup and everyday work**
 
