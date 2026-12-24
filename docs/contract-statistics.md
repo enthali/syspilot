@@ -77,7 +77,7 @@ on), you can scope session selection to the Contract's crew:
 When crew filtering is active for `<name>`, a session matches only if its
 working directory is the main repository checkout (the primary worktree
 reported first by `git worktree list --porcelain`, falling back to `--repo`,
-which retains root Actors such as `Project Manager`, `Research`, and root
+which retains root Actors such as `Project Manager` and root
 `Admin`), an active linked Git worktree whose directory name matches `<name>`
 case-insensitively, or inside `<repo>.worktrees/<name>` matched by path-segment
 boundary. Removed `<name>` worktrees still count, while other crews (such as

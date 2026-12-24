@@ -16,6 +16,7 @@ The processes below were seeded from Syspilot's generic examples. The project ow
 
 contract-documents
 change
+update
 release
 process-change
 migration

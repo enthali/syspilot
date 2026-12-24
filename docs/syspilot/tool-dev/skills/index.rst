@@ -1,0 +1,13 @@
+Skills
+======
+
+Actor-scoped skills shipped with the ``tool-dev`` Flight Profile.
+
+.. toctree::
+   :maxdepth: 1
+
+   impact_analysis
+   quality_methods
+   contract_statistics
+   needs_check
+   retro

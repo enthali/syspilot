@@ -105,6 +105,8 @@ class ContractStructureTests(unittest.TestCase):
         self.assertEqual(goals["**Intent & Release**"][1:4], [
             "Project Manager", goals["**Intent & Release**"][2], "User",
         ])
+        self.assertEqual(goals["**Design Review**"][1], "Developer")
+        self.assertEqual(goals["**Design Review**"][3], "Architect")
         self.assertEqual(goals["**Implementation**"][1], "Developer")
         self.assertEqual(goals["**Implementation**"][3], "Quality")
         self.assertEqual(goals["**Acceptance Testing**"][1], "Tester")
@@ -113,11 +115,17 @@ class ContractStructureTests(unittest.TestCase):
         for record in (
             "### Architecture Decision Records (ADR)",
             "### Design Decision Records (DDR)",
+            "### Design Review",
             "### Infrastructure & Tooling",
             "### Verification",
             "### Findings & Final Approval",
         ):
             self.assertIn(record, value)
+        design_review = value.split("\n### Design Review\n", 1)[1]
+        self.assertIn(
+            "| Suggestion | Drops | Architect decision | Reason | Commit |",
+            design_review.split("\n### ", 1)[0],
+        )
         tooling = value.split("\n### Infrastructure & Tooling\n", 1)[1]
         self.assertIn(
             "| Surface | Change or assessment | Rationale | Commit |",
@@ -128,9 +136,9 @@ class ContractStructureTests(unittest.TestCase):
 
     def test_canonical_and_profile_change_templates_keep_goals_and_records_shape(self):
         cases = (
-            (ROOT / "docs" / "Syspilot Contracts" / "change.md", 9),
-            (ROOT / "profiles" / "tool-dev" / "contracts" / "change.md", 8),
-            (ROOT / "profiles" / "generic" / "contracts" / "change.md", 8),
+            (ROOT / "docs" / "Syspilot Contracts" / "change.md", 10),
+            (ROOT / "profiles" / "tool-dev" / "contracts" / "change.md", 9),
+            (ROOT / "profiles" / "generic" / "contracts" / "change.md", 9),
         )
         for path, expected_count in cases:
             with self.subTest(path=path):
@@ -144,6 +152,77 @@ class ContractStructureTests(unittest.TestCase):
                 self.assertNotIn("### Impact", value)
             else:
                 self.assertIn("### Impact", value)
+
+    def test_profile_update_contracts_expose_review_gates_and_delta_records(self):
+        expected_goals = {
+            "**Intent & Release**": ("Project Manager", "User"),
+            "**Delta and Pin Check**": ("Admin", "User"),
+            "**Apply Update**": ("Developer", "Quality"),
+            "**Revalidation**": ("Tester", "Quality"),
+            "**Verified Baseline**": ("Admin", "Quality"),
+            "**Integration & Closure**": ("Project Manager", "—"),
+        }
+        headings = []
+        paths = [
+            ROOT / "profiles" / "tool-dev" / "contracts" / "update.md",
+            ROOT / "profiles" / "generic" / "contracts" / "update.md",
+            ROOT / "docs" / "Syspilot Contracts" / "update.md",
+        ]
+        for path in paths:
+            with self.subTest(path=path):
+                value = text(path)
+                part1, part2 = value.split("## Template (Part 2)", 1)
+                self.assertIn("[Contract Documents](contract-documents.md)", part1)
+                self.assertIn("## Definitions", part1)
+                for marker in (
+                    "`git show` / `git archive`",
+                    "configured trusted",
+                    '`source_tag = ""`',
+                    "`git diff --stat <baseline> <target> -- profiles/<id>`",
+                    "`project-owned equivalent`",
+                    "`Delta and Pin Check` = `checked @ <sha>`",
+                    "`Min Index`",
+                    "in chat",
+                ):
+                    self.assertIn(marker, part1)
+                self.assertIn("# Update Contract: {NAME}", part2)
+                self.assertRegex(
+                    part2,
+                    r"(?m)^\*\*Definitions:\*\*.*docs/<Project name> Contracts/update\.md.*\[Governing References\]\(#governing-references\)",
+                )
+                self.assertIn("**Contract owner:** Project Manager", part2)
+                for heading in ("## Handover log", "## Intent", "## Goals", "## Records"):
+                    self.assertIn(heading, part2)
+                self.assertLess(part2.index("## Intent"), part2.index("## Goals"))
+                goals = self.goals(part2)
+                self.assertEqual(list(goals), list(expected_goals))
+                for name, (owner, checker) in expected_goals.items():
+                    self.assertEqual((goals[name][1], goals[name][3], goals[name][4]),
+                                     (owner, checker, "open"))
+                binding = part2.split("\n### Governing References\n", 1)[1].split(
+                    "\n### ", 1
+                )[0]
+                self.assertIn(
+                    "| Target repository | Tag | Resolved commit | update.md source path | "
+                    "contract-documents.md source path | User approval |",
+                    binding,
+                )
+                self.assertIn(
+                    "| Artifact / destination | Installed upstream state | Current state | "
+                    "Target upstream state | Impact / dependent checks | Recommendation | "
+                    "User decision / deviation reason |",
+                    part2,
+                )
+                self.assertIn(
+                    "| Failure / check | Exact branch base and comparable conditions | "
+                    "Base result / evidence | Classification | Project Manager disposition |",
+                    part2,
+                )
+                headings.append(re.findall(r"(?m)^#{2,3} .+$", value))
+        self.assertEqual(headings[0], headings[1])
+        self.assertEqual(headings[0], headings[2])
+        self.assertEqual(paths[0].read_bytes(), paths[1].read_bytes())
+        self.assertEqual(paths[0].read_bytes(), paths[2].read_bytes())
 
     def test_setup_contracts_are_single_run_and_not_installed_as_contracts(self):
         bootstrap = text(ROOT / "profiles" / "bootstrap.md")
@@ -222,7 +301,7 @@ class ContractStructureTests(unittest.TestCase):
                 self.assertIn("`checked @ <plan-sha>`", definitions)
                 creation_rule = next(
                     part for part in actor_rules.split(". ")
-                    if "`jarvis_createActor`" in part
+                    if "`jarvis_core_createActor`" in part
                 )
                 for marker in ("without", "`initialMessage`", "opening chats"):
                     self.assertIn(marker, creation_rule)
@@ -527,6 +606,78 @@ class ContractStructureTests(unittest.TestCase):
                     "Finding or final approval | Commit |",
                     value,
                 )
+
+    def test_all_contract_templates_use_intent_and_oracle_only(self):
+        templates = [
+            ROOT / "docs" / "Syspilot Contracts" / name
+            for name in ("change.md", "release.md", "update.md", "process-change.md", "model-considerations.md")
+        ] + [
+            ROOT / "profiles" / "tool-dev" / "contracts" / name
+            for name in ("change.md", "release.md", "update.md", "process-change.md", "model-considerations.md")
+        ] + [
+            ROOT / "profiles" / "generic" / "contracts" / name
+            for name in (
+                "change.md", "release.md", "update.md", "process-change.md",
+                "model-considerations.md", "migration.md",
+            )
+        ] + [
+            ROOT / "profiles" / "bootstrap.md",
+            ROOT / "profiles" / "tool-dev" / "setup-admin.md",
+            ROOT / "profiles" / "generic" / "setup-admin.md",
+        ]
+        for path in templates:
+            with self.subTest(template=path.relative_to(ROOT).as_posix()):
+                value = text(path)
+                section = value.split("\n## Intent\n", 1)[1].split("\n## ", 1)[0].strip()
+                lines = [line.strip() for line in section.splitlines() if line.strip()]
+                self.assertEqual(len(lines), 2, f"Expected exactly Intent and Oracle lines in {path}: {lines}")
+                self.assertTrue(lines[0].startswith("**Intent:** "), lines[0])
+                self.assertTrue(lines[0].endswith("<br>"), lines[0])
+                self.assertTrue(lines[1].startswith("**Oracle:** "), lines[1])
+                for forbidden in (
+                    "**User story:**",
+                    "**Scope:**",
+                    "**Observable outcome:**",
+                    "**Release outcome:**",
+                    "**Included scope:**",
+                    "**Known limitations:**",
+                    "**Installed profile:**",
+                    "**Target release:**",
+                    "**Source baseline and target stack:**",
+                    "**External interface boundary:**",
+                    "**Approved intentional drops:**",
+                    "**Observable parity outcome:**",
+                ):
+                    self.assertNotIn(forbidden, section)
+
+        for path in (
+            ROOT / "docs" / "Syspilot Contracts" / "contract-documents.md",
+            ROOT / "profiles" / "tool-dev" / "contracts" / "contract-documents.md",
+            ROOT / "profiles" / "generic" / "contracts" / "contract-documents.md",
+        ):
+            with self.subTest(method=path.relative_to(ROOT).as_posix()):
+                section = text(path).split("\n## Intent\n", 1)[1].split("\n## ", 1)[0]
+                self.assertIn("`**Intent:**`", section)
+                self.assertIn("`**Oracle:**`", section)
+
+        for path in (
+            ROOT / "docs" / "Syspilot Contracts" / "release.md",
+            ROOT / "profiles" / "tool-dev" / "contracts" / "release.md",
+            ROOT / "profiles" / "generic" / "contracts" / "release.md",
+        ):
+            records = text(path).split("\n### Change Inventory\n", 1)[1].split("\n### ", 1)[0]
+            self.assertIn("**Included Changes and publication target:**", records)
+            self.assertIn("**Known limitations:**", records)
+
+        migration_records = text(ROOT / "profiles" / "generic" / "contracts" / "migration.md").split(
+            "\n### Baseline And Decisions\n", 1
+        )[1].split("\n### ", 1)[0]
+        for label in (
+            "**Source baseline and target stack:**",
+            "**External interface boundary:**",
+            "**Approved intentional drops:**",
+        ):
+            self.assertIn(label, migration_records)
 
 
 class CodingGuidelineStructureTests(unittest.TestCase):

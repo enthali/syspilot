@@ -15,6 +15,7 @@ change.
 | Directive | Title | Prefix | Question it answers |
 |-----------|-------|--------|---------------------|
 | `root` | Graph Root | `ROOT_` | Where does the graph start? The single anchor; every story traces to it. |
+| `area` | Product Area | `AREA_` | Which part of the product do these stories describe? Mandatory grouping below the Root (small or flat projects use a single `AREA_CORE` node). |
 | `story` | User Story | `US_` | Why? The user need a requirement serves. |
 | `req` | Requirement | `REQ_` | What? An observable obligation of the product. |
 | `ac` | Acceptance Criterion | `AC_` | Did we build the right thing? User-facing, judged by a human, linked to the story it validates. |
@@ -24,18 +25,21 @@ change.
 ## Link Diagram
 
 Arrows show stored outgoing links. The diagram is written by hand, because `[[needs.extra_links]]`
-does not name endpoint types; a test compares its edges with the links of the built graph.
+does not name endpoint types.
 
 ```{mermaid}
 flowchart BT
     root["root: Graph Root"]
+    area["area: Product Area"]
     story["story: User Story"]
     req["req: Requirement"]
     ac["ac: Acceptance Criterion"]
     vc["vc: Verification Criterion"]
     doc["doc: User Documentation"]
 
-    story -->|tracked_by| root
+    story -->|tracked_by| area
+    story -->|relates_to| story
+    area -->|tracked_by| root
     req -->|implements| story
     req -->|specializes| req
     ac -->|validates| story
@@ -50,7 +54,9 @@ incoming side, so every link can be followed in both directions.
 
 | Link | From | To | Incoming name | Meaning |
 |---|---|---|---|---|
-| `tracked_by` | `story` | `root` | `tracks` | The story declares its membership in the graph. |
+| `tracked_by` | `story` | `area` | `tracks` | The story declares its mandatory parent product area (use a single `AREA_CORE` node for small or flat projects). |
+| `tracked_by` | `area` | `root` | `tracks` | The area belongs directly to the graph root. |
+| `relates_to` | `story` | `story` | `is related to` | Optional cross-reference between related user stories. |
 | `implements` | `req` | `story` | `is implemented by` | The requirement realizes the story's reason. |
 | `specializes` | `req` | `req` | `is specialized by` | A concrete requirement applies a more general one; it points from concrete to general, never sideways. |
 | `validates` | `ac` | `story` | `is validated by` | The criterion shows that the story's intent is satisfied. |
@@ -63,12 +69,14 @@ The strict documentation build fails when a minimum link is missing:
 
 | Need | Required incoming links | Required outgoing links |
 |---|---|---|
-| `story` | At least one `validates` from an `ac` and at least one `implements` from a `req` | none from these checks |
+| `area` | None | Exactly one `tracked_by` to a `root` |
+| `story` | At least one `validates` from an `ac` and at least one `implements` from a `req` | Exactly one `tracked_by` to an `area` |
 | `req` | At least one `verifies` from a `vc` | At least one `implements` to a `story` |
+| `doc` | None | At least one `includes` |
 
-`includes`, `specializes` and `tracked_by` carry no presence obligation here. The endpoint types of
-`validates`, `implements` and `verifies` are checked by `[[needs.schema_definitions.schemas]]`
-rules, so a link from or to a wrong type also fails the strict build. The checks establish minimum
+`specializes` and `relates_to` are optional. The endpoint types of
+`tracked_by`, `validates`, `implements` and `verifies` are checked by `[[needs.schema_definitions.schemas]]`
+rules, so a link from or to a wrong type (including direct `story -> root`) also fails the strict build. The checks establish minimum
 presence and permitted endpoint types, not whether the relationship is semantically correct.
 
 ## Options

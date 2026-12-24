@@ -20,7 +20,7 @@ the offering changes.
 | Technical Writer | 50 | User-facing prose with strict source fidelity. |
 | Developer | 50 | Specification-driven implementation. |
 | Tester | 50 | Requirement-based tests. |
-| Subagents | 35 | Short, bounded helper runs. |
+| Subagents | 30 | Short, bounded helper runs. |
 
 - **Index:** recorded headline Artificial Analysis index at highest effort.
   A model without an index is ineligible; no API key is committed.
@@ -51,8 +51,8 @@ the offering changes.
 
 ## Intent
 
-Keep every actor on the most cost-effective current GitHub Copilot option that
-meets its Min Index. Refresh regularly, especially when the offering changes.
+**Intent:** Keep every actor on the most cost-effective current GitHub Copilot option that meets its Min Index. Refresh regularly, especially when the offering changes.<br>
+**Oracle:** Every actor's Decision model meets Min Index and cost rules (Quality uses a different family) and every `<actor>.agent.md` matches Applied and Decision.
 
 ## Goals
 

@@ -40,6 +40,13 @@ color = "#4A4A4A"
 style = "node"
 
 [[needs.types]]
+directive = "area"
+title = "Product Area"
+prefix = "AREA_"
+color = "#D5E4F0"
+style = "node"
+
+[[needs.types]]
 directive = "story"
 title = "User Story"
 prefix = "US_"
@@ -113,11 +120,17 @@ description = "Deprecated - No longer used"
 # Extra Link Types
 # ---------------------------------------------------------------------------
 
-# US -> root. Self-declared entry-point membership.
+# Story -> area; area -> root. Self-declared graph membership.
 [[needs.extra_links]]
 option = "tracked_by"
 incoming = "tracks"
 outgoing = "tracked_by"
+
+# Story -> Story. Optional cross-reference between related user stories.
+[[needs.extra_links]]
+option = "relates_to"
+incoming = "is related to"
+outgoing = "relates to"
 
 # REQ -> US. A requirement implements the user story's WHY.
 [[needs.extra_links]]
@@ -160,12 +173,37 @@ story_lacks_incoming_validates = "type == 'story' and not validates_back"
 story_lacks_incoming_implements = "type == 'story' and not implements_back"
 req_lacks_incoming_verifies = "type == 'req' and not verifies_back"
 req_lacks_outgoing_implements = "type == 'req' and not implements"
+doc_lacks_includes = "type == 'doc' and not includes"
 
 # Endpoint types of the obligation links. A filter above sees only one Need, so presence
 # is checked there; these schemas fix the type at each end of the link. A link can only
 # leave a Need of the named source type and only reach a Need of the named target type,
 # so a nonempty incoming list proves the source type and a nonempty outgoing list the
 # target type. A violation is reported as a warning, which fails the strict build.
+[[needs.schema_definitions.schemas]]
+id = "tracked_by_from_story_or_area"
+message = "tracked_by may only leave a story or product area"
+select = { required = ["tracked_by"], properties = { tracked_by = { minItems = 1 } } }
+validate = { local = { properties = { type = { enum = ["story", "area"] } } } }
+
+[[needs.schema_definitions.schemas]]
+id = "tracked_by_exactly_one_parent"
+message = "a story or product area must have exactly one tracked_by parent"
+select = { properties = { type = { enum = ["story", "area"] } } }
+validate = { local = { required = ["tracked_by"], properties = { tracked_by = { minItems = 1, maxItems = 1 } } } }
+
+[[needs.schema_definitions.schemas]]
+id = "tracked_by_story_parent"
+message = "a story must be tracked by a product area"
+select = { properties = { type = { const = "story" } } }
+validate = { network = { tracked_by = { items = { local = { properties = { type = { const = "area" } } } } } } }
+
+[[needs.schema_definitions.schemas]]
+id = "tracked_by_area_parent"
+message = "a product area must be tracked by a root"
+select = { properties = { type = { const = "area" } } }
+validate = { network = { tracked_by = { items = { local = { properties = { type = { const = "root" } } } } } } }
+
 [[needs.schema_definitions.schemas]]
 id = "validates_from_ac"
 message = "validates may only leave an ac"

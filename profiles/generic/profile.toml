@@ -7,6 +7,7 @@ card = "profile.md"
 contracts = [
   "contract-documents.md",
   "change.md",
+  "update.md",
   "release.md",
   "process-change.md",
   "migration.md",

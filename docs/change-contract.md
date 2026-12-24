@@ -45,11 +45,10 @@ worktree. The main checkout stays on `development`. The Contract at
 and `Resources`. The Project Manager keeps the crew lock through closure and
 hands off to the first active Goal's owner (typically `Architect@<crew>` when
 architecture or specification work is in scope). The shared `## Intent` section
-directly before `## Goals` opens with:
+directly before `## Goals` contains only two fields:
 
-- a concise **user story** stating who needs which changed truth and why;
-- the **scope** boundary; and
-- the **observable outcome** proving the shared Intent.
+- **Intent:** what needs to change and why, without prescribing a solution; and
+- **Oracle:** what observable result proves the shared Intent.
 
 The Contract selects one `Operation Mode` — `user-guided`, `autonomous`, or
 `unattended` — agreed with the User beforehand, and retains only that mode's
@@ -95,11 +94,19 @@ Status uses five states with asymmetric write authority:
 - `n/a (<reason>)` — reasoned tailoring exclusion recorded directly in the Goal
   row, with no central tailoring list.
 
-Syspilot's canonical Change Contract has nine Goals (`Intent & Release`,
-`Architecture & Specification`, `Infrastructure Impact`, `Implementation`,
-`User Documentation`, `Example Sync`, `Acceptance Testing`, `User Validation`,
-and `Integration & Closure`); installed Flight Profile templates carry eight
-(omitting `Example Sync`, and `generic` also omits `### Impact`).
+Syspilot's canonical Change Contract has ten Goals (`Intent & Release`,
+`Architecture & Specification`, `Design Review`, `Infrastructure Impact`,
+`Implementation`, `User Documentation`, `Example Sync`, `Acceptance Testing`,
+`User Validation`, and `Integration & Closure`); installed Flight Profile
+templates carry nine (omitting `Example Sync`, and `generic` also omits
+`### Impact`).
+
+`Design Review` runs one round before `Implementation`, independent of
+`Infrastructure Impact` (either may run first, sequentially under single-writer
+`Current responsibility`). The Developer records up to three simpler
+alternatives in `### Design Review` — or one row reading `"none"` when none are
+proposed — and the Architect accepts or rejects each with reasons.
+`n/a (<reason>)` is reserved for skipping the Goal itself.
 
 The owner of each Goal decides when its work is ready (`done @ <sha>`), while
 an assigned `Checked by` verifies the `Oracle` (`checked @ <sha>`). A terminal
@@ -167,13 +174,15 @@ responsible actor records an actionable blocker and escalates it.
 
 ## Quality Checks the Whole Outcome
 
-Quality is `Checked by` on every technical Goal (`Architecture & Specification`,
-`Infrastructure Impact`, `Implementation`, `User Documentation`, `Example Sync`,
-and `Acceptance Testing`) and records findings and final approval under
-`### Findings & Final Approval`, using `Round | Severity | Goal | Owner |
-Finding or approval | Commit`. Severity is `blocker`, `major`, or `minor`;
-the `Severity` for `No findings` and final approval is `—`. When clean, both the explicit
-`No findings` row and final approval are anchored with a Git commit hash.
+Quality is `Checked by` on every technical Goal except `Design Review`
+(checked by `Architect` as an explicit exception): `Architecture &
+Specification`, `Infrastructure Impact`, `Implementation`, `User Documentation`,
+`Example Sync`, and `Acceptance Testing`. Quality records findings and final
+approval under `### Findings & Final Approval`, using `Round | Severity | Goal |
+Owner | Finding or approval | Commit`. Severity is `blocker`, `major`, or
+`minor`; the `Severity` for `No findings` and final approval is `—`. When clean,
+both the explicit `No findings` row and final approval are anchored with a Git
+commit hash.
 
 In specification-backed Changes, Quality starts from the objects recorded
 under `### Impact` and applies two named methods to them.
@@ -217,11 +226,20 @@ structural check reopens the target Goal directly to its `Owner` in
 applicable walkthrough and Quality's recorded review rather than fabricated
 prose-wording tests.
 
-Resolved findings leave the active list — `## Records` keeps current truth, not
-an attic. Open findings retain their discovery round. If findings remain open
-after Round 5, Quality stops the review loop, sets `Current blocker`, and
-escalates a status report of open and identified issues to Project Manager and
-User. The User may authorize further rounds, adjust scope, or abort.
+Resolved findings stay in `### Findings & Final Approval` marked
+`resolved @ <sha>` in their existing row (no new column), where `<sha>` is the
+commit on the working branch that resolves the finding (not the re-check
+commit), because squash integration does not reliably preserve cited commits.
+Open findings retain their discovery round. If findings remain open in review
+round 3, Quality runs a **Look-back** before handing back: commissioning a
+fresh subagent with the Intent, handover log, findings history, and current
+diff to ask whether the real problem and root cause are known and whether a
+simpler way exists, revising findings accordingly, and recording a `Look-back:`
+row in `### Findings & Final Approval`. Intent stays fixed unless changed by the
+User. If findings remain open after Round 5, Quality stops the review loop,
+sets `Current blocker`, and escalates a status report of open and identified
+issues to Project Manager and User. The User may authorize further rounds,
+adjust scope, or abort.
 
 ## The User Validates Value
 

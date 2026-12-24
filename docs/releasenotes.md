@@ -6,41 +6,96 @@
 > consistent; CalVer was a brief interlude, reverted per the Release Agent
 > Tailoring Workflow (see `release-agent-tailoring-semver`).
 
-## v0.13.0 - Flight Profiles and goal-driven Contracts
+## v0.14.0 - Reviewed Updates, Clearer Product Boundaries, and Simpler Reviews
 
-### Summary
+*2026-12-24*
 
-This minor release introduces selectable Flight Profiles, goal-driven Setup
-and Contracts, and a shared Retrospective skill.
+### Changes
 
-### Changes, in integration order
+16 Change Contracts bringing reviewed updates, Design Review before implementation, and a Product Area specification layout.
 
-- **Worktree statistics** — Contract statistics include active Git worktrees and historical sessions in the repository's Jarvis worktree namespace while excluding unrelated sibling repositories.
-- **Process Change and release notes** — Process Change replaces Process Maintenance; release inventories retain all included Changes while release notes cover user-facing Changes.
-- **Modular Setup** — Bootstrap prepares the handoff to Admin, which continues installation under the selected profile's Setup Contract.
-- **Branches and existing Actors** — Setup discovers and records project branches and respects existing Actors' ownership of their own memory.
-- **License installation** — Setup installs the pinned Core license and any supplied notice under `.syspilot/`, preserving the project's root license and notice.
-- **Change closure push** — After squash integration, closure pushes the integration branch when a remote is configured; a failed push blocks closure, and local-only projects record the absence of a remote.
-- **Two-part Contracts** — Reusable Contracts separate their Definitions from an instance template, reducing duplication; single-run Setup Contracts remain self-contained.
-- **Release responsibilities** — The dedicated Release Actor is retired; existing Actors share release preparation, documentation, verification, and publication responsibilities.
-- **Worktree crews** — Setup establishes `Crew1` as the default execution crew, with root Actors in the main checkout and resource locks coordinating shared work.
-- **Crew-filtered statistics** — Contract statistics can select the assigned or an explicit crew while retaining main-checkout sessions; an unfiltered mode remains available. Selection is by working directory, not Actor identity.
-- **Flight Profiles** — Choose the shipped `tool-dev` or `generic` profile, or a qualifying external profile, to install a project-owned combination of Contracts, methods, and skills.
-- **Verification practice** — Shipped Actor and Contract guidance distinguishes executable or structural tests from adversarial walkthroughs of Markdown processes, with a single full-suite gate at Tester.
-- **Generic migration** — The Generic profile offers an optional Migration Contract and dependency-order helper for planned, behavior-checked migrations.
-- **Retrospectives** — Both shipped profiles provide the Project Manager's Retro skill for durable lessons and same-role peer reconciliation.
-- **Fewer Setup questions** — Setup uses a consolidated plan confirmation and defaults, while preserving decisions needed for conflicts or failures.
-- **Model Considerations** — Each shipped profile provides a project-owned Model Considerations Contract for selecting and reviewing Actor models.
-- **Goal-driven Contracts** — A single Goals table records each Goal's owner, oracle, checker, and status alongside shared Intent, Definitions, and Records. The User's Release notes check authorizes publication; Release start and permission for a triggered validation-only run remain separate.
-- **Goal-driven Setup** — Bootstrap preserves pending project changes in a separate pre-Setup commit respecting `.gitignore` and hands off to Admin. Stage 2 commits a plan for the User to check, verifies the baseline before integration and crew sync, and closes after the Project Manager acknowledges the committed handoff.
-- **Retro Admin sync and compaction** — Root and crew Admins exchange lessons; after consolidation, the Project Manager dispatches compaction to observed-idle recipient sessions without claiming it completed.
+**How your team works**
 
-### Known limitations
+- **Design Review before implementation:** Before writing code or changing templates, the Developer checks for simpler alternatives in a short, one-round Design Review that the Architect decides on.
+- **Round-3 look-back when reviews stall:** If findings are still open in review round 3, Quality pauses to step back with a fresh look at the real problem, root cause, and simpler options before handing work back.
+- **Resolved findings stay visible:** Resolved findings remain in the Change Contract marked `resolved`, so review history is not lost when a feature branch is squash-merged.
+- **Simpler Contract Intent:** Change Contract templates replace `User story:`, `Scope:`, and `Observable outcome:` with just `Intent:` and `Oracle:`, keeping what needs to change and how you verify it in one place.
+- **Shorter handoff messages:** The contract-handling instructions in both profiles now show a one-line handoff example sent to the single next owner, keeping messages brief and avoiding unnecessary wake-ups.
+
+**Updating an existing project**
+
+- **A reviewed update path:** Both shipped profiles now include an Update Contract, so moving to a newer Syspilot release happens as a reviewed change with a visible diff before anything is touched. If an older setup is missing the update files, you can approve read-only copies from the target release to get started.
+- **Clearer, safer update decisions:** Updates now start from your configured trusted repository, read baseline files from pinned commits, and focus the review on your profile's changes. Admin walks you through non-mechanical choices in chat before one approval gate, and changes to your own settings (such as minimum model scores) always wait for your decision. The optional needs-check skill also requires a clear reason for waivers.
+
+**Clearer product specification and ontologies**
+
+- **Product promises separated from Syspilot's own setup:** The specification now groups what Syspilot promises under Core, Tool Development, and Generic instead of mixing them with Syspilot's own working process. Flat projects remain valid, while larger ones can organize stories by product area.
+- **Specification organized by Product Area:** The specification tree under `docs/syspilot/` now follows the `core`, `tool-dev`, and `generic` Product Areas directly, and the traceability view lists each area with its grouped stories.
+- **Aligned specification rules:** Syspilot's own ontology and the Tool Development starting ontology now follow the same structure: stories belong to a product area, every documentation page must link to the requirements it explains, and an optional link connects related items.
+- **New guides and Field Note:** Dedicated guides now cover **Flight Profiles** (comparing `tool-dev`, `generic`, and custom profiles) and **Actor-Skills** (role-scoped skills under `<jarvis-actors-folder>/skills/`), the portal puts User Guides first, and a new Field Note (*What Can We Drop?*) captures the first live Design Review and look-back results.
+
+**Setup and everyday work**
+
+- **Smoother first-time setup:** Setup now puts `Research` in its own `Lab` worktree, checks for deferred Jarvis tools before stopping on a missing actor-creation tool, and adds one optional note reminding the Project Manager that model choices can be refreshed after your first change.
+- **Shorter install prompt:** The README and Getting Started guide now give a simpler prompt for setting up a new project.
+- **Lower minimum score for subagents:** Both shipped Model Considerations templates lower the default minimum score for subagents from `35` to `30`, opening up more cost-effective model choices.
+
+**Better checks and migrations**
+
+- **Optional check for changed requirements:** The Tool Development profile now ships `syspilot.needs-check`, an optional read-only skill that checks whether changed specification items match the active Change Contract before merge.
+- **Easier migrations in the Generic profile:** The migration map now allows explicitly declared empty target files (`#67`), a lightweight script checks committed handoffs and goal transitions (`#68`), and the Migration Contract adds a short evidence matrix to agree on comparisons before work starts (`#69`).
+
+**Release and documentation publishing**
+
+- **Releases publish only the GitHub Release:** Creating a release no longer deploys GitHub Pages in the same run, so a Pages issue can no longer leave a release half-finished.
+- **Manual Pages publishing and pinned actions:** A separate manual workflow lets you build and deploy any release tag to GitHub Pages whenever you want, and every action in both workflows is pinned to an exact commit for safer runs.
+
+### Limits
 
 - Setup requires Jarvis Core 0.42.0 or newer and the separate Jarvis Flow extension.
-- Bootstrap supports pristine Setup, including in an existing project; existing Syspilot installations need a separate update Change rather than an automated upgrade.
-- The redesigned Setup was checked with structural tests and adversarial walkthroughs, but no live end-to-end Setup or Actor creation was run for that Change.
-- Publication is not atomic: Pages can be deployed before GitHub Release creation fails. Local preflight alone does not prove hosted execution or publication.
+
+## v0.13.0 - Flight Profiles and Goal-Driven Contracts
+
+*2026-12-17*
+
+### Changes
+
+21 Change Contracts making Syspilot extensible — create your own Flight Profiles alongside the two provided by Syspilot.
+
+**How your team works**
+
+- **Choose a Flight Profile:** Pick the shipped `tool-dev` or `generic` profile — or a qualifying external profile — to install a project-owned mix of Contracts, methods, and skills.
+- **One clear Goals table:** Contracts now use a single Goals table with owner, oracle, checker, and status alongside shared Intent, Definitions, and Records. Checking the release notes authorizes publication, while release start and any triggered validation-only run stay separate approvals.
+- **Shorter, reusable Contracts:** Reusable Contracts keep their Definitions separate from the per-instance template to cut duplication; single-run Setup Contracts stay self-contained.
+- **A default execution crew:** Setup creates `Crew1` as the default execution crew, keeps root Actors in the main checkout, and uses resource locks to coordinate shared work.
+- **Shared release duties:** The dedicated Release Actor is retired; existing Actors share release preparation, documentation, verification, and publication.
+- **Right-sized verification:** Actor and Contract guidance separates executable or structural tests from adversarial walkthroughs of Markdown processes, with one full-suite gate at Tester.
+- **Process Change and focused release notes:** Process Change replaces Process Maintenance. Release inventories keep every included Change, while release notes cover only user-facing ones.
+- **Changes push on closure:** After squash integration, closure pushes the integration branch when a remote is configured; a failed push blocks closure, and local-only projects note that no remote exists.
+
+**Setup that stays out of your way**
+
+- **Two-step Setup:** Bootstrap prepares the handoff to Admin, which finishes installation under the selected profile's Setup Contract.
+- **Safer Setup handoffs:** Bootstrap saves pending project changes in a separate pre-Setup commit respecting `.gitignore`. Stage 2 commits one plan for you to check, verifies the baseline before integration and crew sync, and closes once the Project Manager acknowledges the handoff.
+- **Consolidated Setup plan:** Setup asks once with a consolidated plan and sensible defaults, stopping only for conflicts or failures.
+- **Respects existing branches and memory:** Setup discovers and records your project branches and leaves existing Actors' own memory to them.
+- **Keeps your root license untouched:** Setup installs the pinned Core license and any notice under `.syspilot/`, preserving your project's own root license and notice.
+
+**Skills, models, and migrations**
+
+- **Shared Retrospectives:** Both shipped profiles include the Project Manager's Retro skill for capturing durable lessons and comparing notes across same-role peers.
+- **Admin lesson exchange and compaction:** Root and crew Admins exchange lessons during a Retro, and after consolidation the Project Manager queues compaction for idle recipient sessions without claiming it finished.
+- **Project-owned model choices:** Each shipped profile includes a Model Considerations Contract for choosing and reviewing Actor models.
+- **Generic migration support:** The Generic profile adds an optional Migration Contract and dependency-order helper for planned, behavior-checked migrations.
+- **Statistics across worktrees:** Contract statistics include active Git worktrees and historical sessions in the repository's Jarvis worktree namespace, while leaving out unrelated sibling repositories.
+- **Filter statistics by crew:** Contract statistics can filter to the assigned or a named crew while keeping main-checkout sessions, or run unfiltered. Selection matches working directory, not Actor identity.
+
+### Limits
+
+- Setup requires Jarvis Core 0.42.0 or newer and the separate Jarvis Flow extension.
+- Bootstrap handles fresh Setup, including in an existing project; older Syspilot installations need a separate update rather than an automatic upgrade.
+- The redesigned Setup was checked with structural tests and walkthroughs, not a live end-to-end Setup or Actor-creation run.
+- Publication is not atomic: Pages can deploy before GitHub Release creation fails, and local preflight alone does not prove hosted execution or publication.
 
 ## v0.12.0 - Tested Setup and complete release closure
 

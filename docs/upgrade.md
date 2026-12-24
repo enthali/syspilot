@@ -10,20 +10,30 @@ Check the [release notes](releasenotes.md) before starting your upgrade.
 The checklist is distilled from one completed migration. The adopter who made
 that migration reviewed it for accuracy. That review did not include running
 the migrated skills, and nobody who has not migrated has read it cold, so treat
-it as a guide, not as a proven procedure. It feeds the project-specific update Change described in
-[Operations](operations.md) under "Updates Are Separate Changes"; it does not
-replace that Change. The Change still owns the old and proposed baselines, the impact
-analysis, the revalidation scope, the User's authorization, and the named
-technical executor.
+it as a guide, not as a proven procedure. It informs the separate Update
+Contract described in [Operations](operations.md) under "Updates Are Separate
+Changes"; it does not replace the Contract or authorize target edits. Use only checklist
+steps applicable to the approved delta.
 
 ## Before You Start
 
-1. Open the update as a normal Change on its own feature branch.
-2. Record the old baseline and the proposed baseline from the selected release
-   in the Contract.
-3. Make a list of everything the old setup placed in the repository: agent
-   files, role and process definitions, skills, instructions, actor memory, and
-   ontology configuration. Steps 2, 3, and 10 use this list.
+1. Follow [Operations](operations.md) to establish the Update Contract's
+   governing references and open an instance on its own branch. If either local
+   governing file is missing, the guide explains how the User can approve a
+   pinned read-only pair. An independently maintained profile chooses its own
+   update policy.
+2. Record the installed baseline and the exact target pin from the configured
+   trusted repository (tag and 40-character commit, or an approved untagged pin
+   with `source_tag = ""` and verified containing branch/ref). Read baseline
+   sources from their commit objects (`git show` / `git archive`). Inventory
+   what the old setup placed in the repository: agent files, role and process
+   definitions, skills, instructions, actor memory, and ontology configuration.
+   Start the delta with `git diff --stat <baseline> <target> -- profiles/<id>`
+   and compare installed artifacts, target additions, and `project-owned
+   equivalent` items, including dependent checks, in the Contract's delta table.
+3. After Admin walks through any non-mechanical decisions in chat, record the
+   User's approval at `Delta and Pin Check` = `checked @ <sha>` before target
+   edits.
 
 ## Steps
 
@@ -65,11 +75,14 @@ leave before new actors arrive, for the reason given under Pitfalls.
    worktree's ignore policy. Verify the
    Resource Mutex entries for `Crew1`, the distinct branch names, and
    `release-slot`; use the main VS Code window for all Actors.
-5. **Create missing Actors in the right checkout.** Keep root Project Manager,
-   Research, and Admin in the main checkout. Put the six execution Actors in
-   `Crew1`, addressed as `Role@Crew1`. If the creation tool is unavailable,
-   **ACTORS** `+` can create only root Actors. Enable
-   `jarvis_core_createActor` in the tool picker before creating crew Actors.
+5. **Create missing Actors in the right checkout.** Keep root Project Manager
+   and Admin in the main checkout. Put `Research@Lab` in
+   `<repo>.worktrees/Lab` (no `Lab` mutex or docs env), and put the six
+   execution Actors in `Crew1`, addressed as `Role@Crew1`. Check deferred tools
+   before blocking on any missing Jarvis tool. If the creation tool is
+   unavailable, **ACTORS** `+` can create only root Actors (`Admin` and
+   `Project Manager`). Enable `jarvis_core_createActor` in the tool picker
+   before creating `Research@Lab` and crew Actors.
    Check registered Actor addresses and metadata separately from
    `Crew1`'s registration in `git worktree list --porcelain`. Neither
    listing shows a live session's working directory. If configuring the
@@ -87,7 +100,8 @@ leave before new actors arrive, for the reason given under Pitfalls.
    paths, replacing `{skills relpath}` with `../skills` for root Actors and
    `../../skills` for crew Actors. Confirm your coding guidelines first; if you
    do not have any, use the
-   [example](coding-guidelines.md) as a starting point. Each new actor's
+   selected profile's `scaffold/coding-guidelines.md` as a starting point.
+   Syspilot's [guidelines](coding-guidelines.md) are its own working copy. Each new actor's
    `context.md` points to its role card. Only the Project Manager seed points
    to the Contract registry; the Developer, Tester, and Quality seeds point to
    the coding guidelines. Enter each rendered starter paragraph on one line;
@@ -115,18 +129,19 @@ leave before new actors arrive, for the reason given under Pitfalls.
    [Customization](customization.md) describes.
 7. **Replace old skills** with the selected Flight Profile's skills
    (`profiles/tool-dev/skills/` for impact, MECE, trace, the ontology,
-   Contract statistics, and Retro; `profiles/generic/skills/` for Contract
-   statistics, Migration Map, and Retro). Install them under `<jarvis-actors-folder>/skills/` (default
+   Contract statistics, Retro, and optional Needs-Check;
+   `profiles/generic/skills/` for Contract statistics, Migration Map, and
+   Retro). Install them under `<jarvis-actors-folder>/skills/` (default
    `.jarvis/actors/skills/`) so `.github/skills/` stays free of profile skills,
    and remove any superseded workspace copies from `.github/skills/`. Copy
    each skill's `SKILL.md` (and runtime scripts where present) only. You can copy them before
-   step 8; Impact, MECE and Trace run only once that step's binding exists
+   step 8; Impact, MECE, Trace, and Needs-Check run only once that step's binding exists
    (resolved from `Path.cwd()` or `--project-root`), or when you pass
    `--ontology` with a path to an existing TOML file. The
    [statistics skill](contract-statistics.md) instead reads the local Copilot
    session store and Git history; its record goes in the ignored
    `.syspilot/stats/` folder. This upgrade runs no Setup, so include preparation
-   of that folder and its additive Git ignore entry in the update Change.
+   of that folder and its additive Git ignore entry in the Update Contract.
 8. **Move the ontology** (when using `tool-dev`) out of `conf.py` into its own
    TOML file that `conf.py` reads through a top-level literal string
    `needs_from_toml` binding.
@@ -138,7 +153,7 @@ leave before new actors arrive, for the reason given under Pitfalls.
    `profiles/tool-dev/ontology/` is a ready starting point if you want a `design`
    level.
    The ontology skill describes the format. The Impact, MECE,
-   and Trace scripts read `docs/conf.py`, take the ontology path from that
+   Trace, and Needs-Check scripts read `docs/conf.py`, take the ontology path from that
    literal, and resolve a relative path against the directory of `conf.py`. If
    your binding is computed, pass `--ontology` explicitly; `--ontology` always
    bypasses the discovery. The first check below proves that the move changed

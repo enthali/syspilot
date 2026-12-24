@@ -16,6 +16,13 @@ It governs every versioned source, specification, or documentation change.
   creates the feature branch in `<repo>.worktrees/<crew>`, leaves the main
   checkout on `{integration branch}`, and acquires the integration lock only to
   integrate and push. Crew Actors never acquire their own crew lock.
+- **Look-back:** If findings remain open in review round 3, before handing
+  back, Quality shall commission a fresh subagent with the Intent, handover
+  log, findings history, and current diff asking *"What is the actual problem?
+  Do we know the root cause? Is there a simpler way, including dropping a part
+  or a requirement?"*. Quality revises its findings accordingly and records the
+  outcome as a `Look-back:` row in `### Findings & Final Approval`. Intent stays
+  fixed unless changed by User; the max-5 rounds limit is unchanged.
 
 ## Template (Part 2)
 
@@ -45,9 +52,8 @@ It governs every versioned source, specification, or documentation change.
 
 ## Intent
 
-**User story:** {who needs which changed truth, and why}.<br>
-**Scope:** {included boundary}.<br>
-**Observable outcome:** {observable result proving the shared Intent}.
+**Intent:** {what needs to change and why}.<br>
+**Oracle:** {observable result proving the shared Intent}.
 
 ## Goals
 
@@ -55,6 +61,7 @@ It governs every versioned source, specification, or documentation change.
 |---|---|---|---|---|
 | **Intent & Release** | Project Manager | Goal, Value, Scope, Observable Outcome, mode, and feature branch are recorded; User releases the Contract. | User | open |
 | **Architecture & Specification** | Architect | The project's impact skill script is authoritative for discovered Need IDs: `### Impact` records the query and a disposition for every reported ID, with directly identified artifacts outside the script's reach recorded separately. Affected Needs/artifacts and architecture match the settled intent; strict docs and graph checks pass. | Quality | open / n/a (reason) |
+| **Design Review** | Developer | One round before `Implementation` (independent of `Infrastructure Impact`, sequential under single-writer `Current responsibility`): `### Design Review` records up to 3 simpler alternatives (or one row reading `"none"` when none are proposed) with what each drops, and Architect records accept/reject decisions with reasons. `n/a (reason)` is reserved for skipping the Goal itself. Exception: checked by Architect rather than Quality. | Architect | open / n/a (reason) |
 | **Infrastructure Impact** | Admin | `### Infrastructure & Tooling` records directly confirmed changes or no-change assessments for affected infrastructure and tooling. | Quality | open / n/a (reason) |
 | **Implementation** | Developer | Code/templates realize the specification. | Quality | open / n/a (reason) |
 | **User Documentation** | Technical Writer | Affected guides and available documentation links are coherent, reviewed, and build cleanly. | Quality | open / n/a (reason) |
@@ -80,6 +87,11 @@ Impact query: {start IDs; direction; depth}
 
 | Decision | Rationale | Commit |
 |---|---|---|
+
+### Design Review
+
+| Suggestion | Drops | Architect decision | Reason | Commit |
+|---|---|---|---|---|
 
 ### Infrastructure & Tooling
 

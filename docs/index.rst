@@ -6,49 +6,25 @@ state. Needs describe why the product exists and what it must do, realized
 artifacts supply the implementation, and Contract Documents keep intent,
 ownership, evidence, and current responsibility visible while work progresses.
 
-.. note::
-
-    Pristine Setup uses two Contracts from the release you choose: Core
-    Bootstrap (``profiles/bootstrap.md``) prepares Admin and lets you select one
-    **Flight Profile** (``tool-dev`` for Sphinx-Needs SDD, or
-    ``generic`` for ontology-free Contract-Driven Development), and the
-    profile's Admin Setup installs and verifies the project. Start with
-    :doc:`getting-started` for installation, and see :doc:`operations` for the
-    distinction between reported Setup runs and demonstrated scenario coverage.
+You adopt Syspilot by choosing a **Flight Profile** — a self-contained package
+of role cards, Contracts, skills, and optional ontology: ``tool-dev`` for
+Sphinx-Needs specification-driven development, ``generic`` for ontology-free
+Contract-Driven Development, or your own profile. The product specification
+keeps shared Core rules separate from the shipped profiles; Syspilot's own
+working Actors and Contracts are project artifacts, not the profile copies
+installed into another project.
 
 Eight roles contribute through distinct areas of authority. Setup puts root
-Actors in the main checkout and an execution crew in the ``Crew1`` worktree.
-They do
+Actors in the main checkout, ``Research@Lab`` in its own worktree, and an
+execution crew in ``Crew1``. They do
 not follow one fixed relay. The included, open artifacts in a Contract determine
 which owner can make the next useful move, while the Contract always names
 exactly one currently responsible actor.
 
-Start with :doc:`product-model` for the big picture, :doc:`change-contract` for
-the process in motion, :doc:`customization` for project tailoring, or
-:doc:`operations` for builds and maintenance.
-
-
-Syspilot Actors & Processes
----------------------------
-
-.. toctree::
-   :maxdepth: 2
-   :caption: SYSPILOT
-
-   Syspilot Specification <syspilot/index>
-   Syspilot Actors/index
-   Syspilot Contracts/index
-   Syspilot Ontology <Syspilot Ontology/ontology>
-
-
-Traceability
-------------
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Traceability
-
-   traceability/index
+Start with :doc:`getting-started` for installation, :doc:`product-model` for
+the big picture, :doc:`change-contract` for the process in motion,
+:doc:`customization` for project tailoring, or :doc:`operations` for builds
+and maintenance.
 
 
 User Guides
@@ -59,15 +35,43 @@ User Guides
    :caption: User Guides
 
    getting-started
+   profiles
    product-model
+   methodology
    change-contract
-   coding-guidelines
-   contract-statistics
+   branching
    customization
+   actor-skills
    operations
    upgrade
-   methodology
-   branching
+   coding-guidelines
+   contract-statistics
+
+
+Syspilot Actors & Processes
+---------------------------
+
+How Syspilot itself works as a project: its working roles, its processes and
+Contract templates, and the ontology behind them.
+
+.. toctree::
+   :maxdepth: 2
+   :caption: SYSPILOT
+
+   Syspilot Actors/index
+   Syspilot Contracts/index
+   Syspilot Ontology <Syspilot Ontology/ontology>
+
+
+Specification & Traceability
+----------------------------
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Specification & Traceability
+
+   Syspilot Specification <syspilot/index>
+   traceability/index
 
 
 Reference
@@ -89,6 +93,7 @@ Field Notes
    :caption: Field Notes
 
    experiences/index
+   experiences/design-review-before-code
    experiences/research-probe-before-change
    experiences/north-star-workflow-less-actors
    experiences/beyond-agent-memory

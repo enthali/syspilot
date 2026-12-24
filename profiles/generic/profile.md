@@ -2,11 +2,14 @@
 
 This profile packages ontology-free Contract-Driven Development for audits,
 reports, migrations, and other repositories that do not use Sphinx-Needs.
-It installs eight neutral role cards, selectable Contract processes (all six
-included by default, including optional Migration and Model Considerations
+It installs eight neutral role cards, selectable Contract processes (all seven
+included by default, including Update, Migration and Model Considerations
 Contracts), starter seeds, coding guidelines, the Contract Statistics
 Actor-Skill (`syspilot.contract-statistics`), Migration Map Actor-Skill
 (`syspilot.migration-map`), and Retro Actor-Skill (`syspilot.retro`).
+
+Its own Update Contract covers reviewed updates without requiring an ontology
+or specification toolchain.
 
 The root Admin exchanges Retro lessons with every participating crew Admin,
 even in a one-crew Retro. After consolidation, the Project Manager queues
@@ -14,7 +17,10 @@ even in a one-crew Retro. After consolidation, the Project Manager queues
 deferral, or failure; dispatch does not prove compaction completed.
 
 In the Migration Contract, the crew Architect owns feasibility assessment;
-Research may contribute through a read-only consultation.
+Research may contribute through a read-only consultation. Its template
+includes a pre-implementation `### Evidence Matrix`, and `syspilot.migration-map`
+supports per-unit `allow_empty` target declarations plus a handoff and
+Goal-transition check (`check_migration_contract.py`).
 
 Git, GitHub Copilot, Jarvis Core 0.42.0 or newer, and Jarvis Flow are required.
 Python, `uv`, Sphinx-Needs, a `.venv`, an ontology, and a documentation build

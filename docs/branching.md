@@ -112,9 +112,12 @@ because it writes into a project that does not know Syspilot yet:
 ## Releases
 
 `main` only ever receives a released state, and the tag on that commit is what
-publication reacts to. Pushing a `vMAJOR.MINOR.PATCH` tag publishes the
-documentation and then creates the GitHub Release; manual workflow runs validate
-and build without publishing anything.
+publication reacts to. Pushing a `vMAJOR.MINOR.PATCH` tag creates the GitHub
+Release only after validation, the strict documentation build, and release QA
+pass; manual workflow runs validate and build without publishing anything.
+Documentation can be [rendered locally](operations.md), and a separate manual
+workflow (`.github/workflows/pages.yml`) deploys a chosen `vMAJOR.MINOR.PATCH`
+release tag to GitHub Pages outside release execution.
 
 That is why `main` is never a working branch. Its history is meant to read as a
 list of releases and nothing else.
@@ -173,12 +176,12 @@ validation-only run, and Quality must record a direct `proceed` judgment with
 `No findings`, independently of the diff review.
 
 `main` is pushed first and the tag second, and the tag sits only on the release
-commit on `main`, because the workflow publishes any pushed `v*.*.*` tag. The
-workflow publishes nothing if validation or the documentation build fails.
-Later failures can leave a partial publication: Pages may be deployed even
-though GitHub Release creation fails. In either case the release stops with a
-recorded blocker and the User decides; the tag stays where it is, and the usual
-fix is a new patch version.
+commit on `main`, because any pushed `v*.*.*` tag triggers the workflow. The
+workflow publishes nothing if validation, the documentation build, or release
+QA fails.
+Any post-tag failure stops the release with a recorded blocker and is
+escalated to the User; the tag stays where it is, and the usual fix is a new
+patch version.
 
 R's SHA and tag/workflow/publication outcome are recorded under `### Publication`
 after the tag in a later commit changing only the release record. That commit

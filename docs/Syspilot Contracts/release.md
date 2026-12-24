@@ -25,6 +25,12 @@ It governs publication of a prepared integration state.
 - **Evidence limits:** local preflight does not prove runner or publication
   behavior. Tag failure leaves the tag unmoved and is a blocker; partial
   publication remains a failure requiring User escalation.
+- **Syspilot publication target:** the tagged workflow creates only a GitHub
+  Release after validation, the strict documentation build, and release QA
+  pass. Manual runs do not publish; there is no Pages deployment or Pages
+  evidence in a Release Contract. A separate manual GitHub Pages workflow
+  (`.github/workflows/pages.yml`) may deploy a chosen release tag on demand
+  outside release execution.
 - **Execution:** immediately after Release start, `Admin@<crew>` prepares
   `release/v{version}` and executes two-branch publication inside the assigned
   crew worktree. Single-branch publication remains with root Admin on a clean
@@ -59,9 +65,8 @@ It governs publication of a prepared integration state.
 
 ## Intent
 
-**Release outcome:** {what this version makes available}.<br>
-**Included scope:** {closed Changes and publication target}.<br>
-**Known limitations:** {constraints that remain true}.
+**Intent:** {what this version makes available}.<br>
+**Oracle:** {verified release candidate, publication target, and post-tag evidence}.
 
 ## Goals
 
@@ -90,6 +95,9 @@ evidence later under `### Publication` and `### Closure`; those fields are
 post-R evidence, not preflight-protected version inputs.
 
 ### Change Inventory
+
+**Included Changes and publication target:** {closed Changes and publication target}.<br>
+**Known limitations:** {constraints that remain true}.
 
 | Change | Integrated commit | Closed or User decision | Release notes classification | Example Sync |
 |---|---|---|---|---|

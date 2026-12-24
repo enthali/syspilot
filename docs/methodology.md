@@ -23,8 +23,10 @@ defines what must become true, not how Actors work, around four parts:
   Checked by | Status`) using five asymmetric states (`open`, `done @ <sha>`,
   `checked @ <sha>`, `reopened`, and `n/a`); and
 - **Records** — replace-in-place durable facts and evidence needed to check
-  Oracles, plus one append-only `## Handover log` (`Date-Time | From Actor |
-  To Actor | Note`) where `Current responsibility` stays authoritative.
+  Oracles (resolved findings are an explicit exception retained in
+  `### Findings & Final Approval` marked `resolved @ <sha>`), plus one
+  append-only `## Handover log` (`Date-Time | From Actor | To Actor | Note`)
+  where `Current responsibility` stays authoritative.
 
 Consolidated multi-instance Contracts — including the
 [Change Contract](Syspilot%20Contracts/change.md),
@@ -192,10 +194,10 @@ supported path rather than an incidental detail.
 
 | | |
 |---|---|
-| The roles | [docs/Syspilot Actors/](Syspilot%20Actors/index.md) |
-| The processes and their canonical templates | [docs/Syspilot Contracts/](Syspilot%20Contracts/index.md) |
+| Syspilot's working roles | [docs/Syspilot Actors/](Syspilot%20Actors/index.md) |
+| Syspilot's working processes and templates | [docs/Syspilot Contracts/](Syspilot%20Contracts/index.md) |
 | Self-contained Flight Profile packages that Setup installs into a project | `profiles/tool-dev/` (Sphinx-Needs SDD) and `profiles/generic/` (ontology-free CDD), with `actors/`, `contracts/`, `skills/`, and optional `ontology/` |
-| What a Contract Document must contain | [Contract Documents](Syspilot%20Contracts/contract-documents.md) |
-| One bounded change | [The Change process](Syspilot%20Contracts/change.md) |
+| Contract Documents in Syspilot's working process | [Contract Documents](Syspilot%20Contracts/contract-documents.md) |
+| One bounded change in Syspilot's working process | [The Change process](Syspilot%20Contracts/change.md) |
 | Installing Syspilot into a project | Pristine Setup (`profiles/bootstrap.md`) |
 | The method in motion | [The Change Contract](change-contract.md) |

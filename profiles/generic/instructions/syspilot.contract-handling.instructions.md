@@ -12,6 +12,7 @@ applyTo: "**"
 - **HANDOFF (SEND):** commit status, evidence, records, owned work, and next
   responsibility as one state, then send only the Contract path and commit.
   Outcome is the last Handover-log line; remaining work is open Goals.
+  Example (to the single Actor in `Current responsibility`): `HANDOFF: docs/changes/example.md at abc12345`
 - **ACK (RESPOND):** re-read own `context.md`, role card, Contract, and named
   `Definitions` (`Process` for a Phase 2 legacy Contract); verify the named
   commit assigns you in `Current responsibility`. Otherwise escalate.

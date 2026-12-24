@@ -28,7 +28,8 @@ python docs/docs-build.py clean
 ```
 
 The command runs a strict Sphinx build, validates the Needs schema, exports the
-Needs graph, and writes the site to `docs/_build/html`.
+Needs graph, and writes the site to `docs/_build/html`. Open
+`docs/_build/html/index.html` in a browser to read it locally.
 
 Run the focused documentation tests with Python's built-in test runner:
 
@@ -97,8 +98,8 @@ asks the User to check it once. The plan includes the project name (and, under
 Sphinx-Needs 4.1.0+ tooling/environment confirmation, installing missing host
 tools only with that authorization and verifying in a fresh process or via a
 verified absolute executable), while proposing defaults for branch topology,
-all profile Contracts (`tool-dev`: 5; `generic`: 6 including `migration.md`; both
-include `model-considerations.md`),
+all profile Contracts (`tool-dev`: 6; `generic`: 7 including `migration.md`; both
+include `update.md` and `model-considerations.md`),
 coding guidelines, any `--dry-run` additive integrations or collisions, and
 up-front authorization for commit, merge into `{integration branch}`, `Crew1`
 sync, and PM handoff. Material changes require approval of a revised committed
@@ -140,8 +141,10 @@ and commit in `.syspilot/project.toml` still pin the approved baseline. See
 Before preparing Actor starter text, Setup confirms the project's coding
 guidelines path in the plan. It preserves an existing document (keeping
 `docs/coding-guidelines.md` or a confirmed custom path) or installs the
-[example guidelines](coding-guidelines.md) and adds the installed copy to the target
-navigation. Setup reads the starter texts (`seeds/index.md` in the recorded
+selected profile's `scaffold/coding-guidelines.md`. Tool Development Setup also
+adds the installed copy to the target navigation. Syspilot's
+[guidelines](coding-guidelines.md) are its own working copy. Setup reads the
+starter texts (`seeds/index.md` in the recorded
 profile source, such as `profiles/<selected-id>/seeds/index.md`) rather than
 installing the source folder.
 
@@ -173,7 +176,10 @@ default and copied without branch-placeholder substitution to `docs/<Project
 name> Contracts/model-considerations.md`), without a separate prompt, standalone
 guide copy, or `model:` line writes during Setup. Syspilot itself keeps
 [Model Considerations](Syspilot%20Contracts/model-considerations.md) as its
-Contract definition and Part 2 template.
+Contract definition and Part 2 template. When `model-considerations.md` is
+installed, the Project Manager handoff includes one optional note suggesting a
+refresh after the first Change with own statistics, or when model drift or
+offering changes occur.
 
 Under `tool-dev`, the successful handoff identifies the selected ontology and
 its configured path. The Project Manager explains its artifact types, statuses,
@@ -197,7 +203,8 @@ Keep those evidence limits separate from the supported installation steps in
 
 The main checkout runs Setup on a dedicated branch and stays on the confirmed
 integration branch after `Integration & Crew1 Sync`. It hosts root Project
-Manager, Research, and Admin. Setup creates `Crew1` at
+Manager and Admin. Setup places `Research@Lab` in `<repo>.worktrees/Lab` (with
+no `Lab` mutex or docs environment) and creates `Crew1` at
 `<repo>.worktrees/Crew1`. Use `Role@Crew1` for the six crew Actors;
 `Admin` and `Admin@Crew1` share a role card but have different scopes.
 Root Admin manages repo-wide infrastructure, worktrees, and the resource
@@ -205,9 +212,10 @@ pool; crew Admin manages its worktree and starts Release execution.
 
 Jarvis stores Actor metadata under `jarvis.actors.folder` (`.jarvis/actors/`
 by default). Setup checks registered addresses and metadata with
-`jarvis_listActors` and independently confirms that `Crew1` is registered
-with `git worktree list --porcelain`, even for pre-existing crew Actors.
-These checks do not show where a live Actor session is running.
+`jarvis_listActors` and independently confirms that the `Lab` and `Crew1`
+worktrees are registered with `git worktree list --porcelain`, even for
+pre-existing worktree Actors. These checks do not show where a live Actor
+session is running.
 
 Setup identifies the actual enclosing Git worktree for every recorded Actor
 directory, including paths physically inside the main checkout that belong
@@ -215,12 +223,15 @@ to nested repositories. If the enclosing worktree is the main checkout,
 Setup adds an ignore entry only if needed and verifies the directory is
 ignored. If there is no enclosing worktree, Setup records that the directory
 is outside Git and adds no entry. In any other worktree, including a nested
-repository or `Crew1`, Setup checks the ignore state without changing the
-rules. Setup blocks if a main-checkout path cannot be ignored or a path in
+repository, `Lab`, or `Crew1`, Setup checks the ignore state without changing
+the rules. Setup blocks if a main-checkout path cannot be ignored or a path in
 another worktree is not ignored.
 
-If only the Actor creation tool is missing, **ACTORS** `+` is a fallback
-for root Actors only. Crew creation blocks until you enable
+Stage 2 checks deferred tools (e.g. via tool search) before blocking on any
+missing Jarvis tool, and creates Actors through `jarvis_core_createActor`
+(legacy alias: `jarvis_createActor`). If only the Actor creation tool is
+missing, **ACTORS** `+` is a fallback for root Actors (`Admin` and `Project
+Manager`) only. `Research@Lab` and `Crew1` creation blocks until you enable
 `#jarvis_core_createActor` in the Admin chat tool picker and resume Setup.
 
 Setup declares `Crew1`,
@@ -258,18 +269,57 @@ and wait for the Jarvis wake-up rather than polling.
 ## Updates Are Separate Changes
 
 A project does not routinely track the newest Syspilot version. Its approved
-baseline remains pinned for the project lifetime. A later update requires a
-separate project-specific Change containing the old and proposed baselines,
-impact analysis, revalidation scope, User authorization, and an assigned
-technical executor.
+baseline stays pinned until a separately reviewed update. Both shipped profiles
+provide an Update Contract (`profiles/tool-dev/contracts/update.md` or
+`profiles/generic/contracts/update.md`). Use the installed `update.md` and
+`contract-documents.md` when both exist. If either is missing, the User may
+approve both files from the corresponding profile at the same configured
+trusted target repository (never a local sibling checkout), tag and resolved
+commit as read-only governing references. Record the pin, both
+repository-relative source paths and the User's approval in the Update
+instance's `Governing References` table, and point its `Definitions` field to
+that table. Read governing references and baseline sources from their pinned
+commit objects (`git show` / `git archive`), never from an unchecked working
+tree; the pinned `update.md` resolves its method link at the same source.
+
+For the pinned pair, stop if either target file is missing or the User has not
+approved the binding; do not silently switch releases or profiles. Binding
+approval does not authorize installing or replacing either file or changing
+the project registry: those edits require Delta and Pin Check approval. An
+independently maintained profile decides its own update policy.
+
+The Update Contract records the installed baseline and exact target pin
+(configured trusted repository, tag, and resolved 40-character commit; an
+untagged target pin requires explicit User approval, records `source_tag = ""`,
+and verifies which branch or ref contains the commit). The delta starts with
+`git diff --stat <baseline> <target> -- profiles/<id>`, summarizes non-profile
+changes in one line, compares each installed artifact and target addition,
+distinguishes `project-owned equivalent` artifacts with a short behavior
+comparison, allows grouping unchanged-upstream items with retained local
+deviations, and identifies affected checks and proposed deviations.
+
+Admin walks the User through every non-mechanical decision in chat with
+background, diff context, concrete implications, and a clear recommendation
+(one by one when several exist), rather than dumping only a raw delta table or
+bulk approval form. `Delta and Pin Check` = `checked @ <sha>` by the User is
+the single authoritative approval gate before target edits and handoff to
+Developer, with per-row decisions and deviation reasons recorded in the table.
+Shipped content is adopted unchanged by default, with approved deviations and
+their reasons recorded; upstream changes to User-owned parameters (such as
+`Min Index` in `model-considerations.md`) always require an explicit User
+decision, never a default 1:1 adoption. Historical Contracts and Release
+records remain untouched. Revalidation checks the result, and the verified
+baseline records the target only after agreed checks succeed. A suspected
+inherited failure is checked on the exact update branch base under comparable
+conditions and, if reproduced, recorded separately and sent to the Project
+Manager for disposition.
 
 Jarvis installation, compatibility, and extension updates have their own
 lifecycle and are outside Syspilot's project-update policy.
 
 A project moving from an earlier setup to Contract-driven actors can use the
-[upgrade checklist](upgrade.md) as input for that Change. The checklist does
-not replace the Change: the Change still owns the baselines, the impact
-analysis, and the User's authorization.
+[upgrade checklist](upgrade.md) as input to its Update Contract. The checklist
+does not replace the Contract or its User authorization.
 
 ## Release Responsibility
 
@@ -317,11 +367,22 @@ needs a pushed branch and the User's prior explicit permission naming that run,
 separate from `Release start` and `Release notes` authorization. Local checks do
 not prove execution on the Linux runner or publication; platform-specific
 failures may first appear after the tag exists. The User's publication
-authorization acknowledges that trade-off. Failed validation or
-documentation-build prerequisites publish nothing, but publication is not
-atomic: Pages may already be deployed when GitHub Release creation fails. Any
-failure after the tag, including partial publication, stops the release, becomes
-a recorded blocker and is escalated to the User; the tag stays in place.
+authorization acknowledges that trade-off. For Syspilot, a successful tagged
+run creates a GitHub Release after validation, the strict documentation build,
+and release QA pass; manual runs do not publish. Failed validation,
+documentation-build, or release QA prerequisites publish nothing. Any failure
+after the tag stops the release, becomes a recorded blocker and is escalated to
+the User; the tag stays in place.
+
+A separate manual workflow (`.github/workflows/pages.yml`, triggered only by
+`workflow_dispatch`) builds and deploys a chosen `vMAJOR.MINOR.PATCH` release
+tag to GitHub Pages on demand. It validates the tag input before checkout, runs
+the strict documentation build, and restricts `pages: write` and
+`id-token: write` to the `deploy` job, using full commit-SHA-pinned actions
+across both workflows. It is decoupled from `.github/workflows/release.yml` and
+is not Release Contract evidence. Because the `github-pages` environment policy
+allows only `main` and `v*` tags, manual dispatch runs from `main` after the
+workflow reaches `main`.
 
 After preflighted commit P, the Technical Writer presents both the release
 notes and Contract for the User's combined review and publication
@@ -392,8 +453,9 @@ For a missing-link filter, if a quiet run shows only
 
 Stories need incoming `validates` and `implements`; requirements need incoming
 `verifies` and outgoing `implements`. In the `tool-dev` starting ontology,
-detailed designs also need incoming `verifies` and outgoing `details`. Each
-needs at least one link of each named kind; `includes` and `specializes`
+detailed designs also need incoming `verifies` and outgoing `details`, and
+documentation surfaces (`doc`) need outgoing `includes`. Each
+needs at least one link of each named kind; `specializes` and `relates_to`
 remain optional.
 
 For an incoming-link warning, edit the linking Need, not a generated backlink.

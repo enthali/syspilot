@@ -4,7 +4,9 @@
 # Dogfooding: syspilot uses itself
 # .syspilot/ is created by setup agent
 # ======================================
-.syspilot/
+.syspilot/*
+!.syspilot/project.toml
+!.syspilot/LICENSE
 .jarvis/
 .jarvis-v1/
 .jarvis-v2/

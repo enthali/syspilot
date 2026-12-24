@@ -6,12 +6,42 @@ The project ontology defines the available types and relationships; see
 :doc:`../Syspilot Ontology/ontology` for the hand-maintained reference.
 
 
+Product Areas And Stories
+-------------------------
+
+.. needtable::
+   :columns: id, title, status, tracked_by, tracks
+   :filter: type == 'area'
+   :sort: id
+
+**Core (``AREA_CORE``)**
+
+.. needtable::
+   :columns: id, title, status, implements_back
+   :filter: type == 'story' and 'AREA_CORE' in tracked_by
+   :sort: id
+
+**Tool Development (``AREA_TOOL_DEV``)**
+
+.. needtable::
+   :columns: id, title, status, implements_back
+   :filter: type == 'story' and 'AREA_TOOL_DEV' in tracked_by
+   :sort: id
+
+**Generic (``AREA_GENERIC``)**
+
+.. needtable::
+   :columns: id, title, status, implements_back
+   :filter: type == 'story' and 'AREA_GENERIC' in tracked_by
+   :sort: id
+
+
 Specification Overview
 ----------------------
 
 .. needtable::
    :columns: id, type, title, status
-   :filter: type in ('root', 'story', 'req', 'ac', 'vc')
+   :filter: type in ('root', 'area', 'story', 'req', 'ac', 'vc')
    :sort: id
 
 

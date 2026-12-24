@@ -25,6 +25,7 @@ CONTRACTS = {
     "index.md",
     "contract-documents.md",
     "change.md",
+    "update.md",
     "release.md",
     "process-change.md",
     "model-considerations.md",
@@ -35,6 +36,9 @@ GENERIC_MIGRATION_SKILL = "syspilot.migration-map"
 RETRO_SKILL = "syspilot.retro"
 GENERIC = PROFILES / "generic"
 MIGRATION_SCRIPT = GENERIC / "skills" / GENERIC_MIGRATION_SKILL / "scripts" / "migration_map.py"
+CHECK_MIGRATION_SCRIPT = (
+    GENERIC / "skills" / GENERIC_MIGRATION_SKILL / "scripts" / "check_migration_contract.py"
+)
 GENERIC_SETUP = GENERIC / "setup-admin.md"
 GENERIC_MIGRATION = GENERIC / "contracts" / MIGRATION_CONTRACT
 SHARED = (
@@ -82,6 +86,7 @@ class ProfilePackageTests(unittest.TestCase):
                     "syspilot.contract-statistics",
                     "syspilot.impact-python",
                     "syspilot.mece",
+                    "syspilot.needs-check",
                     "syspilot.ontology",
                     RETRO_SKILL,
                     "syspilot.trace",
@@ -116,12 +121,21 @@ class ProfilePackageTests(unittest.TestCase):
                 [
                     "contract-documents.md",
                     "change.md",
+                    "update.md",
                     "release.md",
                     "process-change.md",
                     *([MIGRATION_CONTRACT] if name == "generic" else []),
                     MODEL_CONSIDERATIONS,
                 ],
             )
+            registry = text(folder / "contracts" / "index.md")
+            toctree = re.search(r"(?ms)^```\{toctree\}\s*\n(.*?)^```", registry)
+            self.assertIsNotNone(toctree)
+            entries = [
+                line.strip() for line in toctree.group(1).splitlines()
+                if line.strip() and not line.strip().startswith(":")
+            ]
+            self.assertEqual(entries, [Path(contract).stem for contract in manifest["contracts"]])
             self.assertEqual({item.name for item in (folder / "scaffold").iterdir()}, layout["scaffold"])
             self.assertEqual({item.name for item in (folder / "skills").iterdir()}, layout["skills"])
         self.assertTrue((PROFILES / "tool-dev" / "ontology" / "ontology.toml").is_file())
@@ -296,7 +310,7 @@ class ProfilePackageTests(unittest.TestCase):
             )
             value = text(skill)
             self.assertRegex(value, r"(?m)^name: syspilot\.retro$")
-            self.assertIn("requirements: [SYSP_REQ_PROFILE_TOOL_DEV_RETRO, SYSP_REQ_PROFILE_GENERIC_RETRO]", value)
+            self.assertIn("requirements: [SYSP_REQ_TD_PROFILE_TOOL_DEV_RETRO, SYSP_REQ_GEN_PROFILE_GENERIC_RETRO]", value)
 
 
 class InstalledSkillTests(unittest.TestCase):
@@ -570,21 +584,524 @@ class GenericMigrationMapCliTests(unittest.TestCase):
                 if diagnostic:
                     self.assertIn(diagnostic, result.stderr)
 
+    def test_allow_empty_controls_done_missing_empty_and_validation(self):
+        self.write("src/pkg.py")
+        self.write("src/other.py")
+        self.write("out/pkg/__init__.py", b"")
+        self.write("out/pkg/py.typed", b" \n")
+        self.write("out/pkg/mod.py", b"x = 1\n")
+        self.write("out/other.py", b"")
+
+        # Declared empty targets mark unit done and allow --require-done exit 0
+        ok_data = {
+            "units": [
+                {
+                    "id": "pkg",
+                    "source": "src/pkg.py",
+                    "target": ["out/pkg/__init__.py", "out/pkg/py.typed", "out/pkg/mod.py"],
+                    "allow_empty": ["out/pkg/py.typed", "out/pkg/__init__.py"],
+                }
+            ]
+        }
+        ok = self.run_map(ok_data, "--format", "json", "--require-done")
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+        manifest = json.loads(ok.stdout)["manifest"][0]
+        self.assertEqual(manifest["status"], "done")
+        self.assertEqual(manifest["allow_empty"], ["out/pkg/__init__.py", "out/pkg/py.typed"])
+
+        # Missing declared-empty target still reports missing and blocks --require-done
+        (self.root / "out" / "pkg" / "py.typed").unlink()
+        missing = self.run_map(ok_data, "--format", "json", "--require-done")
+        self.assertEqual(missing.returncode, 1)
+        self.assertEqual(json.loads(missing.stdout)["manifest"][0]["status"], "missing")
+        self.write("out/pkg/py.typed", b"")
+
+        # Undeclared empty target still reports empty and blocks --require-done
+        undeclared = {
+            "units": [
+                {
+                    "id": "other",
+                    "source": "src/other.py",
+                    "target": "out/other.py",
+                    "allow_empty": [],
+                }
+            ]
+        }
+        emp = self.run_map(undeclared, "--format", "json", "--require-done")
+        self.assertEqual(emp.returncode, 1)
+        self.assertEqual(json.loads(emp.stdout)["manifest"][0]["status"], "empty")
+
+        # Invalid allow_empty declarations fail with exit 2
+        bad_cases = [
+            ("out-of-unit", {"allow_empty": "out/other.py"}, "not a declared target"),
+            ("duplicate", {"allow_empty": ["out/pkg/py.typed", "out/pkg/py.typed"]}, "duplicate path"),
+            ("escaping", {"allow_empty": "../escape.py"}, "escapes project root"),
+            ("absolute", {"allow_empty": str(self.root / "out/pkg/py.typed")}, "absolute path"),
+            ("non-string", {"allow_empty": [123]}, "string or string list"),
+            ("explicit-null", {"allow_empty": None}, "string or string list"),
+        ]
+        base = {
+            "id": "pkg",
+            "source": "src/pkg.py",
+            "target": ["out/pkg/__init__.py", "out/pkg/py.typed"],
+        }
+        for label, extra, expected_msg in bad_cases:
+            with self.subTest(allow_empty_case=label):
+                res = self.run_map({"units": [{**base, **extra}]})
+                self.assertEqual(res.returncode, 2, res.stdout + res.stderr)
+                self.assertIn(expected_msg, res.stderr)
+
+
+class CheckMigrationContractCliTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.installed = self.root / "actors" / "skills" / GENERIC_MIGRATION_SKILL
+        shutil.copytree(GENERIC / "skills" / GENERIC_MIGRATION_SKILL, self.installed)
+        self.script = self.installed / "scripts" / "check_migration_contract.py"
+        self.project = self.root / "repo"
+        self.project.mkdir()
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def write_contract(self, rel, *, current_resp="Quality@Crew1", last_to="Quality@Crew1", goals=None):
+        rows = goals or [
+            ("Intent & Release", "User", "checked @ 1234567"),
+            ("Port", "Quality", "done @ abcdef1"),
+            ("Closure", "—", "open"),
+        ]
+        lines = [
+            "# Migration Contract: Demo",
+            "",
+            f"**Current responsibility:** {current_resp}<br>",
+            "",
+            "## Handover log",
+            "",
+            "| Date-Time | From Actor | To Actor | Note |",
+            "|---|---|---|---|",
+            f"| 2026-12-23 10:00 | Developer@Crew1 | {last_to} | Handing over. |",
+            "",
+            "## Goals",
+            "",
+            "| Goal | Owner | Oracle | Checked by | Status |",
+            "|---|---|---|---|---|",
+        ]
+        for goal, checker, status in rows:
+            lines.append(f"| **{goal}** | Owner | Oracle | {checker} | {status} |")
+        path = self.project / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return path
+
+    def run_check(self, contract_path, *args, cwd=None):
+        return subprocess.run(
+            [sys.executable, str(self.script), str(contract_path), *args],
+            cwd=cwd or self.project,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+
+    def test_valid_handoff_reopened_na_and_consult(self):
+        contract = self.write_contract(
+            "docs/changes/migration-demo.md",
+            goals=[
+                ("Intent & Release", "User", "checked @ 1234567"),
+                ("Port", "Quality", "reopened"),
+                ("Docs", "Quality", "n/a (internal only)"),
+                ("Closure", "—", "done @ abcdef1"),
+            ],
+        )
+        ok = self.run_check(contract, "--recipient", "Quality@Crew1")
+        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+
+        # consult ignores mismatched recipient and Handover log To Actor
+        consult_contract = self.write_contract(
+            "docs/changes/migration-consult.md",
+            current_resp="Developer@Crew1",
+            last_to="Architect@Crew1",
+        )
+        consult = self.run_check(consult_contract, "--kind", "consult", "--recipient", "Research@")
+        self.assertEqual(consult.returncode, 0, consult.stdout + consult.stderr)
+
+    def test_handoff_and_status_violations_report_field_and_action(self):
+        contract = self.write_contract(
+            "docs/changes/migration-bad.md",
+            current_resp="Developer@Crew1",
+            last_to="Tester@Crew1",
+            goals=[
+                ("Port", "Quality", "done @ short"),
+                ("Review", "Quality", "checked"),
+                ("Closure", "—", "checked @ abcdef1"),
+            ],
+        )
+        res = self.run_check(contract, "--recipient", "Quality@Crew1")
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("Current responsibility", res.stdout)
+        self.assertIn("Handover log To Actor", res.stdout)
+        self.assertIn("Goal 'Port' Status", res.stdout)
+        self.assertIn("Goal 'Review' Status", res.stdout)
+        self.assertIn("Goal 'Closure' Checked by", res.stdout)
+
+    def test_transitions_with_previous_and_base_git_ref(self):
+        prev = self.write_contract(
+            "prev.md",
+            goals=[
+                ("Alpha", "Quality", "open"),
+                ("Beta", "Quality", "reopened"),
+                ("Gamma", "Quality", "done @ 1111111"),
+            ],
+        )
+        curr = self.write_contract(
+            "docs/changes/migration-demo.md",
+            goals=[
+                ("Alpha", "Quality", "checked @ 2222222"),
+                ("Beta", "Quality", "checked @ 2222222"),
+                ("Gamma", "Quality", "checked @ 2222222"),
+            ],
+        )
+        res_prev = self.run_check(curr, "--previous", str(prev))
+        self.assertEqual(res_prev.returncode, 1)
+        self.assertIn("Goal 'Alpha' Status transition", res_prev.stdout)
+        self.assertIn("Goal 'Beta' Status transition", res_prev.stdout)
+        self.assertNotIn("Goal 'Gamma'", res_prev.stdout)
+
+        # --base <git-ref> against a committed snapshot in a temp git repo
+        subprocess.run(["git", "init", "-b", "main"], cwd=self.project, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=self.project, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Tester"], cwd=self.project, check=True, capture_output=True)
+        self.write_contract(
+            "docs/changes/migration-git.md",
+            goals=[("Gamma", "Quality", "done @ 1111111")],
+        )
+        subprocess.run(["git", "add", "."], cwd=self.project, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "base"], cwd=self.project, check=True, capture_output=True)
+        updated = self.write_contract(
+            "docs/changes/migration-git.md",
+            goals=[("Gamma", "Quality", "checked @ 2222222")],
+        )
+        res_base_ok = self.run_check(
+            "docs/changes/migration-git.md",
+            "--project-root", str(self.project),
+            "--base", "HEAD",
+            cwd=self.root,
+        )
+        self.assertEqual(res_base_ok.returncode, 0, res_base_ok.stdout + res_base_ok.stderr)
+
+        # Invalid jump open -> checked against HEAD fails with exit 1
+        self.write_contract(
+            "docs/changes/migration-git.md",
+            goals=[("Gamma", "Quality", "open")],
+        )
+        subprocess.run(["git", "add", "."], cwd=self.project, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "reopen"], cwd=self.project, check=True, capture_output=True)
+        self.write_contract(
+            "docs/changes/migration-git.md",
+            goals=[("Gamma", "Quality", "checked @ 3333333")],
+        )
+        res_base_bad = self.run_check(updated, "--base", "HEAD")
+        self.assertEqual(res_base_bad.returncode, 1)
+        self.assertIn("Status transition", res_base_bad.stdout)
+
+    def test_operational_errors_exit_2_with_stderr(self):
+        missing = self.run_check(self.project / "does-not-exist.md")
+        self.assertEqual(missing.returncode, 2)
+        self.assertTrue(missing.stderr.strip())
+
+        valid = self.write_contract("docs/changes/migration-ok.md")
+        both = self.run_check(valid, "--previous", str(valid), "--base", "HEAD")
+        self.assertEqual(both.returncode, 2)
+        self.assertIn("mutually exclusive", both.stderr)
+
+        no_goals = self.project / "no-goals.md"
+        no_goals.write_text("# Migration Contract: Bad\n\n**Current responsibility:** Quality@Crew1\n", encoding="utf-8")
+        res_bad = self.run_check(no_goals)
+        self.assertEqual(res_bad.returncode, 2)
+        self.assertIn("## Goals", res_bad.stderr)
+
+        # Populated but unparseable Handover log fails exit 2; valid empty table passes
+        broken_log = self.project / "broken-log.md"
+        broken_log.write_text(
+            "\n".join([
+                "# Migration Contract: Broken Log",
+                "",
+                "**Current responsibility:** Quality@Crew1",
+                "",
+                "## Handover log",
+                "",
+                "| Date-Time | From Actor | To Actor | Note |",
+                "BROKEN",
+                "| 2026-12-23 10:00 | Developer@Crew1 | Tester@Crew1 | Mismatch |",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status |",
+                "|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | open |",
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        res_broken = self.run_check(broken_log)
+        self.assertEqual(res_broken.returncode, 2)
+        self.assertIn("Handover log", res_broken.stderr)
+
+        empty_log = self.project / "empty-log.md"
+        empty_log.write_text(
+            "\n".join([
+                "# Migration Contract: Empty Log",
+                "",
+                "**Current responsibility:** Quality@Crew1",
+                "",
+                "## Handover log",
+                "",
+                "| Date-Time | From Actor | To Actor | Note |",
+                "|---|---|---|---|",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status |",
+                "|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | open |",
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        res_empty = self.run_check(empty_log)
+        self.assertEqual(res_empty.returncode, 0, res_empty.stdout + res_empty.stderr)
+
+        # Duplicate Goal names in prior Contract fail exit 2 instead of overwriting
+        dup_prev = self.write_contract(
+            "dup-prev.md",
+            goals=[
+                ("Gamma", "Quality", "open"),
+                ("Gamma", "Quality", "done @ 1111111"),
+            ],
+        )
+        curr = self.write_contract(
+            "curr-after-dup.md",
+            goals=[("Gamma", "Quality", "checked @ 2222222")],
+        )
+        res_dup = self.run_check(curr, "--previous", str(dup_prev))
+        self.assertEqual(res_dup.returncode, 2)
+        self.assertIn("duplicate Goal", res_dup.stderr)
+
+        # Invalid UTF-8 bytes in --base prior Contract fail exit 2 without traceback
+        bin_repo = self.root / "bin-repo"
+        (bin_repo / "docs" / "changes").mkdir(parents=True)
+        subprocess.run(["git", "init", "-b", "main"], cwd=bin_repo, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=bin_repo, check=True, capture_output=True)
+        subprocess.run(["git", "config", "user.name", "Tester"], cwd=bin_repo, check=True, capture_output=True)
+        bin_contract = bin_repo / "docs" / "changes" / "migration-bin.md"
+        bin_contract.write_bytes(b"# Migration Contract: Bin\n\xff\xfe\n")
+        subprocess.run(["git", "add", "."], cwd=bin_repo, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "bad-utf8"], cwd=bin_repo, check=True, capture_output=True)
+        bin_contract.write_text(
+            "\n".join([
+                "# Migration Contract: Bin",
+                "",
+                "**Current responsibility:** Quality@Crew1",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status |",
+                "|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | checked @ 2222222 |",
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        res_utf8 = self.run_check(
+            "docs/changes/migration-bin.md",
+            "--project-root", str(bin_repo),
+            "--base", "HEAD",
+            cwd=bin_repo,
+        )
+        self.assertEqual(res_utf8.returncode, 2)
+        self.assertIn("not valid UTF-8", res_utf8.stderr)
+        self.assertNotIn("Traceback", res_utf8.stderr)
+
+        # Duplicate Current responsibility field fails exit 2 in handoff mode, ignored in consult
+        dup_resp = self.project / "dup-resp.md"
+        dup_resp.write_text(
+            "\n".join([
+                "# Migration Contract: Dup Resp",
+                "",
+                "**Current responsibility:** Quality@Crew1",
+                "**Current responsibility:** Tester@Crew1",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status |",
+                "|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | open |",
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        res_dup_resp = self.run_check(dup_resp, "--recipient", "Quality@Crew1")
+        self.assertEqual(res_dup_resp.returncode, 2)
+        self.assertIn("duplicate", res_dup_resp.stderr.lower())
+        res_dup_resp_consult = self.run_check(dup_resp, "--kind", "consult")
+        self.assertEqual(res_dup_resp_consult.returncode, 0, res_dup_resp_consult.stdout + res_dup_resp_consult.stderr)
+
+        # Duplicate Handover log section fails exit 2 in handoff mode, ignored in consult
+        dup_log = self.project / "dup-log.md"
+        dup_log.write_text(
+            "\n".join([
+                "# Migration Contract: Dup Log",
+                "",
+                "**Current responsibility:** Quality@Crew1",
+                "",
+                "## Handover log",
+                "",
+                "| Date-Time | From Actor | To Actor | Note |",
+                "|---|---|---|---|",
+                "| 2026-12-23 10:00 | Developer@Crew1 | Tester@Crew1 | Conflict |",
+                "",
+                "## Handover log",
+                "",
+                "| Date-Time | From Actor | To Actor | Note |",
+                "|---|---|---|---|",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status |",
+                "|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | open |",
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        res_dup_log = self.run_check(dup_log, "--recipient", "Quality@Crew1")
+        self.assertEqual(res_dup_log.returncode, 2)
+        self.assertIn("Handover log", res_dup_log.stderr)
+        res_dup_log_consult = self.run_check(dup_log, "--kind", "consult")
+        self.assertEqual(res_dup_log_consult.returncode, 0, res_dup_log_consult.stdout + res_dup_log_consult.stderr)
+
+        # Duplicate Goals section fails exit 2 in both current and baseline snapshots
+        dup_goals = self.project / "dup-goals.md"
+        dup_goals.write_text(
+            "\n".join([
+                "# Migration Contract: Dup Goals",
+                "",
+                "**Current responsibility:** Quality@Crew1",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status |",
+                "|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | INVALID |",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status |",
+                "|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | open |",
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        res_dup_goals = self.run_check(dup_goals)
+        self.assertEqual(res_dup_goals.returncode, 2)
+        self.assertIn("duplicate '## Goals'", res_dup_goals.stderr)
+        res_dup_prev_goals = self.run_check(empty_log, "--previous", str(dup_goals))
+        self.assertEqual(res_dup_prev_goals.returncode, 2)
+        self.assertIn("Previous Contract", res_dup_prev_goals.stderr)
+
+        # Fenced **Current responsibility:** example in Records must not trigger duplicate error
+        fenced_example = self.project / "fenced-example.md"
+        fenced_example.write_text(
+            "\n".join([
+                "# Migration Contract: Fenced Example",
+                "",
+                "**Current responsibility:** Quality@Crew1",
+                "",
+                "## Handover log",
+                "",
+                "| Date-Time | From Actor | To Actor | Note |",
+                "|---|---|---|---|",
+                "| 2026-12-23 10:00 | Developer@Crew1 | Quality@Crew1 | Ready |",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status |",
+                "|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | open |",
+                "",
+                "## Records",
+                "",
+                "```markdown",
+                "**Current responsibility:** ExampleActor",
+                "```",
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        res_fenced = self.run_check(fenced_example, "--recipient", "Quality@Crew1")
+        self.assertEqual(res_fenced.returncode, 0, res_fenced.stdout + res_fenced.stderr)
+
+        # Duplicate To Actor header fails exit 2 in handoff, ignored in consult
+        dup_to_header = self.project / "dup-to-header.md"
+        dup_to_header.write_text(
+            "\n".join([
+                "# Migration Contract: Dup To Header",
+                "",
+                "**Current responsibility:** Quality@Crew1",
+                "",
+                "## Handover log",
+                "",
+                "| Date-Time | From Actor | To Actor | to actor |",
+                "|---|---|---|---|",
+                "| 2026-12-23 10:00 | Developer@Crew1 | Tester@Crew1 | Quality@Crew1 |",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status |",
+                "|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | open |",
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        res_dup_to = self.run_check(dup_to_header, "--recipient", "Quality@Crew1")
+        self.assertEqual(res_dup_to.returncode, 2)
+        self.assertIn("Duplicate column header", res_dup_to.stderr)
+        res_dup_to_consult = self.run_check(dup_to_header, "--kind", "consult")
+        self.assertEqual(res_dup_to_consult.returncode, 0, res_dup_to_consult.stdout + res_dup_to_consult.stderr)
+
+        # Duplicate Status header in ## Goals fails exit 2 in current and baseline snapshots
+        dup_status_header = self.project / "dup-status-header.md"
+        dup_status_header.write_text(
+            "\n".join([
+                "# Migration Contract: Dup Status Header",
+                "",
+                "**Current responsibility:** Quality@Crew1",
+                "",
+                "## Goals",
+                "",
+                "| Goal | Owner | Oracle | Checked by | Status | status |",
+                "|---|---|---|---|---|---|",
+                "| **Port** | Developer | Oracle | Quality | INVALID | open |",
+            ]) + "\n",
+            encoding="utf-8",
+        )
+        res_dup_status = self.run_check(dup_status_header)
+        self.assertEqual(res_dup_status.returncode, 2)
+        self.assertIn("Duplicate column header", res_dup_status.stderr)
+        res_dup_status_prev = self.run_check(empty_log, "--previous", str(dup_status_header))
+        self.assertEqual(res_dup_status_prev.returncode, 2)
+        self.assertIn("Duplicate column header", res_dup_status_prev.stderr)
+
 
 class GenericMigrationStructureTests(unittest.TestCase):
     def test_skill_frontmatter_and_script_exist(self):
         skill = GENERIC / "skills" / GENERIC_MIGRATION_SKILL / "SKILL.md"
         self.assertTrue(skill.is_file())
         self.assertTrue(MIGRATION_SCRIPT.is_file())
+        self.assertTrue(CHECK_MIGRATION_SCRIPT.is_file())
         value = text(skill)
         self.assertIn("name: syspilot.migration-map", value)
-        self.assertIn("requirements: [SYSP_REQ_PROFILE_GENERIC_MIGRATION_MAP]", value)
+        self.assertIn("requirements: [SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP]", value)
 
-    def test_profile_has_six_contracts_and_all_actor_skills(self):
+    def test_profile_has_seven_contracts_and_all_actor_skills(self):
         contracts = {path.name for path in (GENERIC / "contracts").glob("*.md")}
         self.assertEqual(contracts, {
             "change.md", "contract-documents.md", "index.md", "migration.md",
-            "process-change.md", "release.md", MODEL_CONSIDERATIONS,
+            "process-change.md", "release.md", "update.md", MODEL_CONSIDERATIONS,
         })
         skills = {path.name for path in (GENERIC / "skills").iterdir() if path.is_dir()}
         self.assertEqual(skills, {
@@ -643,6 +1160,21 @@ class GenericMigrationStructureTests(unittest.TestCase):
             "| Round | Severity | Goal | Owner | Finding or final approval | Commit |",
             value,
         )
+        self.assertIn("### Evidence Matrix", part2)
+        matrix = part2.split("### Evidence Matrix", 1)[1].split("\n### ", 1)[0]
+        for expected in (
+            "Original-side oracle",
+            "Target-side interface",
+            "Acceptance",
+            "`exact`",
+            "`shape-only`",
+            "`error-only`",
+            "normalization",
+            "Test environment",
+            "Approved divergences",
+            "Decision owner",
+        ):
+            self.assertIn(expected, matrix, expected)
 
     def test_setup_remains_free_of_runtime_and_sphinx_tooling_terms(self):
         value = text(GENERIC_SETUP).lower()

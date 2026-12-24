@@ -14,8 +14,8 @@ Each card here is identical to its counterpart in `docs/Syspilot Actors/` after 
 
 ## Roster
 
-The eight cards serve nine instances at Setup: root `Project Manager`,
-`Research`, and `Admin`, plus `Architect@Crew1`, `Admin@Crew1`,
+The eight cards serve nine instances at Setup: root `Project Manager` and
+`Admin`, `Research@Lab`, plus `Architect@Crew1`, `Admin@Crew1`,
 `Developer@Crew1`, `Technical Writer@Crew1`, `Tester@Crew1`, and `Quality@Crew1`.
 
 | Actor | Domain |

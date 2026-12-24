@@ -26,14 +26,11 @@ in your own project and send this:
 ```text
 Install Syspilot into this project.
 
-1. If I did not name an explicit SemVer version tag, look up the published
-   SemVer version tags of https://github.com/enthali/syspilot and select the
-   latest one automatically (stop with a concrete blocker if tags cannot be
-   queried).
+1. Look up the published SemVer version tags of https://github.com/enthali/syspilot and select the
+   latest one.
 2. Fetch `profiles/bootstrap.md` from that exact tag.
 3. Save it unchanged as `.syspilot/bootstrap.md` in this project.
-4. Follow Bootstrap. It owns every further step,
-   question, blocker, and the final handoff.
+4. Follow the steps in the Bootstrap. 
 ```
 
 That is the entire entry point. It resolves the latest SemVer tag (or uses the
@@ -63,9 +60,10 @@ an overview of the supported setup.
 | Build, update, or troubleshoot it | [Operations](docs/operations.md) |
 | Move an existing project to Contract-driven actors | [Upgrade checklist](docs/upgrade.md) |
 
-The [rendered documentation](https://enthali.github.io/syspilot/index.html)
-also includes the authoritative specifications, actor roles, process
-definitions, traceability views, and historical Field Notes.
+The [documentation source](docs/) also includes the authoritative
+specifications, actor roles, process definitions, and historical Field Notes.
+To browse the rendered documentation and traceability views locally, follow
+the [build instructions](docs/operations.md#current-tooling).
 
 ## The Short Version
 

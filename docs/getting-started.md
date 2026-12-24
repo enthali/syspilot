@@ -59,14 +59,11 @@ chat session in your own project and send this prompt:
 ```text
 Install Syspilot into this project.
 
-1. If I did not name an explicit SemVer version tag, look up the published
-   SemVer version tags of https://github.com/enthali/syspilot and select the
-   latest one automatically (stop with a concrete blocker if tags cannot be
-   queried).
+1. Look up the published SemVer version tags of https://github.com/enthali/syspilot and select the
+   latest one.
 2. Fetch `profiles/bootstrap.md` from that exact tag.
 3. Save it unchanged as `.syspilot/bootstrap.md` in this project.
-4. Follow Bootstrap. It owns every further step,
-   question, blocker, and the final handoff.
+4. Follow the steps in the Bootstrap. 
 ```
 
 That is the whole entry point, and it is deliberately this small. When you do
@@ -128,12 +125,12 @@ executes a `--dry-run` on the execution path. Admin commits a reviewable
   `development` as integration branch; new repositories start on `main`;
   single-branch mode requires your
   explicit choice);
-- **Contract selection**, defaulting to **all** profile Contracts (`tool-dev`: 5;
-  `generic`: 6 including `migration.md`; both include
+- **Contract selection**, defaulting to **all** profile Contracts (`tool-dev`: 6;
+  `generic`: 7 including `migration.md`; both include `update.md` and
   `model-considerations.md`), deselectable in the plan except mandatory
   `contract-documents.md` and `change.md`;
 - **coding guidelines** (keeping an existing `docs/coding-guidelines.md` or
-  custom confirmed path, or seeding the [example guidelines](coding-guidelines.md));
+  custom confirmed path, or seeding the selected profile's guidelines starter);
 - any additive edits or destination collisions surfaced by `--dry-run`; and
 - **up-front authorization** to execute, commit, merge the Setup branch into the
   confirmed integration branch, synchronize `Crew1`, and hand off to the Project
@@ -159,17 +156,21 @@ Setup puts the confirmed branch names into the installed `change.md` (and
 integration branch and leaves the main checkout there. A separate release
 branch is untouched.
 
-Admin Setup creates root Project Manager and Research alongside the root Admin
-from Bootstrap. It creates six execution Actors in `<repo>.worktrees/Crew1`,
-addressed as `Role@Crew1`. The same eight role cards and
+Admin Setup creates root Project Manager alongside the root Admin from
+Bootstrap, `Research@Lab` in `<repo>.worktrees/Lab` (no `Lab` mutex or docs
+env), and six execution Actors in `<repo>.worktrees/Crew1`, addressed as
+`Role@Crew1`. The same eight role cards and
 starter texts (`seeds/index.md` in the recorded profile source, such as
 `profiles/<selected-id>/seeds/index.md`) serve nine instances
 because Admin runs in both locations. There is no shared-checkout
 crew option. Keep all Actor chats in the main VS Code window; a separate
 worktree window does not share Jarvis messaging or locks.
 
-If the creation tool is unavailable, the **ACTORS** `+` fallback is for root
-Actors only. To create the crew Actors, enable `#jarvis_core_createActor` in
+Stage 2 checks deferred tools (e.g. via tool search) before blocking on any
+missing Jarvis tool, and uses `jarvis_core_createActor` (legacy alias:
+`jarvis_createActor`). If the creation tool is unavailable, the **ACTORS** `+`
+fallback is for root Actors (`Admin` and `Project Manager`) only. To create
+`Research@Lab` and the `Crew1` Actors, enable `#jarvis_core_createActor` in
 the Admin chat tool picker and resume Setup.
 
 Setup installs profile skills once under `<jarvis-actors-folder>/skills/<name>/`
@@ -207,8 +208,10 @@ Other Actors with missing references receive a request to update their own
 memory only with your consent. A queued request does not mean the Actor has
 already updated its memory.
 
-Admin keeps your confirmed coding guidelines or installs a navigable, editable
-copy of the [example guidelines](coding-guidelines.md).
+Admin keeps your confirmed coding guidelines or installs an editable copy of
+the selected profile's `scaffold/coding-guidelines.md`. Tool Development Setup
+also adds the installed copy to navigation. Syspilot's own
+[guidelines](coding-guidelines.md) are its local working copy.
 
 Admin tracks the seven Stage 2 Goals in the committed Setup Contract. The
 baseline stays `preparing` until Continuation, the User-checked Setup Plan,
@@ -226,7 +229,10 @@ zero-warning `tool-dev` build), Admin commits the handoff evidence. In one
 subsequent transfer commit, it marks `Handoff Readiness` `done @ <evidence-sha>`,
 appends the Handover log, and assigns responsibility to Project Manager.
 Notification follows; if it fails, the transfer stays unchanged and Setup gives
-you the manual chat, record path, and refresh route. Until Project Manager
+you the manual chat, record path, and refresh route. When
+`model-considerations.md` is installed, the handoff includes one optional note
+suggesting a refresh after the first Change with own statistics, or when model
+drift or offering changes occur. Until Project Manager
 refreshes, verifies the handoff, checks the Goal, and closes the Contract in its
 ACK commit, Setup reports only sent/awaiting when sent or manual recovery when
 sending fails.
@@ -271,8 +277,9 @@ python docs/docs-build.py clean
 Open `docs/_build/html/index.html` after the build succeeds. The most useful
 first stops are:
 
-1. **Syspilot Actors** for the roster and shared actor model.
-2. **Syspilot Contracts** for Contract Documents and the Change process.
+1. **Syspilot Specification** for shared Core rules and shipped profile promises.
+2. **Syspilot Actors** and **Syspilot Contracts** for this project's working
+   role cards and processes, not the profile copies installed in a new project.
 3. **Traceability** for the graph connecting stories, requirements, criteria,
    documentation, and realized artifacts.
 
@@ -296,8 +303,8 @@ human reads them.
 - [Customization](customization.md) shows where project knowledge belongs.
 - [Operations](operations.md) collects build and maintenance guidance.
 
-Later Syspilot updates are not routine setup work. Each update requires a
-separate project-specific Change that records the old and proposed baselines,
-impact analysis, revalidation scope, authorization, and technical executor.
+Later Syspilot updates are not routine setup work. The shipped profiles provide
+an Update Contract for a separate, reviewed update; see [Operations](operations.md)
+under "Updates Are Separate Changes".
 A project moving from an earlier setup to Contract-driven actors finds a
 starting checklist in [the upgrade guide](upgrade.md).
