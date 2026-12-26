@@ -349,9 +349,8 @@ the content-unchanged archive moves of shipped Change Contracts to
 `docs/changes/v{version}/` already committed. Four local checks run in order:
 documentation tests, the strict clean documentation build, release QA suites,
 and the version check (`uv run python scripts/check_release_version.py v{version}`).
-The strict build needs network access to `docs.python.org`. The first failure
-stops the release before `main` or a tag moves and becomes an open quality issue
-for its owner.
+The first failure stops the release before `main` or a tag moves and becomes an
+open quality issue for its owner.
 
 The newest release-notes version heading is the version source.
 `docs/conf.py` derives the documentation's `release` from it. The same checker

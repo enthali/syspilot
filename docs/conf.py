@@ -22,7 +22,6 @@ release = _checker["newest_release"](Path(__file__).resolve().parent / "releasen
 
 extensions = [
     'sphinx.ext.autodoc',
-    'sphinx.ext.intersphinx',
     'sphinx.ext.todo',
     'sphinx.ext.graphviz',
     'sphinx_needs',
@@ -110,12 +109,6 @@ myst_enable_extensions = [
 # Resolve intra-document Markdown heading links such as update.md's
 # #governing-references anchor (level 3).
 myst_heading_anchors = 3
-
-# -- Intersphinx Configuration -----------------------------------------------
-
-intersphinx_mapping = {
-    'python': ('https://docs.python.org/3', None),
-}
 
 # -- Todo Extension Configuration --------------------------------------------
 
