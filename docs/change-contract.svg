@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" width="920" height="270" role="img" aria-labelledby="cc-title cc-desc">
+  <title id="cc-title">Example Change Contract Responsibility Flow</title>
+  <desc id="cc-desc">One real Change Contract responsibility path from Project Manager (Intent and Release) through Architect, Developer, Technical Writer, Tester, Quality, and User to Project Manager (Integration and Closure), with a dashed consultation arrow from Technical Writer to Architect.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .node-rect { stroke: #334155; stroke-width: 1.5; rx: 6; ry: 6; }
+      .node-title { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .node-sub { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 11px; fill: #334155; text-anchor: middle; dominant-baseline: central; }
+      .edge-line { fill: none; stroke: #475569; stroke-width: 1.6; }
+      .edge-dashed { fill: none; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .edge-pill { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 0.75; rx: 3; ry: 3; }
+      .edge-label { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 11px; fill: #1e293b; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <!-- Primary flow edges (2 rows of 4 nodes) -->
+  <g id="edges">
+    <path class="edge-line" d="M 206 72 L 242 72" marker-end="url(#arrow)"/>
+    <path class="edge-line" d="M 436 72 L 472 72" marker-end="url(#arrow)"/>
+    <path class="edge-line" d="M 666 72 L 702 72" marker-end="url(#arrow)"/>
+    <path class="edge-line" d="M 800 102 C 800 132, 112 120, 112 162" marker-end="url(#arrow)"/>
+    <path class="edge-line" d="M 206 196 L 242 196" marker-end="url(#arrow)"/>
+    <path class="edge-line" d="M 436 196 L 472 196" marker-end="url(#arrow)"/>
+    <path class="edge-line" d="M 666 196 L 702 196" marker-end="url(#arrow)"/>
+
+    <!-- Consultation edge: TW -.-> ARCH -->
+    <g id="edge-tw-consult-arch" data-from="TW" data-link="consultation" data-to="ARCH">
+      <path class="edge-dashed" d="M 796 42 C 796 8, 340 8, 340 40" marker-end="url(#arrow-dashed)"/>
+      <rect class="edge-pill" x="524" y="6" width="88" height="18"/>
+      <text class="edge-label" x="568" y="15">consultation</text>
+    </g>
+  </g>
+
+  <!-- Row 1 nodes -->
+  <g id="node-PM" data-node="PM">
+    <rect class="node-rect" x="18" y="42" width="188" height="60" fill="#e2e8f0"/>
+    <text class="node-title" x="112" y="62">Project Manager</text>
+    <text class="node-sub" x="112" y="82">Intent &amp; Release</text>
+  </g>
+
+  <g id="node-ARCH" data-node="ARCH">
+    <rect class="node-rect" x="244" y="42" width="192" height="60" fill="#dbeafe"/>
+    <text class="node-title" x="340" y="62">Architect</text>
+    <text class="node-sub" x="340" y="82">Architecture &amp; Specification</text>
+  </g>
+
+  <g id="node-DEV" data-node="DEV">
+    <rect class="node-rect" x="474" y="42" width="192" height="60" fill="#ccfbf1"/>
+    <text class="node-title" x="570" y="62">Developer</text>
+    <text class="node-sub" x="570" y="82">Implementation</text>
+  </g>
+
+  <g id="node-TW" data-node="TW">
+    <rect class="node-rect" x="704" y="42" width="196" height="60" fill="#ede9fe"/>
+    <text class="node-title" x="802" y="62">Technical Writer</text>
+    <text class="node-sub" x="802" y="82">User Docs &amp; Example Sync</text>
+  </g>
+
+  <!-- Row 2 nodes -->
+  <g id="node-TEST" data-node="TEST">
+    <rect class="node-rect" x="18" y="166" width="188" height="60" fill="#ffedd5"/>
+    <text class="node-title" x="112" y="186">Tester</text>
+    <text class="node-sub" x="112" y="206">Acceptance Testing</text>
+  </g>
+
+  <g id="node-QA" data-node="QA">
+    <rect class="node-rect" x="244" y="166" width="192" height="60" fill="#fef3c7"/>
+    <text class="node-title" x="340" y="186">Quality</text>
+    <text class="node-sub" x="340" y="206">Checks Goals &amp; Validation</text>
+  </g>
+
+  <g id="node-USER" data-node="USER">
+    <rect class="node-rect" x="474" y="166" width="192" height="60" fill="#d1fae5"/>
+    <text class="node-title" x="570" y="186">User</text>
+    <text class="node-sub" x="570" y="206">Checks User Validation</text>
+  </g>
+
+  <g id="node-CLOSE" data-node="CLOSE">
+    <rect class="node-rect" x="704" y="166" width="196" height="60" fill="#e2e8f0"/>
+    <text class="node-title" x="802" y="186">Project Manager</text>
+    <text class="node-sub" x="802" y="206">Integration &amp; Closure</text>
+  </g>
+</svg>

@@ -6,6 +6,7 @@ import sys
 import tempfile
 import tomllib
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
@@ -75,7 +76,7 @@ def sample_project(folder, spec=SAMPLE, ontology=PROFILE):
     shutil.copytree(ontology, docs / "Acme Ontology")
     (docs / "conf.py").write_text(
         "project = 'Sample'\n"
-        "extensions = ['myst_parser', 'sphinx_needs', 'sphinxcontrib.mermaid']\n"
+        "extensions = ['myst_parser', 'sphinx_needs']\n"
         "needs_from_toml = 'Acme Ontology/ontology.toml'\n"
         "suppress_warnings = ['needs.deprecated']\n"
         "exclude_patterns = ['_build']\n",
@@ -135,31 +136,88 @@ class OntologySchemaTests(unittest.TestCase):
         )
         self.assertIn("realized_by", needs["extra_options"])
 
+    def _validate_svg(self, svg_path: Path) -> tuple[set[str], set[tuple[str, str, str]]]:
+        ns = "{http://www.w3.org/2000/svg}"
+        raw = svg_path.read_text(encoding="utf-8")
+        # Strip only the standard SVG xmlns declaration before checking for external URLs.
+        without_xmlns = raw.replace('xmlns="http://www.w3.org/2000/svg"', "")
+        self.assertNotRegex(without_xmlns, r"https?://|@import|(?<!:)//")
+        root = ET.fromstring(raw)
+        self.assertEqual(root.tag, f"{ns}svg", svg_path)
+        self.assertEqual(list(root.iter(f"{ns}script")), [], svg_path)
+        title = root.find(f"{ns}title")
+        desc = root.find(f"{ns}desc")
+        self.assertIsNotNone(title, svg_path)
+        self.assertTrue((title.text or "").strip(), svg_path)
+        self.assertIsNotNone(desc, svg_path)
+        self.assertTrue((desc.text or "").strip(), svg_path)
+
+        nodes = set()
+        edges = set()
+        for group in root.iter(f"{ns}g"):
+            node_name = group.attrib.get("data-node")
+            if node_name:
+                nodes.add(node_name)
+                texts = ["".join(t.itertext()).strip() for t in group.iter(f"{ns}text")]
+                self.assertTrue(any(texts), f"Missing <text> label for node {node_name} in {svg_path}")
+            if {"data-from", "data-link", "data-to"} <= group.attrib.keys():
+                edges.add((group.attrib["data-from"], group.attrib["data-link"], group.attrib["data-to"]))
+        for elem in root.iter():
+            for attr, val in elem.attrib.items():
+                if attr.endswith("href") and not val.startswith("#"):
+                    self.fail(f"External href {val!r} found in {svg_path}")
+        self.assertTrue(nodes, f"No named <g data-node=...> groups in {svg_path}")
+        return nodes, edges
+
     def test_profile_page_describes_schema_without_needs_directives(self):
         page = (PROFILE / "ontology.md").read_text(encoding="utf-8")
-        self.assertIn("```{mermaid}", page)
+        self.assertIn("ontology.svg", page)
+        self.assertNotIn("```{mermaid}", page)
         self.assertNotRegex(page, r"(?m)^\s*\.\. (?:area|story|req|design|ac|vc|doc)::")
         self.assertNotIn("SYSP_REQ_", page)
-        edges = {
-            (source, link, target)
-            for source, link, target in re.findall(
-                r"(?m)^\s+(\w+) -->\|(\w+)\| (\w+)$",
-                page,
-            )
-        }
-        expected = {
-            ("story", "tracked_by", "area"),
-            ("story", "relates_to", "story"),
-            ("area", "tracked_by", "root"),
-            ("req", "implements", "story"),
-            ("req", "specializes", "req"),
-            ("design", "details", "req"),
-            ("ac", "validates", "story"),
-            ("vc", "verifies", "req"),
-            ("vc", "verifies", "design"),
-            ("doc", "includes", "req"),
-        }
-        self.assertEqual(edges, expected)
+
+        profile_nodes, profile_edges = self._validate_svg(PROFILE / "ontology.svg")
+        self.assertEqual(
+            profile_nodes,
+            {"root", "area", "story", "req", "design", "ac", "vc", "doc"},
+        )
+        self.assertEqual(
+            profile_edges,
+            {
+                ("story", "tracked_by", "area"),
+                ("story", "relates_to", "story"),
+                ("area", "tracked_by", "root"),
+                ("req", "implements", "story"),
+                ("req", "specializes", "req"),
+                ("design", "details", "req"),
+                ("ac", "validates", "story"),
+                ("vc", "verifies", "req"),
+                ("vc", "verifies", "design"),
+                ("doc", "includes", "req"),
+            },
+        )
+
+        own_nodes, own_edges = self._validate_svg(OWN / "ontology.svg")
+        self.assertEqual(
+            own_nodes,
+            {"root", "area", "story", "req", "ac", "vc", "doc"},
+        )
+        self.assertEqual(
+            own_edges,
+            {
+                ("story", "tracked_by", "area"),
+                ("story", "relates_to", "story"),
+                ("area", "tracked_by", "root"),
+                ("req", "implements", "story"),
+                ("req", "specializes", "req"),
+                ("ac", "validates", "story"),
+                ("vc", "verifies", "req"),
+                ("doc", "includes", "req"),
+            },
+        )
+
+        self._validate_svg(ROOT / "docs" / "branching.svg")
+        self._validate_svg(ROOT / "docs" / "change-contract.svg")
 
     def test_active_conf_binding_is_literal_and_resolves(self):
         conf = (ROOT / "docs" / "conf.py").read_text(encoding="utf-8")

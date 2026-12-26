@@ -146,11 +146,14 @@ Requirements
    - ``docs/conf.py`` binds the project's ``ontology.toml`` through
      ``needs_from_toml``;
    - the documentation build leaves the tracked, hand-maintained
-     ``ontology.md`` beside ``ontology.toml`` unchanged. The page has a type catalogue and a
-     Mermaid link diagram whose nodes are the configured types and whose edges
-     are written in the page, because ``[[needs.extra_links]]`` does not name
-     endpoint types; ``ontology.toml``
-     carries no diagram metadata and ``.gitignore`` does not exclude the page;
+     ``ontology.md`` beside ``ontology.toml`` unchanged. The page has a type
+     catalogue and a hand-written SVG link diagram (with ``<title>``,
+     ``<desc>``, one named ``<g>`` group per node, and real ``<text>`` labels,
+     legible in light and dark themes, loading no external script, style, or
+     image) whose nodes are the configured types and whose edges are written in
+     the diagram, because ``[[needs.extra_links]]`` does not name endpoint
+     types; ``ontology.toml`` carries no diagram metadata and ``.gitignore``
+     does not exclude the page;
    - an installed project's ``ontology.md`` is seeded from the profile
      when Setup installs a new ontology. ``.syspilot/`` is local installation
      and runtime state, not the ontology location.
@@ -179,11 +182,11 @@ Requirements
    :status: approved
    :verifies: SYSP_REQ_TD_ONTOLOGY_LOCATION
 
-   The page's Mermaid diagram has one node per configured type and every
-   configured link has an edge between configured types. Its edges match the
-   (type, link, type) triples observed across the strict product build and
-   small/flat (single ``AREA_CORE``) and multi-area fixtures. ``ontology.toml``
-   holds no ``[[syspilot.diagram_edges]]``.
+   The page's SVG link diagram has one named node group per configured type
+   and every configured link has an edge between configured types. Its edges
+   match the (type, link, type) triples observed across the strict product
+   build and small/flat (single ``AREA_CORE``) and multi-area fixtures.
+   ``ontology.toml`` holds no ``[[syspilot.diagram_edges]]``.
 
 .. req:: Mandatory Link Obligations Fail The Strict Build
    :id: SYSP_REQ_TD_ONTOLOGY_LINK_OBLIGATIONS

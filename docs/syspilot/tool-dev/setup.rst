@@ -800,8 +800,9 @@ installation steps.
    ``docs/conf.py`` shall contain no Syspilot metadata, source-project paths,
    unavailable assets, network inventory or ontology-reference hook.
    It shall load only extensions supplied by installed requirements and needed
-   by installed pages; ``sphinxcontrib.mermaid`` is one of them, because the
-   installed ontology page contains a link diagram.
+   by installed pages, with no external script, style, or image references
+   (the installed ontology page uses a self-contained hand-written SVG link
+   diagram).
    It shall bind the selected ontology
    with literal ``needs_from_toml = "<path relative to conf.py>"``.
    It shall exclude ``changes/*``.
@@ -851,10 +852,11 @@ installation steps.
    :status: approved
    :verifies: SYSP_REQ_TD_SETUP_DOCS
 
-   A target without ontology gets ``sphinxcontrib.mermaid`` loaded in the
-   generated configuration and supplied by the installed requirements; an
-   existing build receives it only as an approved additive edit, and the
-   strict build of the installed ontology page reports zero warnings.
+   A target without ontology receives a self-contained hand-written SVG link
+   diagram beside the installed ontology page (requiring no
+   ``sphinxcontrib.mermaid`` extension in the generated configuration or
+   installed requirements and loading no external resources), and the strict
+   build of the installed ontology page reports zero warnings.
 
 .. req:: Setup Names The Installed Folders After The Project
    :id: SYSP_REQ_TD_SETUP_NAMING

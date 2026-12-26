@@ -13,17 +13,7 @@ The sections below follow the order a Change usually takes. Usually is the
 operative word. Nothing here is a fixed relay: the open `Goals` decide who can
 move next, and a Change that needs less simply marks unneeded Goals `n/a`.
 
-```{mermaid}
-flowchart LR
-    PM["Project Manager<br/>Intent &amp; Release"] --> ARCH["Architect<br/>Architecture &amp; Specification"]
-    ARCH --> DEV["Developer<br/>Implementation"]
-    DEV --> TW["Technical Writer<br/>User Documentation &amp; Example Sync"]
-    TW --> TEST["Tester<br/>Acceptance Testing"]
-    TEST --> QA["Quality<br/>Checks Goals &amp; User Validation"]
-    QA --> USER["User<br/>Checks User Validation"]
-    USER --> CLOSE["Project Manager<br/>Integration &amp; Closure"]
-    TW -.->|"consultation"| ARCH
-```
+![Example Change Contract Responsibility Flow](change-contract.svg)
 
 That is one real Change, and the order its active Goals happened to require.
 A Change that touches no user-facing surface marks `User Documentation` `n/a`;

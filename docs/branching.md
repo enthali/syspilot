@@ -38,21 +38,7 @@ timing.
 
 ## The Shape
 
-```{mermaid}
-gitGraph
-    commit id: "previous release" tag: "previous release tag"
-    branch development
-    checkout development
-    branch feature/contract-handling
-    checkout feature/contract-handling
-    commit id: "specify"
-    commit id: "implement"
-    commit id: "verify"
-    checkout development
-    merge feature/contract-handling id: "squash merge"
-    checkout main
-    merge development id: "next release" tag: "next release tag"
-```
+![Syspilot Branching Topology](branching.svg)
 
 ## What Each Branch Means
 

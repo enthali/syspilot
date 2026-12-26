@@ -27,28 +27,7 @@ arrow names a link that points from the first type to the second:
 A `req` may also specialize another `req`, and a `story` may optionally reference
 another `story` via `relates_to`.
 
-```{mermaid}
-flowchart BT
-    root["root: Graph Root"]
-    area["area: Product Area"]
-    story["story: User Story"]
-    req["req: Requirement"]
-    design["design: Detailed Design"]
-    ac["ac: Acceptance Criterion"]
-    vc["vc: Verification Criterion"]
-    doc["doc: User Documentation"]
-
-    story -->|tracked_by| area
-    story -->|relates_to| story
-    area -->|tracked_by| root
-    req -->|implements| story
-    req -->|specializes| req
-    design -->|details| req
-    ac -->|validates| story
-    vc -->|verifies| req
-    vc -->|verifies| design
-    doc -->|includes| req
-```
+![Tool Development Ontology Link Diagram](ontology.svg)
 
 Arrows show stored outgoing links.
 
