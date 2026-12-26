@@ -1,9 +1,9 @@
 # Update Contract: syspilot-update-v0.14.0
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/update.md`. Read the selected reference first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
-**Current responsibility:** Project Manager@<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-24<br>
 **Assigned crew:** Crew1<br>
@@ -23,13 +23,14 @@
 | 2026-12-26 17:47 | Quality@Crew1 | Admin@Crew1 | Checked `Revalidation` (`checked @ 0d2955f`, reviewed at `4a817af`). Proceed with `Verified Baseline` (`.syspilot/project.toml` -> `v0.14.0` / `ca1955c`). |
 | 2026-12-26 17:48 | Admin@Crew1 | Quality@Crew1 | Review `Verified Baseline` (`done @ 3d21ee5`): `.syspilot/project.toml` records `source_tag = "v0.14.0"`, `source_commit = "ca1955cddc8a64e65041ffb375b0929e373f3b2f"`, `flight_profile = "tool-dev"`, all 6 `installed_contracts`, and `baseline_status = "verified"`. |
 | 2026-12-26 17:49 | Quality@Crew1 | Project Manager@ | Checked `Verified Baseline` (`checked @ 3d21ee5`, reviewed at `bcba52b`). All execution and verification Goals are checked; handing off for `Integration & Closure`. |
+| 2026-12-26 17:59 | Project Manager | — | Squash-integrated `feature/syspilot-update-v0.14.0` (`5c45597`) into `development` as `74a64eb` (disjoint from `65cfe7e`, `890b2d9`, and `60ef4db`; all preserved). Verified all 4 Actors (`Quality@Crew1`, `Tester@Crew1`, `Quality@Crew2`, `Tester@Crew2`) indexed `syspilot.needs-check`. Recorded statistics (`.syspilot/stats/syspilot-update-v0.14.0-stat.md`: 267 calls / 2660.5 AIU total, 80 calls / 941.8 AIU in `Crew1`). User authorized push to `origin/development`; released `Crew1` and `development` locks. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held until closure |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -45,7 +46,7 @@
 | **Apply Update** | Developer | Approved decisions are applied against the target, deviations have reasons, dependent checks are migrated, and historical records remain unchanged. | Quality | checked @ 000e914 |
 | **Revalidation** | Tester | Agreed checks pass; failures and exact-base comparisons are recorded and unresolved failures block. | Quality | checked @ 0d2955f |
 | **Verified Baseline** | Admin | After Apply Update and Revalidation are checked and agreed checks succeed, the installed baseline records the exact verified target pin and approved selections. | Quality | checked @ 3d21ee5 |
-| **Integration & Closure** | Project Manager | All other Goals are checked; integration, remote disposition and resource release are recorded. | — | open |
+| **Integration & Closure** | Project Manager | All other Goals are checked; integration, remote disposition and resource release are recorded. | — | done @ 74a64eb |
 
 ## Records
 
@@ -110,3 +111,4 @@ Local governing files exist (`docs/Syspilot Contracts/update.md` and `docs/Syspi
 
 | Verified baseline commit | Integration / remote disposition | Resource release | Evidence |
 |---|---|---|---|
+| `3d21ee5` (`.syspilot/project.toml` → `v0.14.0` / `ca1955c`) | Squash-integrated as `74a64eb` on `development`; pushed to `origin/development` (User-authorized) | `Crew1` and `development` released | Statistics saved locally to `.syspilot/stats/syspilot-update-v0.14.0-stat.md` (267 calls / 2660.5 AIU total incl. concurrent PM window; `Crew1` 80 calls / 941.8 AIU). All 4 Actors indexed `syspilot.needs-check`. Disjoint merge preserved `65cfe7e` (`release.md`), `890b2d9` (`.gitignore`/workspace file), and `60ef4db` (`remove-intersphinx`). |
