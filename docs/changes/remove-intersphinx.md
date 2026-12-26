@@ -1,6 +1,6 @@
 # Change Contract: remove-intersphinx
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
@@ -25,13 +25,14 @@
 | 2026-12-26 17:23 | Tester@Crew2 | Quality@Crew2 | Completed `Acceptance Testing` (`3d9056a`): confirmed two-file diff (`docs/conf.py`, `docs/operations.md`), `profiles/` untouched, `docs/conf.py` is the sole `conf.py`, zero active `intersphinx`/`docs.python.org`/`network access` hits (`git grep` exit `1`), strict clean docs build passed (121 sources, 0 warnings, no intersphinx inventory loaded, all 5 `sphinx-needs` checks passed), and full suite passed (`Ran 94 tests in 89.800s`, `OK`, 0 skips). Ready for Quality review. |
 | 2026-12-26 17:23 | Quality@Crew2 | User | Checked the technical Goals against the two-file change and final test evidence. Presented the outcome for direct User Validation. |
 | 2026-12-26 17:27 | Quality@Crew2 | Project Manager | User directly accepted the outcome presented at `7dbf55e` and authorized integration into `development`. Proceed with Integration & Closure. |
+| 2026-12-26 17:28 | Project Manager | — | Squash-integrated `feature/remove-intersphinx` (`4fc4574`) into `development` as `266f562` (byte-identical tree verified). Recorded statistics (`.syspilot/stats/remove-intersphinx-stat.md`: 107 calls, 641.7 AIU, 32m 44s active time, 79% before / 21% from first handover to Quality). User authorized push to `origin/development`; released `Crew2` and `development` locks. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -51,7 +52,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | n/a (no `conf.py` scaffold and zero `intersphinx`/`docs.python.org` references in `profiles/tool-dev/` or `profiles/generic/`) |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ 3d9056a |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 7dbf55e (direct User acceptance in Quality chat, 2026-12-26) |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 266f562 |
 
 ## Records
 
@@ -108,6 +109,7 @@ Preliminary probe (PM, `890b2d9`): strict Sphinx build (`warningiserror=True`, `
 | Developer | `uv run python docs/docs-build.py clean; git diff --check`; `uv run python -m unittest tests.test_ontology_and_needs_graph.OntologySchemaTests -v` | Strict HTML build passed (121 sources, 0 warnings, schema validation 0 warnings, all 5 `sphinx-needs` checks passed, no `loading intersphinx inventory` output); `git diff --check` clean; `Ran 3 tests in 0.060s` (`OK`). | `1375ac8` |
 | Technical Writer | `uv run python docs/docs-build.py clean; uv run python -m unittest tests.test_contracts_and_actors tests.test_flight_profiles; git diff --check; git grep -in -E 'intersphinx\|docs\.python\.org\|network access' -- ':!docs/changes' ':!docs/releases'`; `CONSULT` factual review by `Architect@Crew2` | Strict HTML build passed (121 sources, 0 warnings, schema validation 0 warnings, all 5 `sphinx-needs` checks passed, no `loading intersphinx inventory` output); `Ran 48 tests in 15.680s` (`OK`); `git diff --check` clean; zero active hits (`exit 1`); `profiles/{tool-dev,generic}/` confirmed unchanged; no Needs markup in realized guides; `Architect@Crew2` confirmed `3d9056a` factually accurate against `56c4d25` / `1375ac8` (`CONSULTRESPOND`). | `3d9056a` |
 | Tester | `git diff development...HEAD -- docs/conf.py docs/operations.md`; `git grep -in -E 'intersphinx\|docs\.python\.org\|network access' -- ':!docs/changes' ':!docs/releases'`; `git diff --name-only development...HEAD -- profiles/`; `git ls-files '*conf.py'`; `uv run python docs/docs-build.py clean; git diff --check`; `uv run python -m unittest discover -s tests -v` | Only `docs/conf.py` (extension + mapping removed) and `docs/operations.md` (network-access sentence removed) changed outside the Contract. Zero active hits (`exit 1`), `profiles/` untouched, `docs/conf.py` is the only tracked `conf.py`. Strict clean HTML build passed (`121` sources, `0` warnings, schema `0` warnings, all 5 `sphinx-needs` checks passed, no intersphinx inventory loaded). Full suite `Ran 94 tests in 89.800s` (`OK`, 0 failures, 0 errors, 0 skips). | `3d9056a` |
+| Project Manager | `git diff 266f562 4fc4574 --stat`; `contract_stats.py remove-intersphinx`; push to `origin/development` (User-authorized) | Tree matches `4fc4574` exactly (0 diff). Statistics saved locally to `.syspilot/stats/remove-intersphinx-stat.md` (107 calls, 641.7 AIU, 32m 44s active). | `266f562` |
 
 ### Quality Review
 
