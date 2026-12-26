@@ -1,9 +1,9 @@
 # Change Contract: replace-mermaid-with-svg
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-26<br>
 **Assigned crew:** Crew2<br>
@@ -27,13 +27,14 @@
 | 2026-12-26 17:48 | Tester@Crew2 | Quality@Crew2 | Completed Round 1 adopter verification on `3412088`: built a pristine temporary `tool-dev` project from shipped `profiles/tool-dev/ontology/` and `scaffold/` inputs (neutral `conf.py` without `mermaid`/`intersphinx`, literal `needs_from_toml`). Strict clean build exited `0` (`0` schema warnings, all 7 `sphinx-needs` checks passed), `Demo Ontology/ontology.html` references local `../_images/ontology.svg` (byte-identical, only SVG `xmlns`), `5` HTML files have `0` external `script`/`link`/`img` refs, and `22` CSS files have `0` external `url()`/`@import` refs. Ready for Round 2 Quality review. |
 | 2026-12-26 17:48 | Quality@Crew2 | User | Checked the technical Goals and confirmed all four diagrams render with HTTP(S) blocked and zero external requests, including the ontology page reproduced from shipped `tool-dev` Setup inputs. Presented the outcome for direct User Validation. |
 | 2026-12-26 17:59 | Quality@Crew2 | Project Manager | User directly accepted the K60 outcome presented at `80d616f` and authorized integration into `development`. Proceed with Integration & Closure. |
+| 2026-12-26 18:23 | Project Manager | — | Squash-integrated `feature/replace-mermaid-with-svg` (`106b485`) into `development` as `fd9308c` (disjoint from `81be0ed`). Recorded statistics (`.syspilot/stats/replace-mermaid-with-svg-stat.md`, explicit `--start 2026-12-26T17:29:48+01:00` because of trailing text in `checked @ 4e4ce0e (...)`: 161 calls, 1006.6 AIU, 30m 45s wall clock). User authorized push to `origin/development`; released `Crew2` and `development` locks. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -53,7 +54,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ bd9e64f |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ 3412088 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 80d616f (direct User acceptance in Quality chat, 2026-12-26) |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ fd9308c |
 
 ## Records
 
@@ -117,6 +118,7 @@ Impact query: `uv run python .github/skills/syspilot.impact-python/scripts/get_n
 | Technical Writer | `uv run python docs/docs-build.py clean; uv run python -m unittest tests.test_contracts_and_actors tests.test_flight_profiles; git diff --check; git grep -in 'mermaid' -- ':!docs/changes' ':!docs/releases' ':!docs/releasenotes.md'`; `CONSULT` factual review by `Architect@Crew2` | Strict HTML build passed (121 sources, 0 warnings, schema 0 warnings, all 5 `sphinx-needs` checks passed, SVG images copied); `Ran 48 tests in 26.975s` (`OK`); `git diff --check` clean; only the 2 intentional negative `mermaid` hits remain (`setup.rst:857`, `test_ontology_and_needs_graph.py:175`); no Needs markup in realized guides; `Architect@Crew2` confirmed `3412088` factually accurate against `4ba77a6` / `bd9e64f` (`CONSULTRESPOND`). | `3412088` |
 | Tester | `git diff --stat development...HEAD`; `git grep -in 'mermaid' -- ':!docs/changes' ':!docs/releases' ':!docs/releasenotes.md'`; `git diff --name-only development...HEAD -- profiles/generic/`; `uv run python docs/docs-build.py clean; git diff --check`; built HTML external `script`/`link`/`img` scan + SVG metadata/URL check; `uv run python -m unittest discover -s tests -v` | Strict clean HTML build passed (`121` sources, `0` warnings, schema `0` warnings, all 5 `sphinx-needs` checks passed). External HTML `script`/`link`/`img` refs: `0`. All 4 tracked SVGs contain `<title>`, `<desc>`, `data-node`, and only `http://www.w3.org/2000/svg`; `_build/html/_images/` contains `branching.svg`, `change-contract.svg`, `ontology.svg`. Only the 2 intentional negative `mermaid` hits remain; `profiles/generic/` untouched. Full suite `Ran 94 tests in 108.041s` (`OK`, 0 failures, 0 errors, 0 skips). | `3412088` |
 | Tester | Round 1 pristine `tool-dev` adopter check: temp project using shipped `profiles/tool-dev/ontology/{ontology.toml,ontology.md,ontology.svg}` + `scaffold/{docs-build.py,requirements.txt}`, neutral `conf.py` (`extensions = ["sphinx_needs", "myst_parser"]`, literal `needs_from_toml = "Demo Ontology/ontology.toml"`, `suppress_warnings = ["needs.deprecated"]`, `html_theme = "furo"`), minimal `AREA_CORE` graph; `docs/docs-build.py clean`; HTML/CSS/SVG external-ref scan | Adopter strict clean build exited `0` (0 schema warnings, all 7 `sphinx-needs` checks passed, `copying images... Demo Ontology/ontology.svg`). Note: without `suppress_warnings = ["needs.deprecated"]`, Sphinx-Needs emits 3 pre-existing TOML deprecation warnings unrelated to K60. `Demo Ontology/ontology.html` references `../_images/ontology.svg` (byte-identical to shipped SVG; only URL is `http://www.w3.org/2000/svg`). Scanned `5` HTML files (`0` external `script`/`link`/`img` refs) and `22` CSS files (`0` external `url()`/`@import` refs). `scaffold/requirements.txt` contains zero `mermaid`/`intersphinx`. Live headless-browser offline render was not executed; static asset verification proves zero external references. | `3412088` |
+| Project Manager | `git merge-tree --write-tree development 106b485`; `contract_stats.py replace-mermaid-with-svg --start 2026-12-26T17:29:48+01:00`; push to `origin/development` (User-authorized) | Clean disjoint squash (`fd9308c`). Statistics saved locally to `.syspilot/stats/replace-mermaid-with-svg-stat.md` (161 calls, 1006.6 AIU, 30m 45s wall clock; explicit `--start` needed because of trailing parenthetical in `Intent & Release` status). | `fd9308c` |
 
 ### Quality Review
 
