@@ -1,7 +1,7 @@
 schema_version = 1
 source_repo = "https://github.com/enthali/syspilot"
-source_tag = ""
-source_commit = "37a2b193bb32950b8de722c36a22034d7ebb931e"
+source_tag = "v0.14.0"
+source_commit = "ca1955cddc8a64e65041ffb375b0929e373f3b2f"
 flight_profile = "tool-dev"
 project_name = "Syspilot"
 release_branch = "main"
