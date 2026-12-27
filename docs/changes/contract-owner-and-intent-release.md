@@ -1,9 +1,9 @@
 # Change Contract: contract-owner-and-intent-release
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
 **Contract owner:** Project Manager<br>
-**Current responsibility:** Project Manager@<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-27<br>
 **Assigned crew:** Crew1<br>
@@ -27,13 +27,14 @@
 | 2026-12-27 11:02 | Quality@Crew1 | Tester@Crew1 | Checked `User Documentation` and `Example Sync` (`checked @ 043c939`, reviewed at `49c9f25`). Proceed with `Acceptance Testing`. |
 | 2026-12-27 11:03 | Tester@Crew1 | Quality@Crew1 | Review `Acceptance Testing` at `b2134d5`; strict build (121 sources, 0 warnings), `test_docs_build.py` (4/4), full suite (95/95, 0 skips), `contract-documents.md` byte-identity, and template/spec grep checks pass. |
 | 2026-12-27 11:05 | Quality@Crew1 | Project Manager@ | Checked `Acceptance Testing` (`checked @ b2134d5`) and User accepted `User Validation` (`checked @ c96036c`). Handing off for `Integration & Closure`. |
+| 2026-12-27 11:14 | Project Manager | — | Squash-integrated `feature/contract-owner-and-intent-release` (`0764df2`) into `development` as `66c51b3` (exact tree verified). Recorded statistics (`.syspilot/stats/contract-owner-and-intent-release-stat.md`: 127 calls, 1030.4 AIU, 20m 13s wall clock, 35% before / 65% from first handover to Quality). User authorized push to `origin/development`; released `Crew1` and `development` locks. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -53,7 +54,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ 043c939 |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ b2134d5 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ c96036c |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 66c51b3 |
 
 ## Records
 
@@ -183,6 +184,7 @@ Directly identified artifacts outside the graph:
 | Tester | At `470dee9`, `git diff --stat` and `--check d1ba6e6..HEAD`; `git diff --no-index` across all 3 `contract-documents.md` copies; grep `docs/Syspilot Contracts/`, `profiles/`, and `docs/syspilot/` for `Contract owner`, `Goal, Value, Scope`, and `Observable Outcome`; `python docs/docs-build.py clean`; `python docs/test_docs_build.py -v`; one `python -m unittest discover -s tests -v`. | All 3 `contract-documents.md` copies are byte-identical (`exit_codes=0,0`); zero `**Contract owner:**` headers remain in any template and zero `Goal, Value, Scope` / `Observable Outcome` hits remain (only the explicit prohibition lines in the 6 `.rst` specs and generic `"Contract ownership"` phrasing in `generic/profile.rst` and `generic/actors/index.md` match). Strict build passed (121 sources, 0 warnings, 0 schema warnings, `doc_lacks_includes: passed`); `test_docs_build.py` passed 4/4 in 0.012s; full suite passed 95/95 in 46.429s (0 skips, 0 failures); `diff --check` clean. Walkthrough is static/template-based, not a new live Change run. | `470dee9` |
 | Quality | Review Tester's full-suite (`95/95` pass, 0 skips), `test_docs_build.py` (`4/4`), strict build (121 sources, 0 schema warnings, `doc_lacks_includes: passed`), byte-identity, template/spec grep checks, and `git diff --check d1ba6e6..HEAD` at `690f7c8`. | Recorded evidence is complete, consistent with Quality's prior checks, and explicitly bounds static/template walkthrough limits; `Acceptance Testing` approved. | `690f7c8` |
 | User | User Validation of removed `**Contract owner:**` header across all 21 templates and tightened `change.md` `**Intent & Release**` Oracle from Crew1 worktree. | Accepted (`checked @ c96036c`). | `c96036c` |
+| Project Manager | `git merge-tree --write-tree development 0764df2`; `contract_stats.py contract-owner-and-intent-release`; push to `origin/development` (User-authorized) | Clean squash (`66c51b3`, byte-identical tree to `0764df2`). Statistics saved locally to `.syspilot/stats/contract-owner-and-intent-release-stat.md` (127 calls, 1030.4 AIU, 20m 13s wall clock). | `66c51b3` |
 
 ### Findings & Final Approval
 
