@@ -111,8 +111,8 @@ Contract Structure & Two-Part Rules
    When scope widens, affected Goals shall become ``reopened``. When requesting
    a ``User``-checked Goal, the asking actor shall present the Contract to the
    User in that same step. A terminal administrative closure Goal (such as
-   ``Integration & Closure`` or ``Closure``) may use ``Checked by: —`` so the
-   ``Contract owner`` does not purport to independently self-check closure; it
+   ``Integration & Closure`` or ``Closure``) may use ``Checked by: —`` so its
+   ``Owner`` does not purport to independently self-check closure; it
    completes at ``done @ <sha>`` with traceable closure evidence in
    ``## Records`` once all prior active Goals are ``checked @ <sha>``. A
    Contract closes when every non-``n/a`` Goal with an assigned checker is
@@ -208,7 +208,7 @@ Contract Structure & Two-Part Rules
      workflow sections.
    - **Part 2 (Slim runtime template)** is copied per instance and carries the
      header (``Status``, ``Definitions`` pointer with read-first instruction,
-     ``Contract owner``, ``Current responsibility``, ``Current blocker``,
+     ``Current responsibility``, ``Current blocker``,
      ``Created``, plus ``Assigned crew`` and ``## Resources`` in execution
      Contracts), ``## Handover log``, ``## Intent``, ``## Goals``, and
      ``## Records``, without
@@ -231,9 +231,9 @@ Contract Structure & Two-Part Rules
    Each consolidated multi-instance canonical and Flight Profile Contract opens
    with a reference to ``contract-documents.md``, keeps Part 1 ``## Definitions``
    separate from a slim Part 2 template with ``**Definitions:**`` read-first
-   pointer, ``**Contract owner:**``, ``## Handover log``, ``## Intent``
+   pointer, ``## Handover log``, ``## Intent``
    immediately before ``## Goals``, and
-   ``## Records`` (with no workflow/process-definition prose), includes
+   ``## Records`` (omitting ``**Contract owner:**`` and any workflow/process-definition prose), includes
    ``**Assigned crew:**`` and ``## Resources`` in execution Contracts.
 
 .. vc:: Compacted instruction and Contracts preserve invariants and leave Jarvis files untouched
@@ -368,7 +368,7 @@ Model Considerations Contract
      prices when absent), ``Recommendation`` (proposed model), ``Decision``, and
      ``Applied`` (before/after ``model:`` values for git-ignored agent files).
    - **Part 2 (Template):** carries the standard slim header
-     (``Definitions`` pointer, ``Contract owner: Project Manager``,
+     (``Definitions`` pointer,
      ``Current responsibility``, ``Current blocker``, ``Created``),
      ``## Handover log`` (``Date-Time | From Actor | To Actor | Note``),
      ``## Intent`` (keep actor model assignments on the most cost-effective

@@ -52,7 +52,6 @@ It governs publication of a prepared integration state.
 
 **Status:** proposed | active | blocked | published | closed<br>
 **Definitions:** `docs/Syspilot Contracts/release.md`. Read it first; this Contract applies.<br>
-**Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none | {action needed}<br>
 **Created:** {DATE}<br>

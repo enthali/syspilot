@@ -91,7 +91,6 @@ class ContractStructureTests(unittest.TestCase):
         self.assertIn("## Definitions", value)
         self.assertIn("## Template (Part 2)", value)
         self.assertIn("**Definitions:**", value)
-        self.assertIn("**Contract owner:** Project Manager", value)
         for heading in (
             "## Handover log",
             "## Intent",
@@ -105,6 +104,11 @@ class ContractStructureTests(unittest.TestCase):
         self.assertEqual(goals["**Intent & Release**"][1:4], [
             "Project Manager", goals["**Intent & Release**"][2], "User",
         ])
+        intent_oracle = goals["**Intent & Release**"][2]
+        for token in ("Intent", "Oracle", "mode", "feature branch"):
+            self.assertIn(token, intent_oracle)
+        self.assertNotIn("Goal, Value, Scope", intent_oracle)
+        self.assertNotIn("Observable Outcome", intent_oracle)
         self.assertEqual(goals["**Design Review**"][1], "Developer")
         self.assertEqual(goals["**Design Review**"][3], "Architect")
         self.assertEqual(goals["**Implementation**"][1], "Developer")
@@ -190,7 +194,6 @@ class ContractStructureTests(unittest.TestCase):
                     part2,
                     r"(?m)^\*\*Definitions:\*\*.*docs/<Project name> Contracts/update\.md.*\[Governing References\]\(#governing-references\)",
                 )
-                self.assertIn("**Contract owner:** Project Manager", part2)
                 for heading in ("## Handover log", "## Intent", "## Goals", "## Records"):
                     self.assertIn(heading, part2)
                 self.assertLess(part2.index("## Intent"), part2.index("## Goals"))
@@ -256,7 +259,6 @@ class ContractStructureTests(unittest.TestCase):
                     self.assertIn(heading, setup)
                 self.assertIn("**Status:** active", setup)
                 self.assertIn("**Definitions:** inline", setup)
-                self.assertIn("**Contract owner:** Admin", setup)
                 self.assertIn("**Current responsibility:** Admin", setup)
                 self.assertIn(f"**Flight profile:** `{profile}`", setup)
                 self.assertIn("`profile.toml`", setup)
@@ -606,6 +608,18 @@ class ContractStructureTests(unittest.TestCase):
                     "Finding or final approval | Commit |",
                     value,
                 )
+
+    def test_no_contract_template_contains_contract_owner_header(self):
+        templates = sorted({
+            *(ROOT / "docs" / "Syspilot Contracts").glob("*.md"),
+            *(ROOT / "profiles").glob("*/contracts/*.md"),
+            *(ROOT / "profiles").glob("*/setup-admin.md"),
+            ROOT / "profiles" / "bootstrap.md",
+        })
+        self.assertTrue(templates)
+        for path in templates:
+            with self.subTest(template=path.relative_to(ROOT).as_posix()):
+                self.assertNotIn("**Contract owner:**", text(path))
 
     def test_all_contract_templates_use_intent_and_oracle_only(self):
         templates = [

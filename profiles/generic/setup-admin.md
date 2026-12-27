@@ -2,7 +2,6 @@
 
 **Status:** active<br>
 **Definitions:** inline below<br>
-**Contract owner:** Admin<br>
 **Current responsibility:** Admin<br>
 **Current blocker:** none<br>
 **Target project root:** {path}<br>

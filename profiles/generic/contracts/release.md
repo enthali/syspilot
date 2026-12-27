@@ -30,7 +30,6 @@ Syspilot's toolchain.
 
 **Status:** proposed | active | blocked | published | closed<br>
 **Definitions:** `docs/<Project name> Contracts/release.md`. Read it first; this Contract applies.<br>
-**Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none | {action needed}<br>
 **Created:** {DATE}<br>

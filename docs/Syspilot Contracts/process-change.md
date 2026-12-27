@@ -25,7 +25,6 @@ when installed and tailored by an adopting project.
 
 **Status:** active | blocked | closed<br>
 **Definitions:** `docs/<Project name> Contracts/process-change.md`. Read it first; this Contract applies.<br>
-**Contract owner:** Admin<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none | {action needed}<br>
 **Created:** {DATE}<br>

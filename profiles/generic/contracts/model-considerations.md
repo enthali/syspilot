@@ -39,7 +39,6 @@ the offering changes.
 
 **Status:** proposed | active | review | closed<br>
 **Definitions:** `docs/<Project name> Contracts/model-considerations.md`. Read it first; this Contract applies.<br>
-**Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager | Admin | User<br>
 **Current blocker:** none | {decision or action currently needed}<br>
 **Created:** {DATE}<br>

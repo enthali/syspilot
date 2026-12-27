@@ -1240,7 +1240,6 @@ class ModelConsiderationsStructureTests(unittest.TestCase):
                 self.assertTrue(required_headings <= set(self.markdown_headings(value)))
                 self.assertIn("[Contract Documents](contract-documents.md)", value)
                 self.assertIn("**Definitions:**", value)
-                self.assertIn("**Contract owner:** Project Manager", value)
                 self.assertLess(value.index("## Intent"), value.index("## Goals"))
                 self.assertIn("| Goal | Owner | Oracle | Checked by | Status |", value)
                 self.assertNotIn("## Process Definition", value)

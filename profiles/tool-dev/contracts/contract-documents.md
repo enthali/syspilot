@@ -26,7 +26,7 @@ Contract kinds reference this document in their opening line.
   `Checked by: —` and completes with `done @ <sha>` only after all prior
   active Goals are `checked @ <sha>`.
 - **Two-part Contract:** Part 1 defines domain terms and a Part 2 template.
-  Part 2 uses `**Definitions:**`, `**Contract owner:**`, `## Handover log`,
+  Part 2 uses `**Definitions:**`, `## Handover log`,
   `## Intent`, `## Goals`, and `## Records`.
 
 ## Intent

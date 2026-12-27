@@ -33,7 +33,6 @@ behavioral oracle.
 
 **Status:** active | blocked | closed<br>
 **Definitions:** `docs/<Project name> Contracts/migration.md`. Read it first; this Contract applies.<br>
-**Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none | {action needed}<br>
 **Created:** {DATE}<br>

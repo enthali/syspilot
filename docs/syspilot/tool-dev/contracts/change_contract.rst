@@ -50,7 +50,7 @@ Requirements
    two-part Change Contract structured per ``SYSP_REQ_TD_CONTRACT_DOCUMENTS``
    without repeating shared handling or Goal-state rules.
    Part 2 shall carry a compact header with ``Definitions``,
-   ``Contract owner`` (Project Manager), ``Current responsibility``,
+   ``Current responsibility``,
    ``Assigned crew``, ``Branch``, and ``Operation Mode``.
 
    Part 1 ``## Definitions`` shall define only Change-specific terms:
@@ -89,8 +89,8 @@ Requirements
    the Change Goals:
 
    1. ``Intent & Release`` (``Project Manager`` / ``User``) — complete
-      ``## Intent``, agreed Operation Mode, and feature branch in the assigned
-      crew worktree.
+      ``## Intent`` (``Intent`` and ``Oracle``), agreed Operation Mode, and
+      feature branch in the assigned crew worktree.
    2. ``Architecture & Specification`` (``Architect`` / ``Quality``) —
       optional (``n/a`` with reason); affected Needs and architecture updated
       with clean strict docs build. The Oracle shall name the project's impact skill script as authoritative
@@ -137,7 +137,9 @@ Requirements
    ``Owner: Developer`` and ``Checked by: Architect`` (explicit exception),
    runs before ``Implementation`` independently of ``Infrastructure Impact``,
    and reserves ``n/a (reason)`` for skipping the Goal while an empty table
-   uses one row reading ``"none"``.
+   uses one row reading ``"none"``. Part 2 omits ``**Contract owner:**``, and
+   ``Intent & Release`` asks for ``Intent``, ``Oracle``, mode, and feature
+   branch only.
 
 .. vc:: Change start authorization and unattended ownership remain unambiguous
    :id: SYSP_VC_TD_CHANGE_CONTRACT_2
