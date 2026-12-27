@@ -91,9 +91,11 @@ Contract Structure & Two-Part Rules
    Every Contract shall express its deliverables and gates in one ``## Goals``
    table with columns ``Goal | Owner | Oracle | Checked by | Status``. That
    table shall be the sole statement of goal ownership; section headings and
-   prose shall declare no second owner. The meaning of the ``## Goals`` columns
-   and the five ``Status`` states shall be defined once in
-   ``contract-documents.md`` (and summarized in
+   prose shall declare no second owner. Each Goal shall produce its own result
+   — an artifact, a changed state, or a decision; checking that result belongs
+   to its ``Oracle`` and ``Checked by``, not a separate Goal row. The meaning
+   of the ``## Goals`` columns and the five ``Status`` states shall be defined
+   once in ``contract-documents.md`` (and summarized in
    ``.github/instructions/syspilot.contract-handling.instructions.md``), never
    repeated inside individual Contract Part 1 or Part 2 documents.
 
@@ -110,9 +112,12 @@ Contract Structure & Two-Part Rules
    - ``n/a`` — reasoned tailoring exclusion recorded directly in the Goal row,
      with no central tailoring list.
 
-   When scope widens, affected Goals shall become ``reopened``. When requesting
-   a ``User``-checked Goal, the asking actor shall present the Contract to the
-   User in that same step. A terminal administrative closure Goal (such as
+   When scope widens, affected Goals shall become ``reopened``. After setting
+   a Goal to ``done @ <sha>``, the ``Owner`` shall hand off directly to its
+   ``Checked by`` (whether or not ``Checked by`` owns a Goal). When requesting
+   a ``User``-checked Goal, the asking actor shall request it in chat and
+   present the Contract to the User in that same step. A terminal
+   administrative closure Goal (such as
    ``Integration & Closure`` or ``Closure``) may use ``Checked by: —`` so its
    ``Owner`` does not purport to independently self-check closure; it
    completes at ``done @ <sha>`` with traceable closure evidence in
@@ -127,23 +132,27 @@ Contract Structure & Two-Part Rules
    :verifies: SYSP_REQ_GEN_CONTRACT_GOALS
 
    The ``## Goals`` table uses ``Goal | Owner | Oracle | Checked by | Status``
-   as the sole ownership declaration; the column and five-state definitions
-   appear only in ``contract-documents.md`` (and the compact handling
-   instruction), never repeated in individual Contracts; only ``Owner`` sets
-   ``done @ <sha>``, only ``Checked by`` sets ``checked @ <sha>``, and
-   ``Checked by`` or a blocked downstream actor may set ``reopened`` with a
-   recorded reason.
+   as the sole ownership declaration; each Goal produces its own result (an
+   artifact, a changed state, or a decision) with checking kept in its
+   ``Oracle`` and ``Checked by`` rather than a separate Goal row; the column
+   and five-state definitions appear only in ``contract-documents.md`` (and
+   the compact handling instruction), never repeated in individual Contracts;
+   only ``Owner`` sets ``done @ <sha>``, only ``Checked by`` sets
+   ``checked @ <sha>``, and ``Checked by`` or a blocked downstream actor may
+   set ``reopened`` with a recorded reason.
 
 .. vc:: Closure requires all active Goals checked and User-gate presentation
    :id: SYSP_VC_GEN_CONTRACT_GOALS_2
    :status: approved
    :verifies: SYSP_REQ_GEN_CONTRACT_GOALS
 
-   Scope widening reopens affected Goals, requesting a ``User``-checked Goal
-   presents the Contract in the same step, and closure requires every
-   non-``n/a`` Goal with an assigned checker to be ``checked @ <sha>`` and any
-   terminal administrative closure Goal (``Checked by: —``) to be
-   ``done @ <sha>`` with recorded closure evidence.
+   Scope widening reopens affected Goals, after ``done @ <sha>`` the ``Owner``
+   hands off directly to ``Checked by`` (even when ``Checked by`` owns no
+   Goal), requesting a ``User``-checked Goal requests it in chat and presents
+   the Contract in the same step, and closure requires every non-``n/a`` Goal
+   with an assigned checker to be ``checked @ <sha>`` and any terminal
+   administrative closure Goal (``Checked by: —``) to be ``done @ <sha>`` with
+   recorded closure evidence.
 
 .. req:: Contract Current State, Records And Handover Log
    :id: SYSP_REQ_GEN_CONTRACT_STATE

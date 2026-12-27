@@ -11,6 +11,8 @@ applyTo: "**"
   `reopened` with a reason in `## Records`; use reasoned `n/a`.
 - **HANDOFF (SEND):** commit status, evidence, records, owned work, and next
   responsibility as one state, then send only the Contract path and commit.
+  After `done @ <sha>`, hand off directly to `Checked by` (even if it owns no
+  Goal; request `User` checks in chat).
   Outcome is the last Handover-log line; remaining work is open Goals.
   Example (to the single Actor in `Current responsibility`): `HANDOFF: docs/changes/example.md at abc12345`
 - **ACK (RESPOND):** re-read own `context.md`, role card, Contract, and named

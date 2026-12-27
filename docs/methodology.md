@@ -49,9 +49,12 @@ Shared rules hold across every consolidated Contract kind and are stated once
 in [Contract Documents](Syspilot%20Contracts/contract-documents.md) (summarized
 in `.github/instructions/syspilot.contract-handling.instructions.md`), rather
 than repeated inside individual Contracts: the `## Goals` table is the sole
-ownership statement; only `Owner` sets `done @ <sha>`; only `Checked by` sets
-`checked @ <sha>`; `Checked by` or a blocked downstream actor sets `reopened`
-with a reason in `## Records`; scope widening reopens affected Goals; requesting
+ownership statement; each Goal produces its own result (an artifact, a changed
+state, or a decision), with checking handled by its `Oracle` and `Checked by`;
+only `Owner` sets `done @ <sha>`; only `Checked by` sets `checked @ <sha>`;
+`Checked by` or a blocked downstream actor sets `reopened` with a reason in
+`## Records`; scope widening reopens affected Goals; after `done @ <sha>`, the
+Owner hands off directly to `Checked by` (even if it owns no Goal); requesting
 a `User` check presents the Contract in that step; handing-over actors commit
 Contract state, records, responsibility, and owned artifacts before `HANDOFF`
 and append one `## Handover log` line; and receiving actors re-read `context.md`,
@@ -84,11 +87,14 @@ list. What is fixed is *what must be named*, not procedural boilerplate.
 
 ## Ownership Is Per Goal, Not Per Document
 
-Inside a Contract, every active Goal has one `Owner` (who delivers it and sets
+Inside a Contract, every active Goal produces its own result — an artifact, a
+changed state, or a decision — and has one `Owner` (who delivers it and sets
 `done @ <sha>`). An assigned `Checked by` actor verifies its `Oracle` and sets
-`checked @ <sha>`; a terminal Project Manager-owned administrative Closure can
-instead have `Checked by: —`. Nobody marks an independent check as `checked` for
-their own work.
+`checked @ <sha>`; after `done @ <sha>`, the Owner hands off directly to
+`Checked by` even when that actor owns no Goal (requesting `User` checks in
+chat). A terminal Project Manager-owned administrative Closure can instead have
+`Checked by: —`. Nobody marks an independent check as `checked` for their own
+work.
 
 This matters more than it first appears. If one actor summarised everyone else's work,
 that summary is where accurate statements quietly acquire inaccurate reasons. When the

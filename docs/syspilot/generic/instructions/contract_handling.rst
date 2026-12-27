@@ -16,7 +16,10 @@ Contract Responsibility Handling
      by ``Owner``, ``checked @ <sha>`` set only by ``Checked by``, ``reopened``
      set by ``Checked by`` or a blocked downstream actor with reason in
      ``Records``, and ``n/a``);
-   - selects the next logical included owner able to progress the Contract;
+   - after ``done @ <sha>``, hands off directly to the Goal's ``Checked by``
+     (whether or not ``Checked by`` owns a Goal; requesting a ``User`` check
+     in chat), and otherwise selects the next logical included owner able to
+     progress the Contract;
    - commits Contract status, records, responsibility and owned artifacts as
      one consistent state before notification;
    - names the Contract path and the committed state in the ``HANDOFF`` message
@@ -46,7 +49,9 @@ Contract Responsibility Handling
    :verifies: SYSP_REQ_GEN_CONTRACT_HANDLING
 
    A completed handoff names only the Contract path and commit; that commit
-   contains the status, evidence, owned work and next responsibility.
+   contains the status, evidence, owned work and next responsibility. After
+   ``done @ <sha>``, next responsibility is ``Checked by`` directly (even
+   when it owns no Goal), with a ``User`` check requested in chat.
 
 .. vc:: Acknowledgement verifies the receiver's current authority
    :id: SYSP_VC_GEN_CONTRACT_HANDLING_2

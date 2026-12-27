@@ -99,10 +99,13 @@ proposed — and the Architect accepts or rejects each with reasons.
 `n/a (<reason>)` is reserved for skipping the Goal itself.
 
 The owner of each Goal decides when its work is ready (`done @ <sha>`), while
-an assigned `Checked by` verifies the `Oracle` (`checked @ <sha>`). A terminal
-administrative Closure can use `Checked by: —`. Nobody marks somebody else's
-Goal `done`, and nobody checks their own work where an independent checker is
-assigned. When approved `Intent` widens, affected Goals become `reopened`.
+an assigned `Checked by` verifies the `Oracle` (`checked @ <sha>`). Every Goal
+produces its own result — an artifact, a changed state, or a decision — and
+checking it belongs to its `Oracle` and `Checked by`, not to a separate row. A
+terminal administrative Closure can use `Checked by: —`. Nobody marks somebody
+else's Goal `done`, and nobody checks their own work where an independent
+checker is assigned. When approved `Intent` widens, affected Goals become
+`reopened`.
 
 User documentation is included when users need a new or changed explanation.
 Incoming `included_in` links on changed requirements tell the Technical Writer
@@ -129,11 +132,13 @@ decides whether the change is acceptable; Quality reviews it independently.
 
 Before handing off responsibility, an actor updates the owned artifacts,
 `## Goals`, and `## Records`, commits them as one consistent state, and then
-messages the next owner. The handoff message (`HANDOFF`) names the Contract path
-and the commit, nothing more. The completed outcome is the last Handover log
-line, and the remaining work is in open Goals. The brief gap between commit and
-notification is intentional: the committed Contract stays authoritative and has
-one writer throughout.
+messages the next owner. After `done @ <sha>`, the Owner hands off directly to
+`Checked by` (even if it owns no Goal; request `User` checks in chat). The
+handoff message (`HANDOFF`) names the Contract path and the commit, nothing
+more. The completed outcome is the last Handover log line, and the remaining
+work is in open Goals. The brief gap between commit and notification is
+intentional: the committed Contract stays authoritative and has one writer
+throughout.
 
 The handing-over actor also appends one line to the Contract's `## Handover log`
 (`Date-Time | From Actor | To Actor | Note`), owned by the Project Manager, in
