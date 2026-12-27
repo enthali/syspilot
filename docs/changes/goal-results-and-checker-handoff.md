@@ -1,8 +1,8 @@
 # Change Contract: goal-results-and-checker-handoff
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-27<br>
 **Assigned crew:** Crew1<br>
@@ -27,13 +27,14 @@
 | 2026-12-27 15:03 | Tester@Crew1 | Quality@Crew1 | Review `Acceptance Testing` at `cd1ed91`; strict build (121 sources, 0 warnings), `test_docs_build.py` (4/4), full suite (95/95, 0 skips), byte-identity of both shared files, and guide/diff checks pass. |
 | 2026-12-27 15:04 | Quality@Crew1 | User | Checked `Acceptance Testing` (`checked @ cd1ed91`), reviewed at `dffab02`. Presenting `User Validation` in chat for direct User check. |
 | 2026-12-27 15:07 | Quality@Crew1 | Project Manager | User accepted `User Validation` directly in chat (`checked @ 8973e72`). All non-closure Goals are checked; proceed with `Integration & Closure`. |
+| 2026-12-27 15:25 | Project Manager | — | Squash-integrated `feature/goal-results-and-checker-handoff` (`c563030`) into `development` as `76c18e9` (exact tree verified). Recorded statistics (`.syspilot/stats/goal-results-and-checker-handoff-stat.md`: 121 calls, 1354.9 AIU, 32m 26s wall clock, 35% before / 65% from first handover to Quality). User authorized push to `origin/development`; released `Crew1` and `development` locks. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -53,7 +54,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ 05f691a |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ cd1ed91 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 8973e72 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 76c18e9 |
 
 ## Records
 
@@ -173,6 +174,7 @@ Directly identified artifacts outside the graph:
 | Quality | Inspected `bb3bd34` diff for `docs/change-contract.md` and `docs/methodology.md`; `git diff --check 7caf38f..489535b`; scanned rendered `docs/_build/html/change-contract.html` and `methodology.html` for Needs markup. | Both guides match the settled Goal-result and direct `Checked by` handoff rules; `git diff --check` clean; no Needs directive markup in rendered HTML (only pre-existing inline prose mention of `SYSP_REQ_CONTRACT_GOALS` in `change-contract.html`). | `489535b` |
 | Tester | At `671f19a`, `git diff --stat` and `--check 078b2ea..HEAD`; inspect `docs/Syspilot Contracts/`, `.github/instructions/`, `docs/change-contract.md`, and `docs/methodology.md` diffs; `git diff --no-index` across all 3 `contract-documents.md` and all 3 `syspilot.contract-handling.instructions.md` copies; `python docs/docs-build.py clean`; `python docs/test_docs_build.py -v`; one `python -m unittest discover -s tests -v`. | All 3 `contract-documents.md` and all 3 `syspilot.contract-handling.instructions.md` copies are byte-identical (`exit_codes=0,0,0,0`), encoding the Goal-result rule (merged duplicate `- **Goal:**` bullets) and direct `Checked by` handoff rule (including checkers without owned Goals and `User` checks requested in chat); `docs/change-contract.md` and `docs/methodology.md` agree with both rules. Strict build passed (121 sources, 0 warnings, 0 schema warnings, `doc_lacks_includes: passed`); `test_docs_build.py` passed 4/4 in 0.014s; full suite passed 95/95 in 60.414s (0 skips, 0 failures); `diff --check` clean. Walkthrough is static/template-based, not a new live multi-actor run. | `671f19a` |
 | Quality | Reviewed Tester's acceptance record at `dffab02`; ran `git diff --stat 078b2ea..HEAD` and `git diff --check 078b2ea..HEAD`. | 14 files changed (+258/-101), `diff --check` clean; all acceptance evidence verified (strict build 121 sources / 0 warnings, `test_docs_build.py` 4/4, full suite 95/95 with 0 skips, byte-identity across all 3 copies of both shared files). | `dffab02` |
+| Project Manager | `git merge-tree --write-tree development c563030`; `git diff --stat 76c18e9 c563030`; `contract_stats.py goal-results-and-checker-handoff`; push to `origin/development` (User-authorized) | Clean squash (`76c18e9`, byte-identical tree to `c563030`). Statistics saved locally to `.syspilot/stats/goal-results-and-checker-handoff-stat.md` (121 calls, 1354.9 AIU, 32m 26s wall clock). | `76c18e9` |
 
 ### Findings & Final Approval
 
