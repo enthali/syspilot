@@ -383,7 +383,17 @@ installation steps.
    ``{release branch}`` and ``release-slot`` (deduplicating the branch name in
    single-branch mode where ``{integration branch}`` equals ``{release
    branch}``; reusing compatible existing resources and stopping with a
-   concrete blocker on unrelated or reserved-name collisions). If
+   concrete blocker on unrelated or reserved-name collisions). The declared
+   crew resource description shall name the worktree path and state that
+   Project Manager holds the lock for the full Contract and that ``<crew>``
+   members never acquire their own crew lock (for example,
+   ``"<crew> worktree (<worktree path>) and its execution crew; held by Project
+   Manager for the full Contract to exclude external Actors — <crew> members
+   never acquire <crew>"``). An existing crew resource is compatible for reuse
+   only when its description states all three elements; if any element is
+   missing, Setup shall stop with a concrete blocker naming the missing
+   element(s) without editing or recreating a held resource or completing Setup
+   with a nonconforming description. If
    ``jarvis_createResource`` or ``jarvis_listResources`` is unavailable (for
    example because ``jarvis.resources.enabled`` is disabled), Setup shall stop
    with a concrete blocker instructing the User to enable the setting without
@@ -669,7 +679,12 @@ installation steps.
    ``jarvis_listResources``, declares ``Crew1``, ``{integration branch}``,
    ``{release branch}`` (deduplicated in single-branch mode) and
    ``release-slot`` via ``jarvis_createResource`` (reusing compatible existing
-   entries and blocking on collisions), blocks with User guidance if resource
+   entries — where an existing ``Crew1`` resource is compatible only when its
+   description states all three elements: the worktree path, that Project
+   Manager holds the lock for the full Contract, and that ``Crew1`` members
+   never acquire ``Crew1`` — and blocking on collisions or missing description
+   element(s) rather than editing or recreating a held resource or completing
+   Setup with a nonconforming description), blocks with User guidance if resource
    tools are unavailable (``jarvis.resources.enabled`` disabled), additively
    ignores ``.github/agents/`` unless already tracked, and after
    integration advances ``Crew1``'s detached HEAD to the integrated

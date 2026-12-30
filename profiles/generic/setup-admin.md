@@ -77,7 +77,15 @@
   references. Verify each Actor's enclosing worktree and ignore state; add
   `.github/agents/` to the target `.gitignore` unless tracked. Declare
   compatible `Crew1`, release and integration branch, and `release-slot`
-  resources without acquiring them. Verify registered Actor addresses and the
+  resources without acquiring them; the `Crew1` description must name its
+  worktree path and state that Project Manager holds the lock for the full
+  Contract and that `Crew1` members never acquire `Crew1` (for example,
+  `"Crew1 worktree (<worktree path>) and its execution crew; held by Project
+  Manager for the full Contract to exclude external Actors — Crew1 members
+  never acquire Crew1"`). Reuse an existing `Crew1` resource only when its
+  description states all three elements; otherwise stop with a concrete blocker
+  naming the missing element(s) without editing or recreating a held resource
+  or completing Setup with a nonconforming description. Verify registered Actor addresses and the
   `Lab` and `Crew1` worktrees separately. Stage 2 checks deferred tools (e.g.
   via tool search) before blocking on any missing Jarvis tool, and creates
   Actors through `jarvis_core_createActor` (legacy alias: `jarvis_createActor`)

@@ -69,7 +69,13 @@ installation steps.
      Actors ``Research@Lab`` and ``Crew1`` instructing the User to enable
      ``#jarvis_core_createActor`` with the workspace window open), and the
      Jarvis Resource Mutex resources (``Crew1``, ``{integration branch}``,
-     ``{release branch}``, ``release-slot``), writing each created Actor's
+     ``{release branch}``, ``release-slot``, with the ``Crew1`` resource
+     description naming its worktree path and stating that Project Manager
+     holds the lock for the full Contract and that ``Crew1`` members never
+     acquire ``Crew1``; reusing an existing ``Crew1`` resource only when its
+     description states all three elements, and otherwise stopping with a
+     concrete blocker naming the missing element(s) without editing or
+     recreating a held resource), writing each created Actor's
      rendered single-line seed per ``SYSP_REQ_GEN_PROFILE_GENERIC_PACKAGE`` into
      its ``context.md`` while preserving pre-existing Actors' memory (replacing
      a Bootstrap-created ``Admin``'s temporary Bootstrap context with the
@@ -125,8 +131,13 @@ installation steps.
    ``generic`` profile skills under ``<jarvis-actors-folder>/skills/`` (leaving
    ``.github/skills/`` free of profile skills), installs ``.syspilot/LICENSE``
    (plus conditional ``NOTICE``) and verifies committed-tree persistence after
-   integration, additively ignores ``.github/agents/`` unless pre-tracked, and
-   creates the 2 root Actors, ``Research@Lab`` in ``<repo>.worktrees/Lab``
+   integration,    additively ignores ``.github/agents/`` unless pre-tracked, declares the
+   Resource Mutex resources (with the ``Crew1`` description naming its
+   worktree path, the Project Manager's full-Contract hold, and that ``Crew1``
+   members never acquire ``Crew1``; reusing an existing ``Crew1`` resource only
+   when all three elements are present and otherwise blocking with the missing
+   element(s) without editing or recreating a held resource), and creates the
+   2 root Actors, ``Research@Lab`` in ``<repo>.worktrees/Lab``
    (without a ``Lab`` Resource Mutex lock), and 6 ``Role@Crew1`` Actors via
    ``jarvis_core_createActor`` (legacy alias ``jarvis_createActor``; checking
    deferred tools before blocking, with root-only manual fallback and
