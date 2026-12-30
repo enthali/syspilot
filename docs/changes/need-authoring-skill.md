@@ -1,8 +1,8 @@
 # Change Contract: need-authoring-skill
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew2<br>
@@ -37,13 +37,14 @@
 | 2026-12-30 11:09 | Tester@Crew2 | Quality@Crew2 | Completed Round 3 `Acceptance Testing` (`e44e99f`): confirmed `## General Check: MECE` precedes type-specific rules (no overlap / no gaps) and `story` includes all six INVEST checks (`Independent`, `Negotiable`, `Valuable`, `Estimable / Bounded`, `Small`, `Testable`) in concise original wording; strict clean docs build passed (122 sources, 0 warnings, schema 0 warnings, all 5 `sphinx-needs` checks passed); full suite passed (`Ran 96 tests in 70.262s`, `OK`, 0 skips). Ready for Quality review and User Validation. |
 | 2026-12-30 11:09 | Quality@Crew2 | User | Verified the requested MECE and INVEST refinement and presented it for renewed User Validation. |
 | 2026-12-30 11:12 | Quality@Crew2 | Project Manager | User directly accepted `60332bb` for integration into `development` after the v0.14.1 back-merge. Proceed with `Integration & Closure` when that condition is met. |
+| 2026-12-30 11:15 | Project Manager | — | Verified `v0.14.1` back-merge already landed on `development` (`5f96467`, tip `dd31e12`). Squash-integrated `feature/need-authoring-skill` (`2d041e9`) into `development` as `5647a02` (clean disjoint merge, 12 files). Recorded statistics (`.syspilot/stats/need-authoring-skill-stat.md`: 243 calls, 1699.5 AIU, 62m 16s active, 35% before / 65% from first handover to Quality). User authorized push to `origin/development`; released `Crew2` and `development` locks. Jarvis notification held until K61 completes (User instruction). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -63,7 +64,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ c743571 |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ e44e99f |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 60332bb |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 5647a02 |
 
 ## Records
 
@@ -139,6 +140,7 @@ Impact query: `uv run python .github/skills/syspilot.impact-python/scripts/get_n
 | Developer | `uv run python -m unittest tests.test_flight_profiles -v; git diff --check` | `Ran 33 tests in 9.280s` (`OK`); `git diff --check` clean. User refinement applied in `profiles/tool-dev/skills/syspilot.need-authoring/SKILL.md`: added `## General Check: MECE` before type-specific rules and all six INVEST checks (including `Independent`) under `story`. | `e44e99f` |
 | Tester | Round 3 walkthrough & gate: inspected `git diff c3b0adc..HEAD -- docs/syspilot/tool-dev/skills/need_authoring.rst profiles/tool-dev/skills/syspilot.need-authoring/SKILL.md`; `uv run python docs/docs-build.py clean; git diff --check`; `uv run python -m unittest discover -s tests -v` | Confirmed `## General Check: MECE` precedes type-specific rules (`no overlap`, `no gaps` within defined scope) and `story` lists all six INVEST checks (`Independent`, `Negotiable`, `Valuable`, `Estimable / Bounded`, `Small`, `Testable`) in concise original wording matching `1a607fb`. Strict clean HTML build passed (`122` sources, `0` warnings, schema `0` warnings, all 5 `sphinx-needs` checks passed). Full suite `Ran 96 tests in 70.262s` (`OK`, 0 failures, 0 errors, 0 skips). | `e44e99f` |
 | User | Direct validation in the Quality chat of the general MECE check and all six story INVEST checks. | Accepted for integration into `development` after the v0.14.1 back-merge. | `60332bb` |
+| Project Manager | `git merge-tree --write-tree development 2d041e9`; `git diff --stat dd31e12 HEAD`; `contract_stats.py need-authoring-skill`; push to `origin/development` (User-authorized) | Clean disjoint squash (`5647a02`, 12 files, after `v0.14.1` back-merge `5f96467` / `dd31e12`). Statistics saved locally to `.syspilot/stats/need-authoring-skill-stat.md` (243 calls, 1699.5 AIU, 62m 16s active). | `5647a02` |
 
 ### Quality Review
 
