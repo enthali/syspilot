@@ -1,8 +1,8 @@
 # Change Contract: refine-spec-tool-dev
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew2<br>
@@ -38,13 +38,14 @@
 | 2026-12-30 14:49 | Tester@Crew2 | Quality@Crew2 | `Acceptance Testing` `done @ 25d7495`. Scope clean (`0` out-of-scope edits, `need_authoring.rst` untouched, `git diff --check` exit `0`), `needs_check.rst` split verified (`_INPUTS` / `_3` and `_EXIT_CODES` / `_6`, zero sibling `specializes`), strict clean build (`0` warnings, 5/5 checks), and full suite (`96 tests in 50.376s`, OK). |
 | 2026-12-30 14:52 | Quality@Crew2 | User | Targeted technical review passed at `25d7495`. Quality presents the revised candidate for direct User Validation and retains responsibility until the decision is recorded. No integration authorized. |
 | 2026-12-30 15:14 | Quality@Crew2 | Project Manager | User directly accepted candidate `25d7495`. User Validation checked; handed off for Integration & Closure. |
+| 2026-12-30 15:22 | Project Manager | — | Squash-integrated `feature/refine-spec-tool-dev` (`1e7f002`) into `development` as `7cc625f` (disjoint from `Crew1` `1562fbd`/`0e8ed7e`, 26 files). Combined strict docs build passed (`0` warnings, `0` schema warnings, all 5 `sphinx-needs` checks passed). Recorded statistics (`.syspilot/stats/refine-spec-tool-dev-stat.md`: 448 calls, 2759.1 AIU, 171m 40s wall clock, 8% before / 92% from first handover to Quality). User authorized push to `origin/development`, K72 closure, and live `Crew2` resource-description update (K66). Released `development` lock. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | released at Quality handoff; reacquisition pending |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -64,7 +65,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | n/a (`profiles/` untouched; parallel `Crew1` owns `core/`/`generic/`) |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ 25d7495 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 25d7495 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 7cc625f |
 
 ## Records
 
