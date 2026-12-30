@@ -86,6 +86,7 @@ class ProfilePackageTests(unittest.TestCase):
                     "syspilot.contract-statistics",
                     "syspilot.impact-python",
                     "syspilot.mece",
+                    "syspilot.naming-conventions",
                     "syspilot.need-authoring",
                     "syspilot.needs-check",
                     "syspilot.ontology",
@@ -250,11 +251,17 @@ class ProfilePackageTests(unittest.TestCase):
                         "syspilot.mece",
                         "syspilot.trace",
                         "syspilot.need-authoring",
+                        "syspilot.naming-conventions",
                     },
                 ),
                 "Quality": (
                     "../../skills",
-                    {"syspilot.mece", "syspilot.trace", "syspilot.need-authoring"},
+                    {
+                        "syspilot.mece",
+                        "syspilot.trace",
+                        "syspilot.need-authoring",
+                        "syspilot.naming-conventions",
+                    },
                 ),
             },
             "generic": {
@@ -341,6 +348,19 @@ class ProfilePackageTests(unittest.TestCase):
             self.assertIn("`syspilot.needs-check`", seed)
             self.assertIn("`{skills relpath}/syspilot.needs-check/SKILL.md`", seed)
             self.assertNotIn("[syspilot.needs-check](", seed)
+
+    def test_naming_conventions_skill_is_markdown_only_and_tool_dev_scoped(self):
+        skill_dir = PROFILES / "tool-dev" / "skills" / "syspilot.naming-conventions"
+        self.assertEqual(
+            {path.relative_to(skill_dir).as_posix() for path in skill_dir.rglob("*") if path.is_file()},
+            {"SKILL.md"},
+        )
+        self.assertFalse((PROFILES / "generic" / "skills" / "syspilot.naming-conventions").exists())
+        self.assertFalse((ROOT / ".github" / "skills" / "syspilot.naming-conventions").exists())
+        value = text(skill_dir / "SKILL.md")
+        self.assertRegex(value, r"(?m)^name: syspilot\.naming-conventions$")
+        self.assertRegex(value, r"(?m)^group: authoring$")
+        self.assertIn("requirements: [REQ_TD_NAMING_CONVENTIONS_SKILL]", value)
 
 
 class InstalledSkillTests(unittest.TestCase):

@@ -11,4 +11,5 @@ Actor-scoped skills shipped with the ``tool-dev`` Flight Profile.
    contract_statistics
    needs_check
    need_authoring
+   naming_conventions
    retro

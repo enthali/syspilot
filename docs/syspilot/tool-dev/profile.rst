@@ -25,11 +25,12 @@ User Story
    supplies ``profile.toml``, ``profile.md``, ``setup-admin.md``, 8 Role Cards
    in ``actors/``, 8 single-line memory seeds in ``seeds/``, 5 flat Contracts
    plus ``index.md`` in ``contracts/``, ``instructions/``, ``ontology/``,
-   ``scaffold/``, and 8 skills in ``skills/``
+   ``scaffold/``, and 9 skills in ``skills/``
    (``REQ_TD_PROFILE_TOOL_DEV_PACKAGE``,
    ``REQ_TD_PROFILE_TOOL_DEV_RETRO``,
    ``REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``,
    ``REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING``,
+   ``REQ_TD_NAMING_CONVENTIONS_SKILL``,
    ``REQ_MODEL_CONSIDERATIONS``) with no remaining ``docs/Example */``
    directories in the repository.
 
@@ -55,9 +56,11 @@ User Story
    and ``[syspilot.retro](../skills/syspilot.retro/SKILL.md)``
    (``REQ_TD_PROFILE_TOOL_DEV_RETRO``), ``Architect@<Crew>`` links
    ``syspilot.impact-python``, ``syspilot.ontology``, ``syspilot.mece``,
-   ``syspilot.trace``, and ``syspilot.need-authoring`` via
+   ``syspilot.trace``, ``syspilot.need-authoring``, and
+   ``syspilot.naming-conventions`` via
    ``../../skills/<name>/SKILL.md``, ``Quality@<Crew>``
-   links ``syspilot.mece``, ``syspilot.trace``, and ``syspilot.need-authoring``
+   links ``syspilot.mece``, ``syspilot.trace``, ``syspilot.need-authoring``,
+   and ``syspilot.naming-conventions``
    (plus conditional optional ``syspilot.needs-check`` code-span reference)
    via ``../../skills/<name>/SKILL.md`` for linked skills, ``Tester@<Crew>``
    conditionally references optional ``syspilot.needs-check`` as a code span
@@ -81,7 +84,7 @@ Requirements
    ``syspilot.needs-check``), ``contracts/`` (6 flat two-part Contracts +
    ``index.md``), ``instructions/syspilot.contract-handling.instructions.md``,
    ``scaffold/`` (``docs-build.py``, ``requirements.txt``,
-   ``coding-guidelines.md``), and ``skills/`` (8 Actor-Skills).
+   ``coding-guidelines.md``), and ``skills/`` (9 Actor-Skills).
 
    ``profiles/tool-dev/profile.toml`` and its sibling directories are the
    single source for the exact file list; this requirement does not duplicate
@@ -96,7 +99,7 @@ Requirements
    ``contracts`` inventory), Flight Profile Card,
    ``setup-admin.md``, 8 neutral Role Cards, 8 single-line seeds with exact
    placeholder and skill-link bindings, the listed flat Contracts + ``index.md``,
-   instruction file, 3 scaffold files, and 8 skills per
+   instruction file, 3 scaffold files, and 9 skills per
    ``REQ_TD_PROFILE_TOOL_DEV_PACKAGE``; the former ``docs/Example */``
    directories are absent.
 
@@ -105,7 +108,7 @@ Requirements
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_PACKAGE
 
-   ``profiles/tool-dev/setup-admin.md`` installs the 8 skills per
+   ``profiles/tool-dev/setup-admin.md`` installs the 9 skills per
    ``REQ_TD_PROFILE_TOOL_DEV_PACKAGE`` into
    ``<jarvis-actors-folder>/skills/<name>/``, installs zero profile skills into
    ``.github/skills/``, and renders role seeds with ``context.md``-relative
