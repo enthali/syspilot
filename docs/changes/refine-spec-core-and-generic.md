@@ -1,8 +1,8 @@
 # Change Contract: refine-spec-core-and-generic
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew1<br>
@@ -37,13 +37,14 @@
 | 2026-12-30 14:23 | Architect@Crew1 | Tester@Crew1 | `Architecture & Specification` `done @ 9afcbef`: resolved both Round-5 findings in `docs/syspilot/core/lifecycle/update.rst` (`6` new atomic Needs, `0` audit issues, `0` warnings). Next per User Round-6 authorization: fresh strict docs build and full 96-test suite, then bounded Round-6 check by `Quality@Crew1`. |
 | 2026-12-30 14:30 | Tester@Crew1 | Quality@Crew1 | `Acceptance Testing` `done @ a82f0b1`: fresh strict docs build (`122` sources, `0` warnings, `904` Needs), `test_docs_build.py` (`4/4`), full suite (`96/96`, `0` skips), diff boundary (`31` files, `0` out-of-scope), and Round-6 `needs.json`/Update audit passed (`0` bullet-list `req`s, all 8 reworked `update.rst` REQs/VCs verified). Next: bounded Round-6 check by `Quality@Crew1`. |
 | 2026-12-30 14:41 | Quality@Crew1 | Project Manager | User directly accepted the verified outcome at `e448797`. `User Validation` is `checked @ e448797`; next: `Integration & Closure`. |
+| 2026-12-30 14:43 | Project Manager | — | Squash-integrated `feature/refine-spec-core-and-generic` (`632a7bf`) into `development` as `1562fbd` (exact tree verified, 31 files). Recorded statistics (`.syspilot/stats/refine-spec-core-and-generic-stat.md`: 379 calls, 2007.8 AIU, 138m 14s wall clock, 18% before / 82% from first handover to Quality). User authorized push to `origin/development` and live `Crew1` resource-description update (K66). Released `Crew1` and `development` locks. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -63,7 +64,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | n/a (spec-only refactor; Contract Oracle forbids changes outside `docs/syspilot/core/`, `docs/syspilot/generic/`, and this Contract; `profiles/` skill-referenced Need IDs preserved) |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ a82f0b1 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ e448797 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 1562fbd |
 
 ## Records
 
