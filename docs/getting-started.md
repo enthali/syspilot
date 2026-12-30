@@ -238,8 +238,8 @@ ACK commit, Setup reports only sent/awaiting when sent or manual recovery when
 sending fails.
 
 In `tool-dev`, the documentation Setup generates is deliberately plain. Its
-`docs/conf.py` has no Syspilot project metadata, loads MyST, Sphinx-Needs, and
-Mermaid from the installed requirements, and binds the ontology with a literal
+`docs/conf.py` has no Syspilot project metadata, loads MyST and Sphinx-Needs
+from the installed requirements, and binds the ontology with a literal
 `needs_from_toml` setting, because Syspilot's skills read that setting
 directly. Its `docs/index.rst` lists only the Actor and Contract registries,
 the ontology page when Setup installed it, and `coding-guidelines` when Setup

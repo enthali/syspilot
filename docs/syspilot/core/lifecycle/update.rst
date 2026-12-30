@@ -2,10 +2,10 @@ Update Contract
 ===============
 
 .. req:: Reviewed Profile Update
-   :id: SYSP_REQ_UPDATE_CONTRACT
+   :id: REQ_UPDATE_CONTRACT
    :status: approved
-   :implements: SYSP_US_CONTRACT_DOCUMENTS
-   :specializes: SYSP_REQ_CONTRACT_TWO_PART
+   :implements: US_CONTRACT_DOCUMENTS
+   :specializes: REQ_CONTRACT_TWO_PART
 
    Syspilot's shipped profiles shall each own a separate, two-part Update
    Contract for an installed project. They share the method below, not a
@@ -70,9 +70,9 @@ Update Contract
      successful check.
 
 .. vc:: Update plan precedes target edits and accounts for local decisions
-   :id: SYSP_VC_UPDATE_CONTRACT_1
+   :id: VC_UPDATE_CONTRACT_1
    :status: approved
-   :verifies: SYSP_REQ_UPDATE_CONTRACT
+   :verifies: REQ_UPDATE_CONTRACT
 
    In a walkthrough with a project-local edit, a ``project-owned equivalent``,
    a missing old-source artifact, a User-owned parameter change, an untagged
@@ -85,9 +85,9 @@ Update Contract
    applied state agrees with the decisions and leaves archived records intact.
 
 .. vc:: Update verifies the exact target and separates inherited failures
-   :id: SYSP_VC_UPDATE_CONTRACT_2
+   :id: VC_UPDATE_CONTRACT_2
    :status: approved
-   :verifies: SYSP_REQ_UPDATE_CONTRACT
+   :verifies: REQ_UPDATE_CONTRACT
 
    The record distinguishes a failure reproduced on the exact branch base
    under comparable conditions from an update regression or unconfirmed
@@ -95,9 +95,9 @@ Update Contract
    target pin is recorded only after the agreed checks succeed.
 
 .. vc:: First Update uses an approved pinned governing pair
-   :id: SYSP_VC_UPDATE_CONTRACT_3
+   :id: VC_UPDATE_CONTRACT_3
    :status: approved
-   :verifies: SYSP_REQ_UPDATE_CONTRACT
+   :verifies: REQ_UPDATE_CONTRACT
 
    For both shipped profiles, a walkthrough with either local governing
    file missing shows that the Update can start from the approved read-only

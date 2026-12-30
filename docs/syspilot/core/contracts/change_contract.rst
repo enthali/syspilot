@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Change Contract
-   :id: SYSP_US_CHANGE_CONTRACT
+   :id: US_CHANGE_CONTRACT
    :status: approved
    :priority: mandatory
    :tags: change, contract, traceability
@@ -26,9 +26,9 @@ User Story
    include only the artifacts it needs.
 
 .. ac:: Stakeholder can assess a completed change from its outcome
-   :id: SYSP_AC_CHANGE_CONTRACT_1
+   :id: AC_CHANGE_CONTRACT_1
    :status: approved
-   :validates: SYSP_US_CHANGE_CONTRACT
+   :validates: US_CHANGE_CONTRACT
 
    Given a change to versioned source code or documentation is complete,
    When a stakeholder inspects its Change Contract,
@@ -40,16 +40,16 @@ Requirements
 ------------
 
 .. req:: Change Contract Definitions And Goals
-   :id: SYSP_REQ_CHANGE_CONTRACT
+   :id: REQ_CHANGE_CONTRACT
    :status: approved
-   :implements: SYSP_US_CHANGE_CONTRACT
-   :specializes: SYSP_REQ_CONTRACT_DOCUMENTS, SYSP_REQ_CONTRACT_HANDLING
+   :implements: US_CHANGE_CONTRACT
+   :specializes: REQ_CONTRACT_DOCUMENTS, REQ_CONTRACT_HANDLING
 
    Every modification to versioned source code or documentation shall use a
-   two-part Change Contract structured per ``SYSP_REQ_CONTRACT_DOCUMENTS``
+   two-part Change Contract structured per ``REQ_CONTRACT_DOCUMENTS``
    without repeating shared handling or Goal-state rules.
    Part 2 shall carry a compact header with ``Definitions``,
-   ``Contract owner`` (Project Manager), ``Current responsibility``,
+   ``Current responsibility``,
    ``Assigned crew``, ``Branch``, and ``Operation Mode``.
 
    Part 1 ``## Definitions`` shall define only Change-specific terms:
@@ -88,8 +88,8 @@ Requirements
    the Change Goals:
 
    1. ``Intent & Release`` (``Project Manager`` / ``User``) — complete
-      ``## Intent``, agreed Operation Mode, and feature branch in the assigned
-      crew worktree.
+      ``## Intent`` (``Intent`` and ``Oracle``), agreed Operation Mode, and
+      feature branch in the assigned crew worktree.
    2. ``Architecture & Specification`` (``Architect`` / ``Quality``) —
       optional (``n/a`` with reason); affected Needs and architecture updated
       with clean strict docs build. In SDD templates, the Oracle shall name
@@ -126,12 +126,12 @@ Requirements
       release.
 
 .. vc:: Change Contract uses declarative Definitions and nine Goals
-   :id: SYSP_VC_CHANGE_CONTRACT_1
+   :id: VC_CHANGE_CONTRACT_1
    :status: approved
-   :verifies: SYSP_REQ_CHANGE_CONTRACT
+   :verifies: REQ_CHANGE_CONTRACT
 
    Both Flight Profile ``change.md`` templates follow
-   ``SYSP_REQ_CONTRACT_DOCUMENTS`` with concise ``## Definitions``
+   ``REQ_CONTRACT_DOCUMENTS`` with concise ``## Definitions``
    (``Operation Mode``, ``Start gate``, ``Execution topology``, ``Look-back``),
    no repeated shared handling or Goal-state prose, and only ``**Intent:**``
    and ``**Oracle:**`` in ``## Intent`` immediately before the
@@ -139,12 +139,14 @@ Requirements
    ``Owner: Developer`` and ``Checked by: Architect`` (explicit exception),
    runs before ``Implementation`` independently of ``Infrastructure Impact``,
    and reserves ``n/a (reason)`` for skipping the Goal while an empty table
-   uses one row reading ``"none"``.
+   uses one row reading ``"none"``. Part 2 omits ``**Contract owner:**``, and
+   ``Intent & Release`` asks for ``Intent``, ``Oracle``, mode, and feature
+   branch only.
 
 .. vc:: Change start authorization and unattended ownership remain unambiguous
-   :id: SYSP_VC_CHANGE_CONTRACT_2
+   :id: VC_CHANGE_CONTRACT_2
    :status: approved
-   :verifies: SYSP_REQ_CHANGE_CONTRACT
+   :verifies: REQ_CHANGE_CONTRACT
 
    No work on other Goals starts before ``User`` sets ``Intent & Release`` to
    ``checked @ <sha>`` (with Project Manager opening the Contract in the
@@ -154,10 +156,10 @@ Requirements
    checks.
 
 .. req:: Change Records And Tiered Verification
-   :id: SYSP_REQ_CHANGE_VERIFICATION
+   :id: REQ_CHANGE_VERIFICATION
    :status: approved
-   :implements: SYSP_US_CHANGE_CONTRACT
-   :specializes: SYSP_REQ_CHANGE_CONTRACT
+   :implements: US_CHANGE_CONTRACT
+   :specializes: REQ_CHANGE_CONTRACT
 
    Part 2 ``## Records`` shall capture durable proof-of-work tables, with
    every substantive entry anchored to a Git commit hash:
@@ -196,14 +198,14 @@ Requirements
    - ``### Findings & Final Approval`` — ``Quality``'s findings table using
      the uniform ``Round | Severity | Goal | Owner | Finding or approval |
      Commit`` schema and max-5 review rounds escalation from
-     ``SYSP_REQ_CONTRACT_STATE`` (retaining resolved findings marked
+     ``REQ_CONTRACT_STATE`` (retaining resolved findings marked
      ``resolved @ <sha>`` with ``<sha>`` being the working-branch commit that
      resolves the finding, recording any Round-3 ``Look-back:`` outcome, or
      one explicit ``No findings`` row when clean) and ``Quality``'s final
      approval record, both with Git hash.
 
    Executable and machine-checkable structural verification (per
-   ``SYSP_REQ_TD_CODING_GUIDELINES``) shall be automated; missing applicable
+   ``REQ_TD_CODING_GUIDELINES``) shall be automated; missing applicable
    automation remains an open finding. As ``Checked by`` on all technical
    Goals except ``Design Review`` (checked by ``Architect``), ``Quality`` shall review recorded evidence and applicable analysis results
    first (running its own checks only with a recorded insufficiency reason),
@@ -212,9 +214,9 @@ Requirements
    ``Owner``.
 
 .. vc:: Change Records capture hash-anchored proof of work
-   :id: SYSP_VC_CHANGE_VERIFICATION_1
+   :id: VC_CHANGE_VERIFICATION_1
    :status: approved
-   :verifies: SYSP_REQ_CHANGE_VERIFICATION
+   :verifies: REQ_CHANGE_VERIFICATION
 
    Part 2 ``## Records`` provides ``Impact`` (disposition for every
    impact-script ID and separate direct artifact entries in ``tool-dev``,
@@ -227,9 +229,9 @@ Requirements
    clean, and final approval), each anchored with Git commit hashes.
 
 .. vc:: Tiered verification and Quality Goal checking remain distinct
-   :id: SYSP_VC_CHANGE_VERIFICATION_2
+   :id: VC_CHANGE_VERIFICATION_2
    :status: approved
-   :verifies: SYSP_REQ_CHANGE_VERIFICATION
+   :verifies: REQ_CHANGE_VERIFICATION
 
    Developer runs targeted checks, Tester runs domain checks, adversarial
    walkthroughs, and the single full-suite gate, Architect checks
@@ -239,10 +241,10 @@ Requirements
    workflow prose.
 
 .. req:: Change Validation And Closure
-   :id: SYSP_REQ_CHANGE_CLOSURE
+   :id: REQ_CHANGE_CLOSURE
    :status: approved
-   :implements: SYSP_US_CHANGE_CONTRACT
-   :specializes: SYSP_REQ_CHANGE_CONTRACT
+   :implements: US_CHANGE_CONTRACT
+   :specializes: REQ_CHANGE_CONTRACT
 
    ``Quality`` shall own ``User Validation`` inside the assigned crew
    worktree, where the feature branch and built environment are active, and
@@ -267,18 +269,18 @@ Requirements
    - release the integration-branch and crew Resource Mutex locks.
 
 .. vc:: User Validation occurs in the crew worktree with direct User acceptance
-   :id: SYSP_VC_CHANGE_CLOSURE_1
+   :id: VC_CHANGE_CLOSURE_1
    :status: approved
-   :verifies: SYSP_REQ_CHANGE_CLOSURE
+   :verifies: REQ_CHANGE_CLOSURE
 
    ``User Validation`` is owned by ``Quality`` in the assigned crew worktree
    and checked directly by ``User`` (or explicit delegation), never inferred
    from ``Operation Mode`` or forwarded claims.
 
 .. vc:: Change closure enforces integration, push, statistics, and lock release
-   :id: SYSP_VC_CHANGE_CLOSURE_2
+   :id: VC_CHANGE_CLOSURE_2
    :status: approved
-   :verifies: SYSP_REQ_CHANGE_CLOSURE
+   :verifies: REQ_CHANGE_CLOSURE
 
    ``Integration & Closure`` requires all other active Goals to be
    ``checked @ <sha>`` and enforces squash-integration into ``development`` /

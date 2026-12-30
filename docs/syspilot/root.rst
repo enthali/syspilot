@@ -8,7 +8,7 @@ inheritance. A small or flat project uses a single ``AREA_CORE`` node between it
 and Stories.
 
 .. root:: syspilot
-   :id: ROOT_SYSPILOT
+   :id: ROOT
    :status: approved
 
    Anchor node for the Syspilot specification graph.
@@ -16,7 +16,7 @@ and Stories.
 .. area:: Core
    :id: AREA_CORE
    :status: approved
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: ROOT
 
    Product rules shared by profiles, including the Bootstrap and package
    interfaces and the shared Actor and Contract method.
@@ -24,7 +24,7 @@ and Stories.
 .. area:: Tool Development
    :id: AREA_TOOL_DEV
    :status: approved
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: ROOT
 
    The ``tool-dev`` Flight Profile, its Setup continuation, and its
    specification-driven tooling.
@@ -32,7 +32,7 @@ and Stories.
 .. area:: Generic
    :id: AREA_GENERIC
    :status: approved
-   :tracked_by: ROOT_SYSPILOT
+   :tracked_by: ROOT
 
    The ``generic`` Flight Profile and its ontology-free workflows.
 

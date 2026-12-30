@@ -10,7 +10,7 @@ Processes assign artifact ownership, and each Contract Document records current 
 
 ## Roster
 
-The root Actors `Project Manager`, `Research` and `Admin` run in the main checkout. The other six Actors run in the default worktree crew `Crew1` and are addressed `Role@Crew1`; the Admin role card serves both the root `Admin` and `Admin@Crew1`.
+The root Actors `Project Manager` and `Admin` run in the main checkout, and `Research@Lab` runs in the `Lab` worktree. The other six Actors run in the default worktree crew `Crew1` and are addressed `Role@Crew1`; the Admin role card serves both the root `Admin` and `Admin@Crew1`.
 
 | Actor | Domain |
 |---|---|

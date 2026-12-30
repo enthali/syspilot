@@ -6,6 +6,7 @@ import sys
 import tempfile
 import tomllib
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
@@ -75,7 +76,7 @@ def sample_project(folder, spec=SAMPLE, ontology=PROFILE):
     shutil.copytree(ontology, docs / "Acme Ontology")
     (docs / "conf.py").write_text(
         "project = 'Sample'\n"
-        "extensions = ['myst_parser', 'sphinx_needs', 'sphinxcontrib.mermaid']\n"
+        "extensions = ['myst_parser', 'sphinx_needs']\n"
         "needs_from_toml = 'Acme Ontology/ontology.toml'\n"
         "suppress_warnings = ['needs.deprecated']\n"
         "exclude_patterns = ['_build']\n",
@@ -135,31 +136,88 @@ class OntologySchemaTests(unittest.TestCase):
         )
         self.assertIn("realized_by", needs["extra_options"])
 
+    def _validate_svg(self, svg_path: Path) -> tuple[set[str], set[tuple[str, str, str]]]:
+        ns = "{http://www.w3.org/2000/svg}"
+        raw = svg_path.read_text(encoding="utf-8")
+        # Strip only the standard SVG xmlns declaration before checking for external URLs.
+        without_xmlns = raw.replace('xmlns="http://www.w3.org/2000/svg"', "")
+        self.assertNotRegex(without_xmlns, r"https?://|@import|(?<!:)//")
+        root = ET.fromstring(raw)
+        self.assertEqual(root.tag, f"{ns}svg", svg_path)
+        self.assertEqual(list(root.iter(f"{ns}script")), [], svg_path)
+        title = root.find(f"{ns}title")
+        desc = root.find(f"{ns}desc")
+        self.assertIsNotNone(title, svg_path)
+        self.assertTrue((title.text or "").strip(), svg_path)
+        self.assertIsNotNone(desc, svg_path)
+        self.assertTrue((desc.text or "").strip(), svg_path)
+
+        nodes = set()
+        edges = set()
+        for group in root.iter(f"{ns}g"):
+            node_name = group.attrib.get("data-node")
+            if node_name:
+                nodes.add(node_name)
+                texts = ["".join(t.itertext()).strip() for t in group.iter(f"{ns}text")]
+                self.assertTrue(any(texts), f"Missing <text> label for node {node_name} in {svg_path}")
+            if {"data-from", "data-link", "data-to"} <= group.attrib.keys():
+                edges.add((group.attrib["data-from"], group.attrib["data-link"], group.attrib["data-to"]))
+        for elem in root.iter():
+            for attr, val in elem.attrib.items():
+                if attr.endswith("href") and not val.startswith("#"):
+                    self.fail(f"External href {val!r} found in {svg_path}")
+        self.assertTrue(nodes, f"No named <g data-node=...> groups in {svg_path}")
+        return nodes, edges
+
     def test_profile_page_describes_schema_without_needs_directives(self):
         page = (PROFILE / "ontology.md").read_text(encoding="utf-8")
-        self.assertIn("```{mermaid}", page)
+        self.assertIn("ontology.svg", page)
+        self.assertNotIn("```{mermaid}", page)
         self.assertNotRegex(page, r"(?m)^\s*\.\. (?:area|story|req|design|ac|vc|doc)::")
-        self.assertNotIn("SYSP_REQ_", page)
-        edges = {
-            (source, link, target)
-            for source, link, target in re.findall(
-                r"(?m)^\s+(\w+) -->\|(\w+)\| (\w+)$",
-                page,
-            )
-        }
-        expected = {
-            ("story", "tracked_by", "area"),
-            ("story", "relates_to", "story"),
-            ("area", "tracked_by", "root"),
-            ("req", "implements", "story"),
-            ("req", "specializes", "req"),
-            ("design", "details", "req"),
-            ("ac", "validates", "story"),
-            ("vc", "verifies", "req"),
-            ("vc", "verifies", "design"),
-            ("doc", "includes", "req"),
-        }
-        self.assertEqual(edges, expected)
+        self.assertNotRegex(page, r"\b(?:SYSP_)?REQ_[A-Z0-9_]+")
+
+        profile_nodes, profile_edges = self._validate_svg(PROFILE / "ontology.svg")
+        self.assertEqual(
+            profile_nodes,
+            {"root", "area", "story", "req", "design", "ac", "vc", "doc"},
+        )
+        self.assertEqual(
+            profile_edges,
+            {
+                ("story", "tracked_by", "area"),
+                ("story", "relates_to", "story"),
+                ("area", "tracked_by", "root"),
+                ("req", "implements", "story"),
+                ("req", "specializes", "req"),
+                ("design", "details", "req"),
+                ("ac", "validates", "story"),
+                ("vc", "verifies", "req"),
+                ("vc", "verifies", "design"),
+                ("doc", "includes", "req"),
+            },
+        )
+
+        own_nodes, own_edges = self._validate_svg(OWN / "ontology.svg")
+        self.assertEqual(
+            own_nodes,
+            {"root", "area", "story", "req", "ac", "vc", "doc"},
+        )
+        self.assertEqual(
+            own_edges,
+            {
+                ("story", "tracked_by", "area"),
+                ("story", "relates_to", "story"),
+                ("area", "tracked_by", "root"),
+                ("req", "implements", "story"),
+                ("req", "specializes", "req"),
+                ("ac", "validates", "story"),
+                ("vc", "verifies", "req"),
+                ("doc", "includes", "req"),
+            },
+        )
+
+        self._validate_svg(ROOT / "docs" / "branching.svg")
+        self._validate_svg(ROOT / "docs" / "change-contract.svg")
 
     def test_active_conf_binding_is_literal_and_resolves(self):
         conf = (ROOT / "docs" / "conf.py").read_text(encoding="utf-8")
@@ -394,13 +452,13 @@ class BuiltNeedsGraphTests(unittest.TestCase):
 
     def test_product_stories_are_grouped_under_product_areas(self):
         areas = {"AREA_CORE", "AREA_TOOL_DEV", "AREA_GENERIC"}
-        self.assertEqual(set(self.needs["ROOT_SYSPILOT"]["tracked_by_back"]), areas)
+        self.assertEqual(set(self.needs["ROOT"]["tracked_by_back"]), areas)
         stories = {need_id for need_id, need in self.needs.items() if need["type"] == "story"}
         grouped = set()
         for area_id in areas:
             area = self.needs[area_id]
             self.assertEqual(area["type"], "area")
-            self.assertEqual(area["tracked_by"], ["ROOT_SYSPILOT"])
+            self.assertEqual(area["tracked_by"], ["ROOT"])
             children = set(area["tracked_by_back"])
             self.assertTrue(children)
             self.assertLessEqual(children, stories)
@@ -430,22 +488,22 @@ class BuiltNeedsGraphTests(unittest.TestCase):
 
     def test_expected_verification_diet_needs_are_resolved(self):
         expected = {
-            "SYSP_REQ_TD_DEVELOPER",
-            "SYSP_REQ_TD_TESTER",
-            "SYSP_REQ_CHANGE_VERIFICATION",
-            "SYSP_REQ_TD_CODING_GUIDELINES",
-            "SYSP_VC_TD_DEVELOPER_1",
-            "SYSP_VC_TD_TESTER_1",
-            "SYSP_VC_CHANGE_VERIFICATION_1",
+            "REQ_TD_DEVELOPER",
+            "REQ_TD_TESTER",
+            "REQ_CHANGE_VERIFICATION",
+            "REQ_TD_CODING_GUIDELINES",
+            "VC_TD_DEVELOPER_1",
+            "VC_TD_TESTER_1",
+            "VC_CHANGE_VERIFICATION_1",
         }
         self.assertEqual(expected - set(self.needs), set())
 
     def test_core_requirements_have_verification_and_implementation_links(self):
         for need_id in (
-            "SYSP_REQ_TD_DEVELOPER",
-            "SYSP_REQ_TD_TESTER",
-            "SYSP_REQ_CHANGE_VERIFICATION",
-            "SYSP_REQ_TD_CODING_GUIDELINES",
+            "REQ_TD_DEVELOPER",
+            "REQ_TD_TESTER",
+            "REQ_CHANGE_VERIFICATION",
+            "REQ_TD_CODING_GUIDELINES",
         ):
             with self.subTest(need_id=need_id):
                 need = self.needs[need_id]

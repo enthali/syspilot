@@ -103,7 +103,7 @@ class MeceCliTests(unittest.TestCase):
         if not needs_dir.exists():
             self.skipTest("strict documentation build not present")
         result = subprocess.run(
-            [sys.executable, str(SCRIPT), "SYSP_REQ_TD_QUALITY", "--scope", "same-document", "--ontology", str(project_root / "docs" / "Syspilot Ontology" / "ontology.toml"), "--needs-dir", str(needs_dir)],
+            [sys.executable, str(SCRIPT), "REQ_TD_QUALITY", "--scope", "same-document", "--ontology", str(project_root / "docs" / "Syspilot Ontology" / "ontology.toml"), "--needs-dir", str(needs_dir)],
             capture_output=True,
             text=True,
         )
@@ -321,7 +321,7 @@ name = "verified"
         skill_md = (self.installed_skill / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("name: syspilot.needs-check", skill_md)
         self.assertIn("group: verification", skill_md)
-        self.assertIn("SYSP_REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK", skill_md)
+        self.assertIn("REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK", skill_md)
         script_source = self.script.read_text(encoding="utf-8")
         self.assertNotIn("SYSP_", script_source)
         self.assertNotIn("SYSPILOT_", script_source)
@@ -818,9 +818,9 @@ name = "verified"
                     "",
                     "| Artifact or Need | Disposition | Rationale | Commit |",
                     "|---|---|---|---|",
-                    "| `SYSP_REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK` | updated | Real namespaced req | abcdef1 |",
+                    "| `REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK` | updated | Real req | abcdef1 |",
                     "| `AREA_TOOL_DEV` | unchanged | Leading-prefix area | abcdef1 |",
-                    "| `SYSP_VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_*` | updated | Real wildcard | abcdef1 |",
+                    "| `VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_*` | updated | Real wildcard | abcdef1 |",
                     "",
                     "### Verification",
                     "",
@@ -843,7 +843,7 @@ name = "verified"
 
         payload = json.loads(needs_json.read_text(encoding="utf-8"))
         version = payload.get("current_version", "")
-        target = payload["versions"][version]["needs"]["SYSP_REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK"]
+        target = payload["versions"][version]["needs"]["REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK"]
         target["status"] = "implemented"
         target["content"] = str(target.get("content", "")) + "\nUpdated for omission check."
         modified_head = self.root / "real-modified-head.json"
@@ -863,7 +863,60 @@ name = "verified"
             cwd=self.root,
         )
         self.assertEqual(res_omit.returncode, 1)
-        self.assertIn("SYSP_REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK: impact-omitted-changed-need:", res_omit.stdout)
+        self.assertIn("REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK: impact-omitted-changed-need:", res_omit.stdout)
+
+        # Bare graph root ID (ROOT, ontology prefix ROOT_) is recognized in Impact when present
+        # in base | head, and still reported when changed and omitted.
+        root_payload = json.loads(needs_json.read_text(encoding="utf-8"))
+        root_entry = root_payload["versions"][version]["needs"]["ROOT"]
+        root_entry["content"] = str(root_entry.get("content", "")) + "\nUpdated root."
+        modified_root_head = self.root / "real-modified-root-head.json"
+        modified_root_head.write_text(json.dumps(root_payload), encoding="utf-8")
+
+        root_ok_contract = _write_contract(
+            self.root / "real-root-ok.md",
+            goals_status="open",
+            impact_rows=[("`ROOT`", "updated", "Changed bare root ID")],
+        )
+        res_root_ok = self.run_cli(
+            "--project-root", str(PROJECT_ROOT),
+            "--contract", str(root_ok_contract),
+            "--base-needs", str(needs_json),
+            "--head-needs", str(modified_root_head),
+            "--mode", "verification-only",
+            cwd=self.root,
+        )
+        self.assertEqual(res_root_ok.returncode, 0, res_root_ok.stdout + res_root_ok.stderr)
+
+        res_root_omit = self.run_cli(
+            "--project-root", str(PROJECT_ROOT),
+            "--contract", str(omitting_contract),
+            "--base-needs", str(needs_json),
+            "--head-needs", str(modified_root_head),
+            "--mode", "verification-only",
+            cwd=self.root,
+        )
+        self.assertEqual(res_root_omit.returncode, 1)
+        self.assertIn("ROOT: impact-omitted-changed-need:", res_root_omit.stdout)
+
+        # Attached lowercase text on either side must NOT count as exact ROOT coverage.
+        for label, bad_cell in (("leading-lower", "`projectROOT`"), ("trailing-lower", "`ROOTcause`")):
+            with self.subTest(boundary=label):
+                substr_contract = _write_contract(
+                    self.root / f"real-root-{label}.md",
+                    goals_status="open",
+                    impact_rows=[(bad_cell, "updated", "Mixed-case non-ID word")],
+                )
+                res_substr = self.run_cli(
+                    "--project-root", str(PROJECT_ROOT),
+                    "--contract", str(substr_contract),
+                    "--base-needs", str(needs_json),
+                    "--head-needs", str(modified_root_head),
+                    "--mode", "verification-only",
+                    cwd=self.root,
+                )
+                self.assertEqual(res_substr.returncode, 1)
+                self.assertIn("ROOT: impact-omitted-changed-need:", res_substr.stdout)
 
     def test_underscore_free_prefix_backtick_punctuation_and_missing_current_version(self):
         # 1. Valid ID with no underscore when declared prefix has no underscore (prefix = "REQ", "VC")

@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Generic Ontology-Free Flight Profile
-   :id: SYSP_US_GEN_PROFILE_GENERIC
+   :id: US_GEN_PROFILE_GENERIC
    :status: approved
    :tracked_by: AREA_GENERIC
 
@@ -17,23 +17,23 @@ User Story
    requiring a Python, ``uv``, Sphinx-Needs, or ontology Setup gate.
 
 .. ac:: Generic profile supplies a complete ontology-free CDD package
-   :id: SYSP_AC_GEN_PROFILE_GENERIC_1
+   :id: AC_GEN_PROFILE_GENERIC_1
    :status: approved
-   :validates: SYSP_US_GEN_PROFILE_GENERIC
+   :validates: US_GEN_PROFILE_GENERIC
 
    Given ``profiles/generic/``, when inspected or installed by Setup, then it
    supplies the complete ontology-free package defined by
-   ``SYSP_REQ_GEN_PROFILE_GENERIC_PACKAGE`` — including the optional Migration
-   Contract (``SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION``) and Actor-scoped
+   ``REQ_GEN_PROFILE_GENERIC_PACKAGE`` — including the optional Migration
+   Contract (``REQ_GEN_PROFILE_GENERIC_MIGRATION``) and Actor-scoped
    ``syspilot.contract-statistics``, ``syspilot.migration-map``
-   (``SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP``), and ``syspilot.retro``
-   (``SYSP_REQ_GEN_PROFILE_GENERIC_RETRO``) skills — with no ``ontology/``, no
+   (``REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP``), and ``syspilot.retro``
+   (``REQ_GEN_PROFILE_GENERIC_RETRO``) skills — with no ``ontology/``, no
    Sphinx-Needs build files, and no Sphinx-Needs skills.
 
 .. ac:: Generic Setup completes without Python, uv, Sphinx-Needs, or ontology gates
-   :id: SYSP_AC_GEN_PROFILE_GENERIC_2
+   :id: AC_GEN_PROFILE_GENERIC_2
    :status: approved
-   :validates: SYSP_US_GEN_PROFILE_GENERIC
+   :validates: US_GEN_PROFILE_GENERIC
 
    Given a target repository selecting ``generic`` during Bootstrap, when
    ``Admin`` runs ``profiles/generic/setup-admin.md``, then Setup requires no
@@ -42,9 +42,9 @@ User Story
    hands off to ``Project Manager`` without an ontology-fit prompt.
 
 .. ac:: Generic Role Cards and Contracts contain no Sphinx-Needs obligations
-   :id: SYSP_AC_GEN_PROFILE_GENERIC_3
+   :id: AC_GEN_PROFILE_GENERIC_3
    :status: approved
-   :validates: SYSP_US_GEN_PROFILE_GENERIC
+   :validates: US_GEN_PROFILE_GENERIC
 
    Given installed ``generic`` Role Cards and Contracts, when reviewed, then
    they require Contract-Driven Development (explicit scope, affected
@@ -53,9 +53,9 @@ User Story
    ``impact-python`` / ``mece`` / ``trace`` skills.
 
 .. ac:: Generic Migration Contract and migration-map skill guide behavioral-oracle ports
-   :id: SYSP_AC_GEN_PROFILE_GENERIC_4
+   :id: AC_GEN_PROFILE_GENERIC_4
    :status: approved
-   :validates: SYSP_US_GEN_PROFILE_GENERIC
+   :validates: US_GEN_PROFILE_GENERIC
 
    Given a repository adopting ``generic`` with ``migration.md`` installed,
    when a crew executes ``docs/changes/migration-<name>.md``, then ``Architect``
@@ -71,9 +71,9 @@ Requirements
 ------------
 
 .. req:: Generic Flight Profile Package
-   :id: SYSP_REQ_GEN_PROFILE_GENERIC_PACKAGE
+   :id: REQ_GEN_PROFILE_GENERIC_PACKAGE
    :status: approved
-   :implements: SYSP_US_GEN_PROFILE_GENERIC
+   :implements: US_GEN_PROFILE_GENERIC
    :realized_by: profiles/generic/profile.toml
 
    ``profiles/generic/`` shall be a self-contained Flight Profile for
@@ -91,7 +91,7 @@ Requirements
      toolchain while Actor-scoped helper scripts use standard-library Python 3
      when invoked);
    - ``setup-admin.md`` realizing the lean Stage 2 Admin Setup
-     (``SYSP_REQ_GEN_PROFILE_GENERIC_SETUP``);
+     (``REQ_GEN_PROFILE_GENERIC_SETUP``);
    - ``actors/`` with ``index.md`` and 8 neutral, ontology-free Role Cards
      (``Project Manager``, ``Architect``, ``Developer``, ``Tester``,
      ``Technical Writer``, ``Quality``, ``Research``, ``Admin``) that omit
@@ -113,9 +113,9 @@ Requirements
    - ``contracts/`` with ``index.md`` preamble and flat ontology-free
      Contracts (``contract-documents.md``, ``change.md``, ``release.md``,
      ``process-change.md``, ``migration.md`` per
-     ``SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION``, ``model-considerations.md``
-     per ``SYSP_REQ_MODEL_CONSIDERATIONS``, and ``update.md`` per
-     ``SYSP_REQ_GEN_PROFILE_GENERIC_UPDATE``), with ``{integration branch}`` in
+     ``REQ_GEN_PROFILE_GENERIC_MIGRATION``, ``model-considerations.md``
+     per ``REQ_MODEL_CONSIDERATIONS``, and ``update.md`` per
+     ``REQ_GEN_PROFILE_GENERIC_UPDATE``), with ``{integration branch}`` in
      ``change.md``, ``release.md``, and ``migration.md``, and
      ``{release branch}`` in ``release.md``;
    - ``instructions/syspilot.contract-handling.instructions.md``;
@@ -123,28 +123,28 @@ Requirements
      ``requirements.txt``, or ``model-considerations.md``);
    - ``skills/`` containing Python-script skills
      ``syspilot.contract-statistics/`` and ``syspilot.migration-map/``
-     (``SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP``) with working-directory root
-     resolution (``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``), plus Markdown-only
-     ``syspilot.retro/`` (``SYSP_REQ_GEN_PROFILE_GENERIC_RETRO``), and no
+     (``REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP``) with working-directory root
+     resolution (``REQ_ACTOR_SKILLS_PLACEMENT``), plus Markdown-only
+     ``syspilot.retro/`` (``REQ_GEN_PROFILE_GENERIC_RETRO``), and no
      ``ontology/`` directory.
 
 .. vc:: Generic package layout is self-contained and free of Sphinx-Needs assets
-   :id: SYSP_VC_GEN_PROFILE_GENERIC_PACKAGE_1
+   :id: VC_GEN_PROFILE_GENERIC_PACKAGE_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_PROFILE_GENERIC_PACKAGE
+   :verifies: REQ_GEN_PROFILE_GENERIC_PACKAGE
 
    ``profiles/generic/`` satisfies the complete file inventory and single-line
    seed placeholder and skill-link bindings defined by
-   ``SYSP_REQ_GEN_PROFILE_GENERIC_PACKAGE`` (including its listed Contracts + ``index.md``,
+   ``REQ_GEN_PROFILE_GENERIC_PACKAGE`` (including its listed Contracts + ``index.md``,
    matching ``profile.toml`` ``contracts``, ``scaffold/coding-guidelines.md``,
    and ``skills/{syspilot.contract-statistics,syspilot.migration-map,syspilot.retro}/``),
    and ``ontology/``, ``docs-build.py``, ``requirements.txt``,
    ``scaffold/model-considerations.md``, and Sphinx-Needs skills are absent.
 
 .. vc:: Generic Role Cards, seeds, and Contracts omit Sphinx-Needs obligations
-   :id: SYSP_VC_GEN_PROFILE_GENERIC_PACKAGE_2
+   :id: VC_GEN_PROFILE_GENERIC_PACKAGE_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_PROFILE_GENERIC_PACKAGE
+   :verifies: REQ_GEN_PROFILE_GENERIC_PACKAGE
 
    Automated inspection of ``profiles/generic/actors/``, ``seeds/``, and
    ``contracts/`` confirms zero references to ``sphinx-needs``,

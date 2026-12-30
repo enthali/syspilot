@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Release Contract
-   :id: SYSP_US_GEN_RELEASE_CONTRACT
+   :id: US_GEN_RELEASE_CONTRACT
    :status: approved
    :priority: mandatory
    :tags: release, contract, publication
@@ -19,9 +19,9 @@ User Story
    irreversible step.
 
 .. ac:: Stakeholder can assess a publication from its Contract
-   :id: SYSP_AC_GEN_RELEASE_CONTRACT_1
+   :id: AC_GEN_RELEASE_CONTRACT_1
    :status: approved
-   :validates: SYSP_US_GEN_RELEASE_CONTRACT
+   :validates: US_GEN_RELEASE_CONTRACT
 
    Given a release has been published,
    When a stakeholder inspects its Release Contract,
@@ -30,9 +30,9 @@ User Story
    publication evidence to the objective of the release.
 
 .. ac:: A release completes on local evidence with its limits stated
-   :id: SYSP_AC_GEN_RELEASE_CONTRACT_2
+   :id: AC_GEN_RELEASE_CONTRACT_2
    :status: approved
-   :validates: SYSP_US_GEN_RELEASE_CONTRACT
+   :validates: US_GEN_RELEASE_CONTRACT
 
    Given a release whose workflow inputs are unchanged since the last
    successful tag-triggered run,
@@ -43,9 +43,9 @@ User Story
    requires a recorded revalidation before the tag.
 
 .. ac:: Release, notes, and documentation state one version
-   :id: SYSP_AC_GEN_RELEASE_CONTRACT_3
+   :id: AC_GEN_RELEASE_CONTRACT_3
    :status: approved
-   :validates: SYSP_US_GEN_RELEASE_CONTRACT
+   :validates: US_GEN_RELEASE_CONTRACT
 
    Given a release whose tag, newest release-notes heading, and built
    version metadata are compared,
@@ -54,9 +54,9 @@ User Story
    does not force a new preflight while any change to other paths does.
 
 .. ac:: A published release leaves a clean tree
-   :id: SYSP_AC_GEN_RELEASE_CONTRACT_4
+   :id: AC_GEN_RELEASE_CONTRACT_4
    :status: approved
-   :validates: SYSP_US_GEN_RELEASE_CONTRACT
+   :validates: US_GEN_RELEASE_CONTRACT
 
    Given a release has been published,
    When a stakeholder looks for the Contracts of that release in the
@@ -69,10 +69,10 @@ Release Contract Rules
 ----------------------
 
 .. req:: Release Contract Definitions, Intent And Goals
-   :id: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :id: REQ_GEN_RELEASE_CONTRACT
    :status: approved
-   :implements: SYSP_US_GEN_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_GEN_CONTRACT_HANDLING
+   :implements: US_GEN_RELEASE_CONTRACT
+   :specializes: REQ_GEN_CONTRACT_HANDLING
    :realized_by: profiles/generic/contracts/release.md
 
    Every publication shall use a Release Contract initialized by Project Manager
@@ -98,7 +98,7 @@ Release Contract Rules
    Only the User checking ``Release start`` as ``checked @ <sha>`` shall
    authorize release work.
 
-   ``profiles/generic/contracts/release.md`` shall use ``SYSP_REQ_CONTRACT_TWO_PART`` (Core shared policy).
+   ``profiles/generic/contracts/release.md`` shall use ``REQ_CONTRACT_TWO_PART`` (Core shared policy).
    Intent shall contain only ``**Intent:**`` (what this version makes
    available) and ``**Oracle:**`` (verified release candidate, publication
    target, and post-tag evidence); included scope and known limitations are
@@ -127,7 +127,7 @@ Release Contract Rules
    - ``Closure``: Project Manager / ``—`` (administrative completion at
      ``done @ <sha>`` once all prior active Goals are ``checked @ <sha>``).
 
-   Quality's max-5 review rounds rule (``SYSP_REQ_GEN_CONTRACT_STATE``) applies in
+   Quality's max-5 review rounds rule (``REQ_GEN_CONTRACT_STATE``) applies in
    a Release only to findings against Release-Contract work itself (such as
    archive, release notes, version, or release docs); any product or code
    defect outside Release-Contract scope cannot be fixed inside a Release and
@@ -144,9 +144,9 @@ Release Contract Rules
    release notes and user-facing documentation.
 
 .. vc:: Release initialization establishes an authorized Contract
-   :id: SYSP_VC_GEN_RELEASE_CONTRACT_1
+   :id: VC_GEN_RELEASE_CONTRACT_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :verifies: REQ_GEN_RELEASE_CONTRACT
 
    The registered Contract initializes the record at the stated path with
    ``**Assigned crew:**``, ``## Resources``, ``Admin@<crew>`` as first receiver
@@ -154,33 +154,33 @@ Release Contract Rules
    closure owner.
 
 .. vc:: Release mode requires a reachable User
-   :id: SYSP_VC_GEN_RELEASE_CONTRACT_2
+   :id: VC_GEN_RELEASE_CONTRACT_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :verifies: REQ_GEN_RELEASE_CONTRACT
 
    The template offers complete autonomous/user-guided rules and no unattended
    mode; publication evidence shows the User reachable.
 
 .. vc:: Release start request opens the governing Contract
-   :id: SYSP_VC_GEN_RELEASE_CONTRACT_4
+   :id: VC_GEN_RELEASE_CONTRACT_4
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :verifies: REQ_GEN_RELEASE_CONTRACT
 
    Project Manager opens the Contract in the User's editor in the same step
    that requests the User's Release start check.
 
 .. vc:: Release work starts only with the User release gate
-   :id: SYSP_VC_GEN_RELEASE_CONTRACT_5
+   :id: VC_GEN_RELEASE_CONTRACT_5
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :verifies: REQ_GEN_RELEASE_CONTRACT
 
    Every release start path requires the User's ``checked @ <sha>`` on
    ``Release start``; this does not authorize push or publication.
 
 .. vc:: Release artifact ownership has a single statement
-   :id: SYSP_VC_GEN_RELEASE_CONTRACT_3
+   :id: VC_GEN_RELEASE_CONTRACT_3
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :verifies: REQ_GEN_RELEASE_CONTRACT
 
    All declared Goals have one Owner and one checker (or ``—`` on
    administrative ``Closure``) in Part 2, with Intent immediately before Goals
@@ -189,10 +189,10 @@ Release Contract Rules
    ``Release notes`` for release-notes review and publication authorization).
 
 .. req:: Release Change Inventory And Archive
-   :id: SYSP_REQ_GEN_RELEASE_INVENTORY
+   :id: REQ_GEN_RELEASE_INVENTORY
    :status: approved
-   :implements: SYSP_US_GEN_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :implements: US_GEN_RELEASE_CONTRACT
+   :specializes: REQ_GEN_RELEASE_CONTRACT
    :realized_by: profiles/generic/contracts/release.md
 
    Project Manager shall retain scope and open-Change inclusion authority,
@@ -221,26 +221,26 @@ Release Contract Rules
    user-facing entries.
 
 .. vc:: Release inventory has a disposition for every included Change
-   :id: SYSP_VC_GEN_RELEASE_INVENTORY_1
+   :id: VC_GEN_RELEASE_INVENTORY_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_INVENTORY
+   :verifies: REQ_GEN_RELEASE_INVENTORY
 
    Each included Change is closed or explicitly User-approved while open;
    its existing Example Sync Goal is checked or reasoned n/a, or its legacy
    Example sync row is complete or reasoned not applicable.
 
 .. vc:: Release archives Change records before verification
-   :id: SYSP_VC_GEN_RELEASE_INVENTORY_2
+   :id: VC_GEN_RELEASE_INVENTORY_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_INVENTORY
+   :verifies: REQ_GEN_RELEASE_INVENTORY
 
    Git history shows content-unchanged moves into the version archive before P;
    no included record remains flat, and a move after P fails the record rule.
 
 .. vc:: Release notes cover only user-facing Changes while inventory archives all
-   :id: SYSP_VC_GEN_RELEASE_INVENTORY_3
+   :id: VC_GEN_RELEASE_INVENTORY_3
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_INVENTORY
+   :verifies: REQ_GEN_RELEASE_INVENTORY
 
    The Flight Profile Release templates distinguish user-facing
    Changes from Process Change and purely internal Changes in ``Change Inventory``,
@@ -249,10 +249,10 @@ Release Contract Rules
    check release-notes coverage only for user-facing entries.
 
 .. req:: Release Local Preflight
-   :id: SYSP_REQ_GEN_RELEASE_PREFLIGHT
+   :id: REQ_GEN_RELEASE_PREFLIGHT
    :status: approved
-   :implements: SYSP_US_GEN_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :implements: US_GEN_RELEASE_CONTRACT
+   :specializes: REQ_GEN_RELEASE_CONTRACT
    :realized_by: profiles/generic/contracts/release.md
 
    Preflight shall run on the intended commit P on the release preparation
@@ -260,7 +260,7 @@ Release Contract Rules
    inside the assigned crew worktree) after notes,
    version heading, documentation and archived Changes are committed.
    It shall record the project's protected local checks, commands, commit and
-   results, including the version check in ``SYSP_REQ_GEN_RELEASE_VERSION``.
+   results, including the version check in ``REQ_GEN_RELEASE_VERSION``.
    Tool Development supplies slots for documentation build checks, a strict
    documentation build, release QA, and the version check; Generic uses the
    checks defined by the project.
@@ -270,27 +270,27 @@ Release Contract Rules
    records which targets succeeded before a failure.
 
 .. vc:: Preflight evidence covers the exact committed candidate
-   :id: SYSP_VC_GEN_RELEASE_PREFLIGHT_1
+   :id: VC_GEN_RELEASE_PREFLIGHT_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_PREFLIGHT
+   :verifies: REQ_GEN_RELEASE_PREFLIGHT
 
    The applicable local check records identify P, commands and results after all release
    content and archive moves are final.
 
 .. vc:: Preflight evidence states its platform and publication limits
-   :id: SYSP_VC_GEN_RELEASE_PREFLIGHT_2
+   :id: VC_GEN_RELEASE_PREFLIGHT_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_PREFLIGHT
+   :verifies: REQ_GEN_RELEASE_PREFLIGHT
 
    The Contract distinguishes network/build failure, untested runner behavior,
    and partial publication where applicable. It identifies the prerequisites
    whose failure prevents any configured target from being published.
 
 .. req:: Release Revalidation Triggers
-   :id: SYSP_REQ_GEN_RELEASE_REVALIDATION
+   :id: REQ_GEN_RELEASE_REVALIDATION
    :status: approved
-   :implements: SYSP_US_GEN_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :implements: US_GEN_RELEASE_CONTRACT
+   :specializes: REQ_GEN_RELEASE_CONTRACT
    :realized_by: profiles/generic/contracts/release.md
 
    A validation-only workflow run on a pushed branch of P shall be required
@@ -311,52 +311,52 @@ Release Contract Rules
    the release record as the next environment-comparison baseline.
 
 .. vc:: Revalidation is conditional on observable staleness
-   :id: SYSP_VC_GEN_RELEASE_REVALIDATION_1
+   :id: VC_GEN_RELEASE_REVALIDATION_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_REVALIDATION
+   :verifies: REQ_GEN_RELEASE_REVALIDATION
 
    Trigger dispositions reference the last successful run and the explicit
    path and environment conditions; when no successful tag run exists, both
    are recorded as fired; no unconditional extra run is required.
 
 .. vc:: Revalidation paths cover project workflow inputs
-   :id: SYSP_VC_GEN_RELEASE_REVALIDATION_2
+   :id: VC_GEN_RELEASE_REVALIDATION_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_REVALIDATION
+   :verifies: REQ_GEN_RELEASE_REVALIDATION
 
    The recorded list identifies the project's workflow and protected input
    paths used to assess whether previous evidence is still applicable.
 
 .. vc:: Revalidation evidence is recorded by Admin and reviewed by Quality
-   :id: SYSP_VC_GEN_RELEASE_REVALIDATION_3
+   :id: VC_GEN_RELEASE_REVALIDATION_3
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_REVALIDATION
+   :verifies: REQ_GEN_RELEASE_REVALIDATION
 
    Admin records workflow facts, path list, environment-change statement and
    fired triggers, and Quality reviews their sufficiency in Release
    verification.
 
 .. vc:: Revalidation branch push has explicit User authorization
-   :id: SYSP_VC_GEN_RELEASE_REVALIDATION_4
+   :id: VC_GEN_RELEASE_REVALIDATION_4
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_REVALIDATION
+   :verifies: REQ_GEN_RELEASE_REVALIDATION
 
    Before a validation-only branch push, the record contains the User's explicit
    authorization naming that run.
 
 .. vc:: Successful tag runs establish the next comparison baseline
-   :id: SYSP_VC_GEN_RELEASE_REVALIDATION_5
+   :id: VC_GEN_RELEASE_REVALIDATION_5
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_REVALIDATION
+   :verifies: REQ_GEN_RELEASE_REVALIDATION
 
    Each successful tag run records run, commit, runner image and resolved
    build-tool versions for the next release's environment comparison.
 
 .. req:: Release Record Review And Isolation
-   :id: SYSP_REQ_GEN_RELEASE_RECORD_REVIEW
+   :id: REQ_GEN_RELEASE_RECORD_REVIEW
    :status: approved
-   :implements: SYSP_US_GEN_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :implements: US_GEN_RELEASE_CONTRACT
+   :specializes: REQ_GEN_RELEASE_CONTRACT
    :realized_by: profiles/generic/contracts/release.md
 
    Before either publication push, Quality and Admin shall each review the
@@ -366,34 +366,34 @@ Release Contract Rules
    the project's release record, with no rename, deletion, or mode change.
    Reviewers shall confirm that R records P's full SHA and contains the
    User-checked ``Release notes`` Goal and explicit publication authorization
-   required by ``SYSP_REQ_GEN_RELEASE_AUTHORIZATION``. Non-evidence changes,
+   required by ``REQ_GEN_RELEASE_AUTHORIZATION``. Non-evidence changes,
    including any other changed path, shall be rejected or require new preflight.
 
    The record-only exception applies only to evidence that does not change
    any input protected by the recorded preflight.
 
 .. vc:: Manual record review gates publication on evidence-only changes
-   :id: SYSP_VC_GEN_RELEASE_RECORD_REVIEW_1
+   :id: VC_GEN_RELEASE_RECORD_REVIEW_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_RECORD_REVIEW
+   :verifies: REQ_GEN_RELEASE_RECORD_REVIEW
 
    Quality and Admin's dispositions for the exact P and R confirm the
    evidence-only diff and the recorded P and User authorization. Non-evidence
    edits or a second changed path block reuse of preflight.
 
 .. vc:: Record isolation supports reuse of preflight evidence
-   :id: SYSP_VC_GEN_RELEASE_RECORD_REVIEW_2
+   :id: VC_GEN_RELEASE_RECORD_REVIEW_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_RECORD_REVIEW
+   :verifies: REQ_GEN_RELEASE_RECORD_REVIEW
 
    Evidence shows the changed record is independent of the project's
    protected release inputs; a change to any such input requires new evidence.
 
 .. req:: Release Notes Review And Publication Authorization
-   :id: SYSP_REQ_GEN_RELEASE_AUTHORIZATION
+   :id: REQ_GEN_RELEASE_AUTHORIZATION
    :status: approved
-   :implements: SYSP_US_GEN_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :implements: US_GEN_RELEASE_CONTRACT
+   :specializes: REQ_GEN_RELEASE_CONTRACT
    :realized_by: profiles/generic/contracts/release.md
 
    Publication shall require the User's review of the candidate's release
@@ -410,30 +410,30 @@ Release Contract Rules
    claimed.
 
 .. vc:: Tagged state already contains the reviewed publication authorization
-   :id: SYSP_VC_GEN_RELEASE_AUTHORIZATION_1
+   :id: VC_GEN_RELEASE_AUTHORIZATION_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_AUTHORIZATION
+   :verifies: REQ_GEN_RELEASE_AUTHORIZATION
 
    Git history places the record-only User-checked ``Release notes``
    publication authorization before R; R contains all acknowledgements and
    Quality's review covers them.
 
 .. req:: Release Publication Evidence And Failure
-   :id: SYSP_REQ_GEN_RELEASE_PUBLICATION
+   :id: REQ_GEN_RELEASE_PUBLICATION
    :status: approved
-   :implements: SYSP_US_GEN_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :implements: US_GEN_RELEASE_CONTRACT
+   :specializes: REQ_GEN_RELEASE_CONTRACT
    :realized_by: profiles/generic/contracts/release.md
 
    Before any publication branch or tag push, the candidate P shall have
    passed preflight and any validation-only run required by
-   ``SYSP_REQ_GEN_RELEASE_REVALIDATION``. The validation-only branch push requires
+   ``REQ_GEN_RELEASE_REVALIDATION``. The validation-only branch push requires
    its own prior User permission naming that run, distinct from the User's
    ``Release start`` check and the User-checked ``Release notes`` publication
    authorization.
    Publication also requires Quality's direct ``proceed`` judgment with
    ``No findings`` in ``### Findings & Final Approval`` and completed Admin and
-   Quality full-diff review of P to R (``SYSP_REQ_GEN_RELEASE_RECORD_REVIEW``).
+   Quality full-diff review of P to R (``REQ_GEN_RELEASE_RECORD_REVIEW``).
 
    In two-branch mode (``{release branch}``
    distinct from ``{integration branch}``), ``Admin@<crew>`` shall acquire the
@@ -452,7 +452,7 @@ Release Contract Rules
    before the tag, record post-tag evidence on ``{release branch}``, release
    the branch lock, and hand back to root Project Manager for Closure (with no
    separate back-merge needed).
-   The tag shall satisfy ``SYSP_REQ_GEN_RELEASE_VERSION``.
+   The tag shall satisfy ``REQ_GEN_RELEASE_VERSION``.
 
    The record shall contain P and push authorization before R.
    Evidence unavailable in R (R SHA, tag, workflow run, outcome, and evidence
@@ -465,9 +465,9 @@ Release Contract Rules
    require the User's decision.
 
 .. vc:: Publication follows verification on the authorized release commit
-   :id: SYSP_VC_GEN_RELEASE_PUBLICATION_1
+   :id: VC_GEN_RELEASE_PUBLICATION_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_PUBLICATION
+   :verifies: REQ_GEN_RELEASE_PUBLICATION
 
    In both branch topologies, failed or missing preflight, a failed or missing
    required validation-only run, an unchecked ``Release notes`` publication
@@ -477,43 +477,43 @@ Release Contract Rules
    proceed and ``No findings`` are required independently of the diff review.
 
 .. vc:: Post-tag evidence does not retroactively change the tagged state
-   :id: SYSP_VC_GEN_RELEASE_PUBLICATION_2
+   :id: VC_GEN_RELEASE_PUBLICATION_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_PUBLICATION
+   :verifies: REQ_GEN_RELEASE_PUBLICATION
 
    A later record-only commit contains R, tag, run, outcome, and evidence
    for the configured publication targets;
    it does not move the tag.
 
 .. vc:: Post-tag workflow failure requires escalation
-   :id: SYSP_VC_GEN_RELEASE_PUBLICATION_3
+   :id: VC_GEN_RELEASE_PUBLICATION_3
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_PUBLICATION
+   :verifies: REQ_GEN_RELEASE_PUBLICATION
 
    Failed post-tag runs, including partial publication where applicable, have
    a blocker/escalation disposition and an unmoved tag absent a User decision.
 
 .. vc:: Publication pushes the release branch before the release tag
-   :id: SYSP_VC_GEN_RELEASE_PUBLICATION_4
+   :id: VC_GEN_RELEASE_PUBLICATION_4
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_PUBLICATION
+   :verifies: REQ_GEN_RELEASE_PUBLICATION
 
    ``{release branch}`` is pushed first; the conforming tag sits only on
    release commit R and is pushed afterwards.
 
 .. vc:: Publication confirms the configured target
-   :id: SYSP_VC_GEN_RELEASE_PUBLICATION_5
+   :id: VC_GEN_RELEASE_PUBLICATION_5
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_PUBLICATION
+   :verifies: REQ_GEN_RELEASE_PUBLICATION
 
    The publication evidence corresponds to the project's recorded target and
    authorized tag. Validation-only runs are not evidence of publication.
 
 .. req:: Release Closure
-   :id: SYSP_REQ_GEN_RELEASE_CLOSURE
+   :id: REQ_GEN_RELEASE_CLOSURE
    :status: approved
-   :implements: SYSP_US_GEN_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :implements: US_GEN_RELEASE_CONTRACT
+   :specializes: REQ_GEN_RELEASE_CONTRACT
    :realized_by: profiles/generic/contracts/release.md
 
    Project Manager shall complete administrative ``Closure`` (``Checked by: —``,
@@ -527,9 +527,9 @@ Release Contract Rules
    the held crew and release-slot locks.
 
 .. vc:: Release closure has complete terminal evidence
-   :id: SYSP_VC_GEN_RELEASE_CLOSURE_1
+   :id: VC_GEN_RELEASE_CLOSURE_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_CLOSURE
+   :verifies: REQ_GEN_RELEASE_CLOSURE
 
    The Closure Goal and Records establish terminal Goal evidence, publication
    outcome, applicable back-merge and pushes, checkout statistics and lock
@@ -539,10 +539,10 @@ Release Version Consistency
 ---------------------------
 
 .. req:: Release Version Is Consistent
-   :id: SYSP_REQ_GEN_RELEASE_VERSION
+   :id: REQ_GEN_RELEASE_VERSION
    :status: approved
-   :implements: SYSP_US_GEN_RELEASE_CONTRACT
-   :specializes: SYSP_REQ_GEN_RELEASE_CONTRACT
+   :implements: US_GEN_RELEASE_CONTRACT
+   :specializes: REQ_GEN_RELEASE_CONTRACT
    :realized_by: profiles/generic/contracts/release.md
 
    The Release Contract shall record agreement between the tag, the newest
@@ -552,39 +552,39 @@ Release Version Consistency
    of the check are project choices.
 
 .. vc:: Release version agrees in tag, notes, and documentation
-   :id: SYSP_VC_GEN_RELEASE_VERSION_1
+   :id: VC_GEN_RELEASE_VERSION_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_VERSION
+   :verifies: REQ_GEN_RELEASE_VERSION
 
    The release record identifies matching tag, newest release-notes heading,
    and version metadata. A mismatch prevents a successful Version Goal.
 
 .. vc:: The project identifies its release version evidence
-   :id: SYSP_VC_GEN_RELEASE_VERSION_2
+   :id: VC_GEN_RELEASE_VERSION_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_VERSION
+   :verifies: REQ_GEN_RELEASE_VERSION
 
    The Version Goal identifies the project's release version metadata,
    independently of the installed Syspilot baseline and ontology schema.
 
 .. vc:: Preflight records the project's version check on P
-   :id: SYSP_VC_GEN_RELEASE_VERSION_3
+   :id: VC_GEN_RELEASE_VERSION_3
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_VERSION
+   :verifies: REQ_GEN_RELEASE_VERSION
 
    Preflight names the version check and its result on the recorded P.
 
 .. vc:: Release notes identify the reviewed version
-   :id: SYSP_VC_GEN_RELEASE_VERSION_4
+   :id: VC_GEN_RELEASE_VERSION_4
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_VERSION
+   :verifies: REQ_GEN_RELEASE_VERSION
 
    The newest heading in the notes presented for review identifies the
    same version recorded in the Version Goal.
 
 .. vc:: Version evidence has independent review
-   :id: SYSP_VC_GEN_RELEASE_VERSION_5
+   :id: VC_GEN_RELEASE_VERSION_5
    :status: approved
-   :verifies: SYSP_REQ_GEN_RELEASE_VERSION
+   :verifies: REQ_GEN_RELEASE_VERSION
 
    Admin records the evidence and Quality checks the Version Goal.

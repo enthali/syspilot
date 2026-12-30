@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Technical Writer
-   :id: SYSP_US_TD_TECHNICAL_WRITER
+   :id: US_TD_TECHNICAL_WRITER
    :status: approved
    :priority: mandatory
    :tags: actor, documentation, users
@@ -18,9 +18,9 @@ User Story
    behavior from specifications, actor internals, or historical material.
 
 .. ac:: User-facing documentation is coherent and authoritative
-   :id: SYSP_AC_TD_TECHNICAL_WRITER_1
+   :id: AC_TD_TECHNICAL_WRITER_1
    :status: approved
-   :validates: SYSP_US_TD_TECHNICAL_WRITER
+   :validates: US_TD_TECHNICAL_WRITER
 
    Given authoritative product artifacts and an intended user audience,
    When the Technical Writer completes the applicable documentation,
@@ -31,10 +31,10 @@ Requirements
 ------------
 
 .. req:: Technical Writer Role
-   :id: SYSP_REQ_TD_TECHNICAL_WRITER
+   :id: REQ_TD_TECHNICAL_WRITER
    :status: approved
-   :implements: SYSP_US_TD_TECHNICAL_WRITER
-   :specializes: SYSP_REQ_ACTOR_MODEL
+   :implements: US_TD_TECHNICAL_WRITER
+   :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Technical Writer.md
 
    The Technical Writer shall:
@@ -52,17 +52,17 @@ Requirements
      transfers neither current responsibility nor artifact ownership.
 
 .. vc:: Technical Writer maintains complete documentation traceability
-   :id: SYSP_VC_TD_TECHNICAL_WRITER_1
+   :id: VC_TD_TECHNICAL_WRITER_1
    :status: approved
-   :verifies: SYSP_REQ_TD_TECHNICAL_WRITER
+   :verifies: REQ_TD_TECHNICAL_WRITER
 
    The project's ownership map identifies each independently maintained
    surface, its realization, and its governing sources.
 
 .. vc:: Documentation preserves factual authority
-   :id: SYSP_VC_TD_TECHNICAL_WRITER_2
+   :id: VC_TD_TECHNICAL_WRITER_2
    :status: approved
-   :verifies: SYSP_REQ_TD_TECHNICAL_WRITER
+   :verifies: REQ_TD_TECHNICAL_WRITER
 
    Documentation evidence records direct factual-owner review of accuracy and
    understandability; consultation transfers neither ownership nor responsibility.

@@ -11,6 +11,9 @@ description = "Example ontology - sphinx-needs reads [needs] directly; the [sysp
 # Require explicit IDs on every need directive
 id_required = true
 
+# Allow 4-character IDs such as ROOT (Sphinx-Needs default minimum is 5)
+id_regex = "^[A-Z0-9_]{4,}"
+
 # Build needs.json and per-ID JSON files for tooling (ubCode, impact scripts)
 build_json = true
 build_json_per_id = true

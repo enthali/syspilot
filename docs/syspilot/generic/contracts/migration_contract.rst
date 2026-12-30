@@ -2,13 +2,13 @@ Migration Contract
 ==================
 
 .. req:: Generic Optional Migration Contract
-   :id: SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION
+   :id: REQ_GEN_PROFILE_GENERIC_MIGRATION
    :status: approved
-   :implements: SYSP_US_GEN_PROFILE_GENERIC
+   :implements: US_GEN_PROFILE_GENERIC
    :realized_by: profiles/generic/contracts/migration.md
 
    ``profiles/generic/contracts/migration.md`` shall define an optional,
-   ontology-free two-part Migration Contract (``SYSP_REQ_CONTRACT_TWO_PART``)
+   ontology-free two-part Migration Contract (``REQ_CONTRACT_TWO_PART``)
    for porting an existing program, library, or service to a target stack using
    the original system as behavioral oracle:
 
@@ -68,9 +68,9 @@ Migration Contract
      mandating one test framework.
 
 .. vc:: Generic Migration Contract obeys two-part structure and behavioral-oracle flow
-   :id: SYSP_VC_GEN_PROFILE_GENERIC_MIGRATION_1
+   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION
+   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION
 
    Automated structural checks verify that
    ``profiles/generic/contracts/migration.md`` is ontology-free, contains Part

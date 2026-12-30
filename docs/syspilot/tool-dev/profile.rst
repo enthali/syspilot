@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Tool Development Flight Profile With Sphinx-Needs
-   :id: SYSP_US_TD_PROFILE_TOOL_DEV
+   :id: US_TD_PROFILE_TOOL_DEV
    :status: approved
    :tracked_by: AREA_TOOL_DEV
 
@@ -17,25 +17,25 @@ User Story
    so my team can run traceable Changes and Releases from day one.
 
 .. ac:: Tool Development profile supplies a complete self-contained SDD package
-   :id: SYSP_AC_TD_PROFILE_TOOL_DEV_1
+   :id: AC_TD_PROFILE_TOOL_DEV_1
    :status: approved
-   :validates: SYSP_US_TD_PROFILE_TOOL_DEV
+   :validates: US_TD_PROFILE_TOOL_DEV
 
    Given ``profiles/tool-dev/``, when inspected or installed by Setup, then it
    supplies ``profile.toml``, ``profile.md``, ``setup-admin.md``, 8 Role Cards
    in ``actors/``, 8 single-line memory seeds in ``seeds/``, 5 flat Contracts
    plus ``index.md`` in ``contracts/``, ``instructions/``, ``ontology/``,
    ``scaffold/``, and 7 skills in ``skills/``
-   (``SYSP_REQ_TD_PROFILE_TOOL_DEV_PACKAGE``,
-   ``SYSP_REQ_TD_PROFILE_TOOL_DEV_RETRO``,
-   ``SYSP_REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``,
-   ``SYSP_REQ_MODEL_CONSIDERATIONS``) with no remaining ``docs/Example */``
+   (``REQ_TD_PROFILE_TOOL_DEV_PACKAGE``,
+   ``REQ_TD_PROFILE_TOOL_DEV_RETRO``,
+   ``REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``,
+   ``REQ_MODEL_CONSIDERATIONS``) with no remaining ``docs/Example */``
    directories in the repository.
 
 .. ac:: Tool Development profile includes a working Sphinx-Needs ontology
-   :id: SYSP_AC_TD_PROFILE_TOOL_DEV_2
+   :id: AC_TD_PROFILE_TOOL_DEV_2
    :status: approved
-   :validates: SYSP_US_TD_PROFILE_TOOL_DEV
+   :validates: US_TD_PROFILE_TOOL_DEV
 
    Given ``profiles/tool-dev/ontology/``, when installed into a target project
    without an existing ontology, then ``ontology.toml`` defines the eight-type
@@ -43,16 +43,16 @@ User Story
    renders cleanly under a strict Sphinx build with zero warnings.
 
 .. ac:: Tool Development profile scopes its six skills to the relevant roles
-   :id: SYSP_AC_TD_PROFILE_TOOL_DEV_3
+   :id: AC_TD_PROFILE_TOOL_DEV_3
    :status: approved
-   :validates: SYSP_US_TD_PROFILE_TOOL_DEV
+   :validates: US_TD_PROFILE_TOOL_DEV
 
    Given a target project installed with ``tool-dev``, when skills are
    installed into ``<jarvis-actors-folder>/skills/``, then root
    ``Project Manager`` links
    ``[syspilot.contract-statistics](../skills/syspilot.contract-statistics/SKILL.md)``
    and ``[syspilot.retro](../skills/syspilot.retro/SKILL.md)``
-   (``SYSP_REQ_TD_PROFILE_TOOL_DEV_RETRO``), ``Architect@<Crew>`` links
+   (``REQ_TD_PROFILE_TOOL_DEV_RETRO``), ``Architect@<Crew>`` links
    ``syspilot.impact-python``, ``syspilot.ontology``, ``syspilot.mece``, and
    ``syspilot.trace`` via ``../../skills/<name>/SKILL.md``, ``Quality@<Crew>``
    links ``syspilot.mece`` and ``syspilot.trace`` via
@@ -63,9 +63,9 @@ Requirements
 ------------
 
 .. req:: Tool Development Flight Profile Package
-   :id: SYSP_REQ_TD_PROFILE_TOOL_DEV_PACKAGE
+   :id: REQ_TD_PROFILE_TOOL_DEV_PACKAGE
    :status: approved
-   :implements: SYSP_US_TD_PROFILE_TOOL_DEV
+   :implements: US_TD_PROFILE_TOOL_DEV
    :realized_by: profiles/tool-dev/profile.toml
 
    ``profiles/tool-dev/`` shall be the default shipped Flight Profile for
@@ -101,8 +101,8 @@ Requirements
    - ``contracts/`` with ``index.md`` preamble and flat Contracts
      (``contract-documents.md``, ``change.md``, ``release.md``,
      ``process-change.md``, ``model-considerations.md`` per
-     ``SYSP_REQ_MODEL_CONSIDERATIONS``, and ``update.md`` per
-     ``SYSP_REQ_TD_PROFILE_TOOL_DEV_UPDATE``) using ``{integration branch}`` and
+     ``REQ_MODEL_CONSIDERATIONS``, and ``update.md`` per
+     ``REQ_TD_PROFILE_TOOL_DEV_UPDATE``) using ``{integration branch}`` and
      ``{release branch}`` placeholders in ``change.md`` and ``release.md``;
    - ``instructions/syspilot.contract-handling.instructions.md``;
    - ``scaffold/`` containing ``docs-build.py``, ``requirements.txt``, and
@@ -111,30 +111,30 @@ Requirements
      ``syspilot.contract-statistics``, ``syspilot.impact-python``,
      ``syspilot.ontology``, ``syspilot.mece``, ``syspilot.trace``, and the
      optional ``syspilot.needs-check`` oracle
-     (``SYSP_REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``) with working-directory root
-     resolution (``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``), plus Markdown-only
-     ``syspilot.retro`` (``SYSP_REQ_TD_PROFILE_TOOL_DEV_RETRO``).
+     (``REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``) with working-directory root
+     resolution (``REQ_ACTOR_SKILLS_PLACEMENT``), plus Markdown-only
+     ``syspilot.retro`` (``REQ_TD_PROFILE_TOOL_DEV_RETRO``).
 
 .. vc:: Tool Development package layout, seeds, and neutral content are complete
-   :id: SYSP_VC_TD_PROFILE_TOOL_DEV_PACKAGE_1
+   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_1
    :status: approved
-   :verifies: SYSP_REQ_TD_PROFILE_TOOL_DEV_PACKAGE
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_PACKAGE
 
    ``profiles/tool-dev/`` contains the required manifest (including the
    ``contracts`` inventory), Flight Profile Card,
    ``setup-admin.md``, 8 neutral Role Cards, 8 single-line seeds with exact
    placeholder and skill-link bindings, the listed flat Contracts + ``index.md``,
    instruction file, 3 scaffold files, and 7 skills per
-   ``SYSP_REQ_TD_PROFILE_TOOL_DEV_PACKAGE``; the former ``docs/Example */``
+   ``REQ_TD_PROFILE_TOOL_DEV_PACKAGE``; the former ``docs/Example */``
    directories are absent.
 
 .. vc:: Tool Development skills and seeds obey Actor-scoped placement
-   :id: SYSP_VC_TD_PROFILE_TOOL_DEV_PACKAGE_2
+   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_2
    :status: approved
-   :verifies: SYSP_REQ_TD_PROFILE_TOOL_DEV_PACKAGE
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_PACKAGE
 
    ``profiles/tool-dev/setup-admin.md`` installs the 7 skills per
-   ``SYSP_REQ_TD_PROFILE_TOOL_DEV_PACKAGE`` into
+   ``REQ_TD_PROFILE_TOOL_DEV_PACKAGE`` into
    ``<jarvis-actors-folder>/skills/<name>/``, installs zero profile skills into
    ``.github/skills/``, and renders role seeds with ``context.md``-relative
    Markdown links (``../skills/<name>/SKILL.md`` for root ``Project Manager``

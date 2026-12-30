@@ -2,9 +2,9 @@ Tool Development Ontology
 =========================
 
 .. req:: Tool Development Sphinx-Needs Ontology
-   :id: SYSP_REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY
+   :id: REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY
    :status: approved
-   :implements: SYSP_US_TD_PROFILE_TOOL_DEV
+   :implements: US_TD_PROFILE_TOOL_DEV
    :realized_by: profiles/tool-dev/ontology/ontology.toml
 
    ``profiles/tool-dev/ontology/`` shall hold the project-ready Sphinx-Needs
@@ -18,15 +18,17 @@ Tool Development Ontology
    Syspilot-only metadata or paths.
 
    ``ontology.md`` shall be a hand-written MyST Markdown page describing the
-   types, statuses, links, and options, including a ``{mermaid}`` diagram of
-   the link structure, and containing zero Sphinx-Needs directives or
-   cross-reference markup so it builds strictly with zero warnings in a target
-   project.
+   types, statuses, links, and options, including a hand-written SVG diagram of
+   the link structure (with ``<title>``, ``<desc>``, one named ``<g>`` group
+   per node, and real ``<text>`` labels, legible in light and dark themes,
+   loading no external resources), and containing zero Sphinx-Needs directives
+   or cross-reference markup so it builds strictly with zero warnings in a
+   target project.
 
 .. vc:: Tool Development ontology schema matches the eight-type SDD model
-   :id: SYSP_VC_TD_PROFILE_TOOL_DEV_ONTOLOGY_1
+   :id: VC_TD_PROFILE_TOOL_DEV_ONTOLOGY_1
    :status: approved
-   :verifies: SYSP_REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY
 
    Parsing ``profiles/tool-dev/ontology/ontology.toml`` confirms the eight types
    (including ``area`` and ``design``), ``realized_by`` extra option, and 8
@@ -34,19 +36,21 @@ Tool Development Ontology
    valid Sphinx-Needs configuration and no Syspilot-only paths.
 
 .. vc:: Tool Development ontology page renders cleanly without Needs markup
-   :id: SYSP_VC_TD_PROFILE_TOOL_DEV_ONTOLOGY_2
+   :id: VC_TD_PROFILE_TOOL_DEV_ONTOLOGY_2
    :status: approved
-   :verifies: SYSP_REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY
 
-   ``profiles/tool-dev/ontology/ontology.md`` contains a ``{mermaid}``
-   diagram, documents every configured type, status, and link, contains no
-   Sphinx-Needs directives or ``{need}`` references, and builds with zero
-   warnings under strict Sphinx.
+   ``profiles/tool-dev/ontology/ontology.md`` includes a hand-written SVG link
+   diagram (with ``<title>``, ``<desc>``, named node groups, and ``<text>``
+   labels, legible in light and dark themes, and no external script, style, or
+   image references), documents every configured type, status, and link,
+   contains no Sphinx-Needs directives or ``{need}`` references, and builds
+   with zero warnings under strict Sphinx.
 
 .. vc:: Tool Development ontology builds in an isolated Sphinx-Needs fixture
-   :id: SYSP_VC_TD_PROFILE_TOOL_DEV_ONTOLOGY_3
+   :id: VC_TD_PROFILE_TOOL_DEV_ONTOLOGY_3
    :status: approved
-   :verifies: SYSP_REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY
 
    A strict Sphinx build in a temporary target project binding
    ``needs_from_toml = "<Project> Ontology/ontology.toml"`` succeeds with zero

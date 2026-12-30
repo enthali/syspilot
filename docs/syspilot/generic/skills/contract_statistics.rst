@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Record What A Contract Cost
-   :id: SYSP_US_GEN_CONTRACT_STATISTICS
+   :id: US_GEN_CONTRACT_STATISTICS
    :status: approved
    :priority: optional
    :tags: skill, statistics, contract
@@ -23,9 +23,9 @@ User Story
    the Contract and do not replace its evidence.
 
 .. ac:: A finished Contract has a usage record
-   :id: SYSP_AC_GEN_CONTRACT_STATISTICS_1
+   :id: AC_GEN_CONTRACT_STATISTICS_1
    :status: approved
-   :validates: SYSP_US_GEN_CONTRACT_STATISTICS
+   :validates: US_GEN_CONTRACT_STATISTICS
 
    Given a Contract has finished,
    When the Project Manager closes it,
@@ -37,9 +37,9 @@ Requirements
 ------------
 
 .. req:: Contract Statistics Skill
-   :id: SYSP_REQ_GEN_CONTRACT_STATISTICS_SKILL
+   :id: REQ_GEN_CONTRACT_STATISTICS_SKILL
    :status: approved
-   :implements: SYSP_US_GEN_CONTRACT_STATISTICS
+   :implements: US_GEN_CONTRACT_STATISTICS
    :realized_by: profiles/generic/skills/syspilot.contract-statistics/scripts/contract_stats.py
 
    The skill ``syspilot.contract-statistics`` shall take a Contract name and
@@ -106,27 +106,27 @@ Requirements
    cover the release Contract itself, not the Changes the release contains.
 
 .. vc:: The window start is found from the gate, not from a message
-   :id: SYSP_VC_GEN_CONTRACT_STATISTICS_SKILL_1
+   :id: VC_GEN_CONTRACT_STATISTICS_SKILL_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_CONTRACT_STATISTICS_SKILL
+   :verifies: REQ_GEN_CONTRACT_STATISTICS_SKILL
 
    Consolidated and legacy Change and Release records select the first
    committed User start gate, including after a move. Open or done Goals,
    checked non-start Goals and re-release do not start a window.
 
 .. vc:: Explicit times produce the validated figures
-   :id: SYSP_VC_GEN_CONTRACT_STATISTICS_SKILL_2
+   :id: VC_GEN_CONTRACT_STATISTICS_SKILL_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_CONTRACT_STATISTICS_SKILL
+   :verifies: REQ_GEN_CONTRACT_STATISTICS_SKILL
 
    For ``ontology-example``-era data, the start 2026-11-16 22:03:00Z and end
    2026-11-16 22:12:00Z give 79 calls and 158.4 AIU, the figures the Project
    Manager validated against the session store.
 
 .. vc:: Missing inputs fail without a record
-   :id: SYSP_VC_GEN_CONTRACT_STATISTICS_SKILL_3
+   :id: VC_GEN_CONTRACT_STATISTICS_SKILL_3
    :status: approved
-   :verifies: SYSP_REQ_GEN_CONTRACT_STATISTICS_SKILL
+   :verifies: REQ_GEN_CONTRACT_STATISTICS_SKILL
 
    A missing session store, a Contract without a start gate and without a
    given start, an empty window, and a name that is not a plain file name each
@@ -134,9 +134,9 @@ Requirements
    naming the cause; no record is written.
 
 .. vc:: Sessions in repository worktrees are included and unrelated siblings excluded
-   :id: SYSP_VC_GEN_CONTRACT_STATISTICS_SKILL_4
+   :id: VC_GEN_CONTRACT_STATISTICS_SKILL_4
    :status: approved
-   :verifies: SYSP_REQ_GEN_CONTRACT_STATISTICS_SKILL
+   :verifies: REQ_GEN_CONTRACT_STATISTICS_SKILL
 
    For a session store containing main-checkout sessions, active Git worktree
    sessions (reported by ``git worktree list --porcelain``), historical
@@ -148,9 +148,9 @@ Requirements
    sessions.
 
 .. vc:: Crew filtering isolates the assigned crew while retaining root Actors and historical fallback
-   :id: SYSP_VC_GEN_CONTRACT_STATISTICS_SKILL_5
+   :id: VC_GEN_CONTRACT_STATISTICS_SKILL_5
    :status: approved
-   :verifies: SYSP_REQ_GEN_CONTRACT_STATISTICS_SKILL
+   :verifies: REQ_GEN_CONTRACT_STATISTICS_SKILL
 
    For parallel worktree sessions (such as ``Crew1`` and ``Crew2``) and
    main-checkout root Actor sessions within the same window: automatic
@@ -163,9 +163,9 @@ Requirements
    non-plain crew name exits non-zero without writing a record.
 
 .. req:: Contract Statistics Record
-   :id: SYSP_REQ_GEN_CONTRACT_STATISTICS_RECORD
+   :id: REQ_GEN_CONTRACT_STATISTICS_RECORD
    :status: approved
-   :implements: SYSP_US_GEN_CONTRACT_STATISTICS
+   :implements: US_GEN_CONTRACT_STATISTICS
    :realized_by: profiles/generic/skills/syspilot.contract-statistics/SKILL.md
 
    The record shall be ``.syspilot/stats/<contract>-stat.md`` and contain:
@@ -195,9 +195,9 @@ Requirements
    that the figures are usage, not a judgment of the work.
 
 .. vc:: The record holds the specified tables and limits
-   :id: SYSP_VC_GEN_CONTRACT_STATISTICS_RECORD_1
+   :id: VC_GEN_CONTRACT_STATISTICS_RECORD_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_CONTRACT_STATISTICS_RECORD
+   :verifies: REQ_GEN_CONTRACT_STATISTICS_RECORD
 
    A generated record has the header fields (including the crew filter and its
    source), both tables with total rows, the phase split (including
@@ -205,9 +205,9 @@ Requirements
    reflecting filtered or unfiltered worktree scope.
 
 .. req:: Contract Statistics At Closure
-   :id: SYSP_REQ_GEN_CONTRACT_STATISTICS_CLOSURE
+   :id: REQ_GEN_CONTRACT_STATISTICS_CLOSURE
    :status: approved
-   :implements: SYSP_US_GEN_CONTRACT_STATISTICS
+   :implements: US_GEN_CONTRACT_STATISTICS
    :realized_by: profiles/generic/contracts/change.md
 
    The closure Goal of the Change and Release Contracts in ``profiles/generic/contracts/``
@@ -216,21 +216,21 @@ Requirements
    the usage figures remain in the local statistics record.
 
 .. vc:: Closure Goals require statistics at checkout
-   :id: SYSP_VC_GEN_CONTRACT_STATISTICS_CLOSURE_1
+   :id: VC_GEN_CONTRACT_STATISTICS_CLOSURE_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_CONTRACT_STATISTICS_CLOSURE
+   :verifies: REQ_GEN_CONTRACT_STATISTICS_CLOSURE
 
    The Change and Release Contracts in ``profiles/generic/contracts/`` require statistics at closure without
    a separate statistics Goal or a Contract field containing the figures.
 
 .. req:: Setup Prepares Contract Statistics
-   :id: SYSP_REQ_GEN_SETUP_STATISTICS
+   :id: REQ_GEN_SETUP_STATISTICS
    :status: approved
-   :implements: SYSP_US_GEN_CONTRACT_STATISTICS
+   :implements: US_GEN_CONTRACT_STATISTICS
    :realized_by: profiles/generic/setup-admin.md
 
    Setup shall install ``syspilot.contract-statistics`` under
-   ``<jarvis-actors-folder>/skills/`` (per ``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``),
+   ``<jarvis-actors-folder>/skills/`` (per ``REQ_ACTOR_SKILLS_PLACEMENT``),
    create ``.syspilot/stats/``, and add that folder to the project's
    ``.gitignore``.
    The ignore entry is an additive edit under Setup's rule for such edits: it
@@ -239,9 +239,9 @@ Requirements
    generated destinations.
 
 .. vc:: Setup prepares the ignored statistics folder
-   :id: SYSP_VC_GEN_SETUP_STATISTICS_1
+   :id: VC_GEN_SETUP_STATISTICS_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_SETUP_STATISTICS
+   :verifies: REQ_GEN_SETUP_STATISTICS
 
    A fresh Setup installs the skill and creates the folder with its ignore
    entry; a second run, and a ``.gitignore`` that already holds the entry,

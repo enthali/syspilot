@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" role="img" aria-labelledby="branching-title branching-desc">
+  <title id="branching-title">Syspilot Branching Topology</title>
+  <desc id="branching-desc">Branching flow across main, development, and feature/contract-handling: a previous release branches to development, which branches to feature/contract-handling with specify, implement, and verify commits, squash-merges back to development, and merges to main as the next release tag.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .lane-label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: start; dominant-baseline: central; }
+      .lane-pill { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; rx: 4; ry: 4; }
+      .branch-line { fill: none; stroke-width: 3; stroke-linecap: round; }
+      .join-line { fill: none; stroke: #475569; stroke-width: 1.75; }
+      .commit-label { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 11px; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .tag-rect { fill: #fef3c7; stroke: #b45309; stroke-width: 1; rx: 4; ry: 4; }
+      .tag-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #78350f; text-anchor: middle; dominant-baseline: central; }
+      .pill-bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 0.75; rx: 3; ry: 3; }
+    </style>
+  </defs>
+
+  <!-- Branch track labels -->
+  <g id="node-main" data-node="main">
+    <rect class="lane-pill" x="14" y="48" width="120" height="28"/>
+    <text class="lane-label" x="26" y="62">main</text>
+  </g>
+  <g id="node-development" data-node="development">
+    <rect class="lane-pill" x="14" y="128" width="120" height="28"/>
+    <text class="lane-label" x="26" y="142">development</text>
+  </g>
+  <g id="node-feature" data-node="feature/contract-handling">
+    <rect class="lane-pill" x="14" y="202" width="196" height="28"/>
+    <text class="lane-label" x="24" y="216">feature/contract-handling</text>
+  </g>
+
+  <!-- Horizontal branch rails -->
+  <line class="branch-line" x1="150" y1="62" x2="770" y2="62" stroke="#1e293b"/>
+  <line class="branch-line" x1="250" y1="142" x2="660" y2="142" stroke="#0369a1"/>
+  <line class="branch-line" x1="330" y1="216" x2="570" y2="216" stroke="#0f766e"/>
+
+  <!-- Branch-off and merge connectors -->
+  <path class="join-line" d="M 190 62 C 215 62, 225 142, 250 142" marker-end="url(#arrow)"/>
+  <path class="join-line" d="M 270 142 C 295 142, 305 216, 330 216" marker-end="url(#arrow)"/>
+  <path class="join-line" d="M 555 216 C 590 216, 600 142, 625 142" marker-end="url(#arrow)"/>
+  <path class="join-line" d="M 645 142 C 680 142, 690 62, 718 62" marker-end="url(#arrow)"/>
+
+  <!-- Commits on main -->
+  <g id="node-previous-release" data-node="previous release">
+    <rect class="tag-rect" x="132" y="14" width="136" height="22"/>
+    <text class="tag-text" x="200" y="25">previous release tag</text>
+    <circle cx="190" cy="62" r="8" fill="#1e293b" stroke="#f8fafc" stroke-width="2"/>
+    <rect class="pill-bg" x="140" y="76" width="102" height="18"/>
+    <text class="commit-label" x="191" y="85">previous release</text>
+  </g>
+
+  <g id="node-next-release" data-node="next release">
+    <rect class="tag-rect" x="670" y="14" width="118" height="22"/>
+    <text class="tag-text" x="729" y="25">next release tag</text>
+    <circle cx="728" cy="62" r="8" fill="#1e293b" stroke="#f8fafc" stroke-width="2"/>
+    <rect class="pill-bg" x="688" y="76" width="80" height="18"/>
+    <text class="commit-label" x="728" y="85">next release</text>
+  </g>
+
+  <!-- Commits on development -->
+  <circle cx="270" cy="142" r="6.5" fill="#0369a1" stroke="#f8fafc" stroke-width="2"/>
+  <g id="node-squash-merge" data-node="squash merge">
+    <circle cx="635" cy="142" r="8" fill="#0369a1" stroke="#f8fafc" stroke-width="2"/>
+    <rect class="pill-bg" x="590" y="110" width="90" height="18"/>
+    <text class="commit-label" x="635" y="119">squash merge</text>
+  </g>
+
+  <!-- Commits on feature branch -->
+  <g id="node-specify" data-node="specify">
+    <circle cx="355" cy="216" r="7" fill="#0f766e" stroke="#f8fafc" stroke-width="2"/>
+    <rect class="pill-bg" x="328" y="232" width="54" height="18"/>
+    <text class="commit-label" x="355" y="241">specify</text>
+  </g>
+  <g id="node-implement" data-node="implement">
+    <circle cx="450" cy="216" r="7" fill="#0f766e" stroke="#f8fafc" stroke-width="2"/>
+    <rect class="pill-bg" x="415" y="232" width="70" height="18"/>
+    <text class="commit-label" x="450" y="241">implement</text>
+  </g>
+  <g id="node-verify" data-node="verify">
+    <circle cx="545" cy="216" r="7" fill="#0f766e" stroke="#f8fafc" stroke-width="2"/>
+    <rect class="pill-bg" x="520" y="232" width="50" height="18"/>
+    <text class="commit-label" x="545" y="241">verify</text>
+  </g>
+</svg>

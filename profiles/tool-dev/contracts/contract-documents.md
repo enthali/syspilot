@@ -9,10 +9,10 @@ Contract kinds reference this document in their opening line.
 ## Definitions
 
 - **Goal:** a row in `## Goals` with
-  `Goal | Owner | Oracle | Checked by | Status`.
-- **Goal:** names the required truth or artifact; **Oracle:** the inspectable
-  condition proving it; **Owner:** the actor delivering it; **Checked by:** the
-  actor checking the Oracle.
+  `Goal | Owner | Oracle | Checked by | Status` that produces its own result:
+  an artifact, a changed state, or a decision. Checking that result is its
+  **Oracle** (the inspectable condition proving it) and **Checked by** (the
+  actor checking it), not a further row. **Owner** is the actor delivering it.
 - **Status:** `open`; `done @ <sha>` by Owner; `checked @ <sha>` by Checked by;
   `reopened` by Checked by or a blocked downstream Actor with a reason in
   `## Records`; or reasoned `n/a` in the row.
@@ -26,7 +26,7 @@ Contract kinds reference this document in their opening line.
   `Checked by: —` and completes with `done @ <sha>` only after all prior
   active Goals are `checked @ <sha>`.
 - **Two-part Contract:** Part 1 defines domain terms and a Part 2 template.
-  Part 2 uses `**Definitions:**`, `**Contract owner:**`, `## Handover log`,
+  Part 2 uses `**Definitions:**`, `## Handover log`,
   `## Intent`, `## Goals`, and `## Records`.
 
 ## Intent
@@ -41,7 +41,8 @@ nor evidence.
 Every Contract has one `## Goals` table as the sole ownership statement. Only
 Owner sets `done`; only Checked by sets `checked`; Checked by or a blocked
 downstream Actor may set `reopened`. Scope widening reopens affected Goals.
-Requesting a User check presents the Contract in that step. A Contract closes
+After `done @ <sha>`, the Owner hands off directly to `Checked by` (even if that
+actor owns no Goal). Requesting a User check presents the Contract in that step. A Contract closes
 when every non-`n/a` Goal with an assigned checker is `checked @ <sha>` and
 each administrative closure Goal (`Checked by: —`) is `done @ <sha>` with
 traceable closure evidence in Records.

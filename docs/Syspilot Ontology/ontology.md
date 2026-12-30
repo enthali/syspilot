@@ -27,25 +27,7 @@ change.
 Arrows show stored outgoing links. The diagram is written by hand, because `[[needs.extra_links]]`
 does not name endpoint types.
 
-```{mermaid}
-flowchart BT
-    root["root: Graph Root"]
-    area["area: Product Area"]
-    story["story: User Story"]
-    req["req: Requirement"]
-    ac["ac: Acceptance Criterion"]
-    vc["vc: Verification Criterion"]
-    doc["doc: User Documentation"]
-
-    story -->|tracked_by| area
-    story -->|relates_to| story
-    area -->|tracked_by| root
-    req -->|implements| story
-    req -->|specializes| req
-    ac -->|validates| story
-    vc -->|verifies| req
-    doc -->|includes| req
-```
+![Syspilot Ontology Link Diagram](ontology.svg)
 
 ## Links
 

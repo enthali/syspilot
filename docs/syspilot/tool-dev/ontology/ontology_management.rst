@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Safe Project Ontology Maintenance
-   :id: SYSP_US_TD_ONTOLOGY_MANAGEMENT
+   :id: US_TD_ONTOLOGY_MANAGEMENT
    :status: approved
    :priority: mandatory
    :tags: skill, ontology, schema
@@ -25,9 +25,9 @@ User Story
    ontology change.
 
 .. ac:: A Contract-owned ontology decision is safely realized
-   :id: SYSP_AC_TD_ONTOLOGY_MANAGEMENT_1
+   :id: AC_TD_ONTOLOGY_MANAGEMENT_1
    :status: approved
-   :validates: SYSP_US_TD_ONTOLOGY_MANAGEMENT
+   :validates: US_TD_ONTOLOGY_MANAGEMENT
 
    Given an applicable Contract records an ontology decision and responsibility,
    When the responsible participant uses the Ontology skill to inspect or edit
@@ -40,9 +40,9 @@ Requirements
 ------------
 
 .. req:: Current Ontology Schema Guidance
-   :id: SYSP_REQ_TD_ONTOLOGY_SCHEMA
+   :id: REQ_TD_ONTOLOGY_SCHEMA
    :status: approved
-   :implements: SYSP_US_TD_ONTOLOGY_MANAGEMENT
+   :implements: US_TD_ONTOLOGY_MANAGEMENT
    :realized_by: profiles/tool-dev/skills/syspilot.ontology/SKILL.md
 
    The Ontology skill shall explain the active project ontology, the one
@@ -62,27 +62,27 @@ Requirements
    schema fields that are absent from the active project ontology.
 
 .. vc:: Ontology guidance matches the current schema
-   :id: SYSP_VC_TD_ONTOLOGY_SCHEMA_1
+   :id: VC_TD_ONTOLOGY_SCHEMA_1
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_SCHEMA
+   :verifies: REQ_TD_ONTOLOGY_SCHEMA
 
    Every skill section and example holds for both Syspilot's own ontology and
    ``profiles/tool-dev/ontology/``, or names the bound ontology as its source;
    removed types, obsolete actors and absent fields are not taught.
 
 .. vc:: Ontology guidance leaves governance with Contracts
-   :id: SYSP_VC_TD_ONTOLOGY_SCHEMA_2
+   :id: VC_TD_ONTOLOGY_SCHEMA_2
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_SCHEMA
+   :verifies: REQ_TD_ONTOLOGY_SCHEMA
 
    Guidance distinguishes ``[needs]`` configuration from optional metadata;
    neither mandatory graph/transition metadata nor centralized actor ownership
    is introduced.
 
 .. req:: Contract-Owned Ontology Editing And Validation
-   :id: SYSP_REQ_TD_ONTOLOGY_EDITING
+   :id: REQ_TD_ONTOLOGY_EDITING
    :status: approved
-   :implements: SYSP_US_TD_ONTOLOGY_MANAGEMENT
+   :implements: US_TD_ONTOLOGY_MANAGEMENT
    :realized_by: profiles/tool-dev/skills/syspilot.ontology/SKILL.md
 
    When an applicable Contract includes an ontology change, the Ontology skill
@@ -103,41 +103,41 @@ Requirements
    this capability unless a future Contract explicitly includes that work.
 
 .. vc:: Contract-owned ontology edits preserve unrelated configuration
-   :id: SYSP_VC_TD_ONTOLOGY_EDITING_1
+   :id: VC_TD_ONTOLOGY_EDITING_1
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_EDITING
+   :verifies: REQ_TD_ONTOLOGY_EDITING
 
    A representative edit changes only Contract-included current-schema
    surfaces and preserves unrelated ontology content and Setup's install-only-when-absent behavior.
 
 .. vc:: Ontology editing records governance in the Contract
-   :id: SYSP_VC_TD_ONTOLOGY_EDITING_2
+   :id: VC_TD_ONTOLOGY_EDITING_2
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_EDITING
+   :verifies: REQ_TD_ONTOLOGY_EDITING
 
    Skill instructions record decision, responsibility, affected artifacts and
    evidence in the applicable Contract, with no separate CR or migration gate.
 
 .. vc:: Ontology editing requires strict validation
-   :id: SYSP_VC_TD_ONTOLOGY_EDITING_3
+   :id: VC_TD_ONTOLOGY_EDITING_3
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_EDITING
+   :verifies: REQ_TD_ONTOLOGY_EDITING
 
    The edit's documentation and schema validation report zero warnings before
    completion.
 
 .. vc:: Post-Setup ontology establishment needs explicit scope
-   :id: SYSP_VC_TD_ONTOLOGY_EDITING_4
+   :id: VC_TD_ONTOLOGY_EDITING_4
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_EDITING
+   :verifies: REQ_TD_ONTOLOGY_EDITING
 
    Establishing a project-specific ontology immediately after Setup is included
    only by explicit Contract scope, not assumed from the editing capability.
 
 .. req:: Ontologies Live With The Specifications
-   :id: SYSP_REQ_TD_ONTOLOGY_LOCATION
+   :id: REQ_TD_ONTOLOGY_LOCATION
    :status: approved
-   :implements: SYSP_US_TD_ONTOLOGY_MANAGEMENT
+   :implements: US_TD_ONTOLOGY_MANAGEMENT
    :realized_by: profiles/tool-dev/setup-admin.md, profiles/tool-dev/ontology/ontology.md
 
    Each ontology shall be a folder ``docs/<Name> Ontology/`` that holds its
@@ -146,28 +146,31 @@ Requirements
    - ``docs/conf.py`` binds the project's ``ontology.toml`` through
      ``needs_from_toml``;
    - the documentation build leaves the tracked, hand-maintained
-     ``ontology.md`` beside ``ontology.toml`` unchanged. The page has a type catalogue and a
-     Mermaid link diagram whose nodes are the configured types and whose edges
-     are written in the page, because ``[[needs.extra_links]]`` does not name
-     endpoint types; ``ontology.toml``
-     carries no diagram metadata and ``.gitignore`` does not exclude the page;
+     ``ontology.md`` beside ``ontology.toml`` unchanged. The page has a type
+     catalogue and a hand-written SVG link diagram (with ``<title>``,
+     ``<desc>``, one named ``<g>`` group per node, and real ``<text>`` labels,
+     legible in light and dark themes, loading no external script, style, or
+     image) whose nodes are the configured types and whose edges are written in
+     the diagram, because ``[[needs.extra_links]]`` does not name endpoint
+     types; ``ontology.toml`` carries no diagram metadata and ``.gitignore``
+     does not exclude the page;
    - an installed project's ``ontology.md`` is seeded from the profile
      when Setup installs a new ontology. ``.syspilot/`` is local installation
      and runtime state, not the ontology location.
 
 .. vc:: Syspilot binds its ontology in the specification tree
-   :id: SYSP_VC_TD_ONTOLOGY_LOCATION_1
+   :id: VC_TD_ONTOLOGY_LOCATION_1
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_LOCATION
+   :verifies: REQ_TD_ONTOLOGY_LOCATION
 
    The strict documentation build passes with ``needs_from_toml`` naming
    ``docs/Syspilot Ontology/ontology.toml``, and no tracked file remains at
    ``.syspilot/ontology.toml`` or ``docs/ontology-reference.md``.
 
 .. vc:: The tracked ontology page follows the ontology
-   :id: SYSP_VC_TD_ONTOLOGY_LOCATION_2
+   :id: VC_TD_ONTOLOGY_LOCATION_2
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_LOCATION
+   :verifies: REQ_TD_ONTOLOGY_LOCATION
 
    ``docs/Syspilot Ontology/ontology.md`` is tracked, is not ignored, lists
    every configured Need type and every configured link of
@@ -175,20 +178,20 @@ Requirements
    unchanged; ``docs/conf.py`` contains no hook that writes it.
 
 .. vc:: The link diagram matches the ontology and the graph
-   :id: SYSP_VC_TD_ONTOLOGY_LOCATION_3
+   :id: VC_TD_ONTOLOGY_LOCATION_3
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_LOCATION
+   :verifies: REQ_TD_ONTOLOGY_LOCATION
 
-   The page's Mermaid diagram has one node per configured type and every
-   configured link has an edge between configured types. Its edges match the
-   (type, link, type) triples observed across the strict product build and
-   small/flat (single ``AREA_CORE``) and multi-area fixtures. ``ontology.toml``
-   holds no ``[[syspilot.diagram_edges]]``.
+   The page's SVG link diagram has one named node group per configured type
+   and every configured link has an edge between configured types. Its edges
+   match the (type, link, type) triples observed across the strict product
+   build and small/flat (single ``AREA_CORE``) and multi-area fixtures.
+   ``ontology.toml`` holds no ``[[syspilot.diagram_edges]]``.
 
 .. req:: Mandatory Link Obligations Fail The Strict Build
-   :id: SYSP_REQ_TD_ONTOLOGY_LINK_OBLIGATIONS
+   :id: REQ_TD_ONTOLOGY_LINK_OBLIGATIONS
    :status: approved
-   :implements: SYSP_US_TD_ONTOLOGY_MANAGEMENT
+   :implements: US_TD_ONTOLOGY_MANAGEMENT
 
    The strict documentation build of Syspilot's own documentation and of a
    project seeded with ``profiles/tool-dev/ontology/`` shall fail, naming the
@@ -217,9 +220,9 @@ Requirements
    right.
 
 .. vc:: A model lacking a mandatory link fails the strict build
-   :id: SYSP_VC_TD_ONTOLOGY_LINK_OBLIGATIONS_1
+   :id: VC_TD_ONTOLOGY_LINK_OBLIGATIONS_1
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_LINK_OBLIGATIONS
+   :verifies: REQ_TD_ONTOLOGY_LINK_OBLIGATIONS
 
    Strict fixtures reject missing mandatory links (including a ``doc`` without
    ``includes``), wrong endpoint types (including direct ``story`` to ``root``),
@@ -229,9 +232,9 @@ Requirements
    build with zero warnings.
 
 .. vc:: Existing intended builds satisfy the obligations
-   :id: SYSP_VC_TD_ONTOLOGY_LINK_OBLIGATIONS_2
+   :id: VC_TD_ONTOLOGY_LINK_OBLIGATIONS_2
    :status: approved
-   :verifies: SYSP_REQ_TD_ONTOLOGY_LINK_OBLIGATIONS
+   :verifies: REQ_TD_ONTOLOGY_LINK_OBLIGATIONS
 
    Syspilot's own documentation and a project seeded with
    ``profiles/tool-dev/ontology/`` build with zero warnings, and a project with

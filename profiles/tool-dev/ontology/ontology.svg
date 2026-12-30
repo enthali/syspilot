@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" width="820" height="470" role="img" aria-labelledby="td-ont-title td-ont-desc">
+  <title id="td-ont-title">Tool Development Ontology Link Diagram</title>
+  <desc id="td-ont-desc">Outgoing links between tool-dev ontology Need types: story tracked_by area, area tracked_by root, story relates_to story, req implements story, req specializes req, design details req, ac validates story, vc verifies req, vc verifies design, and doc includes req.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <style>
+      .node-rect { stroke: #334155; stroke-width: 1.5; rx: 6; ry: 6; }
+      .node-text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 13px; font-weight: 600; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .edge-line { fill: none; stroke: #475569; stroke-width: 1.5; }
+      .edge-pill { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 0.75; rx: 3; ry: 3; }
+      .edge-label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #1e293b; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <!-- Edges (drawn behind nodes) -->
+  <g id="edges">
+    <g id="edge-area-tracked_by-root" data-from="area" data-link="tracked_by" data-to="root">
+      <path class="edge-line" d="M 320 112 L 320 68" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="280" y="81" width="80" height="18"/>
+      <text class="edge-label" x="320" y="90">tracked_by</text>
+    </g>
+
+    <g id="edge-story-tracked_by-area" data-from="story" data-link="tracked_by" data-to="area">
+      <path class="edge-line" d="M 320 206 L 320 162" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="280" y="175" width="80" height="18"/>
+      <text class="edge-label" x="320" y="184">tracked_by</text>
+    </g>
+
+    <g id="edge-story-relates_to-story" data-from="story" data-link="relates_to" data-to="story">
+      <path class="edge-line" d="M 412 222 C 472 222, 472 246, 412 246" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="454" y="225" width="80" height="18"/>
+      <text class="edge-label" x="494" y="234">relates_to</text>
+    </g>
+
+    <g id="edge-ac-validates-story" data-from="ac" data-link="validates" data-to="story">
+      <path class="edge-line" d="M 155 304 L 265 256" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="172" y="269" width="76" height="18"/>
+      <text class="edge-label" x="210" y="278">validates</text>
+    </g>
+
+    <g id="edge-req-implements-story" data-from="req" data-link="implements" data-to="story">
+      <path class="edge-line" d="M 405 304 L 350 256" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="336" y="271" width="82" height="18"/>
+      <text class="edge-label" x="377" y="280">implements</text>
+    </g>
+
+    <g id="edge-req-specializes-req" data-from="req" data-link="specializes" data-to="req">
+      <path class="edge-line" d="M 508 318 C 572 318, 572 342, 508 342" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="554" y="321" width="86" height="18"/>
+      <text class="edge-label" x="597" y="330">specializes</text>
+    </g>
+
+    <g id="edge-design-details-req" data-from="design" data-link="details" data-to="req">
+      <path class="edge-line" d="M 145 400 L 348 352" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="212" y="366" width="64" height="18"/>
+      <text class="edge-label" x="244" y="375">details</text>
+    </g>
+
+    <g id="edge-vc-verifies-req" data-from="vc" data-link="verifies" data-to="req">
+      <path class="edge-line" d="M 418 400 L 418 352" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="384" y="367" width="68" height="18"/>
+      <text class="edge-label" x="418" y="376">verifies</text>
+    </g>
+
+    <g id="edge-vc-verifies-design" data-from="vc" data-link="verifies" data-to="design">
+      <path class="edge-line" d="M 310 422 L 244 422" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="246" y="400" width="62" height="18"/>
+      <text class="edge-label" x="277" y="409">verifies</text>
+    </g>
+
+    <g id="edge-doc-includes-req" data-from="doc" data-link="includes" data-to="req">
+      <path class="edge-line" d="M 660 400 L 486 352" marker-end="url(#arrow)"/>
+      <rect class="edge-pill" x="546" y="366" width="68" height="18"/>
+      <text class="edge-label" x="580" y="375">includes</text>
+    </g>
+  </g>
+
+  <!-- Nodes -->
+  <g id="node-root" data-node="root">
+    <rect class="node-rect" x="235" y="22" width="170" height="44" fill="#e2e8f0"/>
+    <text class="node-text" x="320" y="44">root: Graph Root</text>
+  </g>
+
+  <g id="node-area" data-node="area">
+    <rect class="node-rect" x="230" y="114" width="180" height="44" fill="#dbeafe"/>
+    <text class="node-text" x="320" y="136">area: Product Area</text>
+  </g>
+
+  <g id="node-story" data-node="story">
+    <rect class="node-rect" x="228" y="208" width="184" height="44" fill="#f3e5cc"/>
+    <text class="node-text" x="320" y="230">story: User Story</text>
+  </g>
+
+  <g id="node-ac" data-node="ac">
+    <rect class="node-rect" x="44" y="306" width="210" height="44" fill="#d1fae5"/>
+    <text class="node-text" x="149" y="328">ac: Acceptance Criterion</text>
+  </g>
+
+  <g id="node-req" data-node="req">
+    <rect class="node-rect" x="326" y="306" width="180" height="44" fill="#ccfbf1"/>
+    <text class="node-text" x="416" y="328">req: Requirement</text>
+  </g>
+
+  <g id="node-design" data-node="design">
+    <rect class="node-rect" x="36" y="400" width="206" height="44" fill="#e0f2fe"/>
+    <text class="node-text" x="139" y="422">design: Detailed Design</text>
+  </g>
+
+  <g id="node-vc" data-node="vc">
+    <rect class="node-rect" x="312" y="400" width="212" height="44" fill="#ffedd5"/>
+    <text class="node-text" x="418" y="422">vc: Verification Criterion</text>
+  </g>
+
+  <g id="node-doc" data-node="doc">
+    <rect class="node-rect" x="580" y="400" width="210" height="44" fill="#ede9fe"/>
+    <text class="node-text" x="685" y="422">doc: User Documentation</text>
+  </g>
+</svg>

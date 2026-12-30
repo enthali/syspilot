@@ -2,9 +2,9 @@ Needs-Check Oracle
 ==================
 
 .. req:: Tool Development Optional Needs-Check Oracle Skill
-   :id: SYSP_REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK
+   :id: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK
    :status: approved
-   :implements: SYSP_US_TD_PROFILE_TOOL_DEV
+   :implements: US_TD_PROFILE_TOOL_DEV
    :realized_by: profiles/tool-dev/skills/syspilot.needs-check/SKILL.md
 
    ``profiles/tool-dev/skills/syspilot.needs-check/`` shall provide an optional,
@@ -25,18 +25,18 @@ Needs-Check Oracle
    (default ``after-validation``), ``--ontology PATH`` (defaulting to the
    static literal ``needs_from_toml`` string in ``docs/conf.py`` inspected via
    ``ast`` without executing configuration, matching
-   ``SYSP_REQ_TD_IMPACT_QUERY``), and paired ``--base-needs`` / ``--head-needs``
+   ``REQ_TD_IMPACT_QUERY``), and paired ``--base-needs`` / ``--head-needs``
    files (requiring ``--contract`` and skipping Git worktrees and Sphinx
    builds). It shall carry zero hardcoded Jarvis paths, ontology paths, or
    Need ID prefixes.
 
    The script shall read ``[[needs.types]]`` prefixes and ``[[needs.statuses]]``
    names dynamically from the active ontology TOML without hardcoding any
-   project namespace prefix (such as ``SYSP_``). It shall recognize a Need ID
+   project namespace prefix (such as ``ACME_``). It shall recognize a Need ID
    token as matching the active ontology when it either starts with a declared
    type ``prefix`` (for example ``AREA_TOOL_DEV`` or ``REQ_FOO``) or contains
    ``_<prefix>`` at an underscore segment boundary (for example
-   ``SYSP_REQ_FOO`` when ``req`` declares ``prefix = "REQ_"``). It shall
+   ``ACME_REQ_FOO`` when ``req`` declares ``prefix = "REQ_"``). It shall
    validate that ``needs.json`` contains a mapping of JSON object Need records
    (failing with exit code ``2`` rather than dropping malformed entries), detect
    changed Needs as IDs new in ``head`` or whose ``status`` or ``content``
@@ -57,7 +57,11 @@ Needs-Check Oracle
      ``Disposition``/``Rationale``/``Commit`` columns are ignored so literal
      examples such as ``PREFIX_*`` do not trigger false violations). Token
      extraction shall handle trailing sentence punctuation (such as ``.``,
-     ``,``, ``;``, ``:``, ``)``, ``]``, and backticks). Every extracted exact
+     ``,``, ``;``, ``:``, ``)``, ``]``, and backticks) and recognize exact
+     Need IDs present in ``base | head`` (such as a bare graph root ID) as
+     whole tokens even when the ID does not carry a trailing suffix after a
+     declared type ``prefix``, without hardcoding any specific ID. Every
+     extracted exact
      uppercase Need ID token must exist in ``base | head`` (distinguishing a
      token matching no declared ontology prefix from a missing Need ID). Every
      extracted wildcard family reference ending in ``*`` must match a declared
@@ -90,9 +94,9 @@ Needs-Check Oracle
      verification-only Changes between User Validations).
 
 .. vc:: Needs-check oracle enforces dynamic ontology, wildcards, coverage, and exit codes
-   :id: SYSP_VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_1
+   :id: VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_1
    :status: approved
-   :verifies: SYSP_REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK
 
    Automated tests copying ``syspilot.needs-check`` outside the repository
    verify ``SKILL.md`` frontmatter, ``Path.cwd()``/``--project-root`` root
@@ -106,9 +110,9 @@ Needs-Check Oracle
    Need records in ``needs.json``) with diagnostics.
 
 .. vc:: Needs-check oracle separates after-validation and verification-only modes
-   :id: SYSP_VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_2
+   :id: VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_2
    :status: approved
-   :verifies: SYSP_REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK
 
    Automated and adversarial tests exercise both ``--mode after-validation``
    and ``--mode verification-only`` across fixtures covering mismatched

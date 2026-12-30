@@ -68,7 +68,6 @@ It governs a reviewed update of an installed Flight Profile.
 
 **Status:** active | blocked | closed<br>
 **Definitions:** {docs/<Project name> Contracts/update.md or [Governing References](#governing-references)}. Read the selected reference first; this Contract applies.<br>
-**Contract owner:** Project Manager<br>
 **Current responsibility:** Project Manager<br>
 **Current blocker:** none | {action needed}<br>
 **Created:** {DATE}<br>

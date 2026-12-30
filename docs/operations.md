@@ -236,8 +236,15 @@ Manager`) only. `Research@Lab` and `Crew1` creation blocks until you enable
 
 Setup declares `Crew1`,
 the branch names (one if shared), and `release-slot`, reusing compatible
-entries. An incompatible collision or disabled Resource Mutex blocks Setup.
-Setup reports what the User must resolve rather than changing User settings.
+entries. Because Jarvis propagates resource descriptions into every worktree's
+generated resource catalog instruction, the `Crew1` description must name its
+worktree path and state that the Project Manager holds the lock for the full
+Contract and that `Crew1` members never acquire `Crew1`. Setup reuses an
+existing `Crew1` entry only when all three elements are present; otherwise it
+blocks and names the missing elements without editing or recreating a held
+resource. An incompatible collision or disabled Resource Mutex also blocks
+Setup. Setup reports what the User must resolve rather than changing User
+settings.
 
 For `tool-dev`, Setup prepares and checks the `Crew1` documentation environment
 before verification:
@@ -349,9 +356,8 @@ the content-unchanged archive moves of shipped Change Contracts to
 `docs/changes/v{version}/` already committed. Four local checks run in order:
 documentation tests, the strict clean documentation build, release QA suites,
 and the version check (`uv run python scripts/check_release_version.py v{version}`).
-The strict build needs network access to `docs.python.org`. The first failure
-stops the release before `main` or a tag moves and becomes an open quality issue
-for its owner.
+The first failure stops the release before `main` or a tag moves and becomes an
+open quality issue for its owner.
 
 The newest release-notes version heading is the version source.
 `docs/conf.py` derives the documentation's `release` from it. The same checker

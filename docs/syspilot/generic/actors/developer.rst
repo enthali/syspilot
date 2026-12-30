@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Developer
-   :id: SYSP_US_GEN_DEVELOPER
+   :id: US_GEN_DEVELOPER
    :status: approved
    :priority: mandatory
    :tags: actor, implementation, verification
@@ -18,9 +18,9 @@ User Story
    to its requirements.
 
 .. ac:: Implementation realizes the specification
-   :id: SYSP_AC_GEN_DEVELOPER_1
+   :id: AC_GEN_DEVELOPER_1
    :status: approved
-   :validates: SYSP_US_GEN_DEVELOPER
+   :validates: US_GEN_DEVELOPER
 
    Given an applicable approved specification,
    When implementation work is completed,
@@ -33,10 +33,10 @@ Requirements
 ------------
 
 .. req:: Developer Role
-   :id: SYSP_REQ_GEN_DEVELOPER
+   :id: REQ_GEN_DEVELOPER
    :status: approved
-   :implements: SYSP_US_GEN_DEVELOPER
-   :specializes: SYSP_REQ_ACTOR_MODEL
+   :implements: US_GEN_DEVELOPER
+   :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/generic/actors/Developer.md
 
    The Developer shall:
@@ -53,9 +53,9 @@ Requirements
      implementation improvements to the responsible owner.
 
 .. vc:: Developer provides a verified realization
-   :id: SYSP_VC_GEN_DEVELOPER_1
+   :id: VC_GEN_DEVELOPER_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_DEVELOPER
+   :verifies: REQ_GEN_DEVELOPER
 
    Completed implementation evidence identifies changed files and realization
    decisions, and records targeted unit-check commands and results or a
@@ -63,17 +63,17 @@ Requirements
    machine-checkable surface changed.
 
 .. vc:: Developer surfaces decisions outside implementation authority
-   :id: SYSP_VC_GEN_DEVELOPER_2
+   :id: VC_GEN_DEVELOPER_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_DEVELOPER
+   :verifies: REQ_GEN_DEVELOPER
 
    The role card and implementation evidence leave specification conflicts,
    simpler alternatives and material improvements with the responsible owner.
 
 .. vc:: Developer follows the coding guidelines
-   :id: SYSP_VC_GEN_DEVELOPER_3
+   :id: VC_GEN_DEVELOPER_3
    :status: approved
-   :verifies: SYSP_REQ_GEN_DEVELOPER
+   :verifies: REQ_GEN_DEVELOPER
 
    The role card states the duty to follow the project's coding guidelines when
    changing code or tests, without naming a project path.
