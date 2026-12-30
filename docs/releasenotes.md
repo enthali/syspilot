@@ -6,6 +6,32 @@
 > consistent; CalVer was a brief interlude, reverted per the Release Agent
 > Tailoring Workflow (see `release-agent-tailoring-semver`).
 
+## v0.14.1 - Offline Documentation, Cleaner Contracts, and Simpler Need IDs
+
+*2026-12-30*
+
+### Changes
+
+8 Change Contracts removing external fetches from built docs, tightening Contract rules, and simplifying Need IDs.
+
+**Documentation**
+
+- **Self-contained offline diagrams:** Built documentation replaces Mermaid with hand-written SVG diagrams, so viewing the site loads nothing from third parties and diagrams work without network access.
+
+**How your team works**
+
+- **Leaner Contract headers and release check:** All shipped and local Contract templates remove the redundant `Contract owner` line from Part 2, and `Intent & Release` asks only for `Intent`, `Oracle`, mode, and branch.
+- **Real Goal results and direct checker handoffs:** Contract guidance now states that every Goal produces its own result (an artifact, a changed state, or a decision — checking belongs to its `Oracle` and `Checked by`), and that after `done` the Owner hands off directly to `Checked by`, even if that actor owns no Goal.
+- **Clearer crew lock descriptions at Setup:** Setup templates require each crew resource description to name its worktree path, state that the Project Manager holds the lock for the full Contract, and note that crew members never acquire their own crew lock. Incomplete existing descriptions block reuse without editing or recreating a held resource.
+
+**Specifications**
+
+- **Simpler Need IDs:** Active specifications drop the redundant `SYSP_` prefix and rename `ROOT_SYSPILOT` to `ROOT`, making specs easier to adopt and rename in downstream projects. Historical records stay unchanged.
+
+### Limits
+
+- Setup requires Jarvis Core 0.42.0 or newer and the separate Jarvis Flow extension.
+
 ## v0.14.0 - Reviewed Updates, Clearer Product Boundaries, and Simpler Reviews
 
 *2026-12-24*
