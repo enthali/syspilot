@@ -159,7 +159,11 @@ Requirements
    worktree crew Actors (``<jarvis-actors-folder>/<Crew>/<Role>/context.md``),
    resolving identically across default ``.jarvis/actors``,
    ``<repo>.worktrees/<Crew>`` sessions, and external
-   ``jarvis.actors.folder`` repositories without absolute paths.
+   ``jarvis.actors.folder`` repositories without absolute paths. An optional
+   profile skill that an installation may omit shall be referenced conditionally
+   as a code span naming ``<name>`` and ``{skills relpath}/<name>/SKILL.md``
+   instead of a Markdown link, so ``context.md`` never contains a dead link when
+   that optional skill is absent.
 
    Every Python script shipped inside a Flight Profile skill shall resolve the
    target project root from the current working directory (``Path.cwd()``),
@@ -181,8 +185,10 @@ Requirements
    ``<jarvis-actors-folder>/skills/<name>/``, install zero profile skills into
    ``.github/skills/``, and render single-line role seeds with
    ``context.md``-relative Markdown links (``../skills/<name>/SKILL.md`` for
-   root Actors and ``../../skills/<name>/SKILL.md`` for crew Actors) only for
-   roles that use those skills.
+   root Actors and ``../../skills/<name>/SKILL.md`` for crew Actors) for
+   required profile skills, and conditional code-span references for optional
+   profile skills that an installation may omit, only for roles that use those
+   skills.
 
 .. vc:: Skill scripts resolve project root from working directory and explicit override
    :id: VC_ACTOR_SKILLS_PLACEMENT_2

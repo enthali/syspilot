@@ -252,7 +252,10 @@ class ProfilePackageTests(unittest.TestCase):
                         "syspilot.need-authoring",
                     },
                 ),
-                "Quality": ("../../skills", {"syspilot.mece", "syspilot.trace"}),
+                "Quality": (
+                    "../../skills",
+                    {"syspilot.mece", "syspilot.trace", "syspilot.need-authoring"},
+                ),
             },
             "generic": {
                 "Project Manager": ("../skills", {"syspilot.contract-statistics", RETRO_SKILL}),
@@ -333,6 +336,11 @@ class ProfilePackageTests(unittest.TestCase):
         self.assertIn("requirements: [REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING]", value)
         for need_type in ("`story`", "`req`", "`design`", "`ac`", "`vc`", "`doc`"):
             self.assertIn(need_type, value)
+        for role in ("Quality", "Tester"):
+            seed = text(PROFILES / "tool-dev" / "seeds" / f"{role}.md")
+            self.assertIn("`syspilot.needs-check`", seed)
+            self.assertIn("`{skills relpath}/syspilot.needs-check/SKILL.md`", seed)
+            self.assertNotIn("[syspilot.needs-check](", seed)
 
 
 class InstalledSkillTests(unittest.TestCase):

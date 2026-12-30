@@ -4,8 +4,8 @@ group: authoring
 description: >
   Concise authoring rules and self-checks for every content Need type in the
   tool-dev ontology (story, req, design, ac, vc, doc). Keeps specifications
-  short, atomic, and reviewable. USE FOR: authoring or updating Sphinx-Needs
-  specifications.
+  short, atomic, and reviewable. USE FOR: authoring, updating, or reviewing
+  Sphinx-Needs specifications.
 requirements: [REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING]
 ---
 
@@ -22,8 +22,9 @@ The ontology fixes graph shape; this skill keeps each Need short, atomic, and
 reviewable.
 
 When touching existing Needs, you may clean them up directly to satisfy these
-rules. Whenever a custom ontology adds a new Need type, add a matching writing
-rule below.
+rules. When reviewing, Quality applies these rules to new and changed Needs
+without blocking unchanged legacy Needs. Whenever a custom ontology adds a new
+Need type, add a matching writing rule below.
 
 ## General Check: MECE
 

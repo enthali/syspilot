@@ -57,8 +57,11 @@ User Story
    ``syspilot.impact-python``, ``syspilot.ontology``, ``syspilot.mece``,
    ``syspilot.trace``, and ``syspilot.need-authoring`` via
    ``../../skills/<name>/SKILL.md``, ``Quality@<Crew>``
-   links ``syspilot.mece`` and ``syspilot.trace`` via
-   ``../../skills/<name>/SKILL.md``, and ``.github/skills/`` receives no
+   links ``syspilot.mece``, ``syspilot.trace``, and ``syspilot.need-authoring``
+   (plus conditional optional ``syspilot.needs-check`` code-span reference)
+   via ``../../skills/<name>/SKILL.md`` for linked skills, ``Tester@<Crew>``
+   conditionally references optional ``syspilot.needs-check`` as a code span
+   (avoiding dead links when omitted), and ``.github/skills/`` receives no
    profile skills.
 
 Requirements
@@ -100,7 +103,9 @@ Requirements
      ``syspilot.retro``; Architect: ``syspilot.impact-python``,
      ``syspilot.ontology``, ``syspilot.mece``, ``syspilot.trace``,
      ``syspilot.need-authoring``; Quality:
-     ``syspilot.mece``, ``syspilot.trace``);
+     ``syspilot.mece``, ``syspilot.trace``, ``syspilot.need-authoring``, and
+     conditional optional ``syspilot.needs-check``; Tester: conditional
+     optional ``syspilot.needs-check``);
    - ``contracts/`` with ``index.md`` preamble and flat Contracts
      (``contract-documents.md``, ``change.md``, ``release.md``,
      ``process-change.md``, ``model-considerations.md`` per
@@ -143,5 +148,8 @@ Requirements
    ``.github/skills/``, and renders role seeds with ``context.md``-relative
    Markdown links (``../skills/<name>/SKILL.md`` for root ``Project Manager``
    and ``../../skills/<name>/SKILL.md`` for ``Architect@<Crew>`` and
-   ``Quality@<Crew>``) for Project Manager, Architect, and Quality only
-   (optional ``syspilot.needs-check`` is not linked in default starter seeds).
+   ``Quality@<Crew>``) for required profile skills only; optional
+   ``syspilot.needs-check`` is referenced conditionally as a code span in
+   ``Quality@<Crew>`` and ``Tester@<Crew>`` seeds (using
+   ``../../skills/<name>/SKILL.md``) so no dead Markdown link appears when
+   omitted.

@@ -15,8 +15,9 @@ Needs-Check Oracle
    ``group: verification``, ``description``, and ``requirements``) and
    ``scripts/check_contract_needs.py`` (Python standard library only, invoking
    ``git`` and ``sphinx`` only when prebuilt ``needs.json`` inputs are not
-   supplied), and omit forced links from default starter seeds so projects opt
-   in explicitly.
+   supplied), and be referenced conditionally (only when installed) from the
+   ``Quality`` and ``Tester`` starter seeds so installations omitting the
+   optional skill carry no broken expectation.
 
    The script shall resolve the target repository root from ``Path.cwd()`` (or
    ``--project-root``) and accept ``--contract PATH`` (defaulting to
