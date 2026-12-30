@@ -1,8 +1,8 @@
 # Change Contract: parallel-change-integration-skill (K79)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew2<br>
@@ -60,13 +60,14 @@
 | 2026-12-30 23:19 +01:00 | Tester@Crew2 | Quality@Crew2 | Fresh rebased `Acceptance Testing` on the combined K70/K79 tree is `done @ 317ed5dc061b9a44d4637615371ee2f4ab34e8cc`. Handed off for Quality check. |
 | 2026-12-30 23:19 +01:00 | Quality@Crew2 | User | `Acceptance Testing` is `checked @ aa0d1e981c0be5afb3377c19a6c698e8c99b8679`. Presenting the shortened, rebased skill and both specifications for direct `User Validation`; Quality retains Contract responsibility pending the decision. |
 | 2026-12-30 23:26 +01:00 | Quality@Crew2 | Project Manager | User directly accepted the shortened skill and both specifications. `User Validation` is `checked @ afa41ff10a8280259234131b740e3d4b24357161`. Integration & Closure is next; no push approval was given. |
+| 2026-12-30 23:27 +01:00 | Project Manager | — | Verified under the `development` lock that `development` tip matches checked base `0ee7f7e81d360d5d64c95d4b37049b3183fc28d6` and all commits after checked candidate `317ed5dc061b9a44d4637615371ee2f4ab34e8cc` (`aa0d1e9`, `afa41ff`, `b402f91`) are pure bookkeeping in this Contract. Squash-integrated `feature/parallel-change-integration-skill` (`b402f91`) into local `development` as `be94f4108caa0ef8ba1ebf89b4edd17de2d0e131` (16 files, +517/-18). Recorded statistics (`.syspilot/stats/parallel-change-integration-skill-stat.md`: 602 calls, 1633.1 AIU, 76m 36s wall clock, 7% before / 93% from first handover to Quality; includes concurrent main-checkout work). Synced PM private skill to the shipped rebase-and-reverify version, marked K79 Done, cancelled the K79 watchdog, and released `Crew2` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -86,7 +87,7 @@
 | **Example Sync** | Technical Writer | Synchronize both `profiles/tool-dev/profile.md` and `profiles/generic/profile.md` (and any matching profile metadata) within clone-and-own boundaries. | Quality | checked @ 68727291e39feba660a872318e4713cafe3acce7 |
 | **Acceptance Testing** | Tester | Walk through a clean rebase that breaks an accepted A check through a shared requirement, scope escalation, and rejection of a stale base or candidate under the integration lock. Demonstrate that old active evidence is invalidated and replaced by fresh Goal and Verification SHA pointers without changing history or unaffected gates. Verify Markdown-only packaging, seed links, the strict clean docs build, docs build tests, and full QA suite. | Quality | checked @ aa0d1e981c0be5afb3377c19a6c698e8c99b8679 |
 | **User Validation** | Quality | Present the verified skill and specs in both profiles from the crew worktree for User acceptance. | User | checked @ afa41ff10a8280259234131b740e3d4b24357161 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K70 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, sync/replace the PM private skill as appropriate, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K70 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, sync/replace the PM private skill as appropriate, and release resources. Push only with User approval. | — | done @ be94f4108caa0ef8ba1ebf89b4edd17de2d0e131 |
 
 ## Records
 
