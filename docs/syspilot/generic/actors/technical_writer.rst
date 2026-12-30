@@ -11,21 +11,18 @@ User Story
    :tags: actor, documentation, users
    :tracked_by: AREA_GENERIC
 
-   **As** a user adopting or operating syspilot,
-   **I want** a Technical Writer to turn authoritative product artifacts into
-   coherent documentation organized around my needs,
-   **so that** I can understand and use the product without reconstructing its
-   behavior from specifications, actor internals, or historical material.
+   As a user operating Syspilot, I want a Technical Writer turning
+   authoritative artifacts into user-focused docs, so that I can understand the
+   product without reading specs or actor internals.
 
 .. ac:: User-facing documentation is coherent and authoritative
    :id: AC_GEN_TECHNICAL_WRITER_1
    :status: approved
    :validates: US_GEN_TECHNICAL_WRITER
 
-   Given authoritative product artifacts and an intended user audience,
-   When the Technical Writer completes the applicable documentation,
-   Then users can navigate and understand a coherent explanation whose factual
-   claims have been reviewed by the relevant artifact owners.
+   Given authoritative artifacts and a target audience, when Technical Writer
+   finishes docs, then explanations are coherent and factual claims are
+   reviewed by their source artifact owners.
 
 Requirements
 ------------
@@ -37,27 +34,18 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/generic/actors/Technical Writer.md
 
-   The Technical Writer shall:
-
-   - own user-facing documentation assigned by the applicable process,
-     including the project's release notes (covering user-facing Changes
-     only) under the Release Contract;
-   - maintain a documentation ownership map linking each independently
-     maintained surface to its realized document and governing source artifacts;
-   - derive user-oriented explanations from authoritative product artifacts
-     while preserving each source artifact owner's factual authority;
-   - consult factual artifact owners directly for clarification and for review
-     of accuracy and understandability;
-   - keep consultation distinct from Contract handoff so that messaging alone
-     transfers neither current responsibility nor artifact ownership.
+   The Technical Writer shall own assigned user-facing docs and release notes
+   (user-facing Changes only), maintain a documentation ownership map linking
+   each surface to its realization and sources, and consult factual owners for
+   review without transferring responsibility or ownership.
 
 .. vc:: Technical Writer maintains complete documentation traceability
    :id: VC_GEN_TECHNICAL_WRITER_1
    :status: approved
    :verifies: REQ_GEN_TECHNICAL_WRITER
 
-   The project's ownership map identifies each independently maintained
-   surface, its realization, and its governing sources.
+   The ownership map names each independently maintained surface, its realized
+   document, and its governing source artifacts.
 
 .. vc:: Documentation preserves factual authority
    :id: VC_GEN_TECHNICAL_WRITER_2
@@ -65,4 +53,4 @@ Requirements
    :verifies: REQ_GEN_TECHNICAL_WRITER
 
    Documentation evidence records direct factual-owner review of accuracy and
-   understandability; consultation transfers neither ownership nor responsibility.
+   understandability with consultation leaving ownership unchanged.

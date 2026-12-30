@@ -1,6 +1,9 @@
 Contract Documents
 ==================
 
+Contract Documents preserve the valid agreement, responsibility, and evidence
+of a process instance; version control preserves history.
+
 User Story
 ----------
 
@@ -11,254 +14,335 @@ User Story
    :tags: process, contract, collaboration
    :tracked_by: AREA_GENERIC
 
-   **As** a participant in a syspilot process,
-   **I want** one durable Contract Document to express the currently valid
-   agreement, responsibility, evidence, and outcome of a process instance,
-   **so that** participants can collaborate autonomously while the work remains
-   understandable, inspectable, and closable without reconstructing its history
-   from conversations or an actor's internal reasoning.
-
-   **Context:**
-
-   Contract Documents provide a common method for process-specific agreements.
-   They preserve the state and evidence that remain relevant to the outcome;
-   version control preserves how that state evolved.
+   As a process participant, I want one durable Contract Document per process
+   instance, so that collaboration stays inspectable and closable without
+   reconstructing prior conversations.
 
 .. ac:: Participants can determine the valid process state
    :id: AC_GEN_CONTRACT_DOCUMENTS_1
    :status: approved
    :validates: US_GEN_CONTRACT_DOCUMENTS
 
-   Given participants inspect a Contract Document during or after a process,
-   When they determine what is valid, who must act, and whether the process can
-   close,
-   Then they can do so from the current document and its referenced evidence
-   without reconstructing prior conversations or internal reasoning.
+   Given a participant inspects a Contract Document, when they check what is
+   valid, who acts next, and whether closure is allowed, then the document and
+   its referenced evidence answer those questions directly.
 
 Contract Structure & Two-Part Rules
 -----------------------------------
 
-.. req:: Contract Document Structure And Single Rule Source
+.. req:: Goal-Driven Contract Structure
    :id: REQ_GEN_CONTRACT_DOCUMENTS
    :status: approved
    :implements: US_GEN_CONTRACT_DOCUMENTS
    :realized_by: profiles/generic/contracts/contract-documents.md
 
-   A Contract Document shall be the durable shared state of a goal-driven
-   agreement, organized around **Definitions**, **Intent**, **Goals**, and **Records** —
-   never a step-by-step workflow or procedural runbook.
+   Each Contract Document shall record **Definitions**, **Intent**, **Goals**,
+   and **Records** (never a procedural runbook), sharing one responsibility,
+   release, validation, and integration boundary without method-level operation
+   modes.
 
-   A Contract shall state its shared outcome in a concise ``## Intent``
-   immediately before ``## Goals``, containing only ``**Intent:**`` and
-   ``**Oracle:**`` (leaving the solution space open for better or global
-   designs). The Intent explains what the actors aim to achieve together; it is
-   not a Goal row or a second source of ownership or status. The Goals are the
-   individually accountable, verifiable deliverables and gates that realize the
-   Intent. Records keep evidence, not the Intent.
+.. req:: Single Shared Rules Source And Compactness Reference
+   :id: REQ_GEN_CONTRACT_DOCUMENTS_SINGLE_SOURCE
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
 
-   Each Flight Profile's ``contracts/contract-documents.md`` shall state the shared Contract method
-   rules once and cite ``model-considerations.md`` as the canonical reference
-   example for Contract tone, structure, and compactness. Each individual
-   Contract kind shall reference ``contract-documents.md`` in its opening line
-   instead of repeating shared rules or procedural boilerplate. Quality shall
-   guard Contracts against process or workflow prose creep during review.
+   ``profiles/generic/contracts/contract-documents.md`` shall state shared
+   Contract rules once, citing ``model-considerations.md`` as compactness
+   reference.
 
-   Multiple goals in one Contract shall share a single responsibility, release,
-   validation, and integration boundary. Collaboration and operation modes
-   shall be defined by individual Contracts, not the Contract Document method.
+.. req:: Individual Contracts Link Shared Rules On Line One
+   :id: REQ_GEN_CONTRACT_DOCUMENTS_OPENING_LINK
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
+
+   Each individual Contract template in ``profiles/generic/contracts/`` shall
+   link ``contract-documents.md`` in its opening line rather than repeating
+   shared rules.
+
+.. req:: Intent Section Placement And Fields
+   :id: REQ_GEN_CONTRACT_DOCUMENTS_INTENT
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
+
+   Each Contract Document shall place ``## Intent`` immediately before
+   ``## Goals``, containing only ``**Intent:**`` and ``**Oracle:**``.
 
 .. vc:: Contract method distinguishes shared Intent from accountable Goals
    :id: VC_GEN_CONTRACT_DOCUMENTS_1
    :status: approved
    :verifies: REQ_GEN_CONTRACT_DOCUMENTS
 
-   ``contract-documents.md`` defines the shared method rules once, places
-   ``## Intent`` (only ``**Intent:**`` and ``**Oracle:**``) immediately before
-   ``## Goals``, does not duplicate Intent
-   as a Goal row or under Records, preserves the composition boundary
-   without method-level operation modes, and
-   cites ``model-considerations.md`` as the compactness reference; individual
-   Contract kinds reference ``contract-documents.md`` in their opening line
-   without duplicating shared rules or procedural workflow prose.
+   Inspecting ``contract-documents.md`` confirms Contracts organize around
+   Definitions, Intent, Goals, and Records without runbook prose or
+   method-level operation modes.
 
-.. req:: Contract Goals, Ownership And Status Invalidation
+.. vc:: Shared rules live once in contract-documents.md
+   :id: VC_GEN_CONTRACT_DOCUMENTS_SINGLE_SOURCE_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_DOCUMENTS_SINGLE_SOURCE
+
+   Inspecting ``contract-documents.md`` confirms shared rules live there once
+   and cite ``model-considerations.md`` as compactness reference.
+
+.. vc:: Individual Contract templates open by linking contract-documents.md
+   :id: VC_GEN_CONTRACT_DOCUMENTS_OPENING_LINK_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_DOCUMENTS_OPENING_LINK
+
+   Inspecting every individual Contract template confirms line 1 links
+   ``contract-documents.md`` without repeating shared rules.
+
+.. vc:: Intent appears immediately before Goals with Intent and Oracle only
+   :id: VC_GEN_CONTRACT_DOCUMENTS_INTENT_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_DOCUMENTS_INTENT
+
+   Inspecting every consolidated Contract template confirms ``## Intent`` sits
+   immediately before ``## Goals`` with only ``**Intent:**`` and
+   ``**Oracle:**``.
+
+.. req:: Single Goals Table And Ownership
    :id: REQ_GEN_CONTRACT_GOALS
    :status: approved
    :implements: US_GEN_CONTRACT_DOCUMENTS
    :specializes: REQ_GEN_CONTRACT_DOCUMENTS
    :realized_by: profiles/generic/contracts/contract-documents.md
 
-   Every Contract shall express its deliverables and gates in one ``## Goals``
-   table with columns ``Goal | Owner | Oracle | Checked by | Status``. That
-   table shall be the sole statement of goal ownership; section headings and
-   prose shall declare no second owner. Each Goal shall produce its own result
-   — an artifact, a changed state, or a decision; checking that result belongs
-   to its ``Oracle`` and ``Checked by``, not a separate Goal row. The meaning
-   of the ``## Goals`` columns and the five ``Status`` states shall be defined
-   once in ``contract-documents.md`` (and summarized in
-   ``.github/instructions/syspilot.contract-handling.instructions.md``), never
-   repeated inside individual Contract Part 1 or Part 2 documents.
+   Every Contract shall declare deliverables and gates once in a single
+   ``## Goals`` table (``Goal | Owner | Oracle | Checked by | Status``), with
+   each Goal producing its own result (artifact, changed state, or decision).
 
-   Each Goal row shall use five states with asymmetric write authority:
+.. req:: Goal State Definitions And Write Authority
+   :id: REQ_GEN_CONTRACT_GOALS_STATES
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
 
-   - ``open`` — not yet delivered (initial state);
-   - ``done @ <sha>`` — set only by ``Owner`` once the Goal is delivered at
-     commit ``<sha>``;
-   - ``checked @ <sha>`` — set only by ``Checked by`` once the ``Oracle``
-     passes against commit ``<sha>``;
-   - ``reopened`` — may be set by ``Checked by`` or by a blocked downstream
-     actor with the reason recorded in ``## Records``, identifying the
-     ``Owner`` who must act again;
-   - ``n/a`` — reasoned tailoring exclusion recorded directly in the Goal row,
-     with no central tailoring list.
+   Column and five-state definitions (``open``, ``done @ <sha>``,
+   ``checked @ <sha>``, ``reopened``, ``n/a``) with asymmetric write authority
+   shall live only in ``contract-documents.md`` and the compact handling
+   instruction.
 
-   When scope widens, affected Goals shall become ``reopened``. After setting
-   a Goal to ``done @ <sha>``, the ``Owner`` shall hand off directly to its
-   ``Checked by`` (whether or not ``Checked by`` owns a Goal). When requesting
-   a ``User``-checked Goal, the asking actor shall request it in chat and
-   present the Contract to the User in that same step. A terminal
-   administrative closure Goal (such as
-   ``Integration & Closure`` or ``Closure``) may use ``Checked by: —`` so its
-   ``Owner`` does not purport to independently self-check closure; it
-   completes at ``done @ <sha>`` with traceable closure evidence in
-   ``## Records`` once all prior active Goals are ``checked @ <sha>``. A
-   Contract closes when every non-``n/a`` Goal with an assigned checker is
-   ``checked @ <sha>`` and any terminal administrative closure Goal
+.. req:: Contract Closure Gate
+   :id: REQ_GEN_CONTRACT_GOALS_CLOSURE
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
+
+   A Contract shall close only when every non-``n/a`` Goal with an assigned
+   checker is ``checked @ <sha>`` and any terminal administrative closure Goal
    (``Checked by: —``) is ``done @ <sha>``.
 
-.. vc:: Goals table enforces single ownership and asymmetric status authority
+.. req:: Terminal Administrative Closure Completion
+   :id: REQ_GEN_CONTRACT_GOALS_ADMIN_CLOSURE
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
+
+   When all prior active Goals are ``checked @ <sha>``, the ``Owner`` shall
+   mark a terminal administrative closure Goal (``Checked by: —``)
+   ``done @ <sha>`` with traceable closure evidence in ``## Records``.
+
+.. req:: Direct Checker Handoff On Goal Completion
+   :id: REQ_GEN_CONTRACT_GOALS_HANDOFF
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
+
+   When a Goal becomes ``done @ <sha>``, its ``Owner`` shall hand off directly
+   to its ``Checked by`` (whether or not ``Checked by`` owns a Goal),
+   requesting any ``User``-checked Goal in chat with the Contract presented in
+   the same step.
+
+.. req:: Scope-Widening Goal Reopening
+   :id: REQ_GEN_CONTRACT_GOALS_REOPEN
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
+
+   When scope widens, affected Goals shall become ``reopened`` with the reason
+   recorded in ``## Records`` identifying the ``Owner`` who must act again.
+
+.. vc:: Goals table enforces single ownership and one result per row
    :id: VC_GEN_CONTRACT_GOALS_1
    :status: approved
    :verifies: REQ_GEN_CONTRACT_GOALS
 
-   The ``## Goals`` table uses ``Goal | Owner | Oracle | Checked by | Status``
-   as the sole ownership declaration; each Goal produces its own result (an
-   artifact, a changed state, or a decision) with checking kept in its
-   ``Oracle`` and ``Checked by`` rather than a separate Goal row; the column
-   and five-state definitions appear only in ``contract-documents.md`` (and
-   the compact handling instruction), never repeated in individual Contracts;
-   only ``Owner`` sets ``done @ <sha>``, only ``Checked by`` sets
-   ``checked @ <sha>``, and ``Checked by`` or a blocked downstream actor may
-   set ``reopened`` with a recorded reason.
+   Inspecting ``## Goals`` confirms the five required columns as sole owner
+   declaration and one produced result per row (no check-only rows).
 
-.. vc:: Closure requires all active Goals checked and User-gate presentation
+.. vc:: Goal state definitions and asymmetric authority have one home
+   :id: VC_GEN_CONTRACT_GOALS_STATES_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_GOALS_STATES
+
+   State definitions appear only in ``contract-documents.md`` and the handling
+   instruction, enforcing ``Owner``-only ``done``, ``Checked by``-only
+   ``checked``, and reasoned ``reopened``.
+
+.. vc:: Closure requires every non-n/a Goal with an assigned checker checked
    :id: VC_GEN_CONTRACT_GOALS_2
    :status: approved
-   :verifies: REQ_GEN_CONTRACT_GOALS
+   :verifies: REQ_GEN_CONTRACT_GOALS_CLOSURE
 
-   Scope widening reopens affected Goals, after ``done @ <sha>`` the ``Owner``
-   hands off directly to ``Checked by`` (even when ``Checked by`` owns no
-   Goal), requesting a ``User``-checked Goal requests it in chat and presents
-   the Contract in the same step, and closure requires every non-``n/a`` Goal
-   with an assigned checker to be ``checked @ <sha>`` and any terminal
-   administrative closure Goal (``Checked by: —``) to be ``done @ <sha>`` with
-   recorded closure evidence.
+   A Contract with any non-``n/a`` Goal that has an assigned checker still
+   ``open``, ``reopened``, or ``done @ <sha>`` (not yet ``checked @ <sha>``)
+   cannot close; closure passes only once all such Goals are ``checked @ <sha>``
+   and any ``Checked by: —`` administrative closure Goal is ``done @ <sha>``.
 
-.. req:: Contract Current State, Records And Handover Log
+.. vc:: Terminal administrative closure requires prior checks and recorded evidence
+   :id: VC_GEN_CONTRACT_GOALS_ADMIN_CLOSURE_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_GOALS_ADMIN_CLOSURE
+
+   Marking a ``Checked by: —`` Goal ``done @ <sha>`` before every prior active
+   Goal is ``checked @ <sha>`` or without traceable closure evidence in
+   ``## Records`` fails verification, even if final Goal statuses later match.
+
+.. vc:: Goal completion hands off directly to Checked by with User-gate presentation
+   :id: VC_GEN_CONTRACT_GOALS_HANDOFF_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_GOALS_HANDOFF
+
+   After setting ``done @ <sha>``, the ``Owner`` hands off directly to
+   ``Checked by`` (even when ``Checked by`` owns no Goal); requesting a
+   ``User``-checked Goal asks in chat and presents the Contract in the same
+   step.
+
+.. vc:: Scope widening reopens affected Goals to their Owners
+   :id: VC_GEN_CONTRACT_GOALS_REOPEN_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_GOALS_REOPEN
+
+   A scope-widening walkthrough marks every affected Goal ``reopened`` with a
+   reason in ``## Records`` identifying the ``Owner`` who must act again.
+
+.. req:: Current State Records And Append-Only Handover Log
    :id: REQ_GEN_CONTRACT_STATE
    :status: approved
    :implements: US_GEN_CONTRACT_DOCUMENTS
    :specializes: REQ_GEN_CONTRACT_DOCUMENTS
    :realized_by: profiles/generic/contracts/contract-documents.md
 
-   A Contract shall retain durable current state and ``## Records`` (inspectable
-   facts and outcomes needed to verify Oracles or preserve otherwise untracked
-   state), replacing resolved blockers and stale facts in place rather than
-   accumulating an event log; Git preserves history. Resolved findings are an
-   explicit exception below so finding history survives squash integration.
+   A Contract shall replace stale facts and resolved blockers in place in
+   ``## Records``, keep ``## Handover log``
+   (``Date-Time | From Actor | To Actor | Note``) as its sole append-only
+   table, and treat header ``Current responsibility`` as authoritative over the
+   log.
 
-   Only ``## Handover log`` (``Date-Time | From Actor | To Actor | Note``)
-   shall be append-only. ``Current responsibility`` in the header remains
-   authoritative over the log.
+.. req:: Uniform Quality Findings Retention
+   :id: REQ_GEN_CONTRACT_STATE_FINDINGS
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
 
-   Every Quality-checked Contract shall record Quality findings and final
-   approval in one uniform ``### Findings & Final Approval`` table under
-   ``## Records`` with columns
-   ``Round | Severity | Goal | Owner | Finding or approval | Commit``
-   (``Severity``: ``blocker | major | minor``, or ``—`` on ``No findings`` and
-   final approval rows). Resolved findings stay in the table marked
-   ``resolved @ <sha>`` in their existing row (no new column), where ``<sha>``
-   is the commit on the working branch that resolves the finding (not the
-   re-check commit), because squash integration does not reliably preserve
-   cited commits. Open findings retain their discovery round. Quality review
-   shall run for at most five rounds; if open findings remain after Round 5,
-   Quality shall stop the loop, set ``Current blocker``, and escalate with a
-   current status report of open and identified issues to ``Project Manager``
-   and ``User`` (who may authorize additional rounds, adjust scope, or abort).
+   Every Quality-checked Contract shall record findings and approval in
+   ``### Findings & Final Approval``
+   (``Round | Severity | Goal | Owner | Finding or approval | Commit``),
+   retaining resolved findings marked ``resolved @ <sha>`` (the resolving
+   working-branch commit, not the re-check commit).
 
-.. vc:: Contract state replaces stale fields, retains resolved findings, and bounds append-only history
+   Retaining ``resolved @ <sha>`` preserves finding history across squash
+   integration without adding columns.
+
+.. req:: Max-5 Quality Review Rounds Escalation
+   :id: REQ_GEN_CONTRACT_STATE_MAX_ROUNDS
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
+
+   If open Quality findings remain after Round 5, then ``Quality`` shall stop
+   the loop, set ``Current blocker``, and escalate to ``Project Manager`` and
+   ``User``.
+
+.. vc:: Contract state replaces stale fields and keeps Handover log append-only
    :id: VC_GEN_CONTRACT_STATE_1
    :status: approved
    :verifies: REQ_GEN_CONTRACT_STATE
 
-   Blockers and stale facts are replaced in place, ``## Records`` holds only
-   durable facts/outcomes, ``### Findings & Final Approval`` uses the uniform
-   ``Round | Severity | Goal | Owner | Finding or approval | Commit`` schema,
-   retains resolved findings marked ``resolved @ <sha>`` in their row (citing
-   the resolving working-branch commit, not the re-check commit, with no new
-   column), and enforces the max-5 Quality review rounds escalation to Project
-   Manager and User, ``## Handover log`` uses
-   ``Date-Time | From Actor | To Actor | Note`` as the sole append-only table,
-   and ``Current responsibility`` remains authoritative.
+   Blockers and stale facts are replaced in place, ``## Handover log`` is the
+   sole append-only table (``Date-Time | From Actor | To Actor | Note``), and
+   header ``Current responsibility`` overrides the log.
 
-.. req:: Two-Part Multi-Instance Contracts And Compactness Boundary
+.. vc:: Findings table retains resolved findings in place
+   :id: VC_GEN_CONTRACT_STATE_FINDINGS_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_STATE_FINDINGS
+
+   ``### Findings & Final Approval`` uses the six-column schema (``blocker |
+   major | minor | —``), keeps resolved rows marked ``resolved @ <sha>`` citing
+   the resolving working-branch commit (not the re-check commit; no extra
+   column), and preserves discovery round on open rows.
+
+.. vc:: Quality review escalates after Round 5
+   :id: VC_GEN_CONTRACT_STATE_MAX_ROUNDS_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_STATE_MAX_ROUNDS
+
+   Walkthrough with open findings after Round 5 confirms ``Quality`` halts,
+   sets ``Current blocker``, and escalates to ``Project Manager`` and ``User``.
+
+.. req:: Two-Part Multi-Instance Contracts
    :id: REQ_GEN_CONTRACT_TWO_PART
    :status: approved
    :implements: US_GEN_CONTRACT_DOCUMENTS
    :specializes: REQ_GEN_CONTRACT_DOCUMENTS
    :realized_by: profiles/generic/contracts/contract-documents.md
 
-   Every multi-instance Contract kind (canonical and Flight Profile templates,
-   including ``change.md``, ``model-considerations.md``, ``release.md``,
-   ``process-change.md``, ``migration.md``, ``update.md``, and any future multi-instance kind)
-   shall follow a two-part structure:
+   Every multi-instance Contract template shall separate Part 1 definitions
+   from a slim Part 2 instance template without duplicating Part 1 prose
+   (single-run Setup Contracts stay single-document).
 
-   - **Part 1 (Definitions)** opens by referencing ``contract-documents.md``,
-     defines domain terms, sources, and standing constraints under
-     ``## Definitions`` without prescribing deliverables, and holds
-     ``## Template (Part 2)`` —
-     with no ``Process Definition``, ``Contract Rules``, or step-by-step
-     workflow sections.
-   - **Part 2 (Slim runtime template)** is copied per instance and carries the
-     header (``Status``, ``Definitions`` pointer with read-first instruction,
-     ``Current responsibility``, ``Current blocker``,
-     ``Created``, plus ``Assigned crew`` and ``## Resources`` in execution
-     Contracts), ``## Handover log``, ``## Intent``, ``## Goals``, and
-     ``## Records``, without
-     duplicating Part 1 definitions or shared method rules.
+   The shipped templates are the authoritative source for exact header fields
+   and section layout; this requirement does not duplicate them inline.
 
-   Single-run materialized Contracts (``setup.md``, ``setup-admin.md``) stay
-   single-document. Previously materialized instances may retain their
-   legacy structure.
-   Contract documents and
-   ``.github/instructions/syspilot.contract-handling.instructions.md`` shall
-   stay compact without redundant prose while preserving every binding
-   invariant and filename; Jarvis-managed
-   ``.github/instructions/jarvis-*.instructions.md`` shall remain untouched.
+.. req:: Compactness And Invariant Preservation
+   :id: REQ_GEN_CONTRACT_TWO_PART_COMPACT
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
+
+   Syspilot shall keep Contract documents and
+   ``.github/instructions/syspilot.contract-handling.instructions.md`` compact
+   while preserving binding invariants and filenames.
+
+.. req:: Leave Jarvis-Managed Instructions Untouched
+   :id: REQ_GEN_CONTRACT_TWO_PART_JARVIS_FILES
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/contracts/contract-documents.md
+
+   Syspilot shall leave Jarvis-managed
+   ``.github/instructions/jarvis-*.instructions.md`` files untouched.
 
 .. vc:: Multi-instance Contract templates link Part 1 and omit duplicated prose
    :id: VC_GEN_CONTRACT_TWO_PART_1
    :status: approved
    :verifies: REQ_GEN_CONTRACT_TWO_PART
 
-   Each consolidated multi-instance canonical and Flight Profile Contract opens
-   with a reference to ``contract-documents.md``, keeps Part 1 ``## Definitions``
-   separate from a slim Part 2 template with ``**Definitions:**`` read-first
-   pointer, ``## Handover log``, ``## Intent``
-   immediately before ``## Goals``, and
-   ``## Records`` (omitting ``**Contract owner:**`` and any workflow/process-definition prose), includes
+   Every consolidated multi-instance template links ``contract-documents.md``,
+   separates Part 1 ``## Definitions`` from slim Part 2 (omitting
+   ``**Contract owner:**`` and workflow prose), and includes
    ``**Assigned crew:**`` and ``## Resources`` in execution Contracts.
 
-.. vc:: Compacted instruction and Contracts preserve invariants and leave Jarvis files untouched
+.. vc:: Compacted instruction and Contracts preserve invariants and filenames
    :id: VC_GEN_CONTRACT_TWO_PART_2
    :status: approved
-   :verifies: REQ_GEN_CONTRACT_TWO_PART
+   :verifies: REQ_GEN_CONTRACT_TWO_PART_COMPACT
 
-   ``.github/instructions/syspilot.contract-handling.instructions.md`` retains
-   ``applyTo: "**"`` and every binding handoff, ACK, consultation, blocker, and
-   Goal-state invariant in compact form; Jarvis-managed
-   ``jarvis-*.instructions.md`` are unchanged; all Contract filenames remain
-   stable.
+   ``syspilot.contract-handling.instructions.md`` retains ``applyTo: "**"``
+   and all binding invariants concisely, and Contract filenames stay stable.
+
+.. vc:: Jarvis-managed instruction files remain unchanged
+   :id: VC_GEN_CONTRACT_TWO_PART_JARVIS_FILES_1
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_TWO_PART_JARVIS_FILES
+
+   ``git diff`` confirms zero modifications to any
+   ``.github/instructions/jarvis-*.instructions.md`` file.
 
 Model Considerations Contract
 -----------------------------
@@ -272,58 +356,91 @@ Model Considerations Contract
 
    ``profiles/generic/contracts/model-considerations.md`` (clone-and-own under
    ``REQ_FLIGHT_PROFILE_PACKAGE`` and specializing
-   ``REQ_MODEL_CONSIDERATIONS``) shall provide a two-part
-   ``Model Considerations`` Contract, listed in the
-   profile's ``contracts/index.md`` and ``profile.toml`` ``contracts``
-   inventory and installed at
-   ``docs/<Project name> Contracts/model-considerations.md`` when selected
-   during Setup (selected by default alongside the profile's other Contracts
-   without a separate prompt). It serves as the reference example for
-   Contract compactness and tone:
+   ``REQ_MODEL_CONSIDERATIONS``) shall ship as a two-part Contract (listed in
+   ``contracts/index.md`` and ``profile.toml`` ``contracts``, installed by
+   default with no separate prompt, and shipping no ``scaffold/`` copy).
 
-   - **Part 1 (Definitions):** opens by referencing ``contract-documents.md``,
-     defines the domain terms under ``## Definitions``:
-     ``Min Index`` (Artificial Analysis
-     Intelligence Index table per actor including Subagents, set and changed
-     only by the ``User``), ``Offering`` (selectable VS Code GitHub Copilot
-     models and AIC prices per million tokens, excluding deprecated/unpriced
-     models), ``Cost`` (observed token mix from Contract statistics, or list
-     prices when absent), ``Recommendation`` (proposed model), ``Decision``, and
-     ``Applied`` (before/after ``model:`` values for git-ignored agent files).
-   - **Part 2 (Template):** carries the standard slim header
-     (``Definitions`` pointer,
-     ``Current responsibility``, ``Current blocker``, ``Created``),
-     ``## Handover log`` (``Date-Time | From Actor | To Actor | Note``),
-     ``## Intent`` (keep actor model assignments on the most cost-effective
-     current GitHub Copilot options meeting their minimum indexes; refresh
-     regularly, especially when the offering changes),
-     ``## Goals`` (``Goal | Owner | Oracle | Checked by | Status``) with two
-     ``Admin``-owned, ``User``-checked Goals — **Decision** (the ``Decision``
-     table holds each actor's ``Recommendation`` with index and prices; Oracle
-     checks eligibility, lowest cost, higher index on ties, and ``Quality``
-     on a different model family than ``Architect``, ``Developer``, and
-     ``Tester``) and
-     **Agent files** (every ``<actor>.agent.md`` holds its ``Decision`` model,
-     recorded in ``Applied``, with Subagents set via ``/subagents``; Oracle
-     checks each ``model:`` line against ``Applied`` and ``Decision``) — and
-     ``## Records`` with ``### Decision`` and ``### Applied`` tables.
-   - **Profile boundary:** ``profiles/generic/contracts/model-considerations.md``
-     remains free of SDD/ontology obligations forbidden by
-     ``VC_GEN_PROFILE_GENERIC_PACKAGE_2``, and neither profile ships a
-     ``scaffold/model-considerations.md``.
+   ``profiles/generic/contracts/model-considerations.md`` is the authoritative
+   source for Part 1 definitions and Part 2 layout; this requirement does not
+   duplicate them inline.
 
-.. vc:: Model Considerations separates refresh Intent from Decision and Agent files
+.. req:: User-Owned Min Index Thresholds
+   :id: REQ_GEN_MODEL_CONSIDERATIONS_MIN_INDEX
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS, US_FLIGHT_PROFILES
+   :realized_by: profiles/generic/contracts/model-considerations.md
+
+   ``Min Index`` thresholds in ``generic`` Model Considerations shall be set
+   and changed solely by ``User``.
+
+.. req:: Model Selection Cost And Diversity Rule
+   :id: REQ_GEN_MODEL_CONSIDERATIONS_SELECTION
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS, US_FLIGHT_PROFILES
+   :realized_by: profiles/generic/contracts/model-considerations.md
+
+   ``Decision`` recommendations shall select the lowest-cost eligible model
+   meeting each actor's ``Min Index`` (higher index on ties), keeping
+   ``Quality`` on a different model family than ``Architect``, ``Developer``,
+   and ``Tester``.
+
+.. req:: Model Considerations Agent File Application
+   :id: REQ_GEN_MODEL_CONSIDERATIONS_APPLY
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS, US_FLIGHT_PROFILES
+   :realized_by: profiles/generic/contracts/model-considerations.md
+
+   ``Agent files`` shall update each ``<actor>.agent.md`` ``model:`` line to
+   match ``Decision`` (recorded in ``Applied``), with Subagents configured via
+   ``/subagents``.
+
+.. req:: Generic Model Considerations Omits SDD Obligations
+   :id: REQ_GEN_MODEL_CONSIDERATIONS_BOUNDARY
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS, US_FLIGHT_PROFILES
+   :realized_by: profiles/generic/contracts/model-considerations.md
+
+   ``profiles/generic/contracts/model-considerations.md`` shall contain zero
+   SDD or ontology obligations forbidden by ``VC_GEN_PROFILE_GENERIC_PACKAGE_2``.
+
+.. vc:: Model Considerations ships as registered two-part compactness reference
    :id: VC_GEN_MODEL_CONSIDERATIONS_1
    :status: approved
    :verifies: REQ_GEN_MODEL_CONSIDERATIONS
 
-   ``profiles/generic/contracts/model-considerations.md`` is listed in
-   ``profiles/generic/contracts/index.md`` and ``profiles/generic/profile.toml`` ``contracts``
-   array, open by referencing ``contract-documents.md``, define ``## Definitions``
-   and ``## Template (Part 2)`` with ``## Handover log``, the shared refresh
-   outcome in ``## Intent`` immediately before the two
-   ``Admin``-owned / ``User``-checked ``## Goals`` rows (``Decision`` and
-   ``Agent files`` with ``Status``), and ``## Records`` (``### Decision``,
-   ``### Applied``) without repeating shared method rules or procedural
-   workflow prose, and keep ``profiles/generic/contracts/model-considerations.md``
-   free of forbidden SDD/ontology terms.
+   ``profiles/generic/contracts/model-considerations.md`` appears in
+   ``contracts/index.md`` and ``profile.toml``, ships no ``scaffold/`` copy,
+   and follows two-part structure.
+
+.. vc:: Min Index values change only with User authority
+   :id: VC_GEN_MODEL_CONSIDERATIONS_MIN_INDEX_1
+   :status: approved
+   :verifies: REQ_GEN_MODEL_CONSIDERATIONS_MIN_INDEX
+
+   Inspecting ``model-considerations.md`` confirms ``Min Index`` is declared
+   User-owned and cannot be modified by Actors.
+
+.. vc:: Decision selects lowest cost eligible model with independent Quality family
+   :id: VC_GEN_MODEL_CONSIDERATIONS_SELECTION_1
+   :status: approved
+   :verifies: REQ_GEN_MODEL_CONSIDERATIONS_SELECTION
+
+   Inspecting ``Decision`` rules confirms eligibility against ``Min Index``,
+   lowest-cost tie-broken by higher index, and ``Quality`` on a distinct model
+   family from ``Architect``, ``Developer``, and ``Tester``.
+
+.. vc:: Applied agent model lines match Decision
+   :id: VC_GEN_MODEL_CONSIDERATIONS_APPLY_1
+   :status: approved
+   :verifies: REQ_GEN_MODEL_CONSIDERATIONS_APPLY
+
+   Comparing each ``<actor>.agent.md`` ``model:`` line against ``Applied`` and
+   ``Decision`` confirms exact match with Subagents routed via ``/subagents``.
+
+.. vc:: Generic Model Considerations contains zero forbidden SDD terms
+   :id: VC_GEN_MODEL_CONSIDERATIONS_BOUNDARY_1
+   :status: approved
+   :verifies: REQ_GEN_MODEL_CONSIDERATIONS_BOUNDARY
+
+   Scanning ``profiles/generic/contracts/model-considerations.md`` finds zero
+   SDD or ontology references forbidden by ``VC_GEN_PROFILE_GENERIC_PACKAGE_2``.

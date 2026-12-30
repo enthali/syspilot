@@ -11,21 +11,18 @@ User Story
    :tags: actor, research, evidence
    :tracked_by: AREA_GENERIC
 
-   **As** a syspilot decision-maker facing material uncertainty,
-   **I want** a Research actor to investigate what is actually true before the
-   question enters specification-driven work,
-   **so that** product decisions rest on evidence instead of assumptions about
-   models, tools, ecosystems, or feasibility.
+   As a decision-maker facing uncertainty, I want a Research actor gathering
+   evidence before specification work starts, so that decisions rest on facts
+   rather than assumptions.
 
 .. ac:: Uncertain question receives decision-ready evidence
    :id: AC_GEN_RESEARCH_1
    :status: approved
    :validates: US_GEN_RESEARCH
 
-   Given a material question that cannot yet be specified reliably,
-   When Research completes the investigation,
-   Then verified findings, remaining uncertainty, and relevant dead ends are
-   explicit enough for the responsible actor to decide what follows.
+   Given a material question unsuitable for direct specification, when Research
+   completes, then verified facts, remaining uncertainty, and relevant dead
+   ends support the owner's decision.
 
 Requirements
 ------------
@@ -37,30 +34,23 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/generic/actors/Research.md
 
-   The Research actor shall:
-
-   - investigate material questions that do not yet fit specification-driven
-     work, including model viability, tool behavior, ecosystem changes, and
-     feasibility;
-   - ground findings in inspectable evidence and distinguish verified facts
-     from assumptions and remaining uncertainty;
-   - retain relevant negative results and dead ends when they affect a later
-     decision; and
-   - return decision-ready findings without making the product decision owned
-     by another actor.
+   The Research actor shall investigate material uncertainty (models, tools,
+   ecosystems, feasibility) using inspectable evidence, separating verified
+   facts from uncertainty, retaining decision-relevant negative results, and
+   returning decision-ready findings without taking product-decision ownership.
 
 .. vc:: Research returns evidence without taking decision ownership
    :id: VC_GEN_RESEARCH_1
    :status: approved
    :verifies: REQ_GEN_RESEARCH
 
-   Research evidence identifies the question and sources, separates verified
-   facts from uncertainty, and retains decision-relevant negative results.
+   Research evidence names question and sources, separates verified facts from
+   uncertainty, and records relevant negative results or dead ends.
 
 .. vc:: Research findings leave the product decision with its owner
    :id: VC_GEN_RESEARCH_2
    :status: approved
    :verifies: REQ_GEN_RESEARCH
 
-   The role card and completed findings identify the receiving decision owner
-   without assigning that product decision to Research.
+   Role card and findings name the receiving decision owner without assigning
+   the product decision to Research.
