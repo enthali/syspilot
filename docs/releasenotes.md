@@ -1,11 +1,5 @@
 # syspilot Release Notes
 
-> **Versioning scheme:** syspilot uses Semantic Versioning (semver,
-> `MAJOR.MINOR.PATCH`) as of v0.8.0. The `v2026.06.19` (CalVer) release is
-> relabeled `v0.7.0` in the archive/changelog to keep the version sequence
-> consistent; CalVer was a brief interlude, reverted per the Release Agent
-> Tailoring Workflow (see `release-agent-tailoring-semver`).
-
 ## v0.14.1 - Offline Documentation, Cleaner Contracts, and Simpler Need IDs
 
 *2026-12-30*
