@@ -1,8 +1,8 @@
 # Change Contract: drop-sysp-prefix
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew2<br>
@@ -33,13 +33,14 @@
 | 2026-12-30 03:33 | Architect@Crew2 | Quality@Crew2 | Resolved Round 3 spec-only finding (`6e423e6`): removed the Verification parity claim from `docs/syspilot/tool-dev/skills/needs_check.rst` (stating whole-token `base \| head` lookup applies to `### Impact` only) and updated the `### Impact` row for `check_contract_needs.py`. Filtered clean build passed (0 warnings, 0 schema warnings, all 5 checks passed); `git diff --check` clean. Ready for final Quality check and `User Validation`. |
 | 2026-12-30 03:33 | Quality@Crew2 | User | Approved the technical outcome and presented the 614-ID migration, including `ROOT` compatibility, for direct User Validation. |
 | 2026-12-30 03:44 | Quality@Crew2 | Project Manager | User directly accepted `348abe5` for integration into `development`. Proceed with `Integration & Closure`. |
+| 2026-12-30 03:47 | Project Manager | — | Squash-integrated `feature/drop-sysp-prefix` (`9b936cf`) into `development` as `2e9e21c` (exact tree verified). Recorded statistics (`.syspilot/stats/drop-sysp-prefix-stat.md`: 201 calls, 1192.6 AIU, 37m 41s wall clock, 55% before / 45% from first handover to Quality). User authorized push to `origin/development`; released `Crew2` and `development` locks. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -59,7 +60,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ 447f2e3 |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ 0ebd52c |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ 348abe5 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ 2e9e21c |
 
 ## Records
 
@@ -131,6 +132,7 @@ Impact query: `uv run python .github/skills/syspilot.impact-python/scripts/get_n
 | Tester | Round 2 re-verification: inspected `git diff 7ef7447..HEAD -- profiles/tool-dev/skills/syspilot.needs-check/scripts/check_contract_needs.py tests/test_quality_analyzers.py`; `uv run python -m unittest discover -s tests -v` | Confirmed `a-z` added to both lookarounds in `_iter_exact_known_ids` and negative controls reject `projectROOT` / `ROOTcause` (exit `1` with `ROOT: impact-omitted-changed-need:`). Full suite `Ran 95 tests in 65.405s` (`OK`, 0 failures, 0 errors, 0 skips). | `0ebd52c` |
 | Architect | Round 3 spec-only fix (`6e423e6`); `uv run python docs/docs-build.py clean` (filtered); `git diff --check -- docs/syspilot/tool-dev/skills/needs_check.rst` | Removed Verification parity claim from `### Impact` bare-ID rule in `needs_check.rst` (states whole-token `base \| head` lookup applies to `### Impact` only). Clean build passed (`0` warnings, `0` schema warnings, all 5 `sphinx-needs` checks passed); `git diff --check` clean. | `6e423e6` |
 | User | Direct validation in the Quality chat of the 614-ID migration, exact `ROOT` Impact matching, and recorded build and test results. | Accepted for integration into `development`. | `348abe5` |
+| Project Manager | `git merge-tree --write-tree development 9b936cf`; `git diff --stat 2e9e21c 9b936cf`; `contract_stats.py drop-sysp-prefix`; push to `origin/development` (User-authorized) | Clean squash (`2e9e21c`, byte-identical tree to `9b936cf`, 83 files). Statistics saved locally to `.syspilot/stats/drop-sysp-prefix-stat.md` (201 calls, 1192.6 AIU, 37m 41s wall clock). | `2e9e21c` |
 
 ### Quality Review
 
