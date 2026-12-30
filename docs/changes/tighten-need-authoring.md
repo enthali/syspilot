@@ -1,8 +1,8 @@
 # Change Contract: tighten-need-authoring (K80)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew1<br>
@@ -32,13 +32,14 @@
 | 2026-12-30 16:33 +01:00 | Tester@Crew1 | Quality@Crew1 | Acceptance Testing done @ `2db3e47`: semantic walkthroughs, strict docs build, docs build tests, and full QA suite passed. Ready for Quality check. |
 | 2026-12-30 16:31 +01:00 | Quality@Crew1 | User | Acceptance Testing checked; presenting the verified skill for direct User Validation. The preceding Tester handoff was received at 16:30 +01:00 (`5e2a0ff`), not 16:33 as recorded. |
 | 2026-12-30 16:51 +01:00 | Quality@Crew1 | Project Manager | User accepted K80 directly in chat. Integration & Closure is next; acceptance did not authorize a push. |
+| 2026-12-30 16:52 +01:00 | Project Manager | — | Squash-integrated `feature/tighten-need-authoring` (`b268629`) into `development` as `92879b8` (clean 3-file merge). Recorded statistics (`.syspilot/stats/tighten-need-authoring-stat.md`: 184 calls, 302.1 AIU, 34m 03s wall clock, 9% before / 91% from first handover to Quality). Synced `actor-context/syspilot/skills/syspilot.need-authoring/SKILL.md` from `92879b8`, notified `Project Manager:jarvis`, cancelled watchdog, marked K80 Done, and released `Crew1` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -58,7 +59,7 @@
 | **Example Sync** | Technical Writer | Applicable profile artifacts are synchronized within clone-and-own boundaries. | Quality | n/a (change is in `profiles/tool-dev/`; `generic` is ontology-free with no copy; shared Core files untouched) |
 | **Acceptance Testing** | Tester | A walkthrough rejects a single `shall` governing independently failable list items, accepts a fixed structure for one obligation, and distinguishes contiguous criterion blocks from misplaced criteria via their parent links. Verify the strict docs and full-suite gate. | Quality | checked @ 2db3e47 |
 | **User Validation** | Quality | Present the verified skill and review rules from the crew worktree for User acceptance. | User | checked @ ee0bb96 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; squash-integrate, record statistics, coordinate refresh of the installed shared skill and notification to `Project Manager:jarvis`, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; squash-integrate, record statistics, coordinate refresh of the installed shared skill and notification to `Project Manager:jarvis`, and release resources. Push only with User approval. | — | done @ 92879b8 |
 
 ## Records
 
