@@ -83,3 +83,78 @@ Need Authoring
    Walkthrough confirms ``SKILL.md`` instructs ``Quality`` to check new and
    changed Needs without blocking unchanged legacy Needs, and places no
    restriction against authors cleaning up existing Needs while touching them.
+
+.. req:: Need Authoring Requires One Independently Failable Obligation
+   :id: REQ_TD_NEED_AUTHORING_ATOMIC_OBLIGATION
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.need-authoring/SKILL.md
+
+   When defining an EARS requirement, ``syspilot.need-authoring`` shall
+   require a separate Need for each independently failable obligation, even
+   when one ``shall`` governs multiple clauses or list items.
+
+.. vc:: Quality Distinguishes Independent Obligations From a Fixed Structure
+   :id: VC_TD_NEED_AUTHORING_ATOMIC_OBLIGATION
+   :status: approved
+   :verifies: REQ_TD_NEED_AUTHORING_ATOMIC_OBLIGATION
+
+   In a Quality walkthrough of changed Needs, a requirement with one
+   ``shall`` governing two list items that can pass or fail independently is
+   rejected. A single obligation referencing a fixed structure through
+   ``:realized_by:`` or a compact optional design is accepted when the
+   reference describes that obligation rather than hiding separate ones.
+
+.. req:: Need Authoring Places Acceptance Criteria After Their Story
+   :id: REQ_TD_NEED_AUTHORING_AC_PLACEMENT
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.need-authoring/SKILL.md
+
+   When a story has new or changed acceptance criteria,
+   ``syspilot.need-authoring`` shall require each new or changed ``ac`` Need to
+   sit in the contiguous ``ac`` block immediately after the story identified by
+   ``:validates:`` (first listed when multiple); correctly colocated unchanged
+   ``ac`` Needs for that same story belong to the block, and unchanged legacy
+   criteria outside it remain non-blocking.
+
+.. vc:: Quality Checks Acceptance Criterion Placement Against Validates
+   :id: VC_TD_NEED_AUTHORING_AC_PLACEMENT
+   :status: approved
+   :verifies: REQ_TD_NEED_AUTHORING_AC_PLACEMENT
+
+   In a Quality walkthrough of changed Needs, a new or changed ``ac`` passes
+   when it sits in the contiguous ``ac`` block immediately after the story
+   named by ``:validates:`` (first listed when multiple), including when an
+   unchanged ``ac`` for that same story sits between the story and the new or
+   changed ``ac``. An unchanged legacy ``ac`` outside that block does not
+   block a new/changed ``ac`` or a changed story. A new or changed criterion
+   separated from its target story's block by a different Need or section, or
+   placed next to a different story, fails despite a valid link.
+
+.. req:: Need Authoring Places Verification Criteria After Their Parent
+   :id: REQ_TD_NEED_AUTHORING_VC_PLACEMENT
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.need-authoring/SKILL.md
+
+   When a requirement or design has new or changed verification criteria,
+   ``syspilot.need-authoring`` shall require each new or changed ``vc`` Need to
+   sit in the contiguous ``vc`` block immediately after the parent identified
+   by ``:verifies:`` (first listed when multiple); correctly colocated
+   unchanged ``vc`` Needs for that same parent belong to the block, and
+   unchanged legacy criteria outside it remain non-blocking.
+
+.. vc:: Quality Checks Verification Criterion Placement Against Verifies
+   :id: VC_TD_NEED_AUTHORING_VC_PLACEMENT
+   :status: approved
+   :verifies: REQ_TD_NEED_AUTHORING_VC_PLACEMENT
+
+   In a Quality walkthrough of changed Needs, a new or changed ``vc`` passes
+   when it sits in the contiguous ``vc`` block immediately after the parent
+   named by ``:verifies:`` (first listed when multiple), including when an
+   unchanged ``vc`` for that same parent sits between the parent and the new or
+   changed ``vc``. An unchanged legacy ``vc`` outside that block does not
+   block a new/changed ``vc`` or a changed parent. A new or changed criterion
+   separated from its target parent's block by a different Need or section, or
+   placed next to a different parent, fails despite a valid link.
