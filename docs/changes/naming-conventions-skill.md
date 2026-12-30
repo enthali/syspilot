@@ -1,8 +1,8 @@
 # Change Contract: naming-conventions-skill (K70)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew1<br>
@@ -62,13 +62,14 @@
 | 2026-12-30 22:49 +01:00 | Tester@Crew1 | Quality@Crew1 | Acceptance Testing done @ `02bfe7b`: naming-only walkthrough, absence of migration instructions, preservation boundaries, strict clean docs build, docs build tests, and full QA suite passed. Ready for Quality check. |
 | 2026-12-30 22:49 +01:00 | Quality@Crew1 | User | Checked Acceptance Testing; presenting the naming-only skill and guide for User Validation. |
 | 2026-12-30 22:49 +01:00 | Quality@Crew1 | Project Manager | User accepted K70 in chat. Integration & Closure is next; acceptance did not authorize a push. |
+| 2026-12-30 22:50 +01:00 | Project Manager | — | Squash-integrated `feature/naming-conventions-skill` (`44abf31`) into `development` as `5dbd09c` (clean 13-file merge). Recorded statistics (`.syspilot/stats/naming-conventions-skill-stat.md`: 491 calls, 1491.3 AIU, 56m 55s wall clock, 4% before / 96% from first handover to Quality; includes parallel PM window). Installed shared skill at `actor-context/syspilot/skills/syspilot.naming-conventions/SKILL.md` from `5dbd09c`, marked K70 Done, and released `Crew1` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -88,7 +89,7 @@
 | **Example Sync** | Technical Writer | Synchronize applicable `profiles/tool-dev/` artifacts and verify `profiles/generic/` remains unchanged. | Quality | checked @ b720fc1 |
 | **Acceptance Testing** | Tester | Verify rationale, examples by ontology type, descriptive AC/VC siblings, and the absence of migration instructions in the skill. Confirm preservation boundaries; rerun the strict clean docs build, docs build tests, and full QA suite. | Quality | checked @ 02bfe7b |
 | **User Validation** | Quality | Present the verified skill and updated docs from the crew worktree for User acceptance. | User | checked @ 02bfe7b |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; squash-integrate, record statistics, coordinate installation of the shared skill, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; squash-integrate, record statistics, coordinate installation of the shared skill, and release resources. Push only with User approval. | — | done @ 5dbd09c |
 
 ## Records
 
