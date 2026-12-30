@@ -1,8 +1,8 @@
 # Change Contract: retro-private-skill-sync (K82)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew1<br>
@@ -40,13 +40,14 @@
 | 2026-12-31 00:19 +01:00 | Tester@Crew1 | Quality@Crew1 | Acceptance Testing done @ `242d58c`: walkthroughs (discovery, promotion, adoption, failed-push upstream check, terminal outcomes), 3-way byte-identity, strict clean docs build, docs build tests, and full QA suite passed. Ready for Quality check. |
 | 2026-12-31 00:19 +01:00 | Quality@Crew1 | User | Checked Acceptance Testing; presenting the verified Retro skill and both specifications for User Validation. |
 | 2026-12-31 00:21 +01:00 | Quality@Crew1 | Project Manager | User accepted K82 in chat. Integration & Closure is next; acceptance did not authorize a push. |
+| 2026-12-31 00:22 +01:00 | Project Manager | — | Verified `development` stayed at `88c2c46` and all commits after checked candidate `242d58c` (`3ea30b5`, `e2af018`, `5030f27`) are pure bookkeeping in this Contract. Squash-integrated `feature/retro-private-skill-sync` (`5030f27`) into local `development` as `334442ec13f0d2d8b477e74cd6da97ec3573cfed` (8 files, +341/-15). Recorded statistics (`.syspilot/stats/retro-private-skill-sync-stat.md`: 320 calls, 645.2 AIU, 23m 08s wall clock, 4% before / 96% from first handover to Quality; includes concurrent main-checkout work). Marked K82 Done and released `Crew1` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -66,7 +67,7 @@
 | **Example Sync** | Technical Writer | Confirm `profiles/tool-dev/` and `profiles/generic/` retro artifacts remain synchronized within clone-and-own boundaries. | Quality | checked @ 8d9afbb |
 | **Acceptance Testing** | Tester | Walk through a peer creating a private skill (`Admin@Crew1` -> `Admin@Crew2` and root `Admin@`) covering shared-tier promotion vs. unauthorized-write reporting, unchanged-skill non-reload, and single-owner boundaries; confirm byte-identity across all three copies, strict clean docs build, docs build tests, and full QA suite. | Quality | checked @ 242d58c |
 | **User Validation** | Quality | Present the updated `syspilot.retro` skill and both specifications from the crew worktree for User acceptance. | User | checked @ 242d58c |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | done @ 334442e |
 
 ## Records
 
