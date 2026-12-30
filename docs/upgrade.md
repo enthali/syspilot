@@ -128,8 +128,8 @@ leave before new actors arrive, for the reason given under Pitfalls.
    knowledge in actor memory or in the project-owned levels that
    [Customization](customization.md) describes.
 7. **Replace old skills** with the selected Flight Profile's skills
-   (`profiles/tool-dev/skills/` for impact, MECE, trace, the ontology,
-   Contract statistics, Retro, and optional Needs-Check;
+   (`profiles/tool-dev/skills/` for impact, MECE, trace, the ontology, need
+   authoring, Contract statistics, Retro, and optional Needs-Check;
    `profiles/generic/skills/` for Contract statistics, Migration Map, and
    Retro). Install them under `<jarvis-actors-folder>/skills/` (default
    `.jarvis/actors/skills/`) so `.github/skills/` stays free of profile skills,

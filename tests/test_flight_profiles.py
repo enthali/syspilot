@@ -86,6 +86,7 @@ class ProfilePackageTests(unittest.TestCase):
                     "syspilot.contract-statistics",
                     "syspilot.impact-python",
                     "syspilot.mece",
+                    "syspilot.need-authoring",
                     "syspilot.needs-check",
                     "syspilot.ontology",
                     RETRO_SKILL,
@@ -243,7 +244,13 @@ class ProfilePackageTests(unittest.TestCase):
                 "Project Manager": ("../skills", {"syspilot.contract-statistics", RETRO_SKILL}),
                 "Architect": (
                     "../../skills",
-                    {"syspilot.impact-python", "syspilot.ontology", "syspilot.mece", "syspilot.trace"},
+                    {
+                        "syspilot.impact-python",
+                        "syspilot.ontology",
+                        "syspilot.mece",
+                        "syspilot.trace",
+                        "syspilot.need-authoring",
+                    },
                 ),
                 "Quality": ("../../skills", {"syspilot.mece", "syspilot.trace"}),
             },
@@ -311,6 +318,21 @@ class ProfilePackageTests(unittest.TestCase):
             value = text(skill)
             self.assertRegex(value, r"(?m)^name: syspilot\.retro$")
             self.assertIn("requirements: [REQ_TD_PROFILE_TOOL_DEV_RETRO, REQ_GEN_PROFILE_GENERIC_RETRO]", value)
+
+    def test_need_authoring_skill_is_markdown_only_and_tool_dev_scoped(self):
+        skill_dir = PROFILES / "tool-dev" / "skills" / "syspilot.need-authoring"
+        self.assertEqual(
+            {path.relative_to(skill_dir).as_posix() for path in skill_dir.rglob("*") if path.is_file()},
+            {"SKILL.md"},
+        )
+        self.assertFalse((PROFILES / "generic" / "skills" / "syspilot.need-authoring").exists())
+        self.assertFalse((ROOT / ".github" / "skills" / "syspilot.need-authoring").exists())
+        value = text(skill_dir / "SKILL.md")
+        self.assertRegex(value, r"(?m)^name: syspilot\.need-authoring$")
+        self.assertRegex(value, r"(?m)^group: authoring$")
+        self.assertIn("requirements: [REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING]", value)
+        for need_type in ("`story`", "`req`", "`design`", "`ac`", "`vc`", "`doc`"):
+            self.assertIn(need_type, value)
 
 
 class InstalledSkillTests(unittest.TestCase):

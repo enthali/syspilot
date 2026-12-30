@@ -20,7 +20,7 @@ Syspilot ships two independent clone-and-own profiles under `profiles/`:
 | **Contracts** (default: all) | 6: `contract-documents`, `change`, `update`, `release`, `process-change`, `model-considerations` | 7: same 6 plus `migration` |
 | **Role cards & seeds** | 8 role cards, 8 single-line seeds | 8 neutral role cards, 8 single-line seeds |
 | **Ontology & scaffold** | Sphinx-Needs ontology with Product Areas (`ontology.toml` + `ontology.md`), documentation build scaffold, `coding-guidelines.md` | None (only `coding-guidelines.md` starter) |
-| **Actor-Skills** | `syspilot.impact-python`, `syspilot.ontology`, `syspilot.mece`, `syspilot.trace`, `syspilot.contract-statistics`, `syspilot.retro`, optional `syspilot.needs-check` | `syspilot.contract-statistics`, `syspilot.migration-map`, `syspilot.retro` |
+| **Actor-Skills** | `syspilot.impact-python`, `syspilot.ontology`, `syspilot.need-authoring`, `syspilot.mece`, `syspilot.trace`, `syspilot.contract-statistics`, `syspilot.retro`, optional `syspilot.needs-check` | `syspilot.contract-statistics`, `syspilot.migration-map`, `syspilot.retro` |
 | **Prerequisites** | Python 3.13+, `uv`, Git, GitHub Copilot, Sphinx-Needs, Jarvis Core 0.42.0+, Jarvis Flow | Git, GitHub Copilot, Jarvis Core 0.42.0+, Jarvis Flow (helper scripts use standard-library Python 3 when invoked) |
 
 ### Which one should I pick?
