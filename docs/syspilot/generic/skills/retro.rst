@@ -2,9 +2,9 @@ Retrospective
 =============
 
 .. req:: Generic Project Manager Retro Skill
-   :id: SYSP_REQ_GEN_PROFILE_GENERIC_RETRO
+   :id: REQ_GEN_PROFILE_GENERIC_RETRO
    :status: approved
-   :implements: SYSP_US_GEN_PROFILE_GENERIC
+   :implements: US_GEN_PROFILE_GENERIC
    :realized_by: profiles/generic/skills/syspilot.retro/SKILL.md
 
    ``profiles/generic/skills/syspilot.retro/`` shall provide a Markdown-only,
@@ -79,9 +79,9 @@ Retrospective
      rules become binding only through a Process Change Contract.
 
 .. vc:: Generic Retro skill defines one-round single-crew and multi-crew Retro rules matching Tool Development
-   :id: SYSP_VC_GEN_PROFILE_GENERIC_RETRO_1
+   :id: VC_GEN_PROFILE_GENERIC_RETRO_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_PROFILE_GENERIC_RETRO
+   :verifies: REQ_GEN_PROFILE_GENERIC_RETRO
 
    Automated structural checks verify that
    ``profiles/generic/skills/syspilot.retro/`` contains ``SKILL.md`` with valid

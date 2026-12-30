@@ -174,7 +174,7 @@ class OntologySchemaTests(unittest.TestCase):
         self.assertIn("ontology.svg", page)
         self.assertNotIn("```{mermaid}", page)
         self.assertNotRegex(page, r"(?m)^\s*\.\. (?:area|story|req|design|ac|vc|doc)::")
-        self.assertNotIn("SYSP_REQ_", page)
+        self.assertNotRegex(page, r"\b(?:SYSP_)?REQ_[A-Z0-9_]+")
 
         profile_nodes, profile_edges = self._validate_svg(PROFILE / "ontology.svg")
         self.assertEqual(
@@ -452,13 +452,13 @@ class BuiltNeedsGraphTests(unittest.TestCase):
 
     def test_product_stories_are_grouped_under_product_areas(self):
         areas = {"AREA_CORE", "AREA_TOOL_DEV", "AREA_GENERIC"}
-        self.assertEqual(set(self.needs["ROOT_SYSPILOT"]["tracked_by_back"]), areas)
+        self.assertEqual(set(self.needs["ROOT"]["tracked_by_back"]), areas)
         stories = {need_id for need_id, need in self.needs.items() if need["type"] == "story"}
         grouped = set()
         for area_id in areas:
             area = self.needs[area_id]
             self.assertEqual(area["type"], "area")
-            self.assertEqual(area["tracked_by"], ["ROOT_SYSPILOT"])
+            self.assertEqual(area["tracked_by"], ["ROOT"])
             children = set(area["tracked_by_back"])
             self.assertTrue(children)
             self.assertLessEqual(children, stories)
@@ -488,22 +488,22 @@ class BuiltNeedsGraphTests(unittest.TestCase):
 
     def test_expected_verification_diet_needs_are_resolved(self):
         expected = {
-            "SYSP_REQ_TD_DEVELOPER",
-            "SYSP_REQ_TD_TESTER",
-            "SYSP_REQ_CHANGE_VERIFICATION",
-            "SYSP_REQ_TD_CODING_GUIDELINES",
-            "SYSP_VC_TD_DEVELOPER_1",
-            "SYSP_VC_TD_TESTER_1",
-            "SYSP_VC_CHANGE_VERIFICATION_1",
+            "REQ_TD_DEVELOPER",
+            "REQ_TD_TESTER",
+            "REQ_CHANGE_VERIFICATION",
+            "REQ_TD_CODING_GUIDELINES",
+            "VC_TD_DEVELOPER_1",
+            "VC_TD_TESTER_1",
+            "VC_CHANGE_VERIFICATION_1",
         }
         self.assertEqual(expected - set(self.needs), set())
 
     def test_core_requirements_have_verification_and_implementation_links(self):
         for need_id in (
-            "SYSP_REQ_TD_DEVELOPER",
-            "SYSP_REQ_TD_TESTER",
-            "SYSP_REQ_CHANGE_VERIFICATION",
-            "SYSP_REQ_TD_CODING_GUIDELINES",
+            "REQ_TD_DEVELOPER",
+            "REQ_TD_TESTER",
+            "REQ_CHANGE_VERIFICATION",
+            "REQ_TD_CODING_GUIDELINES",
         ):
             with self.subTest(need_id=need_id):
                 need = self.needs[need_id]

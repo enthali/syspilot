@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Architect
-   :id: SYSP_US_GEN_ARCHITECT
+   :id: US_GEN_ARCHITECT
    :status: approved
    :priority: mandatory
    :tags: actor, architecture, specification
@@ -18,9 +18,9 @@ User Story
    locally correct.
 
 .. ac:: Change fits the product architecture
-   :id: SYSP_AC_GEN_ARCHITECT_1
+   :id: AC_GEN_ARCHITECT_1
    :status: approved
-   :validates: SYSP_US_GEN_ARCHITECT
+   :validates: US_GEN_ARCHITECT
 
    Given an approved change intent,
    When architecture and specification work is completed,
@@ -31,10 +31,10 @@ Requirements
 ------------
 
 .. req:: Architect Role
-   :id: SYSP_REQ_GEN_ARCHITECT
+   :id: REQ_GEN_ARCHITECT
    :status: approved
-   :implements: SYSP_US_GEN_ARCHITECT
-   :specializes: SYSP_REQ_ACTOR_MODEL
+   :implements: US_GEN_ARCHITECT
+   :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/generic/actors/Architect.md
 
    The Architect shall:
@@ -49,17 +49,17 @@ Requirements
      embedding a prescribed actor workflow.
 
 .. vc:: Architect establishes a coherent specification
-   :id: SYSP_VC_GEN_ARCHITECT_1
+   :id: VC_GEN_ARCHITECT_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_ARCHITECT
+   :verifies: REQ_GEN_ARCHITECT
 
    The role card and Change Process assign architecture, specification
    applicability and first responsibility to Architect.
 
 .. vc:: Architecture evidence resolves intent into realization
-   :id: SYSP_VC_GEN_ARCHITECT_2
+   :id: VC_GEN_ARCHITECT_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_ARCHITECT
+   :verifies: REQ_GEN_ARCHITECT
 
    A completed architecture artifact links coherent intent, specifications,
    realization and checks; ambiguities have explicit decisions or escalations.

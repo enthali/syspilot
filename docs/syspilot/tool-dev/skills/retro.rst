@@ -2,9 +2,9 @@ Retrospective
 =============
 
 .. req:: Tool Development Project Manager Retro Skill
-   :id: SYSP_REQ_TD_PROFILE_TOOL_DEV_RETRO
+   :id: REQ_TD_PROFILE_TOOL_DEV_RETRO
    :status: approved
-   :implements: SYSP_US_TD_PROFILE_TOOL_DEV
+   :implements: US_TD_PROFILE_TOOL_DEV
    :realized_by: profiles/tool-dev/skills/syspilot.retro/SKILL.md
 
    ``profiles/tool-dev/skills/syspilot.retro/`` shall provide a Markdown-only
@@ -79,9 +79,9 @@ Retrospective
      rules become binding only through a Process Change Contract.
 
 .. vc:: Tool Development Retro skill defines one-round single-crew and multi-crew Retro rules
-   :id: SYSP_VC_TD_PROFILE_TOOL_DEV_RETRO_1
+   :id: VC_TD_PROFILE_TOOL_DEV_RETRO_1
    :status: approved
-   :verifies: SYSP_REQ_TD_PROFILE_TOOL_DEV_RETRO
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_RETRO
 
    Automated structural checks verify that
    ``profiles/tool-dev/skills/syspilot.retro/`` contains ``SKILL.md`` with

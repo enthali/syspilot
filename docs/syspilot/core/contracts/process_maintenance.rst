@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Process Change Example
-   :id: SYSP_US_PROCESS_MAINTENANCE
+   :id: US_PROCESS_MAINTENANCE
    :status: approved
    :priority: mandatory
    :tags: contract, process, example, adoption
@@ -20,9 +20,9 @@ User Story
    manual comparison can and cannot show.
 
 .. ac:: Adopter can follow a process-document change from its Contract
-   :id: SYSP_AC_PROCESS_MAINTENANCE_1
+   :id: AC_PROCESS_MAINTENANCE_1
    :status: approved
-   :validates: SYSP_US_PROCESS_MAINTENANCE
+   :validates: US_PROCESS_MAINTENANCE
 
    Given a project changes its own process documents,
    When it follows the Process Change example,
@@ -34,14 +34,14 @@ Requirements
 ------------
 
 .. req:: Process Change Contract Example
-   :id: SYSP_REQ_PROCESS_MAINTENANCE
+   :id: REQ_PROCESS_MAINTENANCE
    :status: approved
-   :implements: SYSP_US_PROCESS_MAINTENANCE
-   :specializes: SYSP_REQ_CONTRACT_DOCUMENTS
+   :implements: US_PROCESS_MAINTENANCE
+   :specializes: REQ_CONTRACT_DOCUMENTS
 
    Syspilot shall provide an optional Process Change example that:
 
-   - uses ``SYSP_REQ_CONTRACT_TWO_PART``, with shared Intent stating the
+   - uses ``REQ_CONTRACT_TWO_PART``, with shared Intent stating the
      process-document outcome and scope, and Operation Mode defined by the
      adopting project;
    - assigns ``Intent & Release`` to Project Manager / User, ``Changed
@@ -80,9 +80,9 @@ Requirements
    Markdown content.
 
 .. vc:: Process Change is an optional adopter Contract
-   :id: SYSP_VC_PROCESS_MAINTENANCE_1
+   :id: VC_PROCESS_MAINTENANCE_1
    :status: approved
-   :verifies: SYSP_REQ_PROCESS_MAINTENANCE
+   :verifies: REQ_PROCESS_MAINTENANCE
 
    Both profile templates use Definitions, Intent, Goals and Records, with
    the required Goal authority and separate evidence, and the
@@ -91,34 +91,34 @@ Requirements
    installed, while Syspilot still uses Change.
 
 .. vc:: Process Change consultations preserve factual authority
-   :id: SYSP_VC_PROCESS_MAINTENANCE_2
+   :id: VC_PROCESS_MAINTENANCE_2
    :status: approved
-   :verifies: SYSP_REQ_PROCESS_MAINTENANCE
+   :verifies: REQ_PROCESS_MAINTENANCE
 
    Admin's evidence enumerates affected paths and records responses and
    dispositions from each process owner and described actor, without transfer.
 
 .. vc:: Process Change review states its semantic limits
-   :id: SYSP_VC_PROCESS_MAINTENANCE_3
+   :id: VC_PROCESS_MAINTENANCE_3
    :status: approved
-   :verifies: SYSP_REQ_PROCESS_MAINTENANCE
+   :verifies: REQ_PROCESS_MAINTENANCE
 
    Quality records same-kind peers and semantic findings with all four manual
    limits; automated supporting checks are separate and claim no Markdown
    consistency guarantee from the Needs graph.
 
 .. vc:: Process Change has evidenced integration
-   :id: SYSP_VC_PROCESS_MAINTENANCE_4
+   :id: VC_PROCESS_MAINTENANCE_4
    :status: approved
-   :verifies: SYSP_REQ_PROCESS_MAINTENANCE
+   :verifies: REQ_PROCESS_MAINTENANCE
 
    Closure evidence includes the agreed integration target and actual
    integration commit.
 
 .. vc:: Process Change presents Quality's direct result
-   :id: SYSP_VC_PROCESS_MAINTENANCE_5
+   :id: VC_PROCESS_MAINTENANCE_5
    :status: approved
-   :verifies: SYSP_REQ_PROCESS_MAINTENANCE
+   :verifies: REQ_PROCESS_MAINTENANCE
 
    Quality communicates proceed and evidence directly to Project Manager before
    that actor presents the verified outcome to the User.

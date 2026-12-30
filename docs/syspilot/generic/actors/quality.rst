@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Quality
-   :id: SYSP_US_GEN_QUALITY
+   :id: US_GEN_QUALITY
    :status: approved
    :priority: mandatory
    :tags: actor, quality, review
@@ -18,9 +18,9 @@ User Story
    coherent evidence rather than the confidence of artifact producers.
 
 .. ac:: Independent quality judgment gates validation
-   :id: SYSP_AC_GEN_QUALITY_1
+   :id: AC_GEN_QUALITY_1
    :status: approved
-   :validates: SYSP_US_GEN_QUALITY
+   :validates: US_GEN_QUALITY
 
    Given the included change artifacts and their completion evidence,
    When Quality reviews the current outcome,
@@ -32,10 +32,10 @@ Requirements
 ------------
 
 .. req:: Quality Role
-   :id: SYSP_REQ_GEN_QUALITY
+   :id: REQ_GEN_QUALITY
    :status: approved
-   :implements: SYSP_US_GEN_QUALITY
-   :specializes: SYSP_REQ_ACTOR_MODEL
+   :implements: US_GEN_QUALITY
+   :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/generic/actors/Quality.md
 
    The Quality actor shall:
@@ -52,7 +52,7 @@ Requirements
      a check itself only when a recorded result cannot support its judgment,
      and record the reason;
    - review code and test changes against the project's coding guidelines
-     (``SYSP_REQ_GEN_CODING_GUIDELINES``) and name the applicable rule and the
+     (``REQ_GEN_CODING_GUIDELINES``) and name the applicable rule and the
      deviation in each finding that rests on it; and
    - keep only currently open quality issues, with each required correction
      returned to the owner of the affected artifact.

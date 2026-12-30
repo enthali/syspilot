@@ -43,7 +43,10 @@ class RoleCardStructureTests(unittest.TestCase):
                 self.assertRegex(value, r"(?m)^# .+$")
                 self.assertRegex(value, r"(?m)^\*\*Domain:\*\* .+$")
                 self.assertRegex(value, r"(?m)^## Responsibilities$")
-                self.assertNotRegex(value, r"docs/Syspilot|docs/Example|SYSP_REQ_|```\\{")
+                self.assertNotRegex(
+                    value,
+                    r"docs/Syspilot|docs/Example|SYSP_|\b(?:US|REQ|AC|VC|DOC)_[A-Z0-9_]+|```\\{",
+                )
 
     def test_changed_role_cards_and_guidelines_are_byte_identical_to_canonical(self):
         canonical_roles = ROOT / "docs" / "Syspilot Actors"
@@ -706,7 +709,10 @@ class CodingGuidelineStructureTests(unittest.TestCase):
             next(line for line in canonical.splitlines() if line.startswith("**Owner:")),
             r"^\*\*Owner: Quality\.\*\*",
         )
-        self.assertNotRegex(canonical, r"SYSP_|needs_from_toml|\.github/|profiles/")
+        self.assertNotRegex(
+            canonical,
+            r"SYSP_|\b(?:US|REQ|AC|VC|DOC)_[A-Z0-9_]+|needs_from_toml|\.github/|profiles/",
+        )
         for profile in ("tool-dev", "generic"):
             copied = ROOT / "profiles" / profile / "scaffold" / "coding-guidelines.md"
             self.assertEqual(

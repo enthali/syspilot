@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Discover Ontology-Defined Impact
-   :id: SYSP_US_TD_IMPACT_QUERY
+   :id: US_TD_IMPACT_QUERY
    :status: approved
    :priority: mandatory
    :tags: skill, impact, traceability
@@ -24,9 +24,9 @@ User Story
    not independently decide scope or replace Contract-owned judgment.
 
 .. ac:: Ontology-defined relationships inform Contract scope
-   :id: SYSP_AC_TD_IMPACT_QUERY_1
+   :id: AC_TD_IMPACT_QUERY_1
    :status: approved
-   :validates: SYSP_US_TD_IMPACT_QUERY
+   :validates: US_TD_IMPACT_QUERY
 
    Given an active project ontology declares standard or project-configured
    Sphinx-Needs link options,
@@ -40,9 +40,9 @@ Requirements
 ------------
 
 .. req:: Ontology-Driven Impact Query
-   :id: SYSP_REQ_TD_IMPACT_QUERY
+   :id: REQ_TD_IMPACT_QUERY
    :status: approved
-   :implements: SYSP_US_TD_IMPACT_QUERY
+   :implements: US_TD_IMPACT_QUERY
    :realized_by: profiles/tool-dev/skills/syspilot.impact-python/scripts/get_need_links.py
 
     The Impact Python skill shall query built Sphinx-Needs data through link
@@ -67,34 +67,34 @@ Requirements
     candidates for Contract-owned scope and evidence, not as scope authority.
 
 .. vc:: Impact Python traverses active ontology links
-   :id: SYSP_VC_TD_IMPACT_QUERY_1
+   :id: VC_TD_IMPACT_QUERY_1
    :status: approved
-   :verifies: SYSP_REQ_TD_IMPACT_QUERY
+   :verifies: REQ_TD_IMPACT_QUERY
 
     Automated fixtures discover the expected standard, configured Syspilot and
     synthetic customer-defined links for each direction and depth, without
     duplicates or unbounded cycles.
 
 .. vc:: Impact query outputs preserve the selected relationship information
-   :id: SYSP_VC_TD_IMPACT_QUERY_2
+   :id: VC_TD_IMPACT_QUERY_2
    :status: approved
-   :verifies: SYSP_REQ_TD_IMPACT_QUERY
+   :verifies: REQ_TD_IMPACT_QUERY
 
    Tree, flat and direct outputs match their expected shapes. Requested
    per-pair output names link option and direction; default output is unchanged.
 
 .. vc:: Impact query failures are explicit
-   :id: SYSP_VC_TD_IMPACT_QUERY_3
+   :id: VC_TD_IMPACT_QUERY_3
    :status: approved
-   :verifies: SYSP_REQ_TD_IMPACT_QUERY
+   :verifies: REQ_TD_IMPACT_QUERY
 
    Unknown Needs, missing or invalid ontology, missing built data and failed
    build prerequisites each produce a non-success result with a diagnostic.
 
 .. vc:: Impact guidance preserves Contract authority
-   :id: SYSP_VC_TD_IMPACT_QUERY_4
+   :id: VC_TD_IMPACT_QUERY_4
    :status: approved
-   :verifies: SYSP_REQ_TD_IMPACT_QUERY
+   :verifies: REQ_TD_IMPACT_QUERY
 
    Skill guidance matches tested discovery behavior and assigns scope decisions
    and evidence disposition to the applicable Contract.

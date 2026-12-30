@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Selectable Self-Contained Flight Profiles
-   :id: SYSP_US_FLIGHT_PROFILES
+   :id: US_FLIGHT_PROFILES
    :status: approved
    :tracked_by: AREA_CORE
 
@@ -17,9 +17,9 @@ User Story
    unused skills.
 
 .. ac:: Setup presents Flight Profile Cards for single-profile selection
-   :id: SYSP_AC_FLIGHT_PROFILES_1
+   :id: AC_FLIGHT_PROFILES_1
    :status: approved
-   :validates: SYSP_US_FLIGHT_PROFILES
+   :validates: US_FLIGHT_PROFILES
 
    Given a target repository starting Stage 1 Bootstrap, when Setup discovers
    available Flight Profiles from ``profiles/*/profile.toml`` (or an external
@@ -28,9 +28,9 @@ User Story
    ``tool-dev``) and Setup hands off to that profile's ``setup-admin.md``.
 
 .. ac:: Each Flight Profile is self-contained and extensible without Core edits
-   :id: SYSP_AC_FLIGHT_PROFILES_2
+   :id: AC_FLIGHT_PROFILES_2
    :status: approved
-   :validates: SYSP_US_FLIGHT_PROFILES
+   :validates: US_FLIGHT_PROFILES
 
    Given a new or external Flight Profile folder implementing the Flight
    Profile package interface, when Setup points to it, then Bootstrap hands
@@ -38,9 +38,9 @@ User Story
    requiring changes to Core Bootstrap.
 
 .. ac:: Profile skills stay scoped to the Actor folder instead of global skills
-   :id: SYSP_AC_FLIGHT_PROFILES_3
+   :id: AC_FLIGHT_PROFILES_3
    :status: approved
-   :validates: SYSP_US_FLIGHT_PROFILES
+   :validates: US_FLIGHT_PROFILES
 
    Given a target project installed from a Flight Profile, when its profile
    skills are installed, then they live under ``<jarvis-actors-folder>/skills/``
@@ -55,9 +55,9 @@ Requirements
 ------------
 
 .. req:: Self-Contained Flight Profile Package Interface
-   :id: SYSP_REQ_FLIGHT_PROFILE_PACKAGE
+   :id: REQ_FLIGHT_PROFILE_PACKAGE
    :status: approved
-   :implements: SYSP_US_FLIGHT_PROFILES
+   :implements: US_FLIGHT_PROFILES
    :realized_by: profiles/
 
    Every Flight Profile shall be a self-contained directory (shipped under
@@ -101,9 +101,9 @@ Requirements
    profiles unless a Contract explicitly scopes a divergence.
 
 .. vc:: Shipped Flight Profiles conform to the package interface
-   :id: SYSP_VC_FLIGHT_PROFILE_PACKAGE_1
+   :id: VC_FLIGHT_PROFILE_PACKAGE_1
    :status: approved
-   :verifies: SYSP_REQ_FLIGHT_PROFILE_PACKAGE
+   :verifies: REQ_FLIGHT_PROFILE_PACKAGE
 
    Every directory under ``profiles/`` contains a valid ``profile.toml``
    (``schema_version = 1``, ``id``, ``title``, ``summary``, ``entry``,
@@ -113,9 +113,9 @@ Requirements
    ``instructions/``, and ``skills/``.
 
 .. vc:: External Flight Profiles plug in without Core changes
-   :id: SYSP_VC_FLIGHT_PROFILE_PACKAGE_2
+   :id: VC_FLIGHT_PROFILE_PACKAGE_2
    :status: approved
-   :verifies: SYSP_REQ_FLIGHT_PROFILE_PACKAGE
+   :verifies: REQ_FLIGHT_PROFILE_PACKAGE
 
    ``profiles/bootstrap.md`` discovers shipped profiles from
    ``profiles/*/profile.toml`` without hardcoding profile-specific Stage 2
@@ -123,9 +123,9 @@ Requirements
    and entry contract.
 
 .. vc:: Declared shared Core files remain consistent across shipped profiles
-   :id: SYSP_VC_FLIGHT_PROFILE_PACKAGE_3
+   :id: VC_FLIGHT_PROFILE_PACKAGE_3
    :status: approved
-   :verifies: SYSP_REQ_FLIGHT_PROFILE_PACKAGE
+   :verifies: REQ_FLIGHT_PROFILE_PACKAGE
 
    Automated verification confirms that ``contracts/contract-documents.md``,
    ``instructions/syspilot.contract-handling.instructions.md``, and
@@ -133,9 +133,9 @@ Requirements
    ``profiles/tool-dev/`` and ``profiles/generic/``.
 
 .. req:: KISS Actor-Scoped Skill Placement And Working-Directory Root Resolution
-   :id: SYSP_REQ_ACTOR_SKILLS_PLACEMENT
+   :id: REQ_ACTOR_SKILLS_PLACEMENT
    :status: approved
-   :implements: SYSP_US_FLIGHT_PROFILES
+   :implements: US_FLIGHT_PROFILES
    :realized_by: profiles/
 
    Syspilot shall keep skill placement binary and simple (KISS): either a
@@ -173,9 +173,9 @@ Requirements
    ``actor-context`` repository, or ``.github/skills/``.
 
 .. vc:: Profile skills install under the Jarvis Actors folder without polluting workspace skills
-   :id: SYSP_VC_ACTOR_SKILLS_PLACEMENT_1
+   :id: VC_ACTOR_SKILLS_PLACEMENT_1
    :status: approved
-   :verifies: SYSP_REQ_ACTOR_SKILLS_PLACEMENT
+   :verifies: REQ_ACTOR_SKILLS_PLACEMENT
 
    Both shipped ``setup-admin.md`` Contracts install profile skills under
    ``<jarvis-actors-folder>/skills/<name>/``, install zero profile skills into
@@ -185,9 +185,9 @@ Requirements
    roles that use those skills.
 
 .. vc:: Skill scripts resolve project root from working directory and explicit override
-   :id: SYSP_VC_ACTOR_SKILLS_PLACEMENT_2
+   :id: VC_ACTOR_SKILLS_PLACEMENT_2
    :status: approved
-   :verifies: SYSP_REQ_ACTOR_SKILLS_PLACEMENT
+   :verifies: REQ_ACTOR_SKILLS_PLACEMENT
 
    Automated tests copying ``syspilot.impact-python``, ``syspilot.mece``,
    ``syspilot.trace``, and ``syspilot.contract-statistics`` to a directory

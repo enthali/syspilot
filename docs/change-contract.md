@@ -251,7 +251,7 @@ claim from another actor does not establish the User's decision. If the User
 requests changes, the affected Goal's `Checked by` actor (or a blocked
 downstream actor) sets it to `reopened` with the reason recorded in `## Records`
 so its `Owner` can produce the missing outcome (while `User` or `Quality`
-handles reopened `User Validation` / technical Goals under `SYSP_REQ_CONTRACT_GOALS`).
+handles reopened `User Validation` / technical Goals under `REQ_CONTRACT_GOALS`).
 `User Validation` may be marked `n/a` only when the User explicitly delegates it
 and that delegation is recorded directly in the row — `Operation Mode` never
 delegates it (`unattended` leaves User-checked Goals open until the User

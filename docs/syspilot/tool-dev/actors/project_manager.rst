@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Project Manager
-   :id: SYSP_US_TD_PROJECT_MANAGER
+   :id: US_TD_PROJECT_MANAGER
    :status: approved
    :priority: mandatory
    :tags: actor, strategy, change
@@ -19,9 +19,9 @@ User Story
    coordinate technical artifact owners.
 
 .. ac:: Product intent reaches a checkable outcome
-   :id: SYSP_AC_TD_PROJECT_MANAGER_1
+   :id: AC_TD_PROJECT_MANAGER_1
    :status: approved
-   :validates: SYSP_US_TD_PROJECT_MANAGER
+   :validates: US_TD_PROJECT_MANAGER
 
    Given the user agrees to pursue a product change,
    When the change progresses through its included artifacts,
@@ -32,10 +32,10 @@ Requirements
 ------------
 
 .. req:: Project Manager Role
-   :id: SYSP_REQ_TD_PROJECT_MANAGER
+   :id: REQ_TD_PROJECT_MANAGER
    :status: approved
-   :implements: SYSP_US_TD_PROJECT_MANAGER
-   :specializes: SYSP_REQ_ACTOR_MODEL
+   :implements: US_TD_PROJECT_MANAGER
+   :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Project Manager.md
 
    The Project Manager shall:
@@ -73,9 +73,9 @@ Requirements
      without a dedicated syspilot agent or prompt file.
 
 .. vc:: Project Manager governs intent and closure
-   :id: SYSP_VC_TD_PROJECT_MANAGER_1
+   :id: VC_TD_PROJECT_MANAGER_1
    :status: approved
-   :verifies: SYSP_REQ_TD_PROJECT_MANAGER
+   :verifies: REQ_TD_PROJECT_MANAGER
 
    The role card and applicable Contracts assign strategy, intent,
    initialization, Release scope and open-Change inclusion authority,
@@ -87,9 +87,9 @@ Requirements
    remains Quality's, and other technical artifacts remain with their owners.
 
 .. vc:: Project Manager records decisions with direct provenance
-   :id: SYSP_VC_TD_PROJECT_MANAGER_2
+   :id: VC_TD_PROJECT_MANAGER_2
    :status: approved
-   :verifies: SYSP_REQ_TD_PROJECT_MANAGER
+   :verifies: REQ_TD_PROJECT_MANAGER
 
    In Process Change and Migration, Project Manager presents the verified
    outcome after Quality's direct ``proceed`` judgment and evidence and

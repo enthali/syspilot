@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Tester
-   :id: SYSP_US_TD_TESTER
+   :id: US_TD_TESTER
    :status: approved
    :priority: mandatory
    :tags: actor, acceptance, testing
@@ -18,9 +18,9 @@ User Story
    before the outcome is accepted.
 
 .. ac:: Specified behavior is tested independently
-   :id: SYSP_AC_TD_TESTER_1
+   :id: AC_TD_TESTER_1
    :status: approved
-   :validates: SYSP_US_TD_TESTER
+   :validates: US_TD_TESTER
 
    Given a change with an observable outcome and specification,
    When acceptance testing is applicable,
@@ -31,10 +31,10 @@ Requirements
 ------------
 
 .. req:: Tester Role
-   :id: SYSP_REQ_TD_TESTER
+   :id: REQ_TD_TESTER
    :status: approved
-   :implements: SYSP_US_TD_TESTER
-   :specializes: SYSP_REQ_ACTOR_MODEL
+   :implements: US_TD_TESTER
+   :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Tester.md
 
    The Tester shall:
@@ -55,9 +55,9 @@ Requirements
      evidence, surfacing unclear or inconsistent specifications to their owner.
 
 .. vc:: Tester provides requirement-based black-box evidence
-   :id: SYSP_VC_TD_TESTER_1
+   :id: VC_TD_TESTER_1
    :status: approved
-   :verifies: SYSP_REQ_TD_TESTER
+   :verifies: REQ_TD_TESTER
 
    Acceptance scenarios trace to specified outcomes, cover normal, boundary
    and adverse cases through domain-organized automated requirement tests or
@@ -65,26 +65,26 @@ Requirements
    implementation knowledge.
 
 .. vc:: Tester delivers reproducible validation support
-   :id: SYSP_VC_TD_TESTER_2
+   :id: VC_TD_TESTER_2
    :status: approved
-   :verifies: SYSP_REQ_TD_TESTER
+   :verifies: REQ_TD_TESTER
 
    Applicable test evidence records the Tester's targeted and single
    full-suite gate commands and results, any adversarial walkthrough trace,
    the reproducible outcome and means for User validation.
 
 .. vc:: Tester returns specification questions to their owner
-   :id: SYSP_VC_TD_TESTER_3
+   :id: VC_TD_TESTER_3
    :status: approved
-   :verifies: SYSP_REQ_TD_TESTER
+   :verifies: REQ_TD_TESTER
 
    Unclear or inconsistent specifications have explicit questions for their
    owner rather than unowned assumptions in the test result.
 
 .. vc:: Tester follows the coding guidelines
-   :id: SYSP_VC_TD_TESTER_4
+   :id: VC_TD_TESTER_4
    :status: approved
-   :verifies: SYSP_REQ_TD_TESTER
+   :verifies: REQ_TD_TESTER
 
    The role card states the duty to follow the project's coding guidelines when
    writing or changing tests, without naming a project path.

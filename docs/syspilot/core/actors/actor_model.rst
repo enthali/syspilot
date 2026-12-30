@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Syspilot Actor Model
-   :id: SYSP_US_ACTOR_MODEL
+   :id: US_ACTOR_MODEL
    :status: approved
    :priority: mandatory
    :tags: architecture, actor, model
@@ -25,9 +25,9 @@ User Story
    Kernel; syspilot does not duplicate that behavior.
 
 .. ac:: Actor role and authority are inspectable
-   :id: SYSP_AC_ACTOR_MODEL_1
+   :id: AC_ACTOR_MODEL_1
    :status: approved
-   :validates: SYSP_US_ACTOR_MODEL
+   :validates: US_ACTOR_MODEL
 
    Given a participant inspects a Syspilot actor,
    When they follow the actor's context and public documentation,
@@ -38,9 +38,9 @@ Requirements
 ------------
 
 .. req:: Actor Model
-   :id: SYSP_REQ_ACTOR_MODEL
+   :id: REQ_ACTOR_MODEL
    :status: approved
-   :implements: SYSP_US_ACTOR_MODEL
+   :implements: US_ACTOR_MODEL
 
    Every Syspilot actor shall:
 
@@ -48,11 +48,11 @@ Requirements
      character, and perspective;
    - carry in its starter ``context.md`` the role-specific repository authority
      paths defined for its role by its Flight Profile seeds
-     (``SYSP_REQ_FLIGHT_PROFILE_PACKAGE``) as project-root-relative code spans
+     (``REQ_FLIGHT_PROFILE_PACKAGE``) as project-root-relative code spans
      that resolve to existing files, plus ``context.md``-relative Markdown
      links (``../skills/`` for root Actors, ``../../skills/`` for crew Actors)
      to any profile skills installed under ``<jarvis-actors-folder>/skills/``
-     (``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``);
+     (``REQ_ACTOR_SKILLS_PLACEMENT``);
    - obtain artifact ownership and current responsibility from the applicable
      process and Contract Document rather than from a prescribed actor
      sequence;
@@ -65,18 +65,18 @@ Requirements
      Kernel without duplicating that behavior in syspilot.
 
 .. vc:: Actor model exposes role and process authority
-   :id: SYSP_VC_ACTOR_MODEL_1
+   :id: VC_ACTOR_MODEL_1
    :status: approved
-   :verifies: SYSP_REQ_ACTOR_MODEL
+   :verifies: REQ_ACTOR_MODEL
 
    Each public role card identifies domain, responsibilities, character and
    perspective. Its instructions are project-neutral and express required
    behavior positively.
 
 .. vc:: Actor starter context resolves its canonical authority paths
-   :id: SYSP_VC_ACTOR_MODEL_2
+   :id: VC_ACTOR_MODEL_2
    :status: approved
-   :verifies: SYSP_REQ_ACTOR_MODEL
+   :verifies: REQ_ACTOR_MODEL
 
    Each actor's starter ``context.md`` contains the project-root-relative
    repository code-span paths defined for its role (and, when installed from a
@@ -84,18 +84,18 @@ Requirements
    ``<jarvis-actors-folder>/skills/``), each resolving to an existing file.
 
 .. vc:: Actor authority preserves the kernel boundary
-   :id: SYSP_VC_ACTOR_MODEL_3
+   :id: VC_ACTOR_MODEL_3
    :status: approved
-   :verifies: SYSP_REQ_ACTOR_MODEL
+   :verifies: REQ_ACTOR_MODEL
 
    Role cards derive artifact authority from Contracts, not an actor sequence,
    and leave memory, messaging, escalation and culture to the Jarvis Kernel.
 
 .. req:: Always-Worktree Crew Topology And Single-Window Discipline
-   :id: SYSP_REQ_ACTOR_WORKTREES
+   :id: REQ_ACTOR_WORKTREES
    :status: approved
-   :implements: SYSP_US_ACTOR_MODEL
-   :specializes: SYSP_REQ_ACTOR_MODEL
+   :implements: US_ACTOR_MODEL
+   :specializes: REQ_ACTOR_MODEL
 
    Syspilot shall operate on an always-worktree crew topology with no separate
    Single Flight Crew mode:
@@ -130,9 +130,9 @@ Requirements
      Actors edit files across worktrees.
 
 .. vc:: Root and worktree crew topology uses eight role cards and Resource Mutex
-   :id: SYSP_VC_ACTOR_WORKTREES_1
+   :id: VC_ACTOR_WORKTREES_1
    :status: approved
-   :verifies: SYSP_REQ_ACTOR_WORKTREES
+   :verifies: REQ_ACTOR_WORKTREES
 
    The main checkout hosts two root Actors (``Project Manager`` and ``Admin``)
    on the integration branch; ``Research@Lab`` runs in
@@ -144,9 +144,9 @@ Requirements
    members never acquire their own crew lock.
 
 .. vc:: Single-main-window rule and stale-buffer caution are documented
-   :id: SYSP_VC_ACTOR_WORKTREES_2
+   :id: VC_ACTOR_WORKTREES_2
    :status: approved
-   :verifies: SYSP_REQ_ACTOR_WORKTREES
+   :verifies: REQ_ACTOR_WORKTREES
 
    Process and user documentation state the single-main-VS-Code-window rule
    (never open a worktree as a separate window for shared messaging/locking)

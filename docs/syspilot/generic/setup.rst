@@ -6,9 +6,9 @@ Bootstrap selects and transfers the profile without performing these
 installation steps.
 
 .. req:: Generic Profile Lean Stage 2 Admin Setup
-   :id: SYSP_REQ_GEN_PROFILE_GENERIC_SETUP
+   :id: REQ_GEN_PROFILE_GENERIC_SETUP
    :status: approved
-   :implements: SYSP_US_GEN_PROFILE_GENERIC
+   :implements: US_GEN_PROFILE_GENERIC
    :realized_by: profiles/generic/setup-admin.md
 
    ``profiles/generic/setup-admin.md`` shall continue from the Bootstrap
@@ -76,7 +76,7 @@ installation steps.
      description states all three elements, and otherwise stopping with a
      concrete blocker naming the missing element(s) without editing or
      recreating a held resource), writing each created Actor's
-     rendered single-line seed per ``SYSP_REQ_GEN_PROFILE_GENERIC_PACKAGE`` into
+     rendered single-line seed per ``REQ_GEN_PROFILE_GENERIC_PACKAGE`` into
      its ``context.md`` while preserving pre-existing Actors' memory (replacing
      a Bootstrap-created ``Admin``'s temporary Bootstrap context with the
      rendered ``generic`` ``Admin`` seed once
@@ -105,9 +105,9 @@ installation steps.
      or offering changes occur).
 
 .. vc:: Generic Setup omits Python, uv, Sphinx-Needs, and ontology steps
-   :id: SYSP_VC_GEN_PROFILE_GENERIC_SETUP_1
+   :id: VC_GEN_PROFILE_GENERIC_SETUP_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_PROFILE_GENERIC_SETUP
+   :verifies: REQ_GEN_PROFILE_GENERIC_SETUP
 
    ``profiles/generic/setup-admin.md`` uses the single-part standard Contract
    format (header, inline ``## Definitions``, ``## Handover log``,
@@ -117,9 +117,9 @@ installation steps.
    Sphinx-Needs Documentation build Oracle.
 
 .. vc:: Generic Setup persists profile metadata and Actor-scoped skills
-   :id: SYSP_VC_GEN_PROFILE_GENERIC_SETUP_2
+   :id: VC_GEN_PROFILE_GENERIC_SETUP_2
    :status: approved
-   :verifies: SYSP_REQ_GEN_PROFILE_GENERIC_SETUP
+   :verifies: REQ_GEN_PROFILE_GENERIC_SETUP
 
    ``profiles/generic/setup-admin.md`` records ``flight_profile = "generic"``
    in ``.syspilot/project.toml``, runs preflight (including ``git check-ignore``
@@ -142,12 +142,12 @@ installation steps.
    ``jarvis_core_createActor`` (legacy alias ``jarvis_createActor``; checking
    deferred tools before blocking, with root-only manual fallback and
    ``exception-only`` onboarding consent for pre-existing Actors) with
-   rendered seeds matching ``SYSP_REQ_GEN_PROFILE_GENERIC_PACKAGE``.
+   rendered seeds matching ``REQ_GEN_PROFILE_GENERIC_PACKAGE``.
 
 .. vc:: Generic Setup handoff matches ontology-free completion
-   :id: SYSP_VC_GEN_PROFILE_GENERIC_SETUP_3
+   :id: VC_GEN_PROFILE_GENERIC_SETUP_3
    :status: approved
-   :verifies: SYSP_REQ_GEN_PROFILE_GENERIC_SETUP
+   :verifies: REQ_GEN_PROFILE_GENERIC_SETUP
 
    ``profiles/generic/setup-admin.md`` integrates into ``{integration branch}``
    before sending ``Installation complete, welcome to this project`` to

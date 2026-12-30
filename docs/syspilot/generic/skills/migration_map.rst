@@ -2,9 +2,9 @@ Migration Map
 =============
 
 .. req:: Generic Actor-Scoped Migration Map Skill
-   :id: SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP
+   :id: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP
    :status: approved
-   :implements: SYSP_US_GEN_PROFILE_GENERIC
+   :implements: US_GEN_PROFILE_GENERIC
    :realized_by: profiles/generic/skills/syspilot.migration-map/SKILL.md
 
    ``profiles/generic/skills/syspilot.migration-map/`` shall provide an
@@ -17,7 +17,7 @@ Migration Map
    - **CLI and root resolution:**
      ``python "$skill/scripts/migration_map.py" <map-json> [--project-root
      <path>] [--format {markdown,json}] [--require-done]``, defaulting project
-     root to ``Path.cwd()`` (``SYSP_REQ_ACTOR_SKILLS_PLACEMENT``);
+     root to ``Path.cwd()`` (``REQ_ACTOR_SKILLS_PLACEMENT``);
    - **Input validation:** ``<map-json>`` shall be a JSON object with a
      non-empty ``"units"`` list where each unit defines a unique non-empty
      string ``"id"``, a string or non-empty string list ``"source"``, a string
@@ -73,9 +73,9 @@ Migration Map
      malformed input.
 
 .. vc:: Migration map script computes deterministic waves, SCCs, status, and errors
-   :id: SYSP_VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_1
+   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_1
    :status: approved
-   :verifies: SYSP_REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP
+   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP
 
    Automated tests in ``tests/test_flight_profiles.py`` verify
    ``migration_map.py`` across multi-wave DAGs, mutual-dependency cycle SCCs,

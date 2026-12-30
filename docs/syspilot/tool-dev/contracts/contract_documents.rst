@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Contract Documents
-   :id: SYSP_US_TD_CONTRACT_DOCUMENTS
+   :id: US_TD_CONTRACT_DOCUMENTS
    :status: approved
    :priority: mandatory
    :tags: process, contract, collaboration
@@ -25,9 +25,9 @@ User Story
    version control preserves how that state evolved.
 
 .. ac:: Participants can determine the valid process state
-   :id: SYSP_AC_TD_CONTRACT_DOCUMENTS_1
+   :id: AC_TD_CONTRACT_DOCUMENTS_1
    :status: approved
-   :validates: SYSP_US_TD_CONTRACT_DOCUMENTS
+   :validates: US_TD_CONTRACT_DOCUMENTS
 
    Given participants inspect a Contract Document during or after a process,
    When they determine what is valid, who must act, and whether the process can
@@ -39,9 +39,9 @@ Contract Structure & Two-Part Rules
 -----------------------------------
 
 .. req:: Contract Document Structure And Single Rule Source
-   :id: SYSP_REQ_TD_CONTRACT_DOCUMENTS
+   :id: REQ_TD_CONTRACT_DOCUMENTS
    :status: approved
-   :implements: SYSP_US_TD_CONTRACT_DOCUMENTS
+   :implements: US_TD_CONTRACT_DOCUMENTS
    :realized_by: profiles/tool-dev/contracts/contract-documents.md
 
    A Contract Document shall be the durable shared state of a goal-driven
@@ -68,9 +68,9 @@ Contract Structure & Two-Part Rules
    shall be defined by individual Contracts, not the Contract Document method.
 
 .. vc:: Contract method distinguishes shared Intent from accountable Goals
-   :id: SYSP_VC_TD_CONTRACT_DOCUMENTS_1
+   :id: VC_TD_CONTRACT_DOCUMENTS_1
    :status: approved
-   :verifies: SYSP_REQ_TD_CONTRACT_DOCUMENTS
+   :verifies: REQ_TD_CONTRACT_DOCUMENTS
 
    ``contract-documents.md`` defines the shared method rules once, places
    ``## Intent`` (only ``**Intent:**`` and ``**Oracle:**``) immediately before
@@ -82,10 +82,10 @@ Contract Structure & Two-Part Rules
    without duplicating shared rules or procedural workflow prose.
 
 .. req:: Contract Goals, Ownership And Status Invalidation
-   :id: SYSP_REQ_TD_CONTRACT_GOALS
+   :id: REQ_TD_CONTRACT_GOALS
    :status: approved
-   :implements: SYSP_US_TD_CONTRACT_DOCUMENTS
-   :specializes: SYSP_REQ_TD_CONTRACT_DOCUMENTS
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :specializes: REQ_TD_CONTRACT_DOCUMENTS
    :realized_by: profiles/tool-dev/contracts/contract-documents.md
 
    Every Contract shall express its deliverables and gates in one ``## Goals``
@@ -127,9 +127,9 @@ Contract Structure & Two-Part Rules
    (``Checked by: —``) is ``done @ <sha>``.
 
 .. vc:: Goals table enforces single ownership and asymmetric status authority
-   :id: SYSP_VC_TD_CONTRACT_GOALS_1
+   :id: VC_TD_CONTRACT_GOALS_1
    :status: approved
-   :verifies: SYSP_REQ_TD_CONTRACT_GOALS
+   :verifies: REQ_TD_CONTRACT_GOALS
 
    The ``## Goals`` table uses ``Goal | Owner | Oracle | Checked by | Status``
    as the sole ownership declaration; each Goal produces its own result (an
@@ -142,9 +142,9 @@ Contract Structure & Two-Part Rules
    set ``reopened`` with a recorded reason.
 
 .. vc:: Closure requires all active Goals checked and User-gate presentation
-   :id: SYSP_VC_TD_CONTRACT_GOALS_2
+   :id: VC_TD_CONTRACT_GOALS_2
    :status: approved
-   :verifies: SYSP_REQ_TD_CONTRACT_GOALS
+   :verifies: REQ_TD_CONTRACT_GOALS
 
    Scope widening reopens affected Goals, after ``done @ <sha>`` the ``Owner``
    hands off directly to ``Checked by`` (even when ``Checked by`` owns no
@@ -155,10 +155,10 @@ Contract Structure & Two-Part Rules
    recorded closure evidence.
 
 .. req:: Contract Current State, Records And Handover Log
-   :id: SYSP_REQ_TD_CONTRACT_STATE
+   :id: REQ_TD_CONTRACT_STATE
    :status: approved
-   :implements: SYSP_US_TD_CONTRACT_DOCUMENTS
-   :specializes: SYSP_REQ_TD_CONTRACT_DOCUMENTS
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :specializes: REQ_TD_CONTRACT_DOCUMENTS
    :realized_by: profiles/tool-dev/contracts/contract-documents.md
 
    A Contract shall retain durable current state and ``## Records`` (inspectable
@@ -187,9 +187,9 @@ Contract Structure & Two-Part Rules
    and ``User`` (who may authorize additional rounds, adjust scope, or abort).
 
 .. vc:: Contract state replaces stale fields, retains resolved findings, and bounds append-only history
-   :id: SYSP_VC_TD_CONTRACT_STATE_1
+   :id: VC_TD_CONTRACT_STATE_1
    :status: approved
-   :verifies: SYSP_REQ_TD_CONTRACT_STATE
+   :verifies: REQ_TD_CONTRACT_STATE
 
    Blockers and stale facts are replaced in place, ``## Records`` holds only
    durable facts/outcomes, ``### Findings & Final Approval`` uses the uniform
@@ -202,10 +202,10 @@ Contract Structure & Two-Part Rules
    and ``Current responsibility`` remains authoritative.
 
 .. req:: Two-Part Multi-Instance Contracts And Compactness Boundary
-   :id: SYSP_REQ_TD_CONTRACT_TWO_PART
+   :id: REQ_TD_CONTRACT_TWO_PART
    :status: approved
-   :implements: SYSP_US_TD_CONTRACT_DOCUMENTS
-   :specializes: SYSP_REQ_TD_CONTRACT_DOCUMENTS
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :specializes: REQ_TD_CONTRACT_DOCUMENTS
    :realized_by: profiles/tool-dev/contracts/contract-documents.md
 
    Every multi-instance Contract kind (canonical and Flight Profile templates,
@@ -237,9 +237,9 @@ Contract Structure & Two-Part Rules
    ``.github/instructions/jarvis-*.instructions.md`` shall remain untouched.
 
 .. vc:: Multi-instance Contract templates link Part 1 and omit duplicated prose
-   :id: SYSP_VC_TD_CONTRACT_TWO_PART_1
+   :id: VC_TD_CONTRACT_TWO_PART_1
    :status: approved
-   :verifies: SYSP_REQ_TD_CONTRACT_TWO_PART
+   :verifies: REQ_TD_CONTRACT_TWO_PART
 
    Each consolidated multi-instance canonical and Flight Profile Contract opens
    with a reference to ``contract-documents.md``, keeps Part 1 ``## Definitions``
@@ -250,9 +250,9 @@ Contract Structure & Two-Part Rules
    ``**Assigned crew:**`` and ``## Resources`` in execution Contracts.
 
 .. vc:: Compacted instruction and Contracts preserve invariants and leave Jarvis files untouched
-   :id: SYSP_VC_TD_CONTRACT_TWO_PART_2
+   :id: VC_TD_CONTRACT_TWO_PART_2
    :status: approved
-   :verifies: SYSP_REQ_TD_CONTRACT_TWO_PART
+   :verifies: REQ_TD_CONTRACT_TWO_PART
 
    ``.github/instructions/syspilot.contract-handling.instructions.md`` retains
    ``applyTo: "**"`` and every binding handoff, ACK, consultation, blocker, and
@@ -264,15 +264,15 @@ Model Considerations Contract
 -----------------------------
 
 .. req:: Model Considerations Contract
-   :id: SYSP_REQ_TD_MODEL_CONSIDERATIONS
+   :id: REQ_TD_MODEL_CONSIDERATIONS
    :status: approved
-   :implements: SYSP_US_TD_CONTRACT_DOCUMENTS, SYSP_US_FLIGHT_PROFILES
-   :specializes: SYSP_REQ_TD_CONTRACT_DOCUMENTS
+   :implements: US_TD_CONTRACT_DOCUMENTS, US_FLIGHT_PROFILES
+   :specializes: REQ_TD_CONTRACT_DOCUMENTS
    :realized_by: profiles/tool-dev/contracts/model-considerations.md
 
    ``profiles/tool-dev/contracts/model-considerations.md`` (clone-and-own under
-   ``SYSP_REQ_FLIGHT_PROFILE_PACKAGE`` and specializing
-   ``SYSP_REQ_MODEL_CONSIDERATIONS``) shall provide a two-part
+   ``REQ_FLIGHT_PROFILE_PACKAGE`` and specializing
+   ``REQ_MODEL_CONSIDERATIONS``) shall provide a two-part
    ``Model Considerations`` Contract, listed in the
    profile's ``contracts/index.md`` and ``profile.toml`` ``contracts``
    inventory and installed at
@@ -311,9 +311,9 @@ Model Considerations Contract
      ``scaffold/model-considerations.md``.
 
 .. vc:: Model Considerations separates refresh Intent from Decision and Agent files
-   :id: SYSP_VC_TD_MODEL_CONSIDERATIONS_1
+   :id: VC_TD_MODEL_CONSIDERATIONS_1
    :status: approved
-   :verifies: SYSP_REQ_TD_MODEL_CONSIDERATIONS
+   :verifies: REQ_TD_MODEL_CONSIDERATIONS
 
    ``profiles/tool-dev/contracts/model-considerations.md`` is listed in
    ``profiles/tool-dev/contracts/index.md`` and ``profiles/tool-dev/profile.toml`` ``contracts``

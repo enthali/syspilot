@@ -376,14 +376,28 @@ def _iter_id_tokens(text: str, pattern: re.Pattern[str]):
         yield match.group(1)
 
 
+def _iter_exact_known_ids(text: str, all_ids: set[str]):
+    """Yield exact standalone tokens present in all_ids (handles bare IDs like ROOT)."""
+    for match in re.finditer(r"(?<![A-Za-z0-9_/\\*])([A-Z][A-Z0-9_]*)(?![A-Za-z0-9_*])", text):
+        after = text[match.end() :]
+        if re.match(r"^(?:\.[A-Za-z]|[/\\])", after):
+            continue
+        token = match.group(1)
+        if token in all_ids:
+            yield token
+
+
 def extract_impact_references(
     impact_text: str,
     sorted_prefixes: list[str],
+    all_ids: set[str] | None = None,
 ) -> tuple[set[str], set[str]]:
     """Extract (exact_ids, wildcard_tokens) from the first column of the ### Impact table.
 
     Prose outside the table and non-first columns are ignored so literal examples
-    such as ``PREFIX_*`` do not trigger false violations.
+    such as ``PREFIX_*`` do not trigger false violations. Exact IDs present in
+    ``all_ids`` are recognized even without a trailing suffix after a declared
+    ontology prefix.
     """
     exact_ids: set[str] = set()
     wildcards: set[str] = set()
@@ -404,6 +418,9 @@ def extract_impact_references(
             wildcards.add(wildcard)
         for token in _iter_id_tokens(cleaned, exact_id_re):
             if not token.endswith("_"):
+                exact_ids.add(token)
+        if all_ids:
+            for token in _iter_exact_known_ids(cleaned, all_ids):
                 exact_ids.add(token)
 
     return exact_ids, wildcards
@@ -468,16 +485,17 @@ def check_contract(
     wildcards: set[str] = set()
     impact_text = find_section(sections, "Impact")
     if impact_text is not None:
-        exact_ids, wildcards = extract_impact_references(impact_text, sorted_prefixes)
+        exact_ids, wildcards = extract_impact_references(impact_text, sorted_prefixes, all_ids)
         for token in sorted(exact_ids):
-            if not has_declared_prefix(token, sorted_prefixes):
-                violations.append(
-                    f"{token}: impact-unknown-prefix: prefix is not declared in the active ontology"
-                )
-            elif token not in all_ids:
-                violations.append(
-                    f"{token}: impact-missing-id: Need ID not found in base or head snapshots"
-                )
+            if token not in all_ids:
+                if not has_declared_prefix(token, sorted_prefixes):
+                    violations.append(
+                        f"{token}: impact-unknown-prefix: prefix is not declared in the active ontology"
+                    )
+                else:
+                    violations.append(
+                        f"{token}: impact-missing-id: Need ID not found in base or head snapshots"
+                    )
         for wildcard in sorted(wildcards):
             stem = wildcard[:-1]
             if not has_declared_prefix(stem, sorted_prefixes):

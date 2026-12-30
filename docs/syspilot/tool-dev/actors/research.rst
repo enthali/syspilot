@@ -5,7 +5,7 @@ User Story
 ----------
 
 .. story:: Research
-   :id: SYSP_US_TD_RESEARCH
+   :id: US_TD_RESEARCH
    :status: approved
    :priority: mandatory
    :tags: actor, research, evidence
@@ -18,9 +18,9 @@ User Story
    models, tools, ecosystems, or feasibility.
 
 .. ac:: Uncertain question receives decision-ready evidence
-   :id: SYSP_AC_TD_RESEARCH_1
+   :id: AC_TD_RESEARCH_1
    :status: approved
-   :validates: SYSP_US_TD_RESEARCH
+   :validates: US_TD_RESEARCH
 
    Given a material question that cannot yet be specified reliably,
    When Research completes the investigation,
@@ -31,10 +31,10 @@ Requirements
 ------------
 
 .. req:: Research Role
-   :id: SYSP_REQ_TD_RESEARCH
+   :id: REQ_TD_RESEARCH
    :status: approved
-   :implements: SYSP_US_TD_RESEARCH
-   :specializes: SYSP_REQ_ACTOR_MODEL
+   :implements: US_TD_RESEARCH
+   :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Research.md
 
    The Research actor shall:
@@ -50,17 +50,17 @@ Requirements
      by another actor.
 
 .. vc:: Research returns evidence without taking decision ownership
-   :id: SYSP_VC_TD_RESEARCH_1
+   :id: VC_TD_RESEARCH_1
    :status: approved
-   :verifies: SYSP_REQ_TD_RESEARCH
+   :verifies: REQ_TD_RESEARCH
 
    Research evidence identifies the question and sources, separates verified
    facts from uncertainty, and retains decision-relevant negative results.
 
 .. vc:: Research findings leave the product decision with its owner
-   :id: SYSP_VC_TD_RESEARCH_2
+   :id: VC_TD_RESEARCH_2
    :status: approved
-   :verifies: SYSP_REQ_TD_RESEARCH
+   :verifies: REQ_TD_RESEARCH
 
    The role card and completed findings identify the receiving decision owner
    without assigning that product decision to Research.
