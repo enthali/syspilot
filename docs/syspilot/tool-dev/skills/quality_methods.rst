@@ -47,27 +47,12 @@ Requirements
    :implements: US_TD_QUALITY_METHODS
    :realized_by: profiles/tool-dev/skills/syspilot.mece/SKILL.md
 
-   The MECE skill shall analyze an object recorded as impacted against its
-   comparable peers, where a comparable peer is an object of the same type in
-   the project's active ontology:
-
-   - discover the peer set through supporting script output for at least two
-     caller-selected scopes, namely peers declared in the same source
-     document and all peers of that type;
-   - report the selected scope and the exact discovered peer set, so the
-     coverage of the analysis is inspectable and reproducible;
-   - assess complete item coverage, overlapping or duplicated obligation,
-     contradiction, missing coverage, ambiguous partitioning, and
-     responsibility-boundary collision within that peer set;
-   - read object types and source locations from the active ontology and the
-     project's built specification data, rather than assuming Syspilot type
-     names or a fixed specification level; and
-   - state the limits of the analysis when peer data is incomplete or
-     unavailable, instead of reporting an empty result as a clean outcome.
-
-   The skill shall remain read-only with respect to versioned artifacts and
-   the applicable Contract. It reports findings and shall not correct
-   artifacts, decide scope, or transfer responsibility.
+   When invoked on an impacted object, ``syspilot.mece`` shall remain
+   read-only and assess its exact, deterministically discovered same-type peer
+   set (``same-document`` or all-type scope from the active ontology and built
+   Needs) for overlap, contradiction, missing coverage, ambiguous partitioning,
+   and boundary collisions, explicitly stating data limits when peer data is
+   incomplete.
 
 .. vc:: MECE reports a deterministic peer set and coverage findings
    :id: VC_TD_MECE_ANALYSIS_1
@@ -108,34 +93,14 @@ Requirements
    :implements: US_TD_QUALITY_METHODS
    :realized_by: profiles/tool-dev/skills/syspilot.trace/SKILL.md
 
-   The Trace skill shall analyze the declared relationships of an object
-   recorded as impacted:
+   When invoked on an impacted object, ``syspilot.trace`` shall remain
+   read-only, reuse ``REQ_TD_IMPACT_QUERY`` traversal to the requested depth,
+   report exact observed link names, directions, and unresolved targets without
+   inferring requiredness or completeness, and separately assess linked-content
+   consistency (including untouched and same-type links).
 
-   - traverse that object's relationships to a caller-selected depth, so a
-     review can inspect direct neighbors only or dependencies to a second,
-     third, fourth, or deeper degree;
-   - obtain that traversal from the ontology-driven discovery realized for
-     ``REQ_TD_IMPACT_QUERY``, so depth handling, de-duplication, and cycle
-     protection retain a single verified implementation;
-   - report observed link names and directions from the project's configured
-     Sphinx-Needs links and exported Needs data, including unresolved targets,
-     without requiring Syspilot type-pair metadata;
-   - not infer missing required links, graph completeness, or the semantic
-     correctness of same-type links from observed type pairs;
-   - assess whether each linked object's content remains semantically
-     consistent with the analyzed object, including relationships that exist
-     but were not touched by the change under review; and
-   - report the examined depth and the exact relationship neighborhood it
-     evaluated, including unresolved targets, so the analysis is
-     reproducible.
-
-   The skill shall remain read-only with respect to versioned artifacts and
-   the applicable Contract. It reports findings and shall not correct
-   artifacts, decide scope, or transfer responsibility.
-
-   Reporting an absent relationship as a defect requires an explicit
-   requiredness rule. That is outside this capability unless a future Contract
-   explicitly includes it.
+   Flagging an absent link as a defect requires an explicit requiredness rule
+   outside this capability.
 
 .. vc:: Trace reports a depth-bounded typed relationship assessment
    :id: VC_TD_TRACE_ANALYSIS_1

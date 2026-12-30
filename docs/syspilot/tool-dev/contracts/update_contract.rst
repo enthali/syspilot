@@ -8,10 +8,28 @@ Update Contract
    :specializes: REQ_UPDATE_CONTRACT
    :realized_by: profiles/tool-dev/contracts/update.md
 
-   Tool Development shall supply its own ``contracts/update.md`` with the
-   shared Update structure, listed in ``profile.toml`` and the Contract
-   registry. Its delta and revalidation account for the installed ontology,
-   specification checks and tooling when affected.
+   The ``tool-dev`` profile shall ship its own ``contracts/update.md`` using
+   the shared two-part Update structure, registered in ``profile.toml`` and the
+   Contract registry.
+
+.. req:: Tool Development Update Revalidation Scope
+   :id: REQ_TD_PROFILE_TOOL_DEV_UPDATE_REVALIDATION
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/contracts/update.md
+
+   When affected, ``profiles/tool-dev/contracts/update.md`` shall account for
+   the installed ontology, specification checks, and tooling in delta and
+   revalidation.
+
+.. vc:: Update delta and revalidation cover ontology, spec checks, and tooling
+   :id: VC_TD_PROFILE_TOOL_DEV_UPDATE_2
+   :status: approved
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_UPDATE_REVALIDATION
+
+   When an update touches ontology, specification checks, or tooling,
+   ``profiles/tool-dev/contracts/update.md`` records their delta and
+   revalidation scope.
 
 .. vc:: Tool Development registers its reviewed Update Contract
    :id: VC_TD_PROFILE_TOOL_DEV_UPDATE_1

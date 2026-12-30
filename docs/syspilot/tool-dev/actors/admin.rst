@@ -39,49 +39,27 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Admin.md
 
-   The Admin actor shall:
+   The ``Admin`` actor shall own assigned tools, repository infrastructure
+   (root ``Admin`` repo-wide + crew worktrees + mutex pool; ``Admin@<crew>``
+   worktree-scoped), troubleshooting, and assigned process documents, confirming
+   infrastructure/CI/workflow claims directly rather than from Needs-only
+   inference.
 
-   - own the tools and repository infrastructure assigned by the applicable
-     process, including build, test, and documentation tooling, workflow and
-     CI definitions, and repository conflicts, with root ``Admin`` owning
-     repo-wide infrastructure, crew worktree creation/decommissioning and the
-     Jarvis Resource Mutex pool, and crew ``Admin@<crew>`` owning
-     worktree-scoped tools, environment and execution infrastructure;
-   - troubleshoot tool and repository problems that arise outside the
-     development flow and return the project to a working state;
-   - own process documents when an applicable process assigns them;
-   - confirm claims about workflow, CI, and packaging infrastructure against
-     that infrastructure rather than inferring them from Needs-only impact
-     results;
-   - own release workflow definitions as tooling, meaning job and step wiring,
-     runners, and dependencies, treat Project Manager (as Release process
-     owner) as mandatory consultee on every change to them, and preserve
-     independent Quality review of workflow and gate changes;
-   - act as first receiver as ``Admin@<crew>`` after the User checks
-     ``Release start``, owning ``Change inventory``, ``Version``, and Change
-     archiving (``git mv`` to
-     ``docs/changes/v{version}/`` before preflight), ``Infrastructure impact``
-     and revalidation trigger assessment, ``Preflight``, and ``Publication``
-     (form R, review the full P-to-R diff with Quality, tag and push,
-     workflow monitoring, post-tag evidence and next-release environment
-     baseline);
-   - supply workflow/preflight comparison, last successful run evidence and
-     stale-evidence paths and environment changes when a release relies on
-     workflow runs from a different platform;
-   - own the ``Decision`` and ``Agent files`` Goals when assigned the Model
-     Considerations Contract (``REQ_MODEL_CONSIDERATIONS``); apply the
-     chosen model assignments only after the User checks the Decision;
-   - continue pristine Setup after refreshing its context, role card and
-     Bootstrap record, verifying the committed Handover entry, Setup Decision
-     Records and Admin Setup record under ``REQ_SETUP_ADMIN_TRANSFER``, and committing its
-     acknowledgement in the Stage 2 record before executing Stage 2 as its
-     sole executor; and
-   - leave release notes and user-facing documentation with the Technical
-     Writer, release verification and independent review with Quality, release
-     process ownership, release-gate content, workflow-gate acceptance
-     decisions, scope and open-Change inclusion authority, and closure with
-     the Project Manager, and
-     code and unit verification with the Developer.
+.. req:: Admin Contract-Specific Duties And Boundaries
+   :id: REQ_TD_ADMIN_CONTRACT_DUTIES
+   :status: approved
+   :implements: US_TD_ADMIN
+   :realized_by: profiles/tool-dev/actors/Admin.md
+
+   Where assigned a Release, Setup, or Model Considerations Contract,
+   ``Admin`` shall execute its assigned duties (Release: inventory, version,
+   archiving, infrastructure/revalidation assessment, preflight, publication,
+   workflow wiring with ``Project Manager`` as mandatory consultee; Setup:
+   context/role/Bootstrap refresh and committed acknowledgement before Stage 2;
+   Model Considerations: ``Decision`` and ``Agent files`` after User check)
+   while leaving release notes/docs with ``Technical Writer``, review with
+   ``Quality``, Release scope/gate/closure with ``Project Manager``, and code
+   with ``Developer``.
 
 .. vc:: Admin owns tool and infrastructure state with evidence
    :id: VC_TD_ADMIN_1
@@ -102,7 +80,7 @@ Requirements
 .. vc:: Admin acknowledges Setup in the transferred record
    :id: VC_TD_ADMIN_3
    :status: approved
-   :verifies: REQ_TD_ADMIN
+   :verifies: REQ_TD_ADMIN_CONTRACT_DUTIES
 
    The role card requires context, role and Bootstrap record refresh, checks
    of the committed Handover entry, Setup Decision Records and Admin Setup
@@ -112,7 +90,7 @@ Requirements
 .. vc:: Admin executes release preflight, archiving, and publication while preserving gate authority
    :id: VC_TD_ADMIN_4
    :status: approved
-   :verifies: REQ_TD_ADMIN
+   :verifies: REQ_TD_ADMIN_CONTRACT_DUTIES
 
    Release Contract evidence assigns inventory preparation, version, archiving,
    infrastructure/revalidation assessment, preflight, publication, and workflow

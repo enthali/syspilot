@@ -7,23 +7,26 @@ Tool Development Ontology
    :implements: US_TD_PROFILE_TOOL_DEV
    :realized_by: profiles/tool-dev/ontology/ontology.toml
 
-   ``profiles/tool-dev/ontology/`` shall hold the project-ready Sphinx-Needs
-   ontology installed by ``tool-dev`` Setup when a target repository has no
-   existing ontology. ``ontology.toml`` shall declare the eight Need types
-   ``root``, ``area``, ``story``, ``req``, ``design``, ``ac``, ``vc``, and ``doc``, the
-   statuses ``draft``, ``approved``, ``implemented``, ``verified``, and
-   ``deprecated``, the extra option ``realized_by``, and the 8 directed extra
-   links ``tracked_by``, ``relates_to``, ``implements``, ``specializes``,
-   ``details``, ``validates``, ``verifies``, and ``includes``, with no
-   Syspilot-only metadata or paths.
+   ``profiles/tool-dev/ontology/ontology.toml`` shall define the project-ready,
+   Syspilot-neutral eight-type Sphinx-Needs ontology (``root``, ``area``,
+   ``story``, ``req``, ``design``, ``ac``, ``vc``, ``doc``), statuses,
+   ``realized_by`` option, and eight directed extra links installed when a
+   target repository has no existing ontology.
 
-   ``ontology.md`` shall be a hand-written MyST Markdown page describing the
-   types, statuses, links, and options, including a hand-written SVG diagram of
-   the link structure (with ``<title>``, ``<desc>``, one named ``<g>`` group
-   per node, and real ``<text>`` labels, legible in light and dark themes,
-   loading no external resources), and containing zero Sphinx-Needs directives
-   or cross-reference markup so it builds strictly with zero warnings in a
-   target project.
+   ``profiles/tool-dev/ontology/ontology.toml`` is the single source for the
+   exact schema entries; this requirement does not duplicate them inline.
+
+.. req:: Tool Development Ontology Reference Page
+   :id: REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY_PAGE
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/ontology/ontology.md
+
+   ``profiles/tool-dev/ontology/ontology.md`` shall be a hand-written,
+   Needs-markup-free MyST page documenting the ontology's types, statuses,
+   links, and options with a self-contained hand-written SVG link diagram
+   (``<title>``, ``<desc>``, named ``<g>`` node groups, ``<text>`` labels,
+   light/dark legible, zero external resources) that builds with zero warnings.
 
 .. vc:: Tool Development ontology schema matches the eight-type SDD model
    :id: VC_TD_PROFILE_TOOL_DEV_ONTOLOGY_1
@@ -38,7 +41,7 @@ Tool Development Ontology
 .. vc:: Tool Development ontology page renders cleanly without Needs markup
    :id: VC_TD_PROFILE_TOOL_DEV_ONTOLOGY_2
    :status: approved
-   :verifies: REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_ONTOLOGY_PAGE
 
    ``profiles/tool-dev/ontology/ontology.md`` includes a hand-written SVG link
    diagram (with ``<title>``, ``<desc>``, named node groups, and ``<text>``

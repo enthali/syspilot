@@ -37,17 +37,11 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Research.md
 
-   The Research actor shall:
-
-   - investigate material questions that do not yet fit specification-driven
-     work, including model viability, tool behavior, ecosystem changes, and
-     feasibility;
-   - ground findings in inspectable evidence and distinguish verified facts
-     from assumptions and remaining uncertainty;
-   - retain relevant negative results and dead ends when they affect a later
-     decision; and
-   - return decision-ready findings without making the product decision owned
-     by another actor.
+   When investigating material uncertainty outside specification-driven work,
+   ``Research`` shall ground findings in inspectable evidence, separate verified
+   facts from uncertainty, retain decision-relevant negative results, and
+   return decision-ready findings without making the receiving owner's product
+   decision.
 
 .. vc:: Research returns evidence without taking decision ownership
    :id: VC_TD_RESEARCH_1

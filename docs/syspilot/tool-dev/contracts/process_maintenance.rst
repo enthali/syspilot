@@ -40,52 +40,43 @@ Requirements
    :specializes: REQ_TD_CONTRACT_DOCUMENTS
    :realized_by: profiles/tool-dev/contracts/process-change.md
 
-   Syspilot shall provide an optional Process Change example that:
+   The ``tool-dev`` profile shall ship an optional two-part
+   ``profiles/tool-dev/contracts/process-change.md`` (per
+   ``REQ_TD_CONTRACT_TWO_PART``, instances at
+   ``docs/changes/process-change-{name}.md`` unless overridden) assigning
+   ``Intent & Release``, ``Changed process documents`` (``Admin`` / ``Quality``),
+   ``User Validation`` (``Project Manager`` / ``User``), and
+   ``Integration & Closure`` (``Project Manager`` / ``—``).
 
-   - uses ``REQ_TD_CONTRACT_TWO_PART``, with shared Intent stating the
-     process-document outcome and scope, and Operation Mode defined by the
-     adopting project;
-   - assigns ``Intent & Release`` to Project Manager / User, ``Changed
-     process documents`` to Admin / Quality, ``User Validation`` to Project
-     Manager / User, and ``Integration & Closure`` to Project Manager / ``—``
-     (administrative completion at ``done @ <sha>``); artifact work requires a
-     checked start Goal;
-   - enumerates included templates, registry, role cards, governing instructions
-     and skills, assigning changed process documents to Admin;
-   - requires Admin's recorded consultation and disposition with every affected
-     process owner and, for changed role cards, the described actor, without
-     transferring responsibility;
-   - records the User-agreed integration target and requires integration
-     commit evidence in Records at closure;
-   - requires Quality's same-kind peer comparison for duplication, overlap,
-     contradiction, missing coverage and responsibility collision, recording
-     peer set, evidence, findings and limits;
-   - states that the reviewer enumerates peers manually, unlisted peers are
-     unexamined, reading-based judgments may differ, and a clean result applies
-     only to listed peers;
-   - records build, link, schema and mechanical inventories separately as
-     supporting checks, not proof of semantic consistency;
-   - gains adopter authority only when installed, requires Change and Contract
-     Documents, and appears in an adopting registry only after installation; and
-   - names the Project Manager as the actor that presents the verified outcome
-     after Quality's direct ``proceed`` judgment and evidence.
+   ``profiles/tool-dev/contracts/process-change.md`` is the single source for
+   the template wording; Syspilot itself continues to use Change.
 
-   The template shall live at ``profiles/tool-dev/contracts/process-change.md``;
-   its concrete instances
-   shall use ``docs/changes/process-change-{name}.md`` unless the adopting
-   project explicitly selects another location, and Setup shall list it in the
-   adopting project's contract registry when selected. Syspilot's own
-   process changes shall continue through Change; its Needs graph covers
-   specification and realization links, while Quality's review verifies
-   Markdown content.
+.. req:: Process Change Consultations Preserve Ownership
+   :id: REQ_TD_PROCESS_MAINTENANCE_EXECUTION
+   :status: approved
+   :implements: US_TD_PROCESS_MAINTENANCE
+   :realized_by: profiles/tool-dev/contracts/process-change.md
+
+   When a Process Change Contract is used, ``Admin`` shall record consultations
+   with affected process owners without transferring responsibility.
+
+.. req:: Process Change Manual Peer Review States Limits
+   :id: REQ_TD_PROCESS_MAINTENANCE_REVIEW
+   :status: approved
+   :implements: US_TD_PROCESS_MAINTENANCE
+   :realized_by: profiles/tool-dev/contracts/process-change.md
+
+   When a Process Change Contract is used, ``Quality`` shall compare same-kind
+   peers manually, explicitly stating the four manual-comparison limits and
+   recording automated checks separately.
 
 .. vc:: Process Change is an optional adopter Contract
    :id: VC_TD_PROCESS_MAINTENANCE_1
    :status: approved
    :verifies: REQ_TD_PROCESS_MAINTENANCE
 
-   Both profile templates use Definitions, Intent, Goals and Records, with
-   the required Goal authority and separate evidence, and the
+   ``profiles/tool-dev/contracts/process-change.md`` uses Definitions, Intent,
+   Goals and Records, with the required Goal authority, separate evidence, and
    instance pattern ``docs/changes/process-change-{name}.md``; links target
    only Contract Documents and Change. Adopter registries list it only when
    installed, while Syspilot still uses Change.
@@ -93,7 +84,7 @@ Requirements
 .. vc:: Process Change consultations preserve factual authority
    :id: VC_TD_PROCESS_MAINTENANCE_2
    :status: approved
-   :verifies: REQ_TD_PROCESS_MAINTENANCE
+   :verifies: REQ_TD_PROCESS_MAINTENANCE_EXECUTION
 
    Admin's evidence enumerates affected paths and records responses and
    dispositions from each process owner and described actor, without transfer.
@@ -101,7 +92,7 @@ Requirements
 .. vc:: Process Change review states its semantic limits
    :id: VC_TD_PROCESS_MAINTENANCE_3
    :status: approved
-   :verifies: REQ_TD_PROCESS_MAINTENANCE
+   :verifies: REQ_TD_PROCESS_MAINTENANCE_REVIEW
 
    Quality records same-kind peers and semantic findings with all four manual
    limits; automated supporting checks are separate and claim no Markdown

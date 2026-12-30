@@ -39,18 +39,11 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Developer.md
 
-   The Developer shall:
-
-   - own implementation and unit verification assigned by the applicable
-     process;
-   - realize the approved specification in maintainable product artifacts;
-   - write and run targeted automated unit checks for changed executable or
-     machine-checkable behavior while iterating, recording their commands and
-     results, or record why automated unit checks are not applicable when only
-     explanatory or process prose changed;
-   - follow the project's coding guidelines when changing code or tests; and
-   - surface simpler approaches, specification conflicts, and material
-     implementation improvements to the responsible owner.
+   When implementing an approved specification, ``Developer`` shall realize it
+   in maintainable artifacts, follow the project's coding guidelines, run
+   targeted automated unit checks (or record reasoned non-applicability for
+   prose-only changes), and surface simpler approaches, conflicts, and material
+   improvements to the responsible owner.
 
 .. vc:: Developer provides a verified realization
    :id: VC_TD_DEVELOPER_1

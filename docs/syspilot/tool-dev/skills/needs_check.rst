@@ -7,120 +7,131 @@ Needs-Check Oracle
    :implements: US_TD_PROFILE_TOOL_DEV
    :realized_by: profiles/tool-dev/skills/syspilot.needs-check/SKILL.md
 
-   ``profiles/tool-dev/skills/syspilot.needs-check/`` shall provide an optional,
-   read-only Actor-Skill for verifying that Needs changed on a feature branch
-   agree with the active Change Contract. It shall exist in
-   ``profiles/tool-dev/`` only (``profiles/generic/`` uses no Sphinx-Needs),
-   consist of ``SKILL.md`` (YAML frontmatter ``name: syspilot.needs-check``,
-   ``group: verification``, ``description``, and ``requirements``) and
-   ``scripts/check_contract_needs.py`` (Python standard library only, invoking
-   ``git`` and ``sphinx`` only when prebuilt ``needs.json`` inputs are not
-   supplied), and be referenced conditionally (only when installed) from the
-   ``Quality`` and ``Tester`` starter seeds so installations omitting the
-   optional skill carry no broken expectation.
+   The ``tool-dev`` profile shall ship
+   ``profiles/tool-dev/skills/syspilot.needs-check/`` (``SKILL.md`` plus
+   stdlib-only ``scripts/check_contract_needs.py``, absent from ``generic``) as
+   an optional, read-only oracle referenced conditionally (only when installed)
+   from ``Quality`` and ``Tester`` starter seeds.
 
-   The script shall resolve the target repository root from ``Path.cwd()`` (or
-   ``--project-root``) and accept ``--contract PATH`` (defaulting to
-   ``docs/changes/<name>.md`` on branch ``feature/<name>``), ``--base REF``
-   (default ``development``), ``--mode {after-validation,verification-only}``
-   (default ``after-validation``), ``--ontology PATH`` (defaulting to the
-   static literal ``needs_from_toml`` string in ``docs/conf.py`` inspected via
-   ``ast`` without executing configuration, matching
-   ``REQ_TD_IMPACT_QUERY``), and paired ``--base-needs`` / ``--head-needs``
-   files (requiring ``--contract`` and skipping Git worktrees and Sphinx
-   builds). It shall carry zero hardcoded Jarvis paths, ontology paths, or
-   Need ID prefixes.
+   ``SKILL.md`` and ``scripts/check_contract_needs.py`` are the single source
+   for exact CLI flags and diagnostic wording.
 
-   The script shall read ``[[needs.types]]`` prefixes and ``[[needs.statuses]]``
-   names dynamically from the active ontology TOML without hardcoding any
-   project namespace prefix (such as ``ACME_``). It shall recognize a Need ID
-   token as matching the active ontology when it either starts with a declared
-   type ``prefix`` (for example ``AREA_TOOL_DEV`` or ``REQ_FOO``) or contains
-   ``_<prefix>`` at an underscore segment boundary (for example
-   ``ACME_REQ_FOO`` when ``req`` declares ``prefix = "REQ_"``). It shall
-   validate that ``needs.json`` contains a mapping of JSON object Need records
-   (failing with exit code ``2`` rather than dropping malformed entries), detect
-   changed Needs as IDs new in ``head`` or whose ``status`` or ``content``
-   differs from ``base`` (ignoring link-only changes), and enforce:
+.. req:: Needs-Check Resolves Root And Loads Active Ontology Dynamically
+   :id: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_INPUTS
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.needs-check/scripts/check_contract_needs.py
 
-   - **Exit codes:** ``0`` when no rule is violated, ``1`` when at least one
-     rule is violated (printing sorted ``<ID>: <rule>: <detail>`` lines to
-     ``stdout``), and ``2`` when the check cannot run (printing diagnostics to
-     ``stderr``, including missing/unreadable Contract, missing ``## Goals``
-     table or ``Status`` column, missing/invalid ontology or non-literal
-     ``needs_from_toml`` without ``--ontology``, malformed ``needs.json`` or
-     non-object Need records, non-``feature/*`` branch without ``--contract``,
-     incomplete ``--base-needs``/``--head-needs``/``--contract`` flags, or
-     failed Git/Sphinx prerequisites).
-   - **Impact references and coverage (both modes):** the authoritative source
-     of Impact references is the first column (``Artifact or Need``) of the
-     ``### Impact`` Markdown table (prose outside the table and text in
-     ``Disposition``/``Rationale``/``Commit`` columns are ignored so literal
-     examples such as ``PREFIX_*`` do not trigger false violations). Token
-     extraction shall handle trailing sentence punctuation (such as ``.``,
-     ``,``, ``;``, ``:``, ``)``, ``]``, and backticks) and recognize exact
-     Need IDs present in ``base | head`` (such as a bare graph root ID) as
-     whole tokens even when the ID does not carry a trailing suffix after a
-     declared type ``prefix``, without hardcoding any specific ID. Every
-     extracted exact
-     uppercase Need ID token must exist in ``base | head`` (distinguishing a
-     token matching no declared ontology prefix from a missing Need ID). Every
-     extracted wildcard family reference ending in ``*`` must match a declared
-     ontology prefix (leading or segment-bounded ``_<prefix>``) and match at
-     least one Need ID in ``base | head``. Conversely, every changed Need ID
-     in ``head`` must be covered by an exact ID or matching wildcard in the
-     ``### Impact`` table's ``Artifact or Need`` column.
-   - **Type-to-status mapping (both modes):** changed ``story``, ``req``,
-     ``design`` (and ``spec`` if present in a custom ontology) require status
-     ``implemented`` or ``verified``; changed ``ac`` and ``vc`` require status
-     ``approved`` or ``verified``, and must be ``verified`` if named in any
-     ``### Verification`` row (recognized by the same segment-aware prefix rule
-     or exact membership in ``base | head``) or ``approved`` otherwise.
-     Structural/document types (``root``, ``area``, ``doc``) and unmapped custom
-     types are checked for Impact existence and coverage without an assumed
-     status lifecycle.
-   - **Target mode ``after-validation`` (default):** unless the ``User
-     Validation`` row in ``## Goals`` is waived (``n/a (<reason>)`` with a
-     non-empty reason and no nested parentheses; bare ``n/a``, empty
-     ``n/a ()``, and nested parentheses are rejected), every changed ``story``
-     must be named in a ``User``-owned ``### Verification`` row, and every
-     changed ``story`` or ``ac`` named in a ``User``-owned row must have an
-     ``Outcome`` starting with ``accepted`` (case-insensitive) plus
-     ``User Validation`` status ``checked @ <sha>`` (7 to 40 lowercase hex
-     characters).
-   - **Target mode ``verification-only``:** applies the same Impact, wildcard,
-     type-to-status, and Verification-row ``ac``/``vc`` checks without requiring
-     changed ``story`` Needs in ``User``-owned rows, ``accepted`` User
-     outcomes, or ``checked @ <sha>`` on ``User Validation`` (supporting
-     verification-only Changes between User Validations).
+   When checking a Contract, ``check_contract_needs.py`` shall resolve the
+   project root (``Path.cwd()`` or ``--project-root``) and load Need type
+   prefixes and statuses dynamically from the active ontology TOML without
+   hardcoded project prefixes.
 
-.. vc:: Needs-check oracle enforces dynamic ontology, wildcards, coverage, and exit codes
+.. req:: Needs-Check Reports Deterministic Exit Codes And Streams
+   :id: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_EXIT_CODES
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.needs-check/scripts/check_contract_needs.py
+
+   When concluding a run, ``check_contract_needs.py`` shall exit ``0`` when
+   clean, ``1`` on rule violations (sorted ``stdout``), or ``2`` on unusable
+   inputs or prerequisites (``stderr``).
+
+.. req:: Needs-Check Verifies Impact Reference Resolution And Changed-Need Coverage
+   :id: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_IMPACT
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.needs-check/scripts/check_contract_needs.py
+
+   In both modes, ``check_contract_needs.py`` shall extract exact IDs
+   (including whole-token IDs such as bare ``ROOT``) and ``*`` wildcards solely
+   from the first column (``Artifact or Need``) of ``### Impact``, requiring
+   every extracted reference to resolve in ``base | head`` and every changed
+   Need (new, or changed ``status``/``content``, ignoring link-only edits) to
+   be covered.
+
+.. req:: Needs-Check Enforces Type-To-Status Mapping
+   :id: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_STATUSES
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.needs-check/scripts/check_contract_needs.py
+
+   In both modes, ``check_contract_needs.py`` shall require changed ``story``,
+   ``req``, ``design``, and ``spec`` Needs to hold ``implemented`` or
+   ``verified``, changed ``ac`` and ``vc`` Needs to hold ``verified`` if named
+   in ``### Verification`` or ``approved`` otherwise, and structural, doc, or
+   unmapped types to have ``### Impact`` coverage only.
+
+.. req:: Needs-Check Separates After-Validation And Verification-Only Modes
+   :id: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_MODES
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.needs-check/scripts/check_contract_needs.py
+
+   Where ``--mode`` is ``after-validation`` (default),
+   ``check_contract_needs.py`` shall additionally enforce ``User``-owned
+   ``### Verification`` rows for changed ``story`` Needs, ``accepted``
+   outcomes for User-named ``story``/``ac`` Needs, and ``User Validation``
+   ``checked @ <sha>`` (7–40 lowercase hex) or ``n/a (<reason>)`` (non-empty,
+   no nested parentheses); ``verification-only`` shall omit those ``User
+   Validation`` checks.
+
+.. vc:: Needs-check skill package is standalone, optional, and absent from generic
    :id: VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_1
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK
 
    Automated tests copying ``syspilot.needs-check`` outside the repository
-   verify ``SKILL.md`` frontmatter, ``Path.cwd()``/``--project-root`` root
-   resolution, dynamic ontology prefix loading against both a synthetic
-   non-Jarvis ontology and real project-namespaced IDs (``<NS>_<PREFIX>_...``
-   with no hardcoded namespace prefix), table-first-column ``### Impact``
-   extraction (ignoring prose examples such as ``PREFIX_*`` while catching
-   missing exact and wildcard references before sentence punctuation),
-   omitted changed-Need detection, changed-Need detection ignoring link-only
-   edits, and exit codes ``0``, ``1``, and ``2`` (including malformed non-object
-   Need records in ``needs.json``) with diagnostics.
+   verify valid ``SKILL.md`` frontmatter, stdlib-only execution of
+   ``scripts/check_contract_needs.py``, absence from ``profiles/generic/``,
+   and conditional references from ``Quality`` and ``Tester`` starter seeds.
+
+.. vc:: Needs-check resolves root and loads active ontology dynamically
+   :id: VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_3
+   :status: approved
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_INPUTS
+
+   Tests verify ``Path.cwd()``/``--project-root`` resolution and dynamic
+   loading of Need type prefixes and statuses against both a synthetic
+   non-Jarvis ontology and project-namespaced IDs without hardcoded prefixes.
+
+.. vc:: Needs-check reports deterministic exit codes and output streams
+   :id: VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_6
+   :status: approved
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_EXIT_CODES
+
+   Tests verify exit codes ``0`` (clean), ``1`` (rule violations sorted on
+   ``stdout``), and ``2`` (``stderr`` for malformed ``needs.json``/non-object
+   Need records, missing ``## Goals``/``Status``, incomplete paired arguments,
+   or non-``feature/*`` branch without ``--contract``).
+
+.. vc:: Needs-check extracts first-column Impact references and checks coverage
+   :id: VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_4
+   :status: approved
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_IMPACT
+
+   Tests verify first-column ``### Impact`` extraction (including bare ``ROOT``,
+   trailing punctuation, and ``*`` wildcards), ignoring prose outside that
+   column, catching unresolved references, detecting omitted changed Needs, and
+   ignoring link-only edits.
+
+.. vc:: Needs-check enforces type-to-status mapping
+   :id: VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_5
+   :status: approved
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_STATUSES
+
+   Tests cover mismatched ``story``/``req``/``design``/``spec`` statuses,
+   ``ac``/``vc`` Verification-row cross-checks (``verified`` when named,
+   ``approved`` otherwise), and structural/doc/unmapped types requiring
+   ``### Impact`` coverage only.
 
 .. vc:: Needs-check oracle separates after-validation and verification-only modes
    :id: VC_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_2
    :status: approved
-   :verifies: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK_MODES
 
-   Automated and adversarial tests exercise both ``--mode after-validation``
-   and ``--mode verification-only`` across fixtures covering mismatched
-   ``story``/``req``/``design``/``ac``/``vc`` statuses, Verification-row
-   ``ac``/``vc`` cross-checks, ``n/a (<reason>)`` waiver acceptance versus
-   rejection of bare ``n/a``, empty ``n/a ()``, and nested parentheses,
-   ``checked @ <sha>`` length/format expectations, unaccepted or
-   unvalidated ``User`` rows (failing in ``after-validation``, passing in
-   ``verification-only``), and malformed Contracts missing ``## Goals`` or
-   ``Status``.
+   Automated and adversarial tests exercise ``after-validation`` and
+   ``verification-only`` across unaccepted or unvalidated ``User`` rows
+   (failing in ``after-validation``, passing in ``verification-only``),
+   ``checked @ <sha>`` format checks, and acceptance of ``n/a (<reason>)``
+   versus rejection of bare ``n/a``, empty ``n/a ()``, and nested parentheses.

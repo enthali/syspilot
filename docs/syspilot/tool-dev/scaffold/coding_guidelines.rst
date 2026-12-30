@@ -7,21 +7,14 @@ Coding Guidelines
    :implements: US_TD_QUALITY
    :realized_by: profiles/tool-dev/scaffold/coding-guidelines.md
 
-   Each shipped profile shall provide a project-neutral coding guidelines
-   starter so contributors and reviewers can cite the same rules. Setup
-   preserves an existing project page; the adopter owns its installed copy:
+   The ``tool-dev`` profile shall ship a project-neutral, Needs-markup-free
+   ``profiles/tool-dev/scaffold/coding-guidelines.md`` opening with Quality
+   ownership (changed only with User agreement; anyone may propose) and
+   numbered citable rules as the single authoritative rule source, preserved
+   when a target already has its own page.
 
-   - the page opens with an ownership statement that names Quality as owner,
-     states that Quality changes the guidelines only after agreement with the
-     User, and states that anyone can propose a change;
-   - the page states its rules as numbered items, so that a review finding can
-     cite one rule by number; the page is the authoritative source of the
-     rules, and no other artifact restates them;
-   - contributors follow the guidelines whenever they change code or tests,
-     whether or not their starter context mentions them;
-   - the shipped starter contains no Needs markup and no reference to a
-     Syspilot folder, Need, tool or process, so either profile can copy it
-     unchanged into an adopting project.
+   Contributors follow the installed guidelines when changing code or tests
+   regardless of whether their starter context mentions them.
 
 .. vc:: Guidelines page is visible, owned and citable
    :id: VC_TD_CODING_GUIDELINES_1

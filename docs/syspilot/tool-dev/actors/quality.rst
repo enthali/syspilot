@@ -38,21 +38,11 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Quality.md
 
-   The Quality actor shall:
-
-   - independently review all applicable artifacts and evidence without
-     producing the artifacts it judges;
-   - evaluate the current outcome holistically against its intent,
-     specifications, verification, and process contract;
-   - apply horizontal coverage analysis and relationship analysis to the
-     objects the applicable Contract records as impacted, and record the
-     selected scope, evidence, findings, and limits of both methods;
-   - record a current ``proceed`` or ``blocked`` judgment;
-   - review the commands and results that artifact owners recorded, executing
-     a check itself only when a recorded result cannot support its judgment,
-     and record the reason;
-   - review code and test changes against the project's coding guidelines
-     (``REQ_TD_CODING_GUIDELINES``) and name the applicable rule and the
-     deviation in each finding that rests on it; and
-   - keep only currently open quality issues, with each required correction
-     returned to the owner of the affected artifact.
+   When reviewing a Change or Release, ``Quality`` shall independently evaluate
+   the complete current outcome against intent, specs, coding guidelines
+   (``REQ_TD_CODING_GUIDELINES``, citing rule and deviation), and contract
+   obligations without producing judged artifacts, apply horizontal coverage and
+   relationship analyses to impacted objects, review recorded evidence before
+   running checks (recording any insufficiency reason), and record a current
+   ``proceed`` or ``blocked`` judgment listing only open issues returned to
+   their owners.

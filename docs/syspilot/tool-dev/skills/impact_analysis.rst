@@ -45,26 +45,25 @@ Requirements
    :implements: US_TD_IMPACT_QUERY
    :realized_by: profiles/tool-dev/skills/syspilot.impact-python/scripts/get_need_links.py
 
-    The Impact Python skill shall query built Sphinx-Needs data through link
-    options declared by the project's active ontology:
+   When queried for a Need ID, ``syspilot.impact-python`` shall traverse
+   standard ``links``/``links_back`` and every ``[[needs.extra_links]]`` option
+   declared in the active ontology (default ``needs_from_toml``, overridable via
+   ``--ontology``) in the requested direction and depth, returning
+   de-duplicated, cycle-safe tree, flat, direct, or opt-in typed relationship
+   output.
 
-    - read every ``option`` from ``[[needs.extra_links]]`` in the active
-       ontology and traverse its ``<option>`` and ``<option>_back`` fields;
-    - continue to traverse Sphinx-Needs standard ``links`` and ``links_back``;
-    - use the project's configured ontology where practical, while permitting
-       an explicit ontology-path option whose default is the project baseline;
-    - support incoming, outgoing, or combined traversal to a caller-selected
-       depth, with nested tree, flat ID list, and direct-link output modes;
-    - de-duplicate Need IDs reached through multiple link options while
-       preserving cycle protection;
-    - report, on request, the link option and direction that connects each
-      traversed pair, so a consumer that evaluates relationship types does not
-      require a second traversal implementation; and
-    - fail explicitly for an unknown Need, missing or invalid ontology, missing
-       built Needs data, or an unusable build prerequisite.
+   Query results supply candidate scope and traceability evidence; the
+   applicable Contract retains scope authority.
 
-    Skill guidance shall match tested behavior and treat query results as
-    candidates for Contract-owned scope and evidence, not as scope authority.
+.. req:: Impact Query Failure Diagnostics
+   :id: REQ_TD_IMPACT_QUERY_ERRORS
+   :status: approved
+   :implements: US_TD_IMPACT_QUERY
+   :realized_by: profiles/tool-dev/skills/syspilot.impact-python/scripts/get_need_links.py
+
+   If a Need, ontology, built Needs data, or build prerequisite is missing or
+   invalid, then ``syspilot.impact-python`` shall fail with a non-zero exit code
+   and a diagnostic message.
 
 .. vc:: Impact Python traverses active ontology links
    :id: VC_TD_IMPACT_QUERY_1
@@ -86,7 +85,7 @@ Requirements
 .. vc:: Impact query failures are explicit
    :id: VC_TD_IMPACT_QUERY_3
    :status: approved
-   :verifies: REQ_TD_IMPACT_QUERY
+   :verifies: REQ_TD_IMPACT_QUERY_ERRORS
 
    Unknown Needs, missing or invalid ontology, missing built data and failed
    build prerequisites each produce a non-success result with a diagnostic.

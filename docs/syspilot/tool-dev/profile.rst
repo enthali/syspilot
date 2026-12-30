@@ -73,56 +73,19 @@ Requirements
    :implements: US_TD_PROFILE_TOOL_DEV
    :realized_by: profiles/tool-dev/profile.toml
 
-   ``profiles/tool-dev/`` shall be the default shipped Flight Profile for
-   Specification-Driven Development of software tools (prime examples: VS Code
-   extensions, CLI tools, libraries), replacing the former ``docs/Example
-   Actors/``, ``docs/Example Contracts/``, ``docs/Example Ontology/``, and
-   ``docs/Example Actor Memory Seeds/`` folders. It shall contain:
+   ``profiles/tool-dev/`` shall ship a self-contained Sphinx-Needs Flight
+   Profile containing ``profile.toml``, ``profile.md``, ``setup-admin.md``,
+   ``actors/`` (8 neutral role cards + ``index.md``), ``seeds/`` (8
+   single-line seeds + ``index.md`` with ``{skills relpath}`` Markdown links
+   for required skills and conditional code spans for optional
+   ``syspilot.needs-check``), ``contracts/`` (6 flat two-part Contracts +
+   ``index.md``), ``instructions/syspilot.contract-handling.instructions.md``,
+   ``scaffold/`` (``docs-build.py``, ``requirements.txt``,
+   ``coding-guidelines.md``), and ``skills/`` (8 Actor-Skills).
 
-   - ``profile.toml`` (``id = "tool-dev"``, ``title = "Tool Development"``,
-     ``entry = "setup-admin.md"``, ``card = "profile.md"``, and ``contracts``
-     listing its installable Contracts) and ``profile.md``
-     (Flight Profile Card describing intended use, prime examples,
-     Sphinx-Needs SDD method, roles, Contracts, skills including
-     ``syspilot.retro``, prerequisites, and boundaries);
-   - ``setup-admin.md`` realizing the Stage 2 Sphinx-Needs Admin Setup rules
-     and writing ``flight_profile = "tool-dev"`` into ``.syspilot/project.toml``;
-   - ``actors/`` with ``index.md`` and 8 neutral Role Cards (``Project
-     Manager``, ``Architect``, ``Developer``, ``Tester``, ``Technical
-     Writer``, ``Quality``, ``Research``, ``Admin``) carrying no Syspilot-only
-     paths or project names;
-   - ``seeds/`` with one single-line starter memory seed per Role Card plus
-     ``index.md``, using project-root-relative code spans
-     ``{role card path}``, ``{contract registry path}`` (Project Manager), and
-     ``{coding guidelines path}`` (Developer, Tester, Quality) for repository
-     files, plus ``context.md``-relative Markdown links
-     ``[<name>]({skills relpath}/<name>/SKILL.md)`` (``{skills relpath}`` =
-     ``../skills`` for root Actors and ``../../skills`` for crew Actors;
-     read-only references to shared ``<jarvis-actors-folder>/skills/``) for
-     profile skills (Project Manager: ``syspilot.contract-statistics``,
-     ``syspilot.retro``; Architect: ``syspilot.impact-python``,
-     ``syspilot.ontology``, ``syspilot.mece``, ``syspilot.trace``,
-     ``syspilot.need-authoring``; Quality:
-     ``syspilot.mece``, ``syspilot.trace``, ``syspilot.need-authoring``, and
-     conditional optional ``syspilot.needs-check``; Tester: conditional
-     optional ``syspilot.needs-check``);
-   - ``contracts/`` with ``index.md`` preamble and flat Contracts
-     (``contract-documents.md``, ``change.md``, ``release.md``,
-     ``process-change.md``, ``model-considerations.md`` per
-     ``REQ_MODEL_CONSIDERATIONS``, and ``update.md`` per
-     ``REQ_TD_PROFILE_TOOL_DEV_UPDATE``) using ``{integration branch}`` and
-     ``{release branch}`` placeholders in ``change.md`` and ``release.md``;
-   - ``instructions/syspilot.contract-handling.instructions.md``;
-   - ``scaffold/`` containing ``docs-build.py``, ``requirements.txt``, and
-     ``coding-guidelines.md``;
-   - ``skills/`` containing Python-script skills
-     ``syspilot.contract-statistics``, ``syspilot.impact-python``,
-     ``syspilot.ontology``, ``syspilot.mece``, ``syspilot.trace``, and the
-     optional ``syspilot.needs-check`` oracle
-     (``REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``) with working-directory root
-     resolution (``REQ_ACTOR_SKILLS_PLACEMENT``), plus Markdown-only
-     ``syspilot.retro`` (``REQ_TD_PROFILE_TOOL_DEV_RETRO``) and
-     ``syspilot.need-authoring`` (``REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING``).
+   ``profiles/tool-dev/profile.toml`` and its sibling directories are the
+   single source for the exact file list; this requirement does not duplicate
+   role-by-role descriptions owned by the linked skill and role Requirements.
 
 .. vc:: Tool Development package layout, seeds, and neutral content are complete
    :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_1

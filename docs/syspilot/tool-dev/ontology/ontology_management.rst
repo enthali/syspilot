@@ -45,21 +45,11 @@ Requirements
    :implements: US_TD_ONTOLOGY_MANAGEMENT
    :realized_by: profiles/tool-dev/skills/syspilot.ontology/SKILL.md
 
-   The Ontology skill shall explain the active project ontology, the one
-   bound through ``needs_from_toml``, without naming a fixed path or a fixed
-   type list, including:
-
-   - the separation between Sphinx-Needs configuration under ``[needs]`` and
-     optional syspilot-specific metadata under ``[syspilot]``;
-   - the configured Need types, statuses, extra options, and extra links;
-   - the absence of a required Syspilot type-pair or status-transition schema
-     under ``[syspilot]``; configured link kinds and statuses come from
-     ``[needs]``; and
-   - the absence of centralized artifact-owner or actor-name assignments,
-     because applicable Contracts declare ownership and responsibility.
-
-   The guidance shall not describe removed Need types, obsolete actors, or
-   schema fields that are absent from the active project ontology.
+   When explaining the active ontology, ``syspilot.ontology`` shall derive
+   types, statuses, extra options, and extra links from the active
+   ``needs_from_toml`` schema (separating ``[needs]`` from optional
+   ``[syspilot]`` metadata), omit removed types/actors/absent fields, and
+   leave ownership and governance to Contracts.
 
 .. vc:: Ontology guidance matches the current schema
    :id: VC_TD_ONTOLOGY_SCHEMA_1
@@ -85,22 +75,13 @@ Requirements
    :implements: US_TD_ONTOLOGY_MANAGEMENT
    :realized_by: profiles/tool-dev/skills/syspilot.ontology/SKILL.md
 
-   When an applicable Contract includes an ontology change, the Ontology skill
-   shall provide technical instructions to:
+   When a Contract scopes an ontology edit, ``syspilot.ontology`` shall guide
+   editing current-schema ``[needs]`` surfaces while preserving unrelated
+   configuration, recording governance in the Contract, and requiring
+   zero-warning strict validation before completion.
 
-   - edit Need types, statuses, extra options, extra links, and other
-     project-configured Sphinx-Needs options represented by the current schema,
-     without requiring Syspilot graph or transition metadata;
-   - preserve unrelated existing project ontology content and Setup's rule that
-     installs ``profiles/tool-dev/ontology/`` only when none exists;
-   - record the decision, responsibility, affected artifacts, and evidence in
-     the applicable Contract rather than defining separate CR or migration
-     governance in the skill; and
-   - run the project's strict documentation and schema validation after the
-     edit and resolve ontology warnings before completion.
-
-   Establishing a project-specific ontology immediately after Setup is outside
-   this capability unless a future Contract explicitly includes that work.
+   Establishing a project-specific ontology immediately after Setup requires
+   explicit Contract scope.
 
 .. vc:: Contract-owned ontology edits preserve unrelated configuration
    :id: VC_TD_ONTOLOGY_EDITING_1
@@ -140,23 +121,13 @@ Requirements
    :implements: US_TD_ONTOLOGY_MANAGEMENT
    :realized_by: profiles/tool-dev/setup-admin.md, profiles/tool-dev/ontology/ontology.md
 
-   Each ontology shall be a folder ``docs/<Name> Ontology/`` that holds its
-   ``ontology.toml`` and a reader-oriented ``ontology.md``:
+   Each ontology shall reside under ``docs/<Name> Ontology/`` containing
+   ``ontology.toml`` (bound via ``needs_from_toml`` in ``docs/conf.py``) and
+   a tracked, hand-maintained ``ontology.md`` (type catalogue + self-contained
+   SVG link diagram, zero external resources, untouched by the build, not
+   ignored by ``.gitignore``).
 
-   - ``docs/conf.py`` binds the project's ``ontology.toml`` through
-     ``needs_from_toml``;
-   - the documentation build leaves the tracked, hand-maintained
-     ``ontology.md`` beside ``ontology.toml`` unchanged. The page has a type
-     catalogue and a hand-written SVG link diagram (with ``<title>``,
-     ``<desc>``, one named ``<g>`` group per node, and real ``<text>`` labels,
-     legible in light and dark themes, loading no external script, style, or
-     image) whose nodes are the configured types and whose edges are written in
-     the diagram, because ``[[needs.extra_links]]`` does not name endpoint
-     types; ``ontology.toml`` carries no diagram metadata and ``.gitignore``
-     does not exclude the page;
-   - an installed project's ``ontology.md`` is seeded from the profile
-     when Setup installs a new ontology. ``.syspilot/`` is local installation
-     and runtime state, not the ontology location.
+   ``.syspilot/`` holds installation/runtime state, not the ontology.
 
 .. vc:: Syspilot binds its ontology in the specification tree
    :id: VC_TD_ONTOLOGY_LOCATION_1
@@ -193,31 +164,14 @@ Requirements
    :status: approved
    :implements: US_TD_ONTOLOGY_MANAGEMENT
 
-   The strict documentation build of Syspilot's own documentation and of a
-   project seeded with ``profiles/tool-dev/ontology/`` shall fail, naming the
-   affected Need path and failed check, when any of these obligations is unmet:
+   The strict build of Syspilot and projects seeded with
+   ``profiles/tool-dev/ontology/`` shall fail (naming the Need path and failed
+   check) whenever mandatory ``area``/``story``/``req``/``design``/``doc``
+   link obligations declared in ``ontology.toml`` are unmet.
 
-   - an ``area`` has exactly one outgoing ``tracked_by`` to a ``root``;
-   - a ``story`` has an incoming ``validates`` from an ``ac`` and an incoming
-     ``implements`` from a ``req``, and exactly one outgoing ``tracked_by`` to
-     an ``area``;
-   - a ``req`` has an incoming ``verifies`` from a ``vc`` and an outgoing
-     ``implements`` to a ``story``;
-   - a ``design`` (``profiles/tool-dev/ontology/`` only) has an incoming
-     ``verifies`` from a ``vc`` and an outgoing ``details`` to a ``req``; and
-   - a ``doc`` has at least one outgoing ``includes`` (``doc_lacks_includes``).
-
-   Only a ``story`` or ``area`` can originate ``tracked_by``. A small or flat
-   project uses a single ``AREA_CORE`` node between ``root`` and its Stories;
-   direct ``story`` to ``root`` links fail ``tracked_by_story_parent``.
-
-   ``req`` to ``req`` via ``specializes`` and ``story`` to ``story`` via
-   ``relates_to`` stay optional with no warning obligation. The obligations
-   apply to the Syspilot ontology and ``profiles/tool-dev/ontology/``; an
-   existing project ontology is user-owned and gains no obligation from
-   installing Syspilot. The checks establish that the required links exist with
-   the specified cardinality and endpoint types, not that they are semantically
-   right.
+   ``specializes`` and ``relates_to`` remain optional; small/flat projects use
+   a single ``AREA_CORE`` node; existing user-owned ontologies gain no
+   obligations from Setup.
 
 .. vc:: A model lacking a mandatory link fails the strict build
    :id: VC_TD_ONTOLOGY_LINK_OBLIGATIONS_1

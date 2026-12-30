@@ -37,22 +37,12 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Tester.md
 
-   The Tester shall:
-
-   - determine the applicability of acceptance testing assigned by the
-     applicable process;
-   - derive black-box scenarios from the observable outcome, stories,
-     acceptance criteria, and requirements without relying on implementation
-     details;
-   - maintain automated requirement tests in durable domain modules for
-     executable and machine-checkable behavior, challenge unautomated process
-     or document behavior through recorded adversarial scenario walkthroughs,
-     execute the Change's single full-suite gate, and provide the means for
-     User validation;
-   - challenge normal behavior, boundaries, loopholes, and failure conditions;
-   - follow the project's coding guidelines when writing or changing tests; and
-   - record reproducible commands, timings or results, and walkthrough
-     evidence, surfacing unclear or inconsistent specifications to their owner.
+   When acceptance testing is applicable, ``Tester`` shall derive black-box
+   normal, boundary, and adverse scenarios from the specification, maintain
+   automated requirement tests in durable domain modules or recorded adversarial
+   walkthroughs, execute the Change's single full-suite gate, follow the
+   project's coding guidelines, and record reproducible commands, results, and
+   User-validation means while surfacing unclear specs to their owner.
 
 .. vc:: Tester provides requirement-based black-box evidence
    :id: VC_TD_TESTER_1

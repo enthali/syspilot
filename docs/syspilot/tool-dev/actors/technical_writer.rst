@@ -37,19 +37,11 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Technical Writer.md
 
-   The Technical Writer shall:
-
-   - own user-facing documentation assigned by the applicable process,
-     including the project's release notes (covering user-facing Changes
-     only) under the Release Contract;
-   - maintain a documentation ownership map linking each independently
-     maintained surface to its realized document and governing source artifacts;
-   - derive user-oriented explanations from authoritative product artifacts
-     while preserving each source artifact owner's factual authority;
-   - consult factual artifact owners directly for clarification and for review
-     of accuracy and understandability;
-   - keep consultation distinct from Contract handoff so that messaging alone
-     transfers neither current responsibility nor artifact ownership.
+   When documenting product behavior or release notes, ``Technical Writer``
+   shall maintain the documentation ownership map, derive user-oriented
+   explanations from authoritative artifacts, consult factual owners directly
+   for accuracy and understandability without transferring responsibility, and
+   keep consultation distinct from Contract handoff.
 
 .. vc:: Technical Writer maintains complete documentation traceability
    :id: VC_TD_TECHNICAL_WRITER_1
