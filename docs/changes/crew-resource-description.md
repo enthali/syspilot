@@ -1,8 +1,8 @@
 # Change Contract: crew-resource-description
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew1<br>
@@ -30,13 +30,14 @@
 | 2026-12-30 02:48 | Tester@Crew1 | Quality@Crew1 | Review `Acceptance Testing` at `aaa4d9a`; strict build (121 sources, 0 warnings), `test_docs_build.py` (4/4), full suite (95/95, 0 skips), and adversarial Setup walkthrough pass. |
 | 2026-12-30 02:49 | Quality@Crew1 | User | Checked `Acceptance Testing` at `aaa4d9a`. Present the verified crew worktree outcome at `037f472` for direct `User Validation` in chat. |
 | 2026-12-30 02:49 | Quality@Crew1 | Project Manager | User accepted `User Validation` directly in chat at `b57b967`. Proceed with `Integration & Closure`. |
+| 2026-12-30 03:06 | Project Manager | — | Squash-integrated `feature/crew-resource-description` (`785a371`) into `development` as `d58d1bb` (exact tree verified). Recorded statistics (`.syspilot/stats/crew-resource-description-stat.md`: 144 calls, 1081.0 AIU, 17m 20s wall clock, 22% before / 78% from first handover to Quality). User authorized push to `origin/development`; released `Crew1` and `development` locks. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -56,7 +57,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ 7cae36d |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ aaa4d9a |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ b57b967 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ d58d1bb |
 
 ## Records
 
@@ -154,6 +155,7 @@ Directly identified artifacts outside the graph:
 | Developer | `python -m unittest tests.test_contracts_and_actors tests.test_flight_profiles -v`; `git diff --check`. | 49/49 targeted tests passed in 17.221 s; `git diff --check` clean. Updated both `profiles/tool-dev/setup-admin.md` and `profiles/generic/setup-admin.md` with the three required `Crew1` description elements, example pattern, and explicit reuse compatibility blocker (no edit/recreate of held resources, no completion with nonconforming description). No live resources modified; no prose-wording test added per Coding Guideline #3. Full-suite acceptance and walkthrough remain with Tester. | `7cae36d` |
 | Technical Writer | Updated `docs/operations.md`; inspected both `profiles/{tool-dev,generic}/setup-admin.md` diffs in `7cae36d`; `uv run python docs/docs-build.py clean` (filtered); `uv run python -m unittest tests.test_contracts_and_actors tests.test_flight_profiles -v`; verified all 12 `doc` Needs and rendered `operations.html`; `git diff --check`. | Strict build passed (0 warnings, 0 schema warnings, `doc_lacks_includes: passed`); 49/49 targeted tests passed (18.172 s); all 12 `doc` Needs resolve `realized_by` and `includes`; rendered `operations.html` contains no Needs markup; both shipped Setup templates already synced in `7cae36d`; `diff --check` clean. | `7f633ea` |
 | Tester | At `4e5c250`, `git diff --stat` and `--check 2dfd78c..HEAD`; inspect `profiles/`, `docs/operations.md`, and `docs/syspilot/` diffs; read-only `jarvis_listResources`; `python docs/docs-build.py clean`; `python docs/test_docs_build.py -v`; one `python -m unittest discover -s tests -v`; adversarial Markdown walkthrough across both `setup-admin.md` templates (fresh declaration, legacy `Crew1` description, partial description missing prohibition, conforming non-literal wording). | Strict build passed (121 sources, 0 warnings, 0 schema warnings, `doc_lacks_includes: passed`); `test_docs_build.py` passed 4/4 in 0.015s; full suite passed 95/95 in 74.471s (0 skips, 0 failures); `diff --check` clean. Both `profiles/{tool-dev,generic}/setup-admin.md` carry identical clauses requiring all three elements (worktree path, Project Manager full-Contract hold, `Crew1` members never acquire `Crew1`), matching `docs/operations.md` and Core/TD/GEN specs. Tabletop walkthrough: (a) fresh declaration prescribes all three elements; (b) observed legacy `Crew1` (`"Worktree crew Crew1 (...); one Contract at a time."`) contains only the path and lacks holder + self-acquisition prohibition, so both templates block naming both missing elements without editing/recreating a held resource; (c) partial path+holder description blocks naming the missing prohibition; (d) paraphrased description stating all three elements is reusable without edits. Non-blocking minor spacing typos noted in `actor_model.rst:141` (`Project    Manager`) and `generic/setup.rst:134` (`integration,    additively`). Walkthrough is static/tabletop, not a live Setup run. | `4e5c250` |
+| Project Manager | `git merge-tree --write-tree development 785a371`; `git diff --stat d58d1bb 785a371`; `contract_stats.py crew-resource-description`; push to `origin/development` (User-authorized) | Clean squash (`d58d1bb`, byte-identical tree to `785a371`). Statistics saved locally to `.syspilot/stats/crew-resource-description-stat.md` (144 calls, 1081.0 AIU, 17m 20s wall clock). | `d58d1bb` |
 
 ### Findings & Final Approval
 
