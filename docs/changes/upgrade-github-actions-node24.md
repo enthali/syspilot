@@ -1,8 +1,8 @@
 # Change Contract: upgrade-github-actions-node24 (K71)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-31<br>
 **Assigned crew:** Crew2<br>
@@ -44,13 +44,14 @@
 | 2026-12-31 00:39 +01:00 | Tester@Crew2 | Quality@Crew2 | Fresh rebased `Acceptance Testing` on the combined K82/K71 tree is `done @ 52966b73c25febff147fa903a4154b151dad1331`. Handed off for Quality check. |
 | 2026-12-31 00:40 +01:00 | Quality@Crew2 | User | `Acceptance Testing` is `checked @ 968aab28663a0fcaa243c3a8c96e7ce0cf46a588`. Presenting the rebased candidate and all three vendor defaults for renewed User Validation; Quality retains responsibility until the decision. |
 | 2026-12-31 00:43 +01:00 | Quality@Crew2 | Project Manager | User directly accepted the rebased candidate and all three vendor defaults. `User Validation` is `checked @ 968aab28663a0fcaa243c3a8c96e7ce0cf46a588`. Local and remote `development` still match `97de8ed`; Integration & Closure is next, subject to the locked base and candidate check. No push authorized. |
+| 2026-12-31 00:43 +01:00 | Project Manager | — | Verified under the `development` lock that `development` tip matches checked base `97de8ede37e345f919770082bd4492af71dd9478` and all commits after checked candidate `968aab28663a0fcaa243c3a8c96e7ce0cf46a588` (`9a39906`, `1b98028`) are pure bookkeeping in this Contract. Squash-integrated `feature/upgrade-github-actions-node24` (`1b98028`) into local `development` as `14e5de90654a5b4ceccc10368474062df53a25fb` (3 files, +221/-16). Recorded statistics (`.syspilot/stats/upgrade-github-actions-node24-stat.md`: 411 calls, 973.7 AIU, 38m 20s wall clock, 2% before / 98% from first handover to Quality; includes concurrent main-checkout work). Marked K71 Done and released `Crew2` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -70,7 +71,7 @@
 | **Example Sync** | Technical Writer | Confirm no profile examples under `profiles/` are affected, or synchronize within clone-and-own boundaries. | Quality | checked @ 0ac3c71df91c9899debf3ecc40e2ee07579f8d9c |
 | **Acceptance Testing** | Tester | Verify every `uses:` pin in both workflow files resolves to the cited release SHA and Node.js 24 runtime (or documented exception), confirm YAML syntax validity, run the full QA test suite and strict clean docs build, and confirm no unintended workflow behavior changes. | Quality | checked @ 968aab28663a0fcaa243c3a8c96e7ce0cf46a588 |
 | **User Validation** | Quality | Present the updated workflow diffs and verification evidence from `Crew2` for User acceptance. | User | checked @ 968aab28663a0fcaa243c3a8c96e7ce0cf46a588 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K82 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K82 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | done @ 14e5de9 |
 
 ## Records
 
