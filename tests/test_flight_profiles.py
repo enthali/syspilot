@@ -8,6 +8,8 @@ import tomllib
 import unittest
 from pathlib import Path
 
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ROOT / "profiles"
@@ -33,6 +35,7 @@ CONTRACTS = {
 MIGRATION_CONTRACT = "migration.md"
 MODEL_CONSIDERATIONS = "model-considerations.md"
 GENERIC_MIGRATION_SKILL = "syspilot.migration-map"
+PARALLEL_INTEGRATION_SKILL = "syspilot.parallel-change-integration"
 RETRO_SKILL = "syspilot.retro"
 GENERIC = PROFILES / "generic"
 MIGRATION_SCRIPT = GENERIC / "skills" / GENERIC_MIGRATION_SKILL / "scripts" / "migration_map.py"
@@ -90,13 +93,19 @@ class ProfilePackageTests(unittest.TestCase):
                     "syspilot.need-authoring",
                     "syspilot.needs-check",
                     "syspilot.ontology",
+                    PARALLEL_INTEGRATION_SKILL,
                     RETRO_SKILL,
                     "syspilot.trace",
                 },
             },
             "generic": {
                 "scaffold": {"coding-guidelines.md"},
-                "skills": {"syspilot.contract-statistics", GENERIC_MIGRATION_SKILL, RETRO_SKILL},
+                "skills": {
+                    "syspilot.contract-statistics",
+                    GENERIC_MIGRATION_SKILL,
+                    PARALLEL_INTEGRATION_SKILL,
+                    RETRO_SKILL,
+                },
             },
         }
         for name, layout in expected.items():
@@ -242,7 +251,10 @@ class ProfilePackageTests(unittest.TestCase):
     def test_seed_skill_links_are_role_scoped_and_resolvable(self):
         expected = {
             "tool-dev": {
-                "Project Manager": ("../skills", {"syspilot.contract-statistics", RETRO_SKILL}),
+                "Project Manager": (
+                    "../skills",
+                    {"syspilot.contract-statistics", PARALLEL_INTEGRATION_SKILL, RETRO_SKILL},
+                ),
                 "Architect": (
                     "../../skills",
                     {
@@ -265,7 +277,10 @@ class ProfilePackageTests(unittest.TestCase):
                 ),
             },
             "generic": {
-                "Project Manager": ("../skills", {"syspilot.contract-statistics", RETRO_SKILL}),
+                "Project Manager": (
+                    "../skills",
+                    {"syspilot.contract-statistics", PARALLEL_INTEGRATION_SKILL, RETRO_SKILL},
+                ),
                 "Architect": ("../../skills", {GENERIC_MIGRATION_SKILL}),
                 "Developer": ("../../skills", {GENERIC_MIGRATION_SKILL}),
                 "Quality": ("../../skills", {GENERIC_MIGRATION_SKILL}),
@@ -328,6 +343,33 @@ class ProfilePackageTests(unittest.TestCase):
             value = text(skill)
             self.assertRegex(value, r"(?m)^name: syspilot\.retro$")
             self.assertIn("requirements: [REQ_TD_PROFILE_TOOL_DEV_RETRO, REQ_GEN_PROFILE_GENERIC_RETRO]", value)
+
+    def test_parallel_change_integration_skill_is_markdown_only_and_identical_across_profiles(self):
+        skills = [
+            PROFILES / profile / "skills" / PARALLEL_INTEGRATION_SKILL / "SKILL.md"
+            for profile in ("tool-dev", "generic")
+        ]
+        self.assertEqual(skills[0].read_bytes(), skills[1].read_bytes())
+        for skill in skills:
+            self.assertEqual(
+                {path.relative_to(skill.parent).as_posix() for path in skill.parent.rglob("*") if path.is_file()},
+                {"SKILL.md"},
+            )
+            value = text(skill)
+            match = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", value, re.S)
+            self.assertIsNotNone(match, f"missing leading YAML frontmatter in {skill}")
+            frontmatter = yaml.safe_load(match.group(1))
+            self.assertIsInstance(frontmatter, dict, skill)
+            self.assertEqual(frontmatter.get("name"), PARALLEL_INTEGRATION_SKILL)
+            self.assertIsInstance(frontmatter.get("description"), str)
+            self.assertTrue(frontmatter["description"].strip())
+            self.assertEqual(
+                frontmatter.get("requirements"),
+                [
+                    "REQ_TD_PARALLEL_INTEGRATION_SKILL",
+                    "REQ_GEN_PARALLEL_INTEGRATION_SKILL",
+                ],
+            )
 
     def test_need_authoring_skill_is_markdown_only_and_tool_dev_scoped(self):
         skill_dir = PROFILES / "tool-dev" / "skills" / "syspilot.need-authoring"
@@ -1157,6 +1199,7 @@ class GenericMigrationStructureTests(unittest.TestCase):
         self.assertEqual(skills, {
             "syspilot.contract-statistics",
             GENERIC_MIGRATION_SKILL,
+            PARALLEL_INTEGRATION_SKILL,
             RETRO_SKILL,
         })
         self.assertEqual(sorted(path.stem for path in (GENERIC / "seeds").glob("*.md")), [

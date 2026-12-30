@@ -6,7 +6,9 @@ It installs eight neutral role cards, selectable Contract processes (all seven
 included by default, including Update, Migration and Model Considerations
 Contracts), starter seeds, coding guidelines, the Contract Statistics
 Actor-Skill (`syspilot.contract-statistics`), Migration Map Actor-Skill
-(`syspilot.migration-map`), and Retro Actor-Skill (`syspilot.retro`).
+(`syspilot.migration-map`), Parallel Change Integration Actor-Skill
+(`syspilot.parallel-change-integration`), and Retro Actor-Skill
+(`syspilot.retro`).
 
 Its own Update Contract covers reviewed updates without requiring an ontology
 or specification toolchain.
@@ -15,6 +17,12 @@ The root Admin exchanges Retro lessons with every participating crew Admin,
 even in a one-crew Retro. After consolidation, the Project Manager queues
 `/compact` for participating sessions shown idle and reports dispatch,
 deferral, or failure; dispatch does not prove compaction completed.
+
+The Project Manager uses `syspilot.parallel-change-integration` when
+integrating a parallel Change after `development` has moved: rebase the local
+branch, reopen affected Goals, collect fresh evidence, verify affected outcomes
+of the earlier Change, and confirm the checked base and candidate SHAs under
+the integration lock.
 
 In the Migration Contract, the crew Architect owns feasibility assessment;
 Research may contribute through a read-only consultation. Its template

@@ -13,3 +13,4 @@ Actor-scoped skills shipped with the ``tool-dev`` Flight Profile.
    need_authoring
    naming_conventions
    retro
+   parallel_change_integration

@@ -25,9 +25,10 @@ User Story
    supplies ``profile.toml``, ``profile.md``, ``setup-admin.md``, 8 Role Cards
    in ``actors/``, 8 single-line memory seeds in ``seeds/``, 5 flat Contracts
    plus ``index.md`` in ``contracts/``, ``instructions/``, ``ontology/``,
-   ``scaffold/``, and 9 skills in ``skills/``
+   ``scaffold/``, and Actor-Skills in ``skills/``
    (``REQ_TD_PROFILE_TOOL_DEV_PACKAGE``,
    ``REQ_TD_PROFILE_TOOL_DEV_RETRO``,
+   ``REQ_TD_PARALLEL_INTEGRATION_SKILL``,
    ``REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``,
    ``REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING``,
    ``REQ_TD_NAMING_CONVENTIONS_SKILL``,
@@ -52,9 +53,12 @@ User Story
    Given a target project installed with ``tool-dev``, when skills are
    installed into ``<jarvis-actors-folder>/skills/``, then root
    ``Project Manager`` links
-   ``[syspilot.contract-statistics](../skills/syspilot.contract-statistics/SKILL.md)``
-   and ``[syspilot.retro](../skills/syspilot.retro/SKILL.md)``
-   (``REQ_TD_PROFILE_TOOL_DEV_RETRO``), ``Architect@<Crew>`` links
+   ``[syspilot.contract-statistics](../skills/syspilot.contract-statistics/SKILL.md)``,
+   ``[syspilot.retro](../skills/syspilot.retro/SKILL.md)``
+   (``REQ_TD_PROFILE_TOOL_DEV_RETRO``), and
+   ``[syspilot.parallel-change-integration](../skills/syspilot.parallel-change-integration/SKILL.md)``
+   (``REQ_TD_PARALLEL_INTEGRATION_SKILL``),
+   ``Architect@<Crew>`` links
    ``syspilot.impact-python``, ``syspilot.ontology``, ``syspilot.mece``,
    ``syspilot.trace``, ``syspilot.need-authoring``, and
    ``syspilot.naming-conventions`` via
@@ -84,7 +88,7 @@ Requirements
    ``syspilot.needs-check``), ``contracts/`` (6 flat two-part Contracts +
    ``index.md``), ``instructions/syspilot.contract-handling.instructions.md``,
    ``scaffold/`` (``docs-build.py``, ``requirements.txt``,
-   ``coding-guidelines.md``), and ``skills/`` (9 Actor-Skills).
+   ``coding-guidelines.md``), and ``skills/`` (Actor-Skills).
 
    ``profiles/tool-dev/profile.toml`` and its sibling directories are the
    single source for the exact file list; this requirement does not duplicate
@@ -99,7 +103,7 @@ Requirements
    ``contracts`` inventory), Flight Profile Card,
    ``setup-admin.md``, 8 neutral Role Cards, 8 single-line seeds with exact
    placeholder and skill-link bindings, the listed flat Contracts + ``index.md``,
-   instruction file, 3 scaffold files, and 9 skills per
+   instruction file, 3 scaffold files, and Actor-Skills in ``skills/`` per
    ``REQ_TD_PROFILE_TOOL_DEV_PACKAGE``; the former ``docs/Example */``
    directories are absent.
 
@@ -108,7 +112,7 @@ Requirements
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_PACKAGE
 
-   ``profiles/tool-dev/setup-admin.md`` installs the 9 skills per
+   ``profiles/tool-dev/setup-admin.md`` installs the shipped skills per
    ``REQ_TD_PROFILE_TOOL_DEV_PACKAGE`` into
    ``<jarvis-actors-folder>/skills/<name>/``, installs zero profile skills into
    ``.github/skills/``, and renders role seeds with ``context.md``-relative
