@@ -1,8 +1,8 @@
 # Change Contract: seed-skill-links
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-30<br>
 **Assigned crew:** Crew2<br>
@@ -29,13 +29,14 @@
 | 2026-12-30 11:58 | Architect@Crew2 | Quality@Crew2 | Refactored `docs/syspilot/tool-dev/skills/need_authoring.rst` (`5a35da8`) into three atomic EARS requirements (`REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING`, `_ACTIVE_ONTOLOGY`, `_REVIEW_SCOPE`) with four focused `VC`s (`VC_1`–`VC_4`), keeping `SKILL.md` as the single source via `:realized_by:` and preserving existing IDs referenced by `SKILL.md`, `DOC_PROFILE_TOOL_DEV`, `profile.rst`, and tests. Filtered clean build passed (0 warnings, 0 schema warnings, all 5 checks passed). Ready for Quality review and `User Validation`. |
 | 2026-12-30 11:59 | Quality@Crew2 | User | Verified the requested specification rewrite and presented it for renewed User Validation. |
 | 2026-12-30 12:04 | Quality@Crew2 | Project Manager | User directly accepted `d201b7e` for integration into `development`. Proceed with `Integration & Closure`. |
+| 2026-12-30 12:06 | Project Manager | — | Squash-integrated `feature/seed-skill-links` (`2088bd2`) into `development` as `b3a1456` (exact tree verified). Recorded statistics (`.syspilot/stats/seed-skill-links-stat.md`: 155 calls, 913.1 AIU, 43m 39s wall clock, 50% before / 50% from first handover to Quality). User authorized push to `origin/development`, coordinated `actor-context` push (incl. updated `syspilot.need-authoring/SKILL.md`), and combined K68+K61 notice to `Project Manager:jarvis`. Released `Crew2` and `development` locks. |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -55,7 +56,7 @@
 | **Example Sync** | Technical Writer | Applicable `profiles/tool-dev/` and `profiles/generic/` artifacts are synchronized within clone-and-own boundaries. | Quality | checked @ 73cc495 |
 | **Acceptance Testing** | Tester | Domain checks, adversarial Markdown walkthroughs, and one full-suite gate prove the outcome. | Quality | checked @ 73cc495 |
 | **User Validation** | Quality | Observable outcome is presented from the crew worktree and accepted directly by User. | User | checked @ d201b7e |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; feature is squash-integrated, pushed, statistics recorded, and locks released. | — | done @ b3a1456 |
 
 ## Records
 
@@ -118,6 +119,7 @@ Impact query: `uv run python .github/skills/syspilot.impact-python/scripts/get_n
 | Architect | Round 1 placement-rule reconciliation (`e561422`); `uv run python docs/docs-build.py clean` (filtered); `git diff --check -- docs/syspilot/` | Reconciled `REQ_ACTOR_SKILLS_PLACEMENT`, `VC_ACTOR_SKILLS_PLACEMENT_1`, and `VC_TD_PROFILE_TOOL_DEV_PACKAGE_2` with conditional code-span rule for optional profile skills; updated `### Impact` and second ADR row. Clean build passed (`0` warnings, `0` schema warnings, all 5 `sphinx-needs` checks passed); `git diff --check` clean. | `e561422` |
 | Architect | Round 3 atomic EARS refactor of `docs/syspilot/tool-dev/skills/need_authoring.rst` (`5a35da8`); `uv run python docs/docs-build.py clean` (filtered); `git diff --check -- docs/syspilot/tool-dev/skills/need_authoring.rst` | Split `REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING` into 3 concise, atomic EARS requirements (`REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING`, `_ACTIVE_ONTOLOGY`, `_REVIEW_SCOPE`) and 4 focused `VC`s (`VC_1`–`VC_4`) with `SKILL.md` as single source via `:realized_by:`. Existing IDs preserved. Clean build passed (`0` warnings, `0` schema warnings, all 5 `sphinx-needs` checks passed); `git diff --check` clean. | `5a35da8` |
 | User | Direct validation in the Quality chat of the seed behavior and shortened Need Authoring specification. | Accepted for integration into `development`. | `d201b7e` |
+| Project Manager | `git merge-tree --write-tree development 2088bd2`; `git diff --stat b3a1456 2088bd2`; `contract_stats.py seed-skill-links`; push to `origin/development` (User-authorized) | Clean squash (`b3a1456`, byte-identical tree to `2088bd2`, 9 files). Statistics saved locally to `.syspilot/stats/seed-skill-links-stat.md` (155 calls, 913.1 AIU, 43m 39s wall clock). | `b3a1456` |
 
 ### Quality Review
 
