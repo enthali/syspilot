@@ -87,3 +87,79 @@ scripts, rules matching ``profiles/tool-dev/skills/syspilot.retro/SKILL.md``).
    Walkthroughs verify unchanged ``list_sessions`` IDs with queued literal
    ``/compact`` for idle sessions, deferral of busy sessions, reporting of
    unresolved targets/failures, and dispatched-only wording.
+
+.. req:: Retro Discovers New And Changed Private Actor-Skills
+   :id: REQ_GEN_RETRO_SKILL_DISCOVERY
+   :status: approved
+   :implements: US_GEN_PROFILE_GENERIC
+   :realized_by: profiles/generic/skills/syspilot.retro/SKILL.md
+
+   During the Retro peer-sync step, ``syspilot.retro`` shall require each
+   Actor to report newly created or modified private skills (including
+   content-only edits whose ``## Actor-Skills`` line did not change) in its
+   post-step-(1) peer message, and require counterparts to compare
+   ``## Actor-Skills`` entries and those reports without reading unchanged
+   skills in full.
+
+.. vc:: Retro skill discovery catches content-only edits without reloading unchanged skills
+   :id: VC_GEN_RETRO_SKILL_DISCOVERY
+   :status: approved
+   :verifies: REQ_GEN_RETRO_SKILL_DISCOVERY
+
+   Walkthrough matching ``tool-dev`` confirms an Actor reports a same-index
+   ``SKILL.md`` content edit in its peer message and counterparts evaluate it
+   without reading unchanged skills in full.
+
+.. req:: Retro Promotes Private Skills Through Single-Writer Shared Persistence
+   :id: REQ_GEN_RETRO_SKILL_PROMOTION
+   :status: approved
+   :implements: US_GEN_PROFILE_GENERIC
+   :realized_by: profiles/generic/skills/syspilot.retro/SKILL.md
+
+   When a private skill warrants sharing across same-role counterparts,
+   ``syspilot.retro`` shall require one unique authorized writer per shared
+   destination ``<actors-folder>/skills/<name>/`` (as an explicit,
+   path-scoped exception to own-directory Git persistence: a separate commit
+   and push strictly for that shared skill directory, leaving own-directory
+   memory commits scoped to the Actor's own folder), and shall require flagging
+   the promotion in the Retro reply without writing when shared-folder write
+   authorization is absent or two peers hold colliding private skills for the
+   same destination.
+
+.. vc:: Retro skill promotion enforces single writer and unauthorized-write flagging
+   :id: VC_GEN_RETRO_SKILL_PROMOTION
+   :status: approved
+   :verifies: REQ_GEN_RETRO_SKILL_PROMOTION
+
+   Walkthroughs matching ``tool-dev`` confirm only one unique authorized
+   writer writes and persists ``<actors-folder>/skills/<name>/`` (in a
+   separate path-scoped commit/push under shared Git, distinct from
+   own-directory memory commits), and both missing write authorization and a
+   same-name collision between two peers are flagged in the Retro reply
+   without either peer writing the shared folder.
+
+.. req:: Retro Adopts Shared Skills Only After Availability
+   :id: REQ_GEN_RETRO_SKILL_ADOPTION
+   :status: approved
+   :implements: US_GEN_PROFILE_GENERIC
+   :realized_by: profiles/generic/skills/syspilot.retro/SKILL.md
+
+   After confirming that the reconciled revision of
+   ``<actors-folder>/skills/<name>/`` is available and persisted,
+   ``syspilot.retro`` shall require each adopting counterpart to link that
+   single shared copy from only its own ``context.md`` (committed with its own
+   Actor directory under shared Git) rather than copying the skill into its
+   own folder; if that reconciled revision is not yet available, adoption stays
+   pending and is reported in the Retro reply.
+
+.. vc:: Retro skill adoption links available shared copy in own context only
+   :id: VC_GEN_RETRO_SKILL_ADOPTION
+   :status: approved
+   :verifies: REQ_GEN_RETRO_SKILL_ADOPTION
+
+   Walkthroughs matching ``tool-dev`` confirm counterparts link
+   ``<actors-folder>/skills/<name>/`` only in their own ``context.md`` after
+   the reconciled revision is confirmed available and persisted (never before,
+   never duplicating the skill, and never modifying another Actor's files),
+   and report the update as pending when only an older copy exists at that
+   path.

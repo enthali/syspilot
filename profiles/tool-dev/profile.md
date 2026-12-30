@@ -15,9 +15,12 @@ Its own Update Contract covers reviewed updates, including affected ontology,
 specification checks, and tooling.
 
 The root Admin exchanges Retro lessons with every participating crew Admin,
-even in a one-crew Retro. After consolidation, the Project Manager queues
-`/compact` for participating sessions shown idle and reports dispatch,
-deferral, or failure; dispatch does not prove compaction completed.
+even in a one-crew Retro. During peer sync, same-role counterparts also
+reconcile new or changed private Actor-Skills toward one shared copy under
+`<actors-folder>/skills/` when authorized, flagging pending promotions
+otherwise. After consolidation, the Project Manager queues `/compact` for
+participating sessions shown idle and reports dispatch, deferral, or failure;
+dispatch does not prove compaction completed.
 
 The Project Manager uses `syspilot.parallel-change-integration` when
 integrating a parallel Change after `development` has moved: rebase the local
