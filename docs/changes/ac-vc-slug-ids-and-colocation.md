@@ -1,8 +1,8 @@
 # Change Contract: ac-vc-slug-ids-and-colocation (K81)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-31<br>
 **Assigned crew:** Crew2<br>
@@ -47,13 +47,14 @@
 | 2026-12-31 03:05 +01:00 | Tester@Crew2 | Quality@Crew2 | Fresh rebased `Acceptance Testing` on the combined K84/K81 tree is `done @ 08811083c5acc11fe7fe239856d6135728a26217` (started without a standalone ACK per Silent ACK). Handed off for Quality check. |
 | 2026-12-31 03:04 +01:00 | Quality@Crew2 | User | `Acceptance Testing` is `checked @ 95c64008c7339b221c519fbe0530caf774bc888d`. Presenting the combined K84/K81 candidate for direct User Validation. Quality retains Contract responsibility; no push is authorized. |
 | 2026-12-31 03:05 +01:00 | Quality@Crew2 | Project Manager | User selected `accept-local` for the combined K84/K81 candidate; `User Validation` is `checked @ 48b98b6529971a8bc587a579d410edcaa701108b`. Handed off for the locked base/candidate check and local integration only. No push is authorized. |
+| 2026-12-31 03:06 +01:00 | Project Manager | — | Verified under the `development` lock that `development` tip matches checked base `47d7ea4b77f3967d290feb3ba7c56fceda681c60` and all commits after checked candidate `08811083c5acc11fe7fe239856d6135728a26217` (`95c6400`, `48b98b6`, `32ac3af`) are pure bookkeeping in this Contract. Squash-integrated `feature/ac-vc-slug-ids-and-colocation` (`32ac3af`) into local `development` as `81cdc3e3d203a9d53ce0b86260e63d332b331120` (59 files, +3084/-2312). Recorded statistics (`.syspilot/stats/ac-vc-slug-ids-and-colocation-stat.md`: 338 calls, 1194.3 AIU, 44m 43s wall clock, 10% before / 90% from first handover to Quality; includes concurrent main-checkout work). Marked K81 Done, cancelled the watchdog (no open Changes left), and released `Crew2` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| `development` | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| `development` | Project Manager | released |
 
 ## Intent
 
@@ -73,7 +74,7 @@
 | **Example Sync** | Technical Writer | Confirm `profiles/tool-dev/` and `profiles/generic/` stay synchronized within clone-and-own boundaries. | Quality | checked @ ea394e7f41bc6fb67b37a5d6df0325e050d21d36 |
 | **Acceptance Testing** | Tester | Independently verify: (1) zero residual numbered `AC_*_<N>` / `VC_*_<N>` IDs in active files (separate gate from graph build); (2) source file order confirms every `ac` sits directly after its `story` and every `vc` sits directly after its `req`/`design` (not just valid links); (3) historical archives and closed Contracts are untouched; (4) `id_regex` and whole-token consumers pass; (5) strict clean docs build, docs build tests, and full QA suite pass. | Quality | checked @ 95c64008c7339b221c519fbe0530caf774bc888d |
 | **User Validation** | Quality | Present the summary of the mapping, residual-ID gate, source-order check, and test results from `Crew2` for User acceptance. | User | checked @ 48b98b6529971a8bc587a579d410edcaa701108b |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K84 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K84 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | done @ 81cdc3e |
 
 ## Records
 
