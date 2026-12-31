@@ -1,8 +1,8 @@
 # Change Contract: release-squash-main (K84)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-31<br>
 **Assigned crew:** Crew1<br>
@@ -52,13 +52,14 @@
 | 2026-12-31 02:29 +01:00 | Quality@Crew1 | User | Checked Acceptance Testing at `78cd474` on the K55 base. Present the tested release flow and `v0.15.0` note for explicit User Validation; no push is authorized by this check. |
 | 2026-12-31 02:42 +01:00 | User | Quality@Crew1 | Accepted tested K84 candidate `78cd474` on base `c4f39d0` in chat for User Validation only. |
 | 2026-12-31 02:42 +01:00 | Quality@Crew1 | Project Manager | User Validation checked; candidate and local integration baseline reverified. Proceed with Integration & Closure subject to a current base check and separate User push approval. |
+| 2026-12-31 02:42 +01:00 | Project Manager | — | Verified under the `development` lock that `development` tip matches checked base `c4f39d0bd5580cb3a16289c5714530854ba5743c` and all commits after checked candidate `78cd474` (`f746ff3`, `273651c`, `1f14313`) are pure bookkeeping in this Contract. Squash-integrated `feature/release-squash-main` (`1f14313`) into local `development` as `c91a7e002f750a831ca4a93f9ec9765fcf935029` (10 files, +644/-153). Recorded statistics (`.syspilot/stats/release-squash-main-stat.md`: 358 calls, 1288.3 AIU, 76m 20s wall clock, 5% before / 95% from first handover to Quality; includes concurrent main-checkout work). Marked K84 Done and released `Crew1` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| `development` | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| `development` | Project Manager | released |
 
 ## Intent
 
@@ -85,7 +86,7 @@ Strict clean docs build and full test suite pass.
 | **Example Sync** | Technical Writer | Synchronize `profiles/tool-dev/` and `profiles/generic/` release artifacts if they mirror the release flow, within clone-and-own boundaries. | Quality | checked @ 8408eba |
 | **Acceptance Testing** | Tester | Walk through a simulated two-branch release in a temporary local git repo: squash `release/vX.Y.Z` → `main` (verify single parent on `main`, clean `git diff P R`), tag on `main`, add 1–2 post-tag evidence commits on `main`, normal-merge `main` back into `development` (verify zero duplicate-commit conflicts on the next release cycle), and confirm the `docs/releasenotes.md` entry is clear. Pass strict clean docs build, docs build tests, and full QA suite. | Quality | checked @ 78cd474 |
 | **User Validation** | Quality | Present the updated release flow, back-merge verification, and `docs/releasenotes.md` entry from the crew worktree for User acceptance. | User | checked @ 78cd474 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K55 (`Crew2`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K55 (`Crew2`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | done @ c91a7e0 |
 
 ## Records
 
