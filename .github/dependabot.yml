@@ -1,0 +1,16 @@
+version: 2
+
+updates:
+  # Workflows pin every action to a commit SHA with a version comment.
+  # Dependabot updates the SHA and the comment together.
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore"
