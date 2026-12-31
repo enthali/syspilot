@@ -1,8 +1,8 @@
 # Change Contract: strip-skill-frontmatter-req-ids (K55)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-31<br>
 **Assigned crew:** Crew2<br>
@@ -41,13 +41,14 @@
 | 2026-12-31 01:38 +01:00 | Tester@Crew2 | Quality@Crew2 | `Acceptance Testing` is `done @ c1a63eb7ce019ea670f5a24113223a53ee1d03b8` (started without a standalone ACK per Silent ACK). Handed off for Quality check. |
 | 2026-12-31 01:38 +01:00 | Quality@Crew2 | User | `Acceptance Testing` is `checked @ 3e03a7ab54c6ec3a749003e293883ef6002a55d1`. Presenting the rebased outcome and acceptance evidence for direct User Validation. Quality retains Contract responsibility; no push is authorized. |
 | 2026-12-31 01:39 +01:00 | Quality@Crew2 | Project Manager | User directly accepted the rebased outcome for local integration only. `User Validation` is `checked @ 3d40e28415d896b4b6acc8326fbcdcf2251caa6f`. Integration & Closure is next, subject to the locked base and candidate check; no push is authorized. |
+| 2026-12-31 01:40 +01:00 | Project Manager | — | Verified under the `development` lock that `development` tip matches checked base `c46e1bfe771ebbbfe5df05b60e33bf9b3df5ee97` and all commits after checked candidate `c1a63eb7ce019ea670f5a24113223a53ee1d03b8` (`3e03a7a`, `3d40e28`, `69ffa06`) are pure bookkeeping in this Contract. Squash-integrated `feature/strip-skill-frontmatter-req-ids` (`69ffa06`) into local `development` as `ba7be14dc2a7eda5a0a3c45a3f11bca14d74a5eb` (34 files, +272/-57). Recorded statistics (`.syspilot/stats/strip-skill-frontmatter-req-ids-stat.md`: 319 calls, 1258.2 AIU, 34m 46s wall clock, 13% before / 87% from first handover to Quality; includes concurrent main-checkout work). Marked K55 Done and released `Crew2` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| `development` | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| `development` | Project Manager | released |
 
 ## Intent
 
@@ -67,7 +68,7 @@
 | **Example Sync** | Technical Writer | Confirm `profiles/tool-dev/` and `profiles/generic/` stay synchronized within clone-and-own boundaries. | Quality | checked @ 8052c5ec022e3a8ef3d170f174c58dace9cdbc8d |
 | **Acceptance Testing** | Tester | Verify zero `requirements:` / `design:` / internal `REQ_*` / `DES_*` frontmatter keys or values across all `SKILL.md` files under `profiles/` and `.github/skills/`, preserve runtime-specific command paths and existing profile-to-profile parity tests, confirm the negative test rejects leaked frontmatter IDs (including non-`syspilot.` names), and pass strict clean docs build, docs build tests, and full QA suite. | Quality | checked @ 3e03a7ab54c6ec3a749003e293883ef6002a55d1 |
 | **User Validation** | Quality | Present the diff summary and test results from the crew worktree for User acceptance. | User | checked @ 3d40e28415d896b4b6acc8326fbcdcf2251caa6f |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K57 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K57 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | done @ ba7be14 |
 
 ## Records
 
