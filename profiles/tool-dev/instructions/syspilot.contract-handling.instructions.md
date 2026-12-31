@@ -17,7 +17,13 @@ applyTo: "**"
   Example (to the single Actor in `Current responsibility`): `HANDOFF: docs/changes/example.md at abc12345`
 - **ACK (RESPOND):** re-read own `context.md`, role card, Contract, and named
   `Definitions` (`Process` for a Phase 2 legacy Contract); verify the named
-  commit assigns you in `Current responsibility`. Otherwise escalate.
+  commit assigns you in `Current responsibility`. On success, start work without
+  a standalone `ACK` when you can proceed. If verification fails, report the
+  concrete mismatch without acting on the unverified handoff or transferring
+  responsibility. If verified but unable to proceed (even when another owner
+  could progress), report the concrete blocker via Kernel escalation without
+  treating it as failed verification, broadening when the Contract is marked
+  blocked, or transferring responsibility.
 - **CONSULT (SEND) / CONSULTRESPOND (RESPOND):** transfer no responsibility and
   write no Contract or versioned artifact.
 - When no included Owner can progress, record an actionable blocker and

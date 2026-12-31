@@ -6,13 +6,13 @@ Contract Responsibility Handling
    :status: approved
    :implements: US_TD_CONTRACT_DOCUMENTS
    :specializes: REQ_TD_CONTRACT_DOCUMENTS
-   :realized_by: profiles/tool-dev/contracts/contract-documents.md
+   :realized_by: profiles/tool-dev/instructions/syspilot.contract-handling.instructions.md
 
    The ``tool-dev`` profile shall ship one concise workspace-shared instruction
    (``profiles/tool-dev/instructions/syspilot.contract-handling.instructions.md``)
    defining temporary ``Current responsibility``, the five Goal states, direct
    ``Checked by`` handoff after ``done @ <sha>``, commit-before-notify
-   single-writer consistency, bounded ``HANDOFF`` / ``ACK`` / ``CONSULT`` /
+   single-writer consistency, bounded ``HANDOFF`` / ``CONSULT`` /
    ``CONSULTRESPOND`` / blocker-escalation rules using Kernel transport.
 
    The instruction file is the single source for the full wording; this
@@ -30,14 +30,6 @@ Contract Responsibility Handling
    contains the status, evidence, owned work and next responsibility. After
    ``done @ <sha>``, next responsibility is ``Checked by`` directly (even
    when it owns no Goal), with a ``User`` check requested in chat.
-
-.. vc:: Acknowledgement verifies the receiver's current authority
-   :id: VC_TD_CONTRACT_HANDLING_2
-   :status: approved
-   :verifies: REQ_TD_CONTRACT_HANDLING
-
-   Receiver evidence shows context, role and Contract refresh before header
-   verification. A matching committed header permits ACK; a mismatch escalates.
 
 .. vc:: Consultation returns advice without state transfer
    :id: VC_TD_CONTRACT_HANDLING_3
@@ -70,3 +62,82 @@ Contract Responsibility Handling
 
    The instruction explicitly prioritizes committed single-writer consistency
    over uninterrupted notification, rather than authorizing a second writer.
+
+.. req:: Receiver Refresh And Handoff Verification Gate
+   :id: REQ_TD_CONTRACT_HANDLING_ACK
+   :status: approved
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :realized_by: profiles/tool-dev/instructions/syspilot.contract-handling.instructions.md
+
+   Before starting received work, the receiving actor shall refresh its
+   ``context.md``, role card, Contract instance, and named ``Definitions``
+   (or legacy ``Process``) file, and verify the named commit's header assigns it
+   as ``Current responsibility``.
+
+.. vc:: Receiver refreshes context and verifies committed authority
+   :id: VC_TD_CONTRACT_HANDLING_2
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_HANDLING_ACK
+
+   Walkthrough of a received ``HANDOFF`` confirms the receiver refreshes
+   context, role card, Contract, and Definitions and checks the named commit's
+   ``Current responsibility`` header before acting.
+
+.. req:: Silent Start On Verified Handoff
+   :id: REQ_TD_CONTRACT_HANDLING_SILENT
+   :status: approved
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :realized_by: profiles/tool-dev/instructions/syspilot.contract-handling.instructions.md
+
+   When ``HANDOFF`` verification succeeds and the receiver can proceed, the
+   receiving actor shall begin work without sending a standalone ``ACK``.
+
+.. vc:: Verified handoff begins work without a standalone ACK
+   :id: VC_TD_CONTRACT_HANDLING_SILENT
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_HANDLING_SILENT
+
+   Walkthrough of a verified ``HANDOFF`` where the receiver can proceed
+   confirms it begins work without sending a standalone ``ACK``.
+
+.. req:: Unverified Handoff Rejection And Escalation
+   :id: REQ_TD_CONTRACT_HANDLING_REJECT
+   :status: approved
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :realized_by: profiles/tool-dev/instructions/syspilot.contract-handling.instructions.md
+
+   If ``HANDOFF`` verification fails (such as a wrong assignee or unavailable
+   commit), then the receiving actor shall report the concrete mismatch through
+   the existing escalation path without acting on the unverified handoff or
+   transferring responsibility.
+
+.. vc:: Unverified handoff reports mismatch without acting
+   :id: VC_TD_CONTRACT_HANDLING_REJECT
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_HANDLING_REJECT
+
+   Walkthroughs with a wrong assignee and with an unavailable commit confirm
+   the receiver reports the concrete mismatch without acting on the unverified
+   handoff or transferring responsibility.
+
+.. req:: Verified Receiver Escalation When Unable To Proceed
+   :id: REQ_TD_CONTRACT_HANDLING_UNABLE
+   :status: approved
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :realized_by: profiles/tool-dev/instructions/syspilot.contract-handling.instructions.md
+
+   If a verified receiver cannot proceed (even when another owner could still
+   progress), then the receiving actor shall report the concrete blocker
+   through the existing Kernel escalation path without treating it as failed
+   verification, broadening when the Contract is marked blocked, or
+   transferring responsibility.
+
+.. vc:: Verified receiver unable to proceed reports concrete blocker
+   :id: VC_TD_CONTRACT_HANDLING_UNABLE
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_HANDLING_UNABLE
+
+   Walkthrough of a valid ``HANDOFF`` where the verified receiver lacks a
+   prerequisite confirms it reports the concrete blocker without treating it as
+   failed verification, marking the Contract blocked beyond the existing
+   blocker rule, or transferring responsibility.

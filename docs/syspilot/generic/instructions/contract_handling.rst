@@ -25,17 +25,84 @@ Contract Responsibility Handling
    Contract handover notes and messages shall remain short and factual, leaving
    outcome in the last log line and remaining work in open Goals.
 
-.. req:: Receiver Refresh And ACK Verification
+.. req:: Receiver Refresh And Handoff Verification Gate
    :id: REQ_GEN_CONTRACT_HANDLING_ACK
    :status: approved
    :implements: US_GEN_CONTRACT_DOCUMENTS
-   :realized_by: profiles/generic/contracts/contract-documents.md
+   :realized_by: profiles/generic/instructions/syspilot.contract-handling.instructions.md
 
    Before starting received work, the receiving actor shall refresh its
    ``context.md``, role card, Contract instance, and named ``Definitions``
-   (or legacy ``Process``) file, verify the named commit's header assigns it
-   as ``Current responsibility``, and send ``ACK`` via Kernel ``RESPOND``
-   (escalating instead on mismatch).
+   (or legacy ``Process``) file, and verify the named commit's header assigns it
+   as ``Current responsibility``.
+
+.. vc:: Receiver refreshes context and verifies committed authority
+   :id: VC_GEN_CONTRACT_HANDLING_2
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_HANDLING_ACK
+
+   Walkthrough of a received ``HANDOFF`` confirms the receiver refreshes
+   context, role card, Contract, and Definitions and checks the named commit's
+   ``Current responsibility`` header before acting.
+
+.. req:: Silent Start On Verified Handoff
+   :id: REQ_GEN_CONTRACT_HANDLING_SILENT
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/instructions/syspilot.contract-handling.instructions.md
+
+   When ``HANDOFF`` verification succeeds and the receiver can proceed, the
+   receiving actor shall begin work without sending a standalone ``ACK``.
+
+.. vc:: Verified handoff begins work without a standalone ACK
+   :id: VC_GEN_CONTRACT_HANDLING_SILENT
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_HANDLING_SILENT
+
+   Walkthrough of a verified ``HANDOFF`` where the receiver can proceed
+   confirms it begins work without sending a standalone ``ACK``.
+
+.. req:: Unverified Handoff Rejection And Escalation
+   :id: REQ_GEN_CONTRACT_HANDLING_REJECT
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/instructions/syspilot.contract-handling.instructions.md
+
+   If ``HANDOFF`` verification fails (such as a wrong assignee or unavailable
+   commit), then the receiving actor shall report the concrete mismatch through
+   the existing escalation path without acting on the unverified handoff or
+   transferring responsibility.
+
+.. vc:: Unverified handoff reports mismatch without acting
+   :id: VC_GEN_CONTRACT_HANDLING_REJECT
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_HANDLING_REJECT
+
+   Walkthroughs with a wrong assignee and with an unavailable commit confirm
+   the receiver reports the concrete mismatch without acting on the unverified
+   handoff or transferring responsibility.
+
+.. req:: Verified Receiver Escalation When Unable To Proceed
+   :id: REQ_GEN_CONTRACT_HANDLING_UNABLE
+   :status: approved
+   :implements: US_GEN_CONTRACT_DOCUMENTS
+   :realized_by: profiles/generic/instructions/syspilot.contract-handling.instructions.md
+
+   If a verified receiver cannot proceed (even when another owner could still
+   progress), then the receiving actor shall report the concrete blocker
+   through the existing Kernel escalation path without treating it as failed
+   verification, broadening when the Contract is marked blocked, or
+   transferring responsibility.
+
+.. vc:: Verified receiver unable to proceed reports concrete blocker
+   :id: VC_GEN_CONTRACT_HANDLING_UNABLE
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_HANDLING_UNABLE
+
+   Walkthrough of a valid ``HANDOFF`` where the verified receiver lacks a
+   prerequisite confirms it reports the concrete blocker without treating it as
+   failed verification, marking the Contract blocked beyond the existing
+   blocker rule, or transferring responsibility.
 
 .. req:: Consultation Without State Transfer
    :id: REQ_GEN_CONTRACT_HANDLING_CONSULT
@@ -64,14 +131,6 @@ Contract Responsibility Handling
    A completed ``HANDOFF`` message names only the Contract path and commit,
    and that commit already holds status, evidence, owned work, and next
    ``Current responsibility`` as one consistent state.
-
-.. vc:: Acknowledgement verifies the receiver's current authority
-   :id: VC_GEN_CONTRACT_HANDLING_2
-   :status: approved
-   :verifies: REQ_GEN_CONTRACT_HANDLING_ACK
-
-   Receiver evidence confirms context, role, Contract, and Definitions refresh
-   before header check; matching header sends ``ACK`` and mismatch escalates.
 
 .. vc:: Consultation returns advice without state transfer
    :id: VC_GEN_CONTRACT_HANDLING_3
