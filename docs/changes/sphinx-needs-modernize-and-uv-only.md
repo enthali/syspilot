@@ -1,8 +1,8 @@
 # Change Contract: sphinx-needs-modernize-and-uv-only (K85, #70 & #71)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-31<br>
 **Assigned crew:** Crew1<br>
@@ -43,13 +43,14 @@
 | 2026-12-31 04:01 +01:00 | Tester@Crew1 | Quality@Crew1 | Re-verified Acceptance Testing @ `fe45b3f`: pinned `sphinx-needs==7.0.0` adopter fixtures passed, and reachable `.exe` sentinel control + all 3 entry points (including `check_contract_needs.py` head/base failures and `succeed`) passed with sentinel never called. Ready for Quality check. |
 | 2026-12-31 04:00 +01:00 | Quality@Crew1 | User | Acceptance Testing checked; present candidate `b338c8582e567718c95b84d49dd63f729b1ddfa7` on development `536dadb0af14b0dd4a4d9ddd30f7ef2444735602` for User Validation. Quality retains Contract responsibility pending the User decision. |
 | 2026-12-31 04:19 +01:00 | Quality@Crew1 | Project Manager | User selected “Accept the tested candidate” for User Validation only. Proceed to Integration & Closure; no authorization was given to push, publish, or change GitHub issues. |
+| 2026-12-31 04:19 +01:00 | Project Manager | — | Verified under the `development` lock that `development` tip matches checked base `536dadb0af14b0dd4a4d9ddd30f7ef2444735602` and all commits after checked candidate `b338c8582e567718c95b84d49dd63f729b1ddfa7` (`0b04118`, `b196c24`) are pure bookkeeping in this Contract. Switched main checkout back from `enthali/issue71` to `development` and squash-integrated `feature/sphinx-needs-modernize-and-uv-only` (`b196c24`) into local `development` as `f146bc6e42d82430861b6d76509e5db66ac0bcc4` (27 files, +1054/-247). Recorded statistics (`.syspilot/stats/sphinx-needs-modernize-and-uv-only-stat.md`: 335 calls, 1243.3 AIU, 60m 18s wall clock, 9% before / 91% from first handover to Quality; includes concurrent main-checkout work). Marked K85 Done, cancelled the watchdog (no open Changes left), and released `Crew1` and `development`. Not pushed to `origin/development` and GitHub `#70`/`#71` not yet closed (awaiting User approval and `v0.15.0` release). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| `development` | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| `development` | Project Manager | released |
 
 ## Intent
 
@@ -73,7 +74,7 @@
 | **Example Sync** | Technical Writer | Confirm `profiles/tool-dev/` ontology, scaffold `requirements.txt`, skills, and docs stay synchronized with the repo baseline within clone-and-own boundaries. | Quality | checked @ afb5cb2 |
 | **Acceptance Testing** | Tester | Verify: (1) strict `-W` build passes with `suppress_warnings = ["needs.deprecated"]` removed on both repo and a fresh `tool-dev` fixture; (2) both scripts read modern ontologies cleanly with zero deprecation warnings, read legacy ontologies with a deprecation warning on **`stderr`** and intact `stdout`; (3) for both scripts, when `uv run` succeeds, fails, or `uv` is missing, a fake `sphinx-build` on `PATH` is **never** called and `uv` failure output/exit code is reported; (4) `test_shipped_skill_frontmatter_excludes_internal_ids`, docs build tests, and full QA suite pass. | Quality | checked @ b338c85 |
 | **User Validation** | Quality | Present the migrated ontology diff, dual-read warning, `uv`-only behavior, and verification evidence from `Crew1` for User acceptance. | User | checked @ b338c85 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; squash-integrate into `development`, record statistics, comment/close `#70` and `#71` on GitHub once authorized, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; squash-integrate into `development`, record statistics, comment/close `#70` and `#71` on GitHub once authorized, and release resources. Push only with User approval. | — | done @ f146bc6 |
 
 ## Records
 
