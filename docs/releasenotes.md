@@ -1,5 +1,13 @@
 # syspilot Release Notes
 
+## Unreleased (v0.15.0)
+
+### Changes
+
+**How your team works**
+
+- **Clean squash-merged releases on `main`:** In two-branch projects, publishing a release now squash-merges `release/v{version}` into `main` as a single release commit instead of creating a two-parent merge that carries individual development commits onto `main`. After tagging that commit on `main`, post-tag hash and evidence updates land in 1–2 short commits, and `main` is then normal-merged back into `development` so release history and evidence stay anchored there. Existing published tags (`v0.10.0`–`v0.14.1`) and prior `main` history are untouched.
+
 ## v0.14.1 - Offline Documentation, Cleaner Contracts, and Simpler Need IDs
 
 *2026-12-30*

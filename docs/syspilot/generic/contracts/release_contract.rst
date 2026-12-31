@@ -374,7 +374,9 @@ Release Contract Rules
    :realized_by: profiles/generic/contracts/release.md
 
    Before either publication push, ``Quality`` and ``Admin`` shall each review
-   the complete unfiltered ``git diff P R`` (``R`` descending from ``P``) and
+   the complete unfiltered ``git diff P R`` (comparing tree states directly;
+   in two-branch mode, squash commit ``R`` has a single parent on
+   ``{release branch}`` and does not descend from ``P``) and
    reject any change outside evidence lines in the release record, confirming
    ``R`` records ``P``'s full SHA and User-checked ``Release notes``
    authorization (``REQ_GEN_RELEASE_AUTHORIZATION``).
@@ -387,7 +389,8 @@ Release Contract Rules
    :status: approved
    :verifies: REQ_GEN_RELEASE_RECORD_REVIEW
 
-   Both Quality and Admin dispositions for exact ``P`` and ``R`` confirm
+   Both Quality and Admin dispositions for exact ``P`` and ``R`` occur after
+   local ``R`` exists and before either publication push, confirming the
    evidence-only diff, recorded ``P``, and User authorization; any other edit
    or second path blocks reuse.
 
@@ -418,9 +421,11 @@ Release Contract Rules
    :status: approved
    :verifies: REQ_GEN_RELEASE_AUTHORIZATION
 
-   Git history places the record-only User-checked ``Release notes``
-   authorization before ``R`` with all required acknowledgements reviewed by
-   Quality.
+   ``release/v{version}`` carries the record-only User-checked
+   ``Release notes`` authorization commit before forming ``R``, and the exact
+   local ``R`` contains that matching authorization with all required
+   acknowledgements (in two-branch squash mode, provenance is verified on
+   ``release/v{version}`` because ``R`` does not descend from it).
 
 .. req:: Release Publication Gate
    :id: REQ_GEN_RELEASE_PUBLICATION
@@ -442,11 +447,57 @@ Release Contract Rules
    :realized_by: profiles/generic/contracts/release.md
 
    When publishing, the publishing Admin shall acquire the ``{release branch}``
-   lock, merge ``release/v{version}`` to form ``R`` (``Admin@<crew>`` in crew
-   worktree in two-branch mode; root ``Admin`` on the main checkout in
-   single-branch mode per ``REQ_GEN_RELEASE_PUBLICATION_SINGLE_BRANCH``), push
-   ``{release branch}`` before pushing the
-   ``REQ_GEN_RELEASE_VERSION``-conforming tag on ``R``, and release the lock.
+   lock, form ``R`` (``Admin@<crew>`` in the crew worktree in two-branch mode;
+   root ``Admin`` on the main checkout in single-branch mode per
+   ``REQ_GEN_RELEASE_PUBLICATION_SINGLE_BRANCH``), push ``{release branch}``
+   before pushing the ``REQ_GEN_RELEASE_VERSION``-conforming tag on ``R``, and
+   release the lock.
+
+.. vc:: Publication pushes the release branch before the release tag
+   :id: VC_GEN_RELEASE_PUBLICATION_4
+   :status: approved
+   :verifies: REQ_GEN_RELEASE_PUBLICATION_TOPOLOGY
+
+   ``{release branch}`` is pushed before the conforming tag placed solely on
+   ``R``, under the ``{release branch}`` Resource Mutex lock.
+
+.. req:: Two-Branch Release Squash-Merges Candidate Into Release Branch
+   :id: REQ_GEN_RELEASE_PUBLICATION_SQUASH
+   :status: approved
+   :implements: US_GEN_RELEASE_CONTRACT
+   :realized_by: profiles/generic/contracts/release.md
+
+   In two-branch mode, ``Admin@<crew>`` shall squash-merge
+   ``release/v{version}`` into ``{release branch}`` so ``R`` has exactly one
+   parent equal to the prior ``{release branch}`` tip (single-branch mode
+   retains a normal merge on the shared branch).
+
+.. vc:: Two-branch release commit has sole parent equal to prior release tip
+   :id: VC_GEN_RELEASE_PUBLICATION_SQUASH
+   :status: approved
+   :verifies: REQ_GEN_RELEASE_PUBLICATION_SQUASH
+
+   In two-branch mode, ``R`` has exactly one parent and that parent equals the
+   prior ``{release branch}`` tip; in single-branch mode, ``release/v{version}``
+   is merged onto the shared branch without squashing.
+
+.. req:: Release Publication Preserves Existing Tags And History
+   :id: REQ_GEN_RELEASE_HISTORY_PRESERVED
+   :status: approved
+   :implements: US_GEN_RELEASE_CONTRACT
+   :realized_by: profiles/generic/contracts/release.md
+
+   Release publication shall not rewrite, move, or delete existing published
+   tags or prior commits on ``{release branch}``.
+
+.. vc:: Existing published tags and release history remain unchanged
+   :id: VC_GEN_RELEASE_HISTORY_PRESERVED
+   :status: approved
+   :verifies: REQ_GEN_RELEASE_HISTORY_PRESERVED
+
+   The prior ``{release branch}`` tip remains an ancestor of the final
+   published ``{release branch}`` tip, and comparing pre- and post-publication
+   published tag refs and targets shows no moved, rewritten, or deleted tag.
 
 .. req:: Single-Branch Publication Crew-To-Root Handoff
    :id: REQ_GEN_RELEASE_PUBLICATION_SINGLE_BRANCH
@@ -514,14 +565,6 @@ Release Contract Rules
    Failed post-tag runs (including partial publication) leave a blocker,
    escalation to User, and an unmoved tag absent a User decision.
 
-.. vc:: Publication pushes the release branch before the release tag
-   :id: VC_GEN_RELEASE_PUBLICATION_4
-   :status: approved
-   :verifies: REQ_GEN_RELEASE_PUBLICATION_TOPOLOGY
-
-   ``{release branch}`` is pushed before the conforming tag placed solely on
-   ``R``, under the ``{release branch}`` Resource Mutex lock.
-
 .. vc:: Single-branch Publication transfers to root Admin
    :id: VC_GEN_RELEASE_PUBLICATION_SINGLE_BRANCH_1
    :status: approved
@@ -567,8 +610,21 @@ Release Contract Rules
    :realized_by: profiles/generic/contracts/release.md
 
    Where ``{release branch}`` differs from ``{integration branch}``,
-   ``Project Manager`` shall merge ``{release branch}`` back into
-   ``{integration branch}`` and push both branches at closure.
+   ``Project Manager`` shall perform a normal merge (not squash or rebase) of
+   the final evidence tip of ``{release branch}`` back into
+   ``{integration branch}`` and push both branches at closure so ``R`` and its
+   post-tag evidence commits are anchored in ``{integration branch}``'s
+   history.
+
+.. vc:: Two-branch release back-merges release branch into integration branch
+   :id: VC_GEN_RELEASE_CLOSURE_BACKMERGE_1
+   :status: approved
+   :verifies: REQ_GEN_RELEASE_CLOSURE_BACKMERGE
+
+   In two-branch mode, Git history shows the final post-tag evidence tip of
+   ``{release branch}`` back-merged into ``{integration branch}`` with a
+   normal (two-parent) merge commit and both branches pushed; single-branch
+   mode skips back-merge.
 
 .. vc:: Release closure has complete terminal evidence
    :id: VC_GEN_RELEASE_CLOSURE_1
@@ -577,15 +633,6 @@ Release Contract Rules
 
    Closure Goal and Records prove terminal Goal states, publication outcome,
    checkout statistics, and release of crew and ``release-slot`` locks.
-
-.. vc:: Two-branch release back-merges release branch into integration branch
-   :id: VC_GEN_RELEASE_CLOSURE_BACKMERGE_1
-   :status: approved
-   :verifies: REQ_GEN_RELEASE_CLOSURE_BACKMERGE
-
-   In two-branch mode, Git history shows ``{release branch}`` merged back into
-   ``{integration branch}`` and both branches pushed; single-branch mode skips
-   back-merge.
 
 Release Version Consistency
 ---------------------------

@@ -288,7 +288,9 @@ Release Contract Rules
    :realized_by: profiles/tool-dev/contracts/release.md
 
    Before either publication push, ``Quality`` and ``Admin`` shall each review
-   the complete ``git diff P R`` (``R`` descending from ``P``) and reject any
+   the complete ``git diff P R`` (comparing tree states directly; in two-branch
+   mode, squash commit ``R`` has a single parent on ``{release branch}`` and
+   does not descend from ``P``) and reject any
    non-evidence change or path outside the release record, confirming ``R``
    records ``P``'s full SHA and the User's publication authorization
    (``REQ_TD_RELEASE_AUTHORIZATION``).
@@ -298,7 +300,8 @@ Release Contract Rules
    :status: approved
    :verifies: REQ_TD_RELEASE_RECORD_REVIEW
 
-   Quality and Admin's dispositions for the exact P and R confirm the
+   Quality and Admin's dispositions for the exact P and R occur after local
+   ``R`` exists and before either publication push, confirming the
    evidence-only diff and the recorded P and User authorization. Non-evidence
    edits or a second changed path block reuse of preflight.
 
@@ -327,9 +330,11 @@ Release Contract Rules
    :status: approved
    :verifies: REQ_TD_RELEASE_AUTHORIZATION
 
-   Git history places the record-only User-checked ``Release notes``
-   publication authorization before R; R contains all acknowledgements and
-   Quality's review covers them.
+   ``release/v{version}`` carries the record-only User-checked
+   ``Release notes`` authorization commit before forming ``R``, and the exact
+   local ``R`` contains that matching authorization with all required
+   acknowledgements (in two-branch squash mode, provenance is verified on
+   ``release/v{version}`` because ``R`` does not descend from it).
 
 .. req:: Release Publication Sequence
    :id: REQ_TD_RELEASE_PUBLICATION
@@ -338,22 +343,13 @@ Release Contract Rules
    :specializes: REQ_TD_RELEASE_CONTRACT
    :realized_by: profiles/tool-dev/contracts/release.md
 
-   When all gates, ``Quality`` ``proceed`` / ``No findings``, ``Release notes``
-   authorization, and ``P``-to-``R`` diff reviews pass, the publishing
-   ``Admin`` (``Admin@<crew>`` in two-branch mode; root ``Admin`` on a clean
-   main checkout in single-branch mode) shall merge ``release/v{version}`` to
-   ``R``, push ``{release branch}`` before the tag on ``R``, and commit
-   post-tag evidence in a later record-only commit without moving the tag.
-
-.. req:: Release Post-Tag Failure Handling
-   :id: REQ_TD_RELEASE_PUBLICATION_FAILURE
-   :status: approved
-   :implements: US_TD_RELEASE_CONTRACT
-   :realized_by: profiles/tool-dev/contracts/release.md
-
-   If any post-tag workflow fails (including partial publication), then
-   publication shall stop with a blocker escalated to the ``User`` without
-   moving or deleting the tag.
+   When all pre-``R`` gates, ``Quality`` ``proceed`` / ``No findings``, and
+   ``Release notes`` authorization pass, the publishing ``Admin`` shall form
+   local ``R`` (``Admin@<crew>`` in the crew worktree in two-branch mode; root
+   ``Admin`` on a clean main checkout in single-branch mode), complete both
+   ``git diff P R`` reviews before either push, push ``{release branch}``
+   before the tag on ``R``, and commit post-tag hash/evidence entries
+   (typically 1–2 commits) without moving the tag.
 
 .. vc:: Publication follows verification on the authorized release commit
    :id: VC_TD_RELEASE_PUBLICATION_1
@@ -376,21 +372,13 @@ Release Contract Rules
    for the configured publication targets;
    it does not move the tag.
 
-.. vc:: Post-tag workflow failure requires escalation
-   :id: VC_TD_RELEASE_PUBLICATION_3
-   :status: approved
-   :verifies: REQ_TD_RELEASE_PUBLICATION_FAILURE
-
-   Failed post-tag runs, including partial publication where applicable, have
-   a blocker/escalation disposition and an unmoved tag absent a User decision.
-
 .. vc:: Publication pushes the release branch before the release tag
    :id: VC_TD_RELEASE_PUBLICATION_4
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION
 
    ``{release branch}`` is pushed first; the conforming tag sits only on
-   release commit R and is pushed afterwards.
+   release commit ``R`` and is pushed afterwards.
 
 .. vc:: Publication confirms the configured target
    :id: VC_TD_RELEASE_PUBLICATION_5
@@ -399,6 +387,62 @@ Release Contract Rules
 
    The publication evidence corresponds to the project's recorded target and
    authorized tag. Validation-only runs are not evidence of publication.
+
+.. req:: Two-Branch Release Squash-Merges Candidate Into Release Branch
+   :id: REQ_TD_RELEASE_PUBLICATION_SQUASH
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   In two-branch mode, ``Admin@<crew>`` shall squash-merge
+   ``release/v{version}`` into ``{release branch}`` so ``R`` has exactly one
+   parent equal to the prior ``{release branch}`` tip (single-branch mode
+   retains a normal merge on the shared branch).
+
+.. vc:: Two-branch release commit has sole parent equal to prior release tip
+   :id: VC_TD_RELEASE_PUBLICATION_SQUASH
+   :status: approved
+   :verifies: REQ_TD_RELEASE_PUBLICATION_SQUASH
+
+   In two-branch mode, ``R`` has exactly one parent and that parent equals the
+   prior ``{release branch}`` tip; in single-branch mode, ``release/v{version}``
+   is merged onto the shared branch without squashing.
+
+.. req:: Release Publication Preserves Existing Tags And History
+   :id: REQ_TD_RELEASE_HISTORY_PRESERVED
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   Release publication shall not rewrite, move, or delete existing published
+   tags or prior commits on ``{release branch}``.
+
+.. vc:: Existing published tags and release history remain unchanged
+   :id: VC_TD_RELEASE_HISTORY_PRESERVED
+   :status: approved
+   :verifies: REQ_TD_RELEASE_HISTORY_PRESERVED
+
+   The prior ``{release branch}`` tip remains an ancestor of the final
+   published ``{release branch}`` tip, and comparing pre- and post-publication
+   published tag refs and targets shows no moved, rewritten, or deleted tag.
+
+.. req:: Release Post-Tag Failure Handling
+   :id: REQ_TD_RELEASE_PUBLICATION_FAILURE
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   If any post-tag workflow fails (including partial publication), then
+   publication shall stop with a blocker escalated to the ``User`` without
+   moving or deleting the tag.
+
+.. vc:: Post-tag workflow failure requires escalation
+   :id: VC_TD_RELEASE_PUBLICATION_3
+   :status: approved
+   :verifies: REQ_TD_RELEASE_PUBLICATION_FAILURE
+
+   Failed post-tag runs, including partial publication where applicable, have
+   a blocker/escalation disposition and an unmoved tag absent a User decision.
 
 .. req:: Release Closure
    :id: REQ_TD_RELEASE_CLOSURE
@@ -409,10 +453,8 @@ Release Contract Rules
 
    When all other active Goals are ``checked @ <sha>`` and publication
    evidence is recorded, ``Project Manager`` shall complete administrative
-   ``Closure`` (``Checked by: —``, ``done @ <sha>``), back-merging
-   ``{release branch}`` into ``{integration branch}`` in two-branch mode,
-   pushing the updated branch(es), running contract statistics, and releasing
-   held crew and ``release-slot`` locks.
+   ``Closure`` (``Checked by: —``, ``done @ <sha>``), running contract
+   statistics and releasing held crew and ``release-slot`` locks.
 
 .. vc:: Release closure has complete terminal evidence
    :id: VC_TD_RELEASE_CLOSURE_1
@@ -420,8 +462,49 @@ Release Contract Rules
    :verifies: REQ_TD_RELEASE_CLOSURE
 
    The Closure Goal and Records establish terminal Goal evidence, publication
-   outcome, applicable back-merge and pushes, checkout statistics and lock
-   release, with Project Manager responsible for closure.
+   outcome, checkout statistics, and lock release, with Project Manager
+   responsible for closure.
+
+.. req:: Release Two-Branch Back-Merge
+   :id: REQ_TD_RELEASE_CLOSURE_BACKMERGE
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   Where ``{release branch}`` differs from ``{integration branch}``,
+   ``Project Manager`` shall perform a normal merge (not squash or rebase) of
+   the final post-tag evidence tip of ``{release branch}`` back into
+   ``{integration branch}`` and push both branches at closure so ``R`` and its
+   post-tag evidence commits are anchored in ``{integration branch}``'s
+   history.
+
+.. vc:: Two-branch release back-merges release branch into integration branch
+   :id: VC_TD_RELEASE_CLOSURE_BACKMERGE_FINAL_TIP
+   :status: approved
+   :verifies: REQ_TD_RELEASE_CLOSURE_BACKMERGE
+
+   In two-branch mode, Git history shows the final post-tag evidence tip of
+   ``{release branch}`` back-merged into ``{integration branch}`` with a
+   normal (two-parent) merge commit and both branches pushed; single-branch
+   mode skips back-merge.
+
+.. req:: Single-Branch Release Pushes Final Post-Tag Evidence
+   :id: REQ_TD_RELEASE_CLOSURE_SINGLE_BRANCH_PUSH
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   Where ``{release branch}`` equals ``{integration branch}``,
+   ``Project Manager`` shall push the shared branch's final post-tag evidence
+   tip at closure without moving the release tag from ``R``.
+
+.. vc:: Single-branch release publishes post-tag evidence while tag stays on R
+   :id: VC_TD_RELEASE_CLOSURE_SINGLE_BRANCH_PUSH
+   :status: approved
+   :verifies: REQ_TD_RELEASE_CLOSURE_SINGLE_BRANCH_PUSH
+
+   In single-branch mode, the published shared branch contains the final
+   post-tag evidence tip while the release tag still points to exact ``R``.
 
 Release Version Consistency
 ---------------------------

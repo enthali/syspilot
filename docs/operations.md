@@ -397,10 +397,14 @@ authorization. Before merging to release commit R, record P's full SHA in a
 `Release notes` Goal (`checked @ <sha>`) and explicit authorization evidence
 in `### Publication` on `release/v{version}`. The authorization covers both
 the publication branch and tag pushes after all technical gates pass. Do not
-add release content after P. Before either publication push, Admin and Quality
-each review the complete, unfiltered `git diff P R` and record their
-dispositions. R must descend from P; the diff may contain only evidence lines
-in `docs/releases/v{version}.md`, with no rename, deletion or mode change.
+add release content after P. Before either publication push, Admin and Quality each review the complete,
+unfiltered `git diff P R` (comparing tree states directly) and record their
+dispositions. In two-branch mode, R is a single-parent squash-merge whose sole
+parent equals the prior `main` tip (R does not descend from P, so
+authorization provenance is verified on `release/v{version}` before forming
+R). In single-branch mode, R is a normal merge. In both modes, the diff may
+contain only publication-evidence lines inside `docs/releases/v{version}.md`,
+with no rename, deletion or mode change.
 Reviewers confirm that R records P's full SHA and contains the User-checked
 `Release notes` Goal and explicit publication authorization, and review the
 substance of that authorization. Non-evidence changes or another changed path
@@ -410,13 +414,16 @@ automated build, QA or publication step using those records as inputs.
 Candidate P must also have passing preflight and any required validation-only
 run; Quality's direct `proceed` judgment with `No findings` is separate from
 the diff review. R's SHA and tag/workflow/publication
-outcome are recorded under `### Publication` after the tag in a later
-record-only commit, without moving the tag. The publishing
-Admin then hands off to the Project Manager, who closes the `Closure` Goal by merging the release
-state on `main` back into `development` under the integration lock in
-two-branch mode, pushing both branches with the post-release evidence and
-closure record, and running `syspilot.contract-statistics`. Single-branch mode
-skips the back-merge and pushes the shared branch once at closure. The Project
+outcome are recorded under `### Publication` after the tag in typically 1–2
+post-tag record-only commits, without moving, rewriting, or deleting existing
+published tags or prior `main` history. The publishing Admin then hands off to
+the Project Manager, who closes the `Closure` Goal by performing a normal
+(two-parent) merge of `main`'s final post-tag evidence tip back into
+`development` under the integration lock in two-branch mode, pushing both
+branches with the post-release evidence and closure record, and running
+`syspilot.contract-statistics`. Single-branch mode skips the back-merge and
+pushes the shared branch's final post-tag evidence tip at closure while the
+release tag stays on exact R. The Project
 Manager records administrative `Closure` as `done @ <sha>` after all prior
 active Goals are checked; it is not self-checked.
 [Branching](branching.md) explains the sequence and comparison in more detail.
