@@ -5,7 +5,6 @@ description: >
   Descriptive Need ID naming and area-prefix collision avoidance for
   Sphinx-Needs specifications. USE FOR: assigning new Need IDs or checking ID
   naming conventions.
-requirements: [REQ_TD_NAMING_CONVENTIONS_SKILL]
 ---
 
 # Naming Conventions

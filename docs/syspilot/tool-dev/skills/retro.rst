@@ -9,8 +9,8 @@ Retrospective
 
    The ``tool-dev`` profile shall ship
    ``profiles/tool-dev/skills/syspilot.retro/SKILL.md`` as a Markdown-only
-   Actor-Skill (YAML frontmatter ``name: syspilot.retro``, ``description``,
-   ``requirements``; zero Python scripts) maintained as a self-contained copy
+   Actor-Skill (YAML frontmatter ``name: syspilot.retro`` and
+   ``description``; zero Python scripts) maintained as a self-contained copy
    matching ``profiles/generic/skills/syspilot.retro/SKILL.md``.
 
    ``SKILL.md`` is the single source for the one-round dispatch, three-step

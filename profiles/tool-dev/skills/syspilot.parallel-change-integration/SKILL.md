@@ -3,7 +3,6 @@ name: syspilot.parallel-change-integration
 description: >
   Rebase, reverify, and integrate a parallel Change B into development after
   earlier Change A has moved the base.
-requirements: [REQ_TD_PARALLEL_INTEGRATION_SKILL, REQ_GEN_PARALLEL_INTEGRATION_SKILL]
 ---
 
 # Parallel Change Integration

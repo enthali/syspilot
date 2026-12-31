@@ -357,7 +357,6 @@ class ProfilePackageTests(unittest.TestCase):
             )
             value = text(skill)
             self.assertRegex(value, r"(?m)^name: syspilot\.retro$")
-            self.assertIn("requirements: [REQ_TD_PROFILE_TOOL_DEV_RETRO, REQ_GEN_PROFILE_GENERIC_RETRO]", value)
 
     def test_parallel_change_integration_skill_is_markdown_only_and_identical_across_profiles(self):
         skills = [
@@ -378,13 +377,44 @@ class ProfilePackageTests(unittest.TestCase):
             self.assertEqual(frontmatter.get("name"), PARALLEL_INTEGRATION_SKILL)
             self.assertIsInstance(frontmatter.get("description"), str)
             self.assertTrue(frontmatter["description"].strip())
-            self.assertEqual(
-                frontmatter.get("requirements"),
-                [
-                    "REQ_TD_PARALLEL_INTEGRATION_SKILL",
-                    "REQ_GEN_PARALLEL_INTEGRATION_SKILL",
-                ],
-            )
+
+    def test_shipped_skill_frontmatter_excludes_internal_ids(self):
+        internal_id = re.compile(r"\b(?:REQ|DES)_[A-Z0-9_]+")
+        forbidden_keys = {"requirements", "design"}
+
+        def assert_clean(node, skill):
+            if isinstance(node, dict):
+                for key, val in node.items():
+                    key_str = str(key)
+                    self.assertNotIn(key_str, forbidden_keys, f"forbidden key {key_str!r} in {skill}")
+                    self.assertIsNone(
+                        internal_id.search(key_str),
+                        f"internal ID in frontmatter key {key_str!r} in {skill}",
+                    )
+                    assert_clean(val, skill)
+            elif isinstance(node, list):
+                for item in node:
+                    assert_clean(item, skill)
+            elif isinstance(node, str):
+                self.assertIsNone(
+                    internal_id.search(node),
+                    f"internal ID in frontmatter value {node!r} in {skill}",
+                )
+
+        skill_files = sorted(
+            [
+                *PROFILES.rglob("SKILL.md"),
+                *(ROOT / ".github" / "skills").rglob("SKILL.md"),
+            ]
+        )
+        self.assertTrue(skill_files)
+        for skill in skill_files:
+            value = text(skill)
+            match = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", value, re.S)
+            self.assertIsNotNone(match, f"missing leading YAML frontmatter in {skill}")
+            frontmatter = yaml.safe_load(match.group(1))
+            self.assertIsInstance(frontmatter, dict, skill)
+            assert_clean(frontmatter, skill)
 
     def test_root_cause_skill_is_markdown_only_and_identical_across_profiles(self):
         skills = [
@@ -406,13 +436,6 @@ class ProfilePackageTests(unittest.TestCase):
             self.assertEqual(frontmatter.get("name"), ROOT_CAUSE_SKILL)
             self.assertIsInstance(frontmatter.get("description"), str)
             self.assertTrue(frontmatter["description"].strip())
-            self.assertEqual(
-                frontmatter.get("requirements"),
-                [
-                    "REQ_TD_ROOT_CAUSE_SKILL",
-                    "REQ_GEN_ROOT_CAUSE_SKILL",
-                ],
-            )
 
     def test_need_authoring_skill_is_markdown_only_and_tool_dev_scoped(self):
         skill_dir = PROFILES / "tool-dev" / "skills" / "syspilot.need-authoring"
@@ -425,7 +448,6 @@ class ProfilePackageTests(unittest.TestCase):
         value = text(skill_dir / "SKILL.md")
         self.assertRegex(value, r"(?m)^name: syspilot\.need-authoring$")
         self.assertRegex(value, r"(?m)^group: authoring$")
-        self.assertIn("requirements: [REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING]", value)
         for need_type in ("`story`", "`req`", "`design`", "`ac`", "`vc`", "`doc`"):
             self.assertIn(need_type, value)
         for role in ("Quality", "Tester"):
@@ -445,7 +467,6 @@ class ProfilePackageTests(unittest.TestCase):
         value = text(skill_dir / "SKILL.md")
         self.assertRegex(value, r"(?m)^name: syspilot\.naming-conventions$")
         self.assertRegex(value, r"(?m)^group: authoring$")
-        self.assertIn("requirements: [REQ_TD_NAMING_CONVENTIONS_SKILL]", value)
 
 
 class InstalledSkillTests(unittest.TestCase):
@@ -1230,7 +1251,6 @@ class GenericMigrationStructureTests(unittest.TestCase):
         self.assertTrue(CHECK_MIGRATION_SCRIPT.is_file())
         value = text(skill)
         self.assertIn("name: syspilot.migration-map", value)
-        self.assertIn("requirements: [REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP]", value)
 
     def test_profile_has_seven_contracts_and_all_actor_skills(self):
         contracts = {path.name for path in (GENERIC / "contracts").glob("*.md")}

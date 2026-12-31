@@ -6,7 +6,6 @@ description: >
   so root causes are verified with a failing reproduction before coding.
   USE FOR: bug-fix Change Contracts where the underlying cause is not yet
   proven by verified causal evidence.
-requirements: [REQ_TD_ROOT_CAUSE_SKILL, REQ_GEN_ROOT_CAUSE_SKILL]
 ---
 
 # Root Cause Analysis

@@ -9,8 +9,8 @@ Root Cause Analysis
 
    The ``tool-dev`` profile shall ship
    ``profiles/tool-dev/skills/syspilot.root-cause/SKILL.md`` as a Markdown-only
-   Actor-Skill (YAML frontmatter ``name: syspilot.root-cause``, ``description``,
-   ``requirements``; zero Python scripts) identical to
+   Actor-Skill (YAML frontmatter ``name: syspilot.root-cause`` and
+   ``description``; zero Python scripts) identical to
    ``profiles/generic/skills/syspilot.root-cause/SKILL.md``, linked from
    ``Project Manager``, ``Architect``, and ``Developer`` starter seeds via
    ``{skills relpath}``.

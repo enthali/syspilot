@@ -2,8 +2,8 @@ Migration Map
 =============
 
 ``profiles/generic/skills/syspilot.migration-map/`` ships ``SKILL.md``
-(frontmatter ``name: syspilot.migration-map``, ``description``,
-``requirements``) plus pure stdlib Python 3 scripts ``scripts/migration_map.py``
+(frontmatter ``name: syspilot.migration-map`` and ``description``) plus pure
+stdlib Python 3 scripts ``scripts/migration_map.py``
 and ``scripts/check_migration_contract.py``. Structural disk status is distinct
 from behavioral verification.
 

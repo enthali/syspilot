@@ -6,7 +6,6 @@ description: >
   Discovers candidate affected elements through standard, project-defined,
   incoming, and outgoing links. USE FOR: Contract scoping, relationship
   inspection, and evidence before specification or implementation changes.
-requirements: [REQ_TD_IMPACT_QUERY]
 ---
 
 # Impact Analysis

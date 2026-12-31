@@ -10,7 +10,7 @@ Root Cause Analysis
    The ``generic`` profile shall ship
    ``profiles/generic/skills/syspilot.root-cause/SKILL.md`` as an
    ontology-free, Markdown-only Actor-Skill (YAML frontmatter
-   ``name: syspilot.root-cause``, ``description``, ``requirements``; zero
+   ``name: syspilot.root-cause`` and ``description``; zero
    Python scripts) identical to
    ``profiles/tool-dev/skills/syspilot.root-cause/SKILL.md``, linked from
    ``Project Manager``, ``Architect``, and ``Developer`` starter seeds via

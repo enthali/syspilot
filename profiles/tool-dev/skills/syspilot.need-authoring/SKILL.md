@@ -6,7 +6,6 @@ description: >
   tool-dev ontology (story, req, design, ac, vc, doc). Keeps specifications
   short, atomic, and reviewable. USE FOR: authoring, updating, or reviewing
   Sphinx-Needs specifications.
-requirements: [REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING]
 ---
 
 # Need Authoring

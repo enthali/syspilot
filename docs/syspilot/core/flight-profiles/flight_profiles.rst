@@ -243,3 +243,28 @@ Requirements
    Running copied ``syspilot.mece`` and ``syspilot.trace`` outside the target
    repository locates the sibling ``syspilot.impact-python`` first, falling
    back to ``<project-root>/.github/skills/`` only when absent beside itself.
+
+.. req:: Shipped Skill Frontmatter Excludes Internal Need IDs
+   :id: REQ_SKILL_FRONTMATTER_CLEAN
+   :status: approved
+   :implements: US_FLIGHT_PROFILES
+   :realized_by: profiles/
+
+   Every ``SKILL.md`` shipped under ``profiles/`` or mirrored under
+   ``.github/skills/`` shall omit ``requirements`` and ``design`` metadata keys
+   and any internal Syspilot requirement or design IDs (as YAML keys or values)
+   from its YAML frontmatter (without restricting valid metadata or skill-body
+   examples).
+
+   Traceability remains in ``docs/syspilot/`` specifications rather than in
+   skill files installed into adopting projects.
+
+.. vc:: Shipped skill frontmatter contains no internal Need IDs
+   :id: VC_SKILL_FRONTMATTER_NO_IDS
+   :status: approved
+   :verifies: REQ_SKILL_FRONTMATTER_CLEAN
+
+   Automated structural checks parse YAML frontmatter (not skill-body prose or
+   examples) for every ``SKILL.md`` under ``profiles/`` and ``.github/skills/``
+   and reject ``requirements`` or ``design`` keys as well as internal
+   ``REQ_``/``DES_`` IDs used as YAML keys or values.

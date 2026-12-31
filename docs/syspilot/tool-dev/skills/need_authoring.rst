@@ -9,8 +9,8 @@ Need Authoring
 
    The ``tool-dev`` profile shall ship
    ``profiles/tool-dev/skills/syspilot.need-authoring/SKILL.md`` as a
-   Markdown-only Actor-Skill (YAML frontmatter ``name``, ``group``,
-   ``description``, and ``requirements``; zero Python scripts) defining MECE and
+   Markdown-only Actor-Skill (YAML frontmatter ``name``, ``group``, and
+   ``description``; zero Python scripts) defining MECE and
    concise authoring, updating, and reviewing rules for every content Need type
    (``story``, ``req``, optional ``design``, ``ac``, ``vc``, and ``doc``) plus
    a reminder to add a rule for custom Need types.

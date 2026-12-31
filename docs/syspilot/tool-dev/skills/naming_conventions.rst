@@ -9,8 +9,8 @@ Naming Conventions
 
    The ``tool-dev`` profile shall ship
    ``profiles/tool-dev/skills/syspilot.naming-conventions/SKILL.md`` as a
-   Markdown-only Actor-Skill (YAML frontmatter ``name``, ``group``,
-   ``description``, and ``requirements``; zero Python scripts) that leads with
+   Markdown-only Actor-Skill (YAML frontmatter ``name``, ``group``, and
+   ``description``; zero Python scripts) that leads with
    naming rationale and principles, then illustrates one or two positive
    examples per ``tool-dev`` ontology type (while deferring actual types,
    prefixes, and links to the active ontology), covering slug rules,
@@ -27,7 +27,7 @@ Naming Conventions
 
    ``profiles/tool-dev/skills/syspilot.naming-conventions/`` contains only
    ``SKILL.md`` with valid frontmatter (``name: syspilot.naming-conventions``,
-   ``group: authoring``, ``requirements: [REQ_TD_NAMING_CONVENTIONS_SKILL]``)
+   ``group: authoring``)
    and zero scripts; inspection confirms rationale and principles appear before
    one or two positive examples per ``tool-dev`` ontology type, descriptive
    slug rules, area-prefix collision handling, and repository-versus-project

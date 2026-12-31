@@ -5,7 +5,6 @@ description: >
   tokens, active time and activity per actor, with the window start taken from
   the Contract's start gate in git history. USE FOR: the Project Manager's
   closure checkout of a Change or Release Contract, after validation.
-requirements: [REQ_CONTRACT_STATISTICS_SKILL, REQ_CONTRACT_STATISTICS_RECORD, REQ_CONTRACT_STATISTICS_CLOSURE]
 ---
 
 # Contract Statistics

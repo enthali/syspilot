@@ -1,7 +1,6 @@
 ---
 name: syspilot.ontology
 description: "Technical guidance for reading and editing the active project ontology. USE FOR: Need types, statuses, options, named links, and strict ontology validation."
-requirements: [REQ_TD_ONTOLOGY_SCHEMA, REQ_TD_ONTOLOGY_EDITING]
 ---
 
 # Ontology Management

@@ -10,8 +10,8 @@ Parallel Change Integration
    The ``tool-dev`` profile shall ship
    ``profiles/tool-dev/skills/syspilot.parallel-change-integration/SKILL.md``
    as a concise, Markdown-only Actor-Skill (YAML frontmatter
-   ``name: syspilot.parallel-change-integration``, ``description``,
-   ``requirements``; zero scripts, no new Goal type) matching
+   ``name: syspilot.parallel-change-integration`` and ``description``; zero
+   scripts, no new Goal type) matching
    ``profiles/generic/skills/syspilot.parallel-change-integration/SKILL.md``.
 
    ``SKILL.md`` is the single source for the procedure, written for a capable

@@ -8,7 +8,6 @@ description: >
   references, enforces type-to-status rules, and supports after-validation and
   verification-only target modes. USE FOR: checking Change Contract Need
   consistency before merge.
-requirements: [REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK]
 ---
 
 # Needs-Check Oracle
