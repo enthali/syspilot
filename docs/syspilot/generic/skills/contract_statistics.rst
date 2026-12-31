@@ -93,6 +93,11 @@ Requirements
    prefix-sharing siblings such as ``<repo>-other`` and
    ``<repo>.worktrees-other``.
 
+   Before matching, the skill shall resolve symbolic links in the stored
+   ``cwd``, so that a link in the path of a checkout, such as a temporary
+   folder, does not hide its sessions. Links in the existing part of the path
+   of a removed worktree are resolved the same way.
+
 .. vc:: Sessions in repository worktrees are included and unrelated siblings excluded
    :id: VC_GEN_CONTRACT_STATISTICS_SKILL_SESSIONS_REPOSITORY
    :status: approved
@@ -102,6 +107,16 @@ Requirements
    ``<repo>.worktrees/<worktree>``, and prefix-sharing sibling sessions, the
    skill includes all repository and worktree Actor sessions (preserving
    ``<Role>@<worktree>``) and excludes every unrelated sibling.
+
+.. vc:: Sessions stored under a symbolic link are found
+   :id: VC_GEN_CONTRACT_STATISTICS_SKILL_SESSIONS_LINKED_PATH
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_STATISTICS_SKILL_WORKTREES
+
+   Given a session store whose main-checkout and removed
+   ``<repo>.worktrees/<worktree>`` sessions name the repository through a
+   symbolic link, the skill includes both sessions and still excludes sessions
+   of other directories.
 
 .. req:: Contract Statistics Crew Filtering
    :id: REQ_GEN_CONTRACT_STATISTICS_SKILL_CREW

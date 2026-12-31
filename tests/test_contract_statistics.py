@@ -130,6 +130,27 @@ class RunTests(StatsCase):
             cs.run(self.args(start="2026-02-01T00:00:00Z", end="2026-02-02T00:00:00Z"))
         self.assertFalse(self.record().exists())
 
+    def test_sessions_stored_under_a_symbolic_link_are_found(self):
+        link = Path(self.tmp.name) / "via-link"
+        try:
+            link.symlink_to(Path(self.tmp.name).resolve(), target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("symbolic links are not available")
+        make_store(self.store, link / "repo", n_calls=2)
+        con = sqlite3.connect(self.store)
+        con.execute("INSERT INTO sessions VALUES('s3', ?, 'Actor \"Quality\"')", (str(link / "repo.worktrees" / "Crew1"),))
+        con.execute(
+            "INSERT INTO assistant_usage_events VALUES('s3', '2026-01-02T10:00:30+00:00', 1, 1000000000, 1, 1, 1, 1, 1, 1, 'user', NULL, 'm', 'high')"
+        )
+        con.commit()
+        con.close()
+        cs.run(self.args(start="2026-01-02T09:59:00Z"))
+        text = self.record().read_text(encoding="utf-8")
+        self.assertIn("| **Total** | 3 |", text)
+        self.assertIn("Quality", text)
+        self.assertNotIn("Other", text)
+
+
 class CrewScopeTests(StatsCase):
     def setUp(self):
         super().setUp()
