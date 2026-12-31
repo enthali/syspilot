@@ -13,7 +13,7 @@ Update Contract
    specification graph or SDD toolchain requirement.
 
 .. vc:: Generic registers its reviewed Update Contract
-   :id: VC_GEN_PROFILE_GENERIC_UPDATE_1
+   :id: VC_GEN_PROFILE_GENERIC_UPDATE_REGISTERS_REVIEWED
    :status: approved
    :verifies: REQ_GEN_PROFILE_GENERIC_UPDATE
 

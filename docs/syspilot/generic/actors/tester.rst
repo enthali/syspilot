@@ -16,7 +16,7 @@ User Story
    requirements surface before acceptance.
 
 .. ac:: Specified behavior is tested independently
-   :id: AC_GEN_TESTER_1
+   :id: AC_GEN_TESTER_SPECIFIED_BEHAVIOR
    :status: approved
    :validates: US_GEN_TESTER
 
@@ -41,7 +41,7 @@ Requirements
    and escalate unclear specs to their owner.
 
 .. vc:: Tester provides requirement-based black-box evidence
-   :id: VC_GEN_TESTER_1
+   :id: VC_GEN_TESTER_REQUIREMENT_BASED
    :status: approved
    :verifies: REQ_GEN_TESTER
 
@@ -49,7 +49,7 @@ Requirements
    cases without requiring implementation knowledge.
 
 .. vc:: Tester delivers reproducible validation support
-   :id: VC_GEN_TESTER_2
+   :id: VC_GEN_TESTER_DELIVERS_REPRODUCIBLE
    :status: approved
    :verifies: REQ_GEN_TESTER
 
@@ -57,7 +57,7 @@ Requirements
    adversarial walkthrough trace, and User-validation means.
 
 .. vc:: Tester returns specification questions to their owner
-   :id: VC_GEN_TESTER_3
+   :id: VC_GEN_TESTER_RETURNS_SPECIFICATION
    :status: approved
    :verifies: REQ_GEN_TESTER
 
@@ -65,7 +65,7 @@ Requirements
    their owner rather than assumptions in test results.
 
 .. vc:: Tester follows the coding guidelines
-   :id: VC_GEN_TESTER_4
+   :id: VC_GEN_TESTER_FOLLOWS_CODING
    :status: approved
    :verifies: REQ_GEN_TESTER
 

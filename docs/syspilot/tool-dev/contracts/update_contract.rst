@@ -12,6 +12,16 @@ Update Contract
    the shared two-part Update structure, registered in ``profile.toml`` and the
    Contract registry.
 
+.. vc:: Tool Development registers its reviewed Update Contract
+   :id: VC_TD_PROFILE_TOOL_DEV_UPDATE_CONTRACT_REGISTERED
+   :status: approved
+   :verifies: REQ_TD_PROFILE_TOOL_DEV_UPDATE
+
+   The manifest and registry reference the shipped two-part template, a
+   project can open an instance from it, and its Goals and Records expose
+   the authorization, application, and verification required by the shared
+   method.
+
 .. req:: Tool Development Update Revalidation Scope
    :id: REQ_TD_PROFILE_TOOL_DEV_UPDATE_REVALIDATION
    :status: approved
@@ -23,20 +33,10 @@ Update Contract
    revalidation.
 
 .. vc:: Update delta and revalidation cover ontology, spec checks, and tooling
-   :id: VC_TD_PROFILE_TOOL_DEV_UPDATE_2
+   :id: VC_TD_PROFILE_TOOL_DEV_UPDATE_DELTA_REVALIDATION
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_UPDATE_REVALIDATION
 
    When an update touches ontology, specification checks, or tooling,
    ``profiles/tool-dev/contracts/update.md`` records their delta and
    revalidation scope.
-
-.. vc:: Tool Development registers its reviewed Update Contract
-   :id: VC_TD_PROFILE_TOOL_DEV_UPDATE_1
-   :status: approved
-   :verifies: REQ_TD_PROFILE_TOOL_DEV_UPDATE
-
-   The manifest and registry reference the shipped two-part template, a
-   project can open an instance from it, and its Goals and Records expose
-   the authorization, application, and verification required by the shared
-   method.

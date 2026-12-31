@@ -16,7 +16,7 @@ User Story
    coherent evidence rather than producer confidence.
 
 .. ac:: Independent quality judgment gates validation
-   :id: AC_GEN_QUALITY_1
+   :id: AC_GEN_QUALITY_INDEPENDENT_JUDGMENT
    :status: approved
    :validates: US_GEN_QUALITY
 
@@ -40,3 +40,35 @@ Requirements
    a recorded reason, citing coding-guideline rule numbers
    (``REQ_GEN_CODING_GUIDELINES``), and recording ``proceed`` or ``blocked``
    with only currently open issues assigned to owners.
+
+.. vc:: Quality records an independent current judgment
+   :id: VC_GEN_QUALITY_INDEPENDENT_JUDGMENT
+   :status: approved
+   :verifies: REQ_GEN_QUALITY
+
+   A completed review records an independent ``proceed`` or ``blocked``
+   judgment with only currently open issues, each naming correction and owner.
+
+.. vc:: Quality records both required review methods
+   :id: VC_GEN_QUALITY_REVIEW_METHODS
+   :status: approved
+   :verifies: REQ_GEN_QUALITY
+
+   For impacted objects, review records horizontal coverage and relationship
+   analyses with scope, evidence, findings, and limits.
+
+.. vc:: Quality reviews existing verification before executing checks
+   :id: VC_GEN_QUALITY_VERIFICATION_EVIDENCE_REVIEW
+   :status: approved
+   :verifies: REQ_GEN_QUALITY
+
+   Recorded commands/results back the judgment; any check Quality runs itself
+   states why existing evidence was insufficient.
+
+.. vc:: Quality findings cite the applicable guideline
+   :id: VC_GEN_QUALITY_FINDINGS_CITE
+   :status: approved
+   :verifies: REQ_GEN_QUALITY
+
+   Findings resting on coding guidelines name the rule number and deviation;
+   clean reviews show zero unresolved guideline deviations.

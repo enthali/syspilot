@@ -26,6 +26,51 @@ installation steps.
    ``profiles/tool-dev/setup-admin.md`` is the single source for the detailed
    disposition, collision, and plan-confirmation prose.
 
+.. vc:: Setup installs the declared source inventory
+   :id: VC_TD_SETUP_INSTALLATION_INSTALLS_DECLARED
+   :status: approved
+   :verifies: REQ_TD_SETUP_INSTALLATION
+
+   Inventory and integrity evidence cover release-owned files, identical seeded
+   copies, generated instances and retained User configuration with their
+   declared ownership classes.
+
+.. vc:: Setup Contract selection has complete dependencies
+   :id: VC_TD_SETUP_INSTALLATION_CONTRACT_SELECTION
+   :status: approved
+   :verifies: REQ_TD_SETUP_INSTALLATION
+
+   The final User selection precedes script generation; required additions are
+   disclosed and the generated registry lists exactly installed Contracts.
+   All eight role cards are installed regardless of Contract selection.
+
+.. vc:: Setup preserves unrelated occupied destinations
+   :id: VC_TD_SETUP_INSTALLATION_PRESERVES_UNRELATED
+   :status: approved
+   :verifies: REQ_TD_SETUP_INSTALLATION
+
+   Existing unrelated instruction/skill files survive additive installation;
+   no occupied directory is required to be empty.
+
+.. vc:: Setup baseline records the approved installation identity
+   :id: VC_TD_SETUP_INSTALLATION_BASELINE_IDENTITY
+   :status: approved
+   :verifies: REQ_TD_SETUP_INSTALLATION
+
+   Version-controlled baseline readback matches the supplied tag, full source
+   commit and approved project state.
+
+.. vc:: Setup resolves the coding guidelines path before the summaries
+   :id: VC_TD_SETUP_INSTALLATION_RESOLVES_CODING
+   :status: approved
+   :verifies: REQ_TD_SETUP_INSTALLATION
+
+   With confirmed existing guidelines, the recorded path is that file, which
+   stays byte-identical. Without them, ``docs/coding-guidelines.md`` exists and
+   equals its release source, and the navigation lists ``coding-guidelines``.
+   In both cases the path resolves before any summary is composed, and no seed
+   file is installed.
+
 .. req:: Setup Blocks On Ignored Generated Destinations
    :id: REQ_TD_SETUP_INSTALLATION_IGNORE
    :status: approved
@@ -37,6 +82,13 @@ installation steps.
    / conditional ``NOTICE``, then Setup shall block pending explicit User
    approval.
 
+.. vc:: Ignored Setup outputs block installation
+   :id: VC_TD_SETUP_INSTALLATION_IGNORED_OUTPUTS
+   :status: approved
+   :verifies: REQ_TD_SETUP_INSTALLATION_IGNORE
+
+   An ignore rule excluding a generated destination produces a recorded blocker.
+
 .. req:: Setup Verifies Persisted License Artifacts
    :id: REQ_TD_SETUP_INSTALLATION_PERSISTENCE
    :status: approved
@@ -46,60 +98,8 @@ installation steps.
    After integration, Setup shall verify committed persistence of
    ``.syspilot/LICENSE`` (and conditional ``NOTICE``).
 
-.. vc:: Setup installs the declared source inventory
-   :id: VC_TD_SETUP_INSTALLATION_1
-   :status: approved
-   :verifies: REQ_TD_SETUP_INSTALLATION
-
-   Inventory and integrity evidence cover release-owned files, identical seeded
-   copies, generated instances and retained User configuration with their
-   declared ownership classes.
-
-.. vc:: Setup Contract selection has complete dependencies
-   :id: VC_TD_SETUP_INSTALLATION_2
-   :status: approved
-   :verifies: REQ_TD_SETUP_INSTALLATION
-
-   The final User selection precedes script generation; required additions are
-   disclosed and the generated registry lists exactly installed Contracts.
-   All eight role cards are installed regardless of Contract selection.
-
-.. vc:: Setup preserves unrelated occupied destinations
-   :id: VC_TD_SETUP_INSTALLATION_3
-   :status: approved
-   :verifies: REQ_TD_SETUP_INSTALLATION
-
-   Existing unrelated instruction/skill files survive additive installation;
-   no occupied directory is required to be empty.
-
-.. vc:: Ignored Setup outputs block installation
-   :id: VC_TD_SETUP_INSTALLATION_4
-   :status: approved
-   :verifies: REQ_TD_SETUP_INSTALLATION_IGNORE
-
-   An ignore rule excluding a generated destination produces a recorded blocker.
-
-.. vc:: Setup baseline records the approved installation identity
-   :id: VC_TD_SETUP_INSTALLATION_5
-   :status: approved
-   :verifies: REQ_TD_SETUP_INSTALLATION
-
-   Version-controlled baseline readback matches the supplied tag, full source
-   commit and approved project state.
-
-.. vc:: Setup resolves the coding guidelines path before the summaries
-   :id: VC_TD_SETUP_INSTALLATION_6
-   :status: approved
-   :verifies: REQ_TD_SETUP_INSTALLATION
-
-   With confirmed existing guidelines, the recorded path is that file, which
-   stays byte-identical. Without them, ``docs/coding-guidelines.md`` exists and
-   equals its release source, and the navigation lists ``coding-guidelines``.
-   In both cases the path resolves before any summary is composed, and no seed
-   file is installed.
-
 .. vc:: Setup installs Syspilot LICENSE and conditional NOTICE under .syspilot/
-   :id: VC_TD_SETUP_INSTALLATION_7
+   :id: VC_TD_SETUP_INSTALLATION_INSTALLS_SYSPILOT
    :status: approved
    :verifies: REQ_TD_SETUP_INSTALLATION_PERSISTENCE
 
@@ -134,7 +134,7 @@ installation steps.
    Verification shall cover inventory, content integrity and installed structure.
 
 .. vc:: Setup execution follows the audited plan
-   :id: VC_TD_SETUP_SCRIPT_1
+   :id: VC_TD_SETUP_SCRIPT_AUDITED_PLAN
    :status: approved
    :verifies: REQ_TD_SETUP_SCRIPT
 
@@ -155,6 +155,25 @@ installation steps.
    ``profiles/tool-dev/ontology/`` under ``docs/<Project name> Ontology/``
    (requiring Sphinx-Needs ``>= 4.1.0`` for a new ``needs_from_toml`` binding).
 
+.. vc:: Setup preserves ontology and environment independently
+   :id: VC_TD_SETUP_ONTOLOGY_PRESERVES_ENVIRONMENT
+   :status: approved
+   :verifies: REQ_TD_SETUP_ONTOLOGY
+
+   Existing ontology/environment cases remain unchanged; absent components
+   alone are installed, without overwriting project dependency or documentation files.
+   Without an existing ontology the installed folder equals
+   ``profiles/tool-dev/ontology/`` under the project-named folder and the
+   generated binding names it.
+
+.. vc:: Setup does not create an unsupported ontology binding
+   :id: VC_TD_SETUP_ONTOLOGY_CREATE_UNSUPPORTED
+   :status: approved
+   :verifies: REQ_TD_SETUP_ONTOLOGY
+
+   Recorded versions below 4.1.0 block a new TOML binding with guidance, while
+   already configured projects remain untouched.
+
 .. req:: Setup Preserves Or Provisions Sphinx-Needs Environment
    :id: REQ_TD_SETUP_ENVIRONMENT
    :status: approved
@@ -169,7 +188,7 @@ installation steps.
    modifying a preserved main-checkout environment.
 
 .. vc:: Mixed ontology and environment states are handled independently
-   :id: VC_TD_SETUP_ONTOLOGY_3
+   :id: VC_TD_SETUP_ONTOLOGY_MIXED_ENVIRONMENT
    :status: approved
    :verifies: REQ_TD_SETUP_ENVIRONMENT
 
@@ -189,27 +208,8 @@ installation steps.
    zero warnings in ``Crew1`` after advancing its detached HEAD to the
    integrated ``{integration branch}`` commit.
 
-.. vc:: Setup preserves ontology and environment independently
-   :id: VC_TD_SETUP_ONTOLOGY_1
-   :status: approved
-   :verifies: REQ_TD_SETUP_ONTOLOGY
-
-   Existing ontology/environment cases remain unchanged; absent components
-   alone are installed, without overwriting project dependency or documentation files.
-   Without an existing ontology the installed folder equals
-   ``profiles/tool-dev/ontology/`` under the project-named folder and the
-   generated binding names it.
-
-.. vc:: Setup does not create an unsupported ontology binding
-   :id: VC_TD_SETUP_ONTOLOGY_2
-   :status: approved
-   :verifies: REQ_TD_SETUP_ONTOLOGY
-
-   Recorded versions below 4.1.0 block a new TOML binding with guidance, while
-   already configured projects remain untouched.
-
 .. vc:: Crew1 Python environment and post-integration build are verified
-   :id: VC_TD_SETUP_ONTOLOGY_4
+   :id: VC_TD_SETUP_ONTOLOGY_CREW1_PYTHON
    :status: approved
    :verifies: REQ_TD_SETUP_ONTOLOGY_VERIFY
 
@@ -230,7 +230,7 @@ installation steps.
    of that acknowledgement.
 
 .. vc:: Admin receipt is evidenced by the Stage 2 record
-   :id: VC_TD_SETUP_CONTINUATION_5
+   :id: VC_TD_SETUP_CONTINUATION_ADMIN_RECEIPT
    :status: approved
    :verifies: REQ_TD_SETUP_CONTINUATION_RECEIPT
 
@@ -251,6 +251,25 @@ installation steps.
    unchanged, obtaining User authorization before any installation, and
    rechecking installed paths/versions in a fresh process.
 
+.. vc:: Admin Setup reuses suitable host tools unchanged
+   :id: VC_TD_SETUP_TOOLS_ADMIN_REUSES
+   :status: approved
+   :verifies: REQ_TD_SETUP_TOOLS
+
+   Suitable existing Python 3.13+, ``uv`` and Sphinx-Needs environments in the
+   execution host are detected and reused unchanged, with exact executable
+   paths and versions recorded.
+
+.. vc:: Admin Setup provisions missing tools only with authorization and fresh verification
+   :id: VC_TD_SETUP_TOOLS_ADMIN_PROVISIONS
+   :status: approved
+   :verifies: REQ_TD_SETUP_TOOLS
+
+   Missing or older tools require explicit User authorization naming tool,
+   method/download and destination; post-install checks use a fresh process or
+   verified absolute executable; refusal or failure blocks with exit/output
+   evidence and manual guidance.
+
 .. req:: Admin Setup Records Tool Provisioning Failures
    :id: REQ_TD_SETUP_TOOLS_FAILURE
    :status: approved
@@ -260,27 +279,8 @@ installation steps.
    If authorization is refused or installation fails, then ``Admin`` shall
    record exit output, a concrete blocker, and manual continuation guidance.
 
-.. vc:: Admin Setup reuses suitable host tools unchanged
-   :id: VC_TD_SETUP_TOOLS_1
-   :status: approved
-   :verifies: REQ_TD_SETUP_TOOLS
-
-   Suitable existing Python 3.13+, ``uv`` and Sphinx-Needs environments in the
-   execution host are detected and reused unchanged, with exact executable
-   paths and versions recorded.
-
-.. vc:: Admin Setup provisions missing tools only with authorization and fresh verification
-   :id: VC_TD_SETUP_TOOLS_2
-   :status: approved
-   :verifies: REQ_TD_SETUP_TOOLS
-
-   Missing or older tools require explicit User authorization naming tool,
-   method/download and destination; post-install checks use a fresh process or
-   verified absolute executable; refusal or failure blocks with exit/output
-   evidence and manual guidance.
-
 .. vc:: Missing Admin session tools surface as concrete blockers
-   :id: VC_TD_SETUP_TOOLS_3
+   :id: VC_TD_SETUP_TOOLS_MISSING_ADMIN
    :status: approved
    :verifies: REQ_TD_SETUP_TOOLS_FAILURE
 
@@ -306,51 +306,8 @@ installation steps.
    fallback and consent wording (root-only manual ACTORS ``+`` fallback;
    missing ``#jarvis_core_createActor`` blocks worktree Actors).
 
-.. req:: Setup Declares And Validates Jarvis Resources
-   :id: REQ_TD_SETUP_RESOURCES
-   :status: approved
-   :implements: US_TD_PROFILE_TOOL_DEV
-   :realized_by: profiles/tool-dev/setup-admin.md
-
-   Admin Setup shall declare or reuse compatible Jarvis Resource Mutex
-   resources (``Crew1``, ``{integration branch}``, ``{release branch}``,
-   ``release-slot``), requiring the crew resource description to state the
-   worktree path, PM's full-Contract hold, and that ``<crew>`` members never
-   acquire their own crew lock (blocking without mutating held resources on
-   nonconforming entries or missing resource tools).
-
-.. req:: Setup Renders Seed Summaries Safely
-   :id: REQ_TD_SETUP_SEEDS_AND_DISCOVERY
-   :status: approved
-   :implements: US_TD_PROFILE_TOOL_DEV
-   :realized_by: profiles/tool-dev/setup-admin.md
-
-   Setup shall render newly created Actor summaries from
-   ``profiles/tool-dev/seeds/``, rejecting control chars, quotes, backslashes,
-   or backticks in substituted paths.
-
-.. req:: Setup Inspects Pre-Existing Actors Read-Only
-   :id: REQ_TD_SETUP_PREEXISTING_ACTORS
-   :status: approved
-   :implements: US_TD_PROFILE_TOOL_DEV
-   :realized_by: profiles/tool-dev/setup-admin.md
-
-   Setup shall inspect pre-existing Actors read-only and send onboarding
-   messages only with User consent.
-
-.. req:: Setup Probes Worktrees And Verifies Discovery
-   :id: REQ_TD_SETUP_DISCOVERY
-   :status: approved
-   :implements: US_TD_PROFILE_TOOL_DEV
-   :realized_by: profiles/tool-dev/setup-admin.md
-
-   Setup shall probe the enclosing Git worktree for every Actor directory
-   (blocking unignored external/nested repos) and verify addresses via
-   ``jarvis_listActors`` plus worktrees via ``git worktree list --porcelain``
-   (stating registration-only evidence limits).
-
 .. vc:: Jarvis creation preserves existing Actors
-   :id: VC_TD_SETUP_ACTORS_1
+   :id: VC_TD_SETUP_ACTORS_JARVIS_CREATION
    :status: approved
    :verifies: REQ_TD_SETUP_ACTORS
 
@@ -359,7 +316,7 @@ installation steps.
    and unrelated Actors remain unchanged, and no Setup actor is created.
 
 .. vc:: Actor contexts resolve installed authority sources
-   :id: VC_TD_SETUP_ACTORS_2
+   :id: VC_TD_SETUP_ACTORS_ACTOR_CONTEXTS
    :status: approved
    :verifies: REQ_TD_SETUP_ACTORS
 
@@ -371,7 +328,7 @@ installation steps.
    is left.
 
 .. vc:: Actor observations distinguish scanning from discovery
-   :id: VC_TD_SETUP_ACTORS_3
+   :id: VC_TD_SETUP_ACTORS_ACTOR_OBSERVATIONS
    :status: approved
    :verifies: REQ_TD_SETUP_ACTORS
 
@@ -379,7 +336,7 @@ installation steps.
    it is not claimed as an equivalent Jarvis listing.
 
 .. vc:: Manual Actor creation applies only to root Actors and blocks missing worktree creation tools
-   :id: VC_TD_SETUP_ACTORS_4
+   :id: VC_TD_SETUP_ACTORS_MANUAL_ROOT_CREATION
    :status: approved
    :verifies: REQ_TD_SETUP_ACTORS
 
@@ -393,7 +350,7 @@ installation steps.
    the workspace window open) and resume.
 
 .. vc:: Actor creation sends only declared continuation and consented onboarding messages
-   :id: VC_TD_SETUP_ACTORS_5
+   :id: VC_TD_SETUP_ACTORS_ACTOR_CREATION
    :status: approved
    :verifies: REQ_TD_SETUP_ACTORS
 
@@ -402,78 +359,41 @@ installation steps.
    references are sent; no other creation-stage message or queue write occurs,
    and no unconsented message is sent.
 
-.. vc:: Pre-existing Actors are inspected read-only and onboarded only through their owning Actor
-   :id: VC_TD_SETUP_ACTORS_11
+.. vc:: Setup leaves Actor session settings under User control
+   :id: VC_TD_SETUP_ACTORS_SESSION_USER_CONTROL
    :status: approved
-   :verifies: REQ_TD_SETUP_PREEXISTING_ACTORS
+   :verifies: REQ_TD_SETUP_ACTORS
 
-   Every pre-existing (``created: false``) target Actor's ``context.md`` is
-   inspected read-only once target paths are resolved against its role-specific
-   starter references (role card for all; Contract registry for Project Manager
-   only; coding guidelines for Developer, Tester and Quality only; and
-   ``context.md``-relative Markdown skill links for Project Manager, Architect
-   and Quality) and is never
-   directly overwritten by Setup. Missing references are surfaced to the User;
-   a pre-existing Admin updates only its own ``context.md`` during Stage 2 once
-   its role-card path is resolved, preserving existing memory; other
-   pre-existing target Actors with missing references receive a User-consented
-   onboarding message naming the missing paths (recorded as queued/sent without
-   claiming completed self-update, or manual paths without consent);
-   pre-existing Actors with all expected references receive no message.
+   Setup leaves the effective auto-open setting unchanged and discloses its
+   effect. Stage 2 creates Actors without an initial message or an explicit
+   chat-open action; a chat opened by Jarvis under the effective setting does
+   not block Setup. Bootstrap supplies the new root Admin's initial
+   continuation, which may start its session through automatic delivery.
 
-.. vc:: Actor summaries are the rendered seeds
-   :id: VC_TD_SETUP_ACTORS_10
+.. vc:: Admin Setup sets no agent model lines and preserves Bootstrap Admin model
+   :id: VC_TD_SETUP_ACTORS_ADMIN_AGENT
    :status: approved
-   :verifies: REQ_TD_SETUP_SEEDS_AND_DISCOVERY
+   :verifies: REQ_TD_SETUP_ACTORS
 
-   The summary of each Actor created in Admin Setup equals its seed
-   paragraph from the pinned release with the placeholders replaced and no
-   other change, and the manual path shows the same text. The summary is one
-   physical line, and reading the written ``actor.yaml`` ``summary`` field and
-   ``context.md`` back returns that exact string, with each repository code
-   span and ``context.md``-relative skill link holding the exact resolved
-   target. For an Admin newly created in Bootstrap, its ``context.md`` equals
-   its rendered Admin seed once Admin Setup installs
-   ``docs/<Project name> Actors/Admin.md``. A confirmed path with a control
-   character, double quote, backslash, or backtick is rejected and asked for
-   again. Only the Project Manager summary names the Contract registry;
-   Developer, Tester and Quality summaries name the guidelines path they
-   resolved; Project Manager, Architect and Quality summaries carry their
-   ``../skills/`` or ``../../skills/`` Markdown skill links. Pre-existing
-   Actors receive no seed and keep their context.
+   Admin Setup preserves a newly created Admin's Bootstrap-selected model (and
+   every pre-existing Actor's agent file), writes no ``model:`` lines in any
+   Actor's agent file, and performs no Model Considerations agent setup.
 
-.. vc:: Setup probes the enclosing Git worktree for every Actor folder and preserves external policies
-   :id: VC_TD_SETUP_ACTORS_6
+.. req:: Setup Declares And Validates Jarvis Resources
+   :id: REQ_TD_SETUP_RESOURCES
    :status: approved
-   :verifies: REQ_TD_SETUP_DISCOVERY
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/setup-admin.md
 
-   Admin Setup probes the actual enclosing Git worktree
-   (``git -C <dir> rev-parse --show-toplevel``) for every recorded Actor
-   directory, including paths physically inside the main checkout. Directories
-   whose enclosing toplevel is the target main checkout are ignored additively
-   in ``.gitignore`` without overwriting rules, duplicating entries or
-   prompting (blocking on tracked/unignorable paths); directories outside all
-   Git worktrees write no ``.gitignore`` entry; directories whose enclosing
-   toplevel differs from the target main checkout (including nested Git
-   repositories inside the main checkout, ``Crew1``, or external repositories)
-   are checked via ``git check-ignore`` in that enclosing worktree and block if
-   unignored without silently modifying another repository's or worktree's
-   policy.
-
-.. vc:: Jarvis discovery observes all expected Actors
-   :id: VC_TD_SETUP_ACTORS_7
-   :status: approved
-   :verifies: REQ_TD_SETUP_DISCOVERY
-
-   Jarvis discovery lists all nine installed Actors (two root Actors:
-   ``Project Manager``, ``Admin``; ``Research@Lab`` in
-   ``<repo>.worktrees/Lab``; and six ``Crew1`` Actors:
-   ``Architect@Crew1``, ``Admin@Crew1``, ``Developer@Crew1``,
-   ``Technical Writer@Crew1``, ``Tester@Crew1``, ``Quality@Crew1``) within the
-   allowed 60-second wait, accepting unrelated Actors.
+   Admin Setup shall declare or reuse compatible Jarvis Resource Mutex
+   resources (``Crew1``, ``{integration branch}``, ``{release branch}``,
+   ``release-slot``), requiring the crew resource description to state the
+   worktree path, PM's full-Contract hold, and that ``<crew>`` members never
+   acquire their own crew lock (blocking without mutating held resources on
+   nonconforming entries or missing resource tools).
 
 .. vc:: Setup creates the Lab and Crew1 worktrees and declares Resource Mutex resources
-   :id: VC_TD_SETUP_ACTORS_12
+   :id: VC_TD_SETUP_ACTORS_WORKTREES_RESOURCES
    :status: approved
    :verifies: REQ_TD_SETUP_RESOURCES
 
@@ -507,25 +427,105 @@ installation steps.
    documentation build command succeeds with zero warnings inside
    ``<repo>.worktrees/Crew1`` before Project Manager handoff.
 
-.. vc:: Setup leaves Actor session settings under User control
-   :id: VC_TD_SETUP_ACTORS_8
+.. req:: Setup Renders Seed Summaries Safely
+   :id: REQ_TD_SETUP_SEEDS_AND_DISCOVERY
    :status: approved
-   :verifies: REQ_TD_SETUP_ACTORS
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/setup-admin.md
 
-   Setup leaves the effective auto-open setting unchanged and discloses its
-   effect. Stage 2 creates Actors without an initial message or an explicit
-   chat-open action; a chat opened by Jarvis under the effective setting does
-   not block Setup. Bootstrap supplies the new root Admin's initial
-   continuation, which may start its session through automatic delivery.
+   Setup shall render newly created Actor summaries from
+   ``profiles/tool-dev/seeds/``, rejecting control chars, quotes, backslashes,
+   or backticks in substituted paths.
 
-.. vc:: Admin Setup sets no agent model lines and preserves Bootstrap Admin model
-   :id: VC_TD_SETUP_ACTORS_9
+.. vc:: Actor summaries are the rendered seeds
+   :id: VC_TD_SETUP_ACTORS_ACTOR_SUMMARIES
    :status: approved
-   :verifies: REQ_TD_SETUP_ACTORS
+   :verifies: REQ_TD_SETUP_SEEDS_AND_DISCOVERY
 
-   Admin Setup preserves a newly created Admin's Bootstrap-selected model (and
-   every pre-existing Actor's agent file), writes no ``model:`` lines in any
-   Actor's agent file, and performs no Model Considerations agent setup.
+   The summary of each Actor created in Admin Setup equals its seed
+   paragraph from the pinned release with the placeholders replaced and no
+   other change, and the manual path shows the same text. The summary is one
+   physical line, and reading the written ``actor.yaml`` ``summary`` field and
+   ``context.md`` back returns that exact string, with each repository code
+   span and ``context.md``-relative skill link holding the exact resolved
+   target. For an Admin newly created in Bootstrap, its ``context.md`` equals
+   its rendered Admin seed once Admin Setup installs
+   ``docs/<Project name> Actors/Admin.md``. A confirmed path with a control
+   character, double quote, backslash, or backtick is rejected and asked for
+   again. Only the Project Manager summary names the Contract registry;
+   Developer, Tester and Quality summaries name the guidelines path they
+   resolved; Project Manager, Architect and Quality summaries carry their
+   ``../skills/`` or ``../../skills/`` Markdown skill links. Pre-existing
+   Actors receive no seed and keep their context.
+
+.. req:: Setup Inspects Pre-Existing Actors Read-Only
+   :id: REQ_TD_SETUP_PREEXISTING_ACTORS
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/setup-admin.md
+
+   Setup shall inspect pre-existing Actors read-only and send onboarding
+   messages only with User consent.
+
+.. vc:: Pre-existing Actors are inspected read-only and onboarded only through their owning Actor
+   :id: VC_TD_SETUP_ACTORS_READONLY_ONBOARDING
+   :status: approved
+   :verifies: REQ_TD_SETUP_PREEXISTING_ACTORS
+
+   Every pre-existing (``created: false``) target Actor's ``context.md`` is
+   inspected read-only once target paths are resolved against its role-specific
+   starter references (role card for all; Contract registry for Project Manager
+   only; coding guidelines for Developer, Tester and Quality only; and
+   ``context.md``-relative Markdown skill links for Project Manager, Architect
+   and Quality) and is never
+   directly overwritten by Setup. Missing references are surfaced to the User;
+   a pre-existing Admin updates only its own ``context.md`` during Stage 2 once
+   its role-card path is resolved, preserving existing memory; other
+   pre-existing target Actors with missing references receive a User-consented
+   onboarding message naming the missing paths (recorded as queued/sent without
+   claiming completed self-update, or manual paths without consent);
+   pre-existing Actors with all expected references receive no message.
+
+.. req:: Setup Probes Worktrees And Verifies Discovery
+   :id: REQ_TD_SETUP_DISCOVERY
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/setup-admin.md
+
+   Setup shall probe the enclosing Git worktree for every Actor directory
+   (blocking unignored external/nested repos) and verify addresses via
+   ``jarvis_listActors`` plus worktrees via ``git worktree list --porcelain``
+   (stating registration-only evidence limits).
+
+.. vc:: Setup probes the enclosing Git worktree for every Actor folder and preserves external policies
+   :id: VC_TD_SETUP_ACTORS_PROBES_ENCLOSING
+   :status: approved
+   :verifies: REQ_TD_SETUP_DISCOVERY
+
+   Admin Setup probes the actual enclosing Git worktree
+   (``git -C <dir> rev-parse --show-toplevel``) for every recorded Actor
+   directory, including paths physically inside the main checkout. Directories
+   whose enclosing toplevel is the target main checkout are ignored additively
+   in ``.gitignore`` without overwriting rules, duplicating entries or
+   prompting (blocking on tracked/unignorable paths); directories outside all
+   Git worktrees write no ``.gitignore`` entry; directories whose enclosing
+   toplevel differs from the target main checkout (including nested Git
+   repositories inside the main checkout, ``Crew1``, or external repositories)
+   are checked via ``git check-ignore`` in that enclosing worktree and block if
+   unignored without silently modifying another repository's or worktree's
+   policy.
+
+.. vc:: Jarvis discovery observes all expected Actors
+   :id: VC_TD_SETUP_ACTORS_JARVIS_DISCOVERY
+   :status: approved
+   :verifies: REQ_TD_SETUP_DISCOVERY
+
+   Jarvis discovery lists all nine installed Actors (two root Actors:
+   ``Project Manager``, ``Admin``; ``Research@Lab`` in
+   ``<repo>.worktrees/Lab``; and six ``Crew1`` Actors:
+   ``Architect@Crew1``, ``Admin@Crew1``, ``Developer@Crew1``,
+   ``Technical Writer@Crew1``, ``Tester@Crew1``, ``Quality@Crew1``) within the
+   allowed 60-second wait, accepting unrelated Actors.
 
 .. req:: Setup Verifies Before It Claims
    :id: REQ_TD_SETUP_GATES
@@ -543,43 +543,8 @@ installation steps.
    until ``Project Manager``'s ACK commit marks it ``checked @ <sha>`` and
    ``closed``.
 
-.. req:: Setup Blocks Handoff On Integration Failure
-   :id: REQ_TD_SETUP_INTEGRATION_FAILURE
-   :status: approved
-   :implements: US_TD_PROFILE_TOOL_DEV
-   :realized_by: profiles/tool-dev/setup-admin.md
-
-   If integration fails, then Setup shall block handoff without reverting a
-   verified baseline.
-
-.. req:: Setup Retains Transfer Commit On Notification Failure
-   :id: REQ_TD_SETUP_NOTIFICATION_FAILURE
-   :status: approved
-   :implements: US_TD_PROFILE_TOOL_DEV
-   :realized_by: profiles/tool-dev/setup-admin.md
-
-   If notification fails after transfer, then Setup shall retain the transfer
-   commit and provide manual recovery guidance.
-
-.. vc:: Notification failure retains transfer commit with manual recovery
-   :id: VC_TD_SETUP_GATES_5
-   :status: approved
-   :verifies: REQ_TD_SETUP_NOTIFICATION_FAILURE
-
-   When post-transfer notification fails, the transfer commit remains in Git
-   history and the Contract records manual recovery guidance for delivering
-   the handoff.
-
-.. vc:: Integration failure blocks handoff without reverting a verified baseline
-   :id: VC_TD_SETUP_GATES_6
-   :status: approved
-   :verifies: REQ_TD_SETUP_INTEGRATION_FAILURE
-
-   When integration fails, handoff blocks with a named blocker and the verified
-   baseline remains intact without being reverted.
-
 .. vc:: Setup verifies the baseline before integration and integrates before handoff
-   :id: VC_TD_SETUP_GATES_1
+   :id: VC_TD_SETUP_GATES_VERIFIES_BASELINE
    :status: approved
    :verifies: REQ_TD_SETUP_GATES
 
@@ -590,7 +555,7 @@ installation steps.
    ``Integration & Crew1 Sync`` is done. Failure records a named blocker.
 
 .. vc:: Setup Goals table is the sole verification table
-   :id: VC_TD_SETUP_GATES_2
+   :id: VC_TD_SETUP_GATES_GOALS_TABLE
    :status: approved
    :verifies: REQ_TD_SETUP_GATES
 
@@ -599,7 +564,7 @@ installation steps.
    separate legacy gate or delivery table.
 
 .. vc:: Setup completion is claimed only after receipt
-   :id: VC_TD_SETUP_GATES_3
+   :id: VC_TD_SETUP_GATES_COMPLETION_CLAIMED
    :status: approved
    :verifies: REQ_TD_SETUP_GATES
 
@@ -611,12 +576,47 @@ installation steps.
    the Contract.
 
 .. vc:: Setup documentation verification requires recorded zero warnings
-   :id: VC_TD_SETUP_GATES_4
+   :id: VC_TD_SETUP_GATES_DOCUMENTATION_VERIFICATION
    :status: approved
    :verifies: REQ_TD_SETUP_GATES
 
    ``## Records`` records the observed warning count and the
    ``Verification & Baseline`` Goal passes only when it is zero.
+
+.. req:: Setup Blocks Handoff On Integration Failure
+   :id: REQ_TD_SETUP_INTEGRATION_FAILURE
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/setup-admin.md
+
+   If integration fails, then Setup shall block handoff without reverting a
+   verified baseline.
+
+.. vc:: Integration failure blocks handoff without reverting a verified baseline
+   :id: VC_TD_SETUP_GATES_INTEGRATION_FAILURE
+   :status: approved
+   :verifies: REQ_TD_SETUP_INTEGRATION_FAILURE
+
+   When integration fails, handoff blocks with a named blocker and the verified
+   baseline remains intact without being reverted.
+
+.. req:: Setup Retains Transfer Commit On Notification Failure
+   :id: REQ_TD_SETUP_NOTIFICATION_FAILURE
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/setup-admin.md
+
+   If notification fails after transfer, then Setup shall retain the transfer
+   commit and provide manual recovery guidance.
+
+.. vc:: Notification failure retains transfer commit with manual recovery
+   :id: VC_TD_SETUP_GATES_NOTIFICATION_FAILURE
+   :status: approved
+   :verifies: REQ_TD_SETUP_NOTIFICATION_FAILURE
+
+   When post-transfer notification fails, the transfer commit remains in Git
+   history and the Contract records manual recovery guidance for delivering
+   the handoff.
 
 .. req:: Setup Generates A Neutral Documentation Scaffold
    :id: REQ_TD_SETUP_DOCS
@@ -632,6 +632,41 @@ installation steps.
    and root listing only installed project-named registries, ontology page, and
    ``coding-guidelines``, building with zero warnings.
 
+.. vc:: Generated documentation has only target-project inputs
+   :id: VC_TD_SETUP_DOCS_GENERATED_DOCUMENTATION
+   :status: approved
+   :verifies: REQ_TD_SETUP_DOCS
+
+   Generated config/root use the confirmed project and installed assets only,
+   with no source metadata, network inventory or ontology-reference generation.
+
+.. vc:: Generated navigation is complete and builds strictly
+   :id: VC_TD_SETUP_DOCS_GENERATED_NAVIGATION
+   :status: approved
+   :verifies: REQ_TD_SETUP_DOCS
+
+   Exact registry toctrees produce zero warnings, including projects with spaces
+   in their names.
+
+.. vc:: Setup ontology configuration has a literal binding
+   :id: VC_TD_SETUP_DOCS_ONTOLOGY_CONFIGURATION
+   :status: approved
+   :verifies: REQ_TD_SETUP_DOCS
+
+   Generated configuration binds the selected ontology through a literal
+   ``needs_from_toml`` string relative to ``conf.py``, not computed configuration.
+
+.. vc:: Installed ontology diagram renders under the strict build
+   :id: VC_TD_SETUP_DOCS_INSTALLED_ONTOLOGY
+   :status: approved
+   :verifies: REQ_TD_SETUP_DOCS
+
+   A target without ontology receives a self-contained hand-written SVG link
+   diagram beside the installed ontology page (requiring no
+   ``sphinxcontrib.mermaid`` extension in the generated configuration or
+   installed requirements and loading no external resources), and the strict
+   build of the installed ontology page reports zero warnings.
+
 .. req:: Setup Preserves Existing Documentation
    :id: REQ_TD_SETUP_DOCS_PRESERVE
    :status: approved
@@ -641,48 +676,13 @@ installation steps.
    Where documentation already exists, Setup shall preserve it and apply only
    User-approved additive navigation edits.
 
-.. vc:: Generated documentation has only target-project inputs
-   :id: VC_TD_SETUP_DOCS_1
-   :status: approved
-   :verifies: REQ_TD_SETUP_DOCS
-
-   Generated config/root use the confirmed project and installed assets only,
-   with no source metadata, network inventory or ontology-reference generation.
-
-.. vc:: Generated navigation is complete and builds strictly
-   :id: VC_TD_SETUP_DOCS_2
-   :status: approved
-   :verifies: REQ_TD_SETUP_DOCS
-
-   Exact registry toctrees produce zero warnings, including projects with spaces
-   in their names.
-
 .. vc:: Existing documentation receives only approved additive edits
-   :id: VC_TD_SETUP_DOCS_3
+   :id: VC_TD_SETUP_DOCS_ADDITIVE_EDITS
    :status: approved
    :verifies: REQ_TD_SETUP_DOCS_PRESERVE
 
    Existing files are preserved; offered registry/navigation changes have
    explicit User approval, not replacement.
-
-.. vc:: Setup ontology configuration has a literal binding
-   :id: VC_TD_SETUP_DOCS_4
-   :status: approved
-   :verifies: REQ_TD_SETUP_DOCS
-
-   Generated configuration binds the selected ontology through a literal
-   ``needs_from_toml`` string relative to ``conf.py``, not computed configuration.
-
-.. vc:: Installed ontology diagram renders under the strict build
-   :id: VC_TD_SETUP_DOCS_5
-   :status: approved
-   :verifies: REQ_TD_SETUP_DOCS
-
-   A target without ontology receives a self-contained hand-written SVG link
-   diagram beside the installed ontology page (requiring no
-   ``sphinxcontrib.mermaid`` extension in the generated configuration or
-   installed requirements and loading no external resources), and the strict
-   build of the installed ontology page reports zero warnings.
 
 .. req:: Setup Names The Installed Folders After The Project
    :id: REQ_TD_SETUP_NAMING
@@ -701,7 +701,7 @@ installation steps.
    installations.
 
 .. vc:: Project naming precedes every dependent path decision
-   :id: VC_TD_SETUP_NAMING_1
+   :id: VC_TD_SETUP_NAMING_PROJECT_PRECEDES
    :status: approved
    :verifies: REQ_TD_SETUP_NAMING
 
@@ -710,7 +710,7 @@ installation steps.
    composed; manual crew summaries already contain it.
 
 .. vc:: Project-named references resolve consistently
-   :id: VC_TD_SETUP_NAMING_2
+   :id: VC_TD_SETUP_NAMING_PROJECT_NAMED_REFERENCES
    :status: approved
    :verifies: REQ_TD_SETUP_NAMING
 
@@ -718,7 +718,7 @@ installation steps.
    registries, summaries, navigation and handoff; paths resolve.
 
 .. vc:: Project renaming respects the write boundary
-   :id: VC_TD_SETUP_NAMING_3
+   :id: VC_TD_SETUP_NAMING_PROJECT_RENAMING
    :status: approved
    :verifies: REQ_TD_SETUP_NAMING
 
@@ -726,7 +726,7 @@ installation steps.
    affected Goals through the scope-change rule.
 
 .. vc:: Project naming does not substitute seeded content
-   :id: VC_TD_SETUP_NAMING_4
+   :id: VC_TD_SETUP_NAMING_PROJECT_SUBSTITUTE
    :status: approved
    :verifies: REQ_TD_SETUP_NAMING
 
@@ -736,7 +736,7 @@ installation steps.
    and ``release.md`` (``REQ_TD_SETUP_BRANCHES``).
 
 .. vc:: Project-named destinations retain the collision disposition
-   :id: VC_TD_SETUP_NAMING_5
+   :id: VC_TD_SETUP_NAMING_PROJECT_NAMED_DESTINATIONS
    :status: approved
    :verifies: REQ_TD_SETUP_NAMING
 
@@ -744,7 +744,7 @@ installation steps.
    User approved integration.
 
 .. vc:: Setup leaves source folders and existing installations named
-   :id: VC_TD_SETUP_NAMING_6
+   :id: VC_TD_SETUP_NAMING_LEAVES_SOURCE
    :status: approved
    :verifies: REQ_TD_SETUP_NAMING
 
@@ -752,7 +752,7 @@ installation steps.
    an existing installation.
 
 .. vc:: Setup rejects invalid project names without transformation
-   :id: VC_TD_SETUP_NAMING_7
+   :id: VC_TD_SETUP_NAMING_REJECTS_INVALID
    :status: approved
    :verifies: REQ_TD_SETUP_NAMING
 
@@ -776,7 +776,7 @@ installation steps.
    placeholders in seeded ``change.md`` and ``release.md``.
 
 .. vc:: Branch topology is discovered, confirmed, created when absent, and persisted
-   :id: VC_TD_SETUP_BRANCHES_1
+   :id: VC_TD_SETUP_BRANCHES_BRANCH_TOPOLOGY
    :status: approved
    :verifies: REQ_TD_SETUP_BRANCHES
 
@@ -794,7 +794,7 @@ installation steps.
    Project Manager handoff all record both branch names.
 
 .. vc:: Seeded Change and Release Contracts bind confirmed branch placeholders only
-   :id: VC_TD_SETUP_BRANCHES_2
+   :id: VC_TD_SETUP_BRANCHES_SEEDED_CHANGE
    :status: approved
    :verifies: REQ_TD_SETUP_BRANCHES
 
@@ -821,7 +821,7 @@ installation steps.
    modification.
 
 .. vc:: Setup handoff follows verified Git integration
-   :id: VC_TD_SETUP_HANDOFF_1
+   :id: VC_TD_SETUP_HANDOFF_GIT_INTEGRATION
    :status: approved
    :verifies: REQ_TD_SETUP_HANDOFF
 
@@ -831,7 +831,7 @@ installation steps.
    message.
 
 .. vc:: Setup ontology feedback respects Change authority
-   :id: VC_TD_SETUP_HANDOFF_2
+   :id: VC_TD_SETUP_HANDOFF_ONTOLOGY_FEEDBACK
    :status: approved
    :verifies: REQ_TD_SETUP_HANDOFF
 
@@ -839,7 +839,7 @@ installation steps.
    intake, while adjustment starts a normal Change before editing.
 
 .. vc:: Setup handoff identifies the installed project state
-   :id: VC_TD_SETUP_HANDOFF_3
+   :id: VC_TD_SETUP_HANDOFF_IDENTIFIES_INSTALLED
    :status: approved
    :verifies: REQ_TD_SETUP_HANDOFF
 
@@ -860,7 +860,7 @@ installation steps.
    not a continuation of Pristine Setup.
 
 .. vc:: Baseline updates have separate project authorization
-   :id: VC_TD_SETUP_UPDATES_1
+   :id: VC_TD_SETUP_UPDATES_PROJECT_AUTHORIZATION
    :status: approved
    :verifies: REQ_TD_SETUP_UPDATES
 

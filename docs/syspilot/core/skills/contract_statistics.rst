@@ -19,7 +19,7 @@ User Story
    be compared from evidence rather than rebuilt by hand.
 
 .. ac:: A finished Contract has a usage record
-   :id: AC_CONTRACT_STATISTICS_1
+   :id: AC_CONTRACT_STATISTICS_FINISHED_USAGE
    :status: approved
    :validates: US_CONTRACT_STATISTICS
 
@@ -44,7 +44,7 @@ Requirements
    than the Changes inside it.
 
 .. vc:: Explicit times produce the validated figures
-   :id: VC_CONTRACT_STATISTICS_SKILL_2
+   :id: VC_CONTRACT_STATISTICS_SKILL_EXPLICIT_TIMES
    :status: approved
    :verifies: REQ_CONTRACT_STATISTICS_SKILL
 
@@ -67,7 +67,7 @@ Requirements
    messages, later Goals, and re-releases never start a window.
 
 .. vc:: The window start is found from the gate, not from a message
-   :id: VC_CONTRACT_STATISTICS_SKILL_1
+   :id: VC_CONTRACT_STATISTICS_SKILL_WINDOW_START
    :status: approved
    :verifies: REQ_CONTRACT_STATISTICS_SKILL_WINDOW
 
@@ -91,7 +91,7 @@ Requirements
    ``<repo>.worktrees-other``.
 
 .. vc:: Sessions in repository worktrees are included and unrelated siblings excluded
-   :id: VC_CONTRACT_STATISTICS_SKILL_4
+   :id: VC_CONTRACT_STATISTICS_SKILL_SESSIONS_REPOSITORY
    :status: approved
    :verifies: REQ_CONTRACT_STATISTICS_SKILL_WORKTREES
 
@@ -117,7 +117,7 @@ Requirements
    worktrees.
 
 .. vc:: Crew filtering isolates the assigned crew while retaining root Actors and historical fallback
-   :id: VC_CONTRACT_STATISTICS_SKILL_5
+   :id: VC_CONTRACT_STATISTICS_SKILL_CREW_FILTERING
    :status: approved
    :verifies: REQ_CONTRACT_STATISTICS_SKILL_CREW
 
@@ -139,7 +139,7 @@ Requirements
    shall exit non-zero naming the cause without writing a record.
 
 .. vc:: Missing or invalid inputs fail without a record
-   :id: VC_CONTRACT_STATISTICS_SKILL_3
+   :id: VC_CONTRACT_STATISTICS_SKILL_MISSING_INVALID
    :status: approved
    :verifies: REQ_CONTRACT_STATISTICS_SKILL_ERRORS
 
@@ -161,6 +161,15 @@ Requirements
    source for the exact header fields and table columns; this requirement does
    not duplicate them inline.
 
+.. vc:: The record holds the header, tables, totals, and summary lines
+   :id: VC_CONTRACT_STATISTICS_RECORD_HOLDS_HEADER
+   :status: approved
+   :verifies: REQ_CONTRACT_STATISTICS_RECORD
+
+   Inspecting a generated record confirms header fields (including crew filter
+   source), usage and activity tables with total rows, and one summary line
+   under each table matching ``SKILL.md``.
+
 .. req:: Contract Statistics AIU Phase Split
    :id: REQ_CONTRACT_STATISTICS_RECORD_PHASE
    :status: approved
@@ -171,6 +180,15 @@ Requirements
    ``Current responsibility``, collapsing to one phase otherwise or on explicit
    start.
 
+.. vc:: The record splits AIU around first Quality responsibility
+   :id: VC_CONTRACT_STATISTICS_AIU_QUALITY_SPLIT
+   :status: approved
+   :verifies: REQ_CONTRACT_STATISTICS_RECORD_PHASE
+
+   Records with ``Quality`` or ``Quality@<crew>`` handoff show pre-/from-
+   Quality AIU totals; runs without Quality or with explicit start show one
+   phase.
+
 .. req:: Contract Statistics Scope And Limits
    :id: REQ_CONTRACT_STATISTICS_RECORD_LIMITS
    :status: approved
@@ -180,26 +198,8 @@ Requirements
    inclusion, unavailable per-Actor commit/tool metrics, and that figures
    measure usage rather than work quality.
 
-.. vc:: The record holds the header, tables, totals, and summary lines
-   :id: VC_CONTRACT_STATISTICS_RECORD_1
-   :status: approved
-   :verifies: REQ_CONTRACT_STATISTICS_RECORD
-
-   Inspecting a generated record confirms header fields (including crew filter
-   source), usage and activity tables with total rows, and one summary line
-   under each table matching ``SKILL.md``.
-
-.. vc:: The record splits AIU around first Quality responsibility
-   :id: VC_CONTRACT_STATISTICS_RECORD_PHASE_1
-   :status: approved
-   :verifies: REQ_CONTRACT_STATISTICS_RECORD_PHASE
-
-   Records with ``Quality`` or ``Quality@<crew>`` handoff show pre-/from-
-   Quality AIU totals; runs without Quality or with explicit start show one
-   phase.
-
 .. vc:: The record discloses scope and session-store limits
-   :id: VC_CONTRACT_STATISTICS_RECORD_LIMITS_1
+   :id: VC_CONTRACT_STATISTICS_RECORD_LIMITS_DISCLOSES_SCOPE
    :status: approved
    :verifies: REQ_CONTRACT_STATISTICS_RECORD_LIMITS
 
@@ -217,7 +217,7 @@ Requirements
    figures in the local record rather than in the Contract or a separate Goal.
 
 .. vc:: Closure Goals require statistics at checkout
-   :id: VC_CONTRACT_STATISTICS_CLOSURE_1
+   :id: VC_CONTRACT_STATISTICS_CLOSURE_GOALS_REQUIRE
    :status: approved
    :verifies: REQ_CONTRACT_STATISTICS_CLOSURE
 
@@ -237,7 +237,7 @@ Requirements
    ignored-destination blocker.
 
 .. vc:: Setup prepares the ignored statistics folder
-   :id: VC_SETUP_STATISTICS_1
+   :id: VC_SETUP_STATISTICS_PREPARES_IGNORED
    :status: approved
    :verifies: REQ_SETUP_STATISTICS
 

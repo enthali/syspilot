@@ -492,9 +492,9 @@ class BuiltNeedsGraphTests(unittest.TestCase):
             "REQ_TD_TESTER",
             "REQ_CHANGE_VERIFICATION",
             "REQ_TD_CODING_GUIDELINES",
-            "VC_TD_DEVELOPER_1",
-            "VC_TD_TESTER_1",
-            "VC_CHANGE_VERIFICATION_1",
+            "VC_TD_DEVELOPER_VERIFIED_REALIZATION",
+            "VC_TD_TESTER_REQUIREMENT_BASED",
+            "VC_CHANGE_VERIFICATION_RECORDS_CAPTURE",
         }
         self.assertEqual(expected - set(self.needs), set())
 

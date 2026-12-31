@@ -19,7 +19,7 @@ User Story
    and what the Jarvis Kernel supplies.
 
 .. ac:: Actor role and authority are inspectable
-   :id: AC_ACTOR_MODEL_1
+   :id: AC_ACTOR_MODEL_ROLE_AUTHORITY
    :status: approved
    :validates: US_ACTOR_MODEL
 
@@ -39,7 +39,7 @@ Requirements
    responsibilities, character, and perspective.
 
 .. vc:: Role card exposes required sections
-   :id: VC_ACTOR_MODEL_1
+   :id: VC_ACTOR_MODEL_ROLE_CARD
    :status: approved
    :verifies: REQ_ACTOR_MODEL
 
@@ -58,7 +58,7 @@ Requirements
    skill references (``REQ_ACTOR_SKILLS_LINKS``).
 
 .. vc:: Actor starter context resolves its canonical authority paths
-   :id: VC_ACTOR_MODEL_2
+   :id: VC_ACTOR_MODEL_STARTER_CONTEXT
    :status: approved
    :verifies: REQ_ACTOR_MODEL_CONTEXT
 
@@ -75,6 +75,14 @@ Requirements
    ``Current responsibility`` from the applicable process and Contract
    Document rather than from a prescribed actor sequence.
 
+.. vc:: Actor authority preserves the kernel boundary
+   :id: VC_ACTOR_MODEL_KERNEL_BOUNDARY
+   :status: approved
+   :verifies: REQ_ACTOR_MODEL_AUTHORITY
+
+   Reviewing role cards confirms artifact ownership and handoff authority trace
+   to Contracts rather than a fixed actor sequence.
+
 .. req:: Project-Neutral Positive Role Wording
    :id: REQ_ACTOR_MODEL_STYLE
    :status: approved
@@ -82,6 +90,14 @@ Requirements
 
    Every Syspilot role card and instruction shall remain project-neutral and
    state required behavior positively.
+
+.. vc:: Role cards and instructions are project-neutral and positive
+   :id: VC_ACTOR_MODEL_STYLE_ROLE_CARDS
+   :status: approved
+   :verifies: REQ_ACTOR_MODEL_STYLE
+
+   Inspecting role cards and instructions confirms no specific project name
+   appears and required behavior is stated positively.
 
 .. req:: Jarvis Actor Kernel Boundary
    :id: REQ_ACTOR_MODEL_KERNEL
@@ -92,24 +108,8 @@ Requirements
    culture from the Jarvis Actor Kernel without duplicating that behavior in
    Syspilot.
 
-.. vc:: Actor authority preserves the kernel boundary
-   :id: VC_ACTOR_MODEL_3
-   :status: approved
-   :verifies: REQ_ACTOR_MODEL_AUTHORITY
-
-   Reviewing role cards confirms artifact ownership and handoff authority trace
-   to Contracts rather than a fixed actor sequence.
-
-.. vc:: Role cards and instructions are project-neutral and positive
-   :id: VC_ACTOR_MODEL_STYLE_1
-   :status: approved
-   :verifies: REQ_ACTOR_MODEL_STYLE
-
-   Inspecting role cards and instructions confirms no specific project name
-   appears and required behavior is stated positively.
-
 .. vc:: Syspilot does not duplicate Jarvis Kernel behavior
-   :id: VC_ACTOR_MODEL_KERNEL_1
+   :id: VC_ACTOR_MODEL_KERNEL_SYSPILOT_DUPLICATE
    :status: approved
    :verifies: REQ_ACTOR_MODEL_KERNEL
 
@@ -130,6 +130,15 @@ Requirements
    Syspilot operates exclusively on an always-worktree crew topology with no
    separate Single Flight Crew mode.
 
+.. vc:: Main checkout stays on integration branch with two root Actors
+   :id: VC_ACTOR_WORKTREES_MAIN_CHECKOUT
+   :status: approved
+   :verifies: REQ_ACTOR_WORKTREES
+
+   Process and Setup docs specify that the main checkout stays on the
+   integration branch with ``Project Manager`` and root ``Admin`` and define no
+   Single Flight Crew mode.
+
 .. req:: Research Lab Worktree
    :id: REQ_ACTOR_WORKTREES_LAB
    :status: approved
@@ -138,6 +147,14 @@ Requirements
    Syspilot shall run ``Research`` in its own isolated Git worktree at
    ``<repo>.worktrees/Lab`` (addressed ``Research@Lab``) without a Resource
    Mutex lock.
+
+.. vc:: Research@Lab runs without a Resource Mutex lock
+   :id: VC_ACTOR_WORKTREES_LAB_RESEARCH_RESOURCE
+   :status: approved
+   :verifies: REQ_ACTOR_WORKTREES_LAB
+
+   Process and Setup docs place ``Research@Lab`` in ``<repo>.worktrees/Lab``
+   with no declared Resource Mutex lock.
 
 .. req:: Execution Crew Worktrees
    :id: REQ_ACTOR_WORKTREES_CREW
@@ -150,6 +167,14 @@ Requirements
    ``Developer@<crew>``, ``Technical Writer@<crew>``, ``Tester@<crew>``, and
    ``Quality@<crew>`` sharing the eight public role cards.
 
+.. vc:: Execution crews host six Actors sharing eight role cards
+   :id: VC_ACTOR_WORKTREES_CREW_EXECUTION_CREWS
+   :status: approved
+   :verifies: REQ_ACTOR_WORKTREES_CREW
+
+   Process and Setup docs list ``Crew1``+ at ``<repo>.worktrees/<crew>`` with
+   the six ``Role@<crew>`` Actors sharing the eight public role cards.
+
 .. req:: Resource Mutex Coordination For Shared Resources
    :id: REQ_ACTOR_WORKTREES_MUTEX
    :status: approved
@@ -160,6 +185,15 @@ Requirements
    Jarvis Resource Mutex with ``Project Manager`` holding each assigned crew
    lock for the full Contract and crew Actors never acquiring their own crew
    lock.
+
+.. vc:: Crew Resource Mutex holds follow single-owner discipline
+   :id: VC_ACTOR_WORKTREES_MUTEX_CREW_RESOURCE
+   :status: approved
+   :verifies: REQ_ACTOR_WORKTREES_MUTEX
+
+   Checking Contract and Setup rules confirms shared resources use the Jarvis
+   Resource Mutex, ``Project Manager`` holds each crew lock for the full
+   Contract, and crew Actors never acquire their own crew lock.
 
 .. req:: Crew Resource Description Contents
    :id: REQ_ACTOR_WORKTREES_MUTEX_DESC
@@ -173,6 +207,15 @@ Requirements
    Jarvis propagates each declared resource description into every worktree's
    generated resource catalog instruction.
 
+.. vc:: Declared crew resource descriptions include all three required elements
+   :id: VC_ACTOR_WORKTREES_MUTEX_DESC_DECLARED_CREW
+   :status: approved
+   :verifies: REQ_ACTOR_WORKTREES_MUTEX_DESC
+
+   Inspecting each declared crew resource description confirms worktree path,
+   ``Project Manager``'s full-Contract hold, and that crew members never
+   acquire their own crew lock.
+
 .. req:: Single Main VS Code Window
    :id: REQ_ACTOR_WORKTREES_WINDOW
    :status: approved
@@ -182,6 +225,15 @@ Requirements
    main VS Code window, keeping worktrees closed as separate windows for shared
    messaging or locking.
 
+.. vc:: Single-main-window rule is documented
+   :id: VC_ACTOR_WORKTREES_SINGLE_MAIN
+   :status: approved
+   :verifies: REQ_ACTOR_WORKTREES_WINDOW
+
+   Inspecting process and user documentation confirms the rule to run all
+   Actors from one main VS Code window (not separate worktree windows for
+   shared messaging/locking).
+
 .. req:: Stale Editor Buffer Caution
    :id: REQ_ACTOR_WORKTREES_STALE_BUFFER
    :status: approved
@@ -190,60 +242,8 @@ Requirements
    User documentation shall caution users about stale editor buffers when
    Actors edit files across worktrees.
 
-.. vc:: Main checkout stays on integration branch with two root Actors
-   :id: VC_ACTOR_WORKTREES_1
-   :status: approved
-   :verifies: REQ_ACTOR_WORKTREES
-
-   Process and Setup docs specify that the main checkout stays on the
-   integration branch with ``Project Manager`` and root ``Admin`` and define no
-   Single Flight Crew mode.
-
-.. vc:: Research@Lab runs without a Resource Mutex lock
-   :id: VC_ACTOR_WORKTREES_LAB_1
-   :status: approved
-   :verifies: REQ_ACTOR_WORKTREES_LAB
-
-   Process and Setup docs place ``Research@Lab`` in ``<repo>.worktrees/Lab``
-   with no declared Resource Mutex lock.
-
-.. vc:: Execution crews host six Actors sharing eight role cards
-   :id: VC_ACTOR_WORKTREES_CREW_1
-   :status: approved
-   :verifies: REQ_ACTOR_WORKTREES_CREW
-
-   Process and Setup docs list ``Crew1``+ at ``<repo>.worktrees/<crew>`` with
-   the six ``Role@<crew>`` Actors sharing the eight public role cards.
-
-.. vc:: Crew Resource Mutex holds follow single-owner discipline
-   :id: VC_ACTOR_WORKTREES_MUTEX_1
-   :status: approved
-   :verifies: REQ_ACTOR_WORKTREES_MUTEX
-
-   Checking Contract and Setup rules confirms shared resources use the Jarvis
-   Resource Mutex, ``Project Manager`` holds each crew lock for the full
-   Contract, and crew Actors never acquire their own crew lock.
-
-.. vc:: Declared crew resource descriptions include all three required elements
-   :id: VC_ACTOR_WORKTREES_MUTEX_DESC_1
-   :status: approved
-   :verifies: REQ_ACTOR_WORKTREES_MUTEX_DESC
-
-   Inspecting each declared crew resource description confirms worktree path,
-   ``Project Manager``'s full-Contract hold, and that crew members never
-   acquire their own crew lock.
-
-.. vc:: Single-main-window rule is documented
-   :id: VC_ACTOR_WORKTREES_2
-   :status: approved
-   :verifies: REQ_ACTOR_WORKTREES_WINDOW
-
-   Inspecting process and user documentation confirms the rule to run all
-   Actors from one main VS Code window (not separate worktree windows for
-   shared messaging/locking).
-
 .. vc:: Stale-editor-buffer caution is documented
-   :id: VC_ACTOR_WORKTREES_STALE_BUFFER_1
+   :id: VC_ACTOR_WORKTREES_STALE_BUFFER_EDITOR_CAUTION
    :status: approved
    :verifies: REQ_ACTOR_WORKTREES_STALE_BUFFER
 

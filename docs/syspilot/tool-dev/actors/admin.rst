@@ -19,7 +19,7 @@ User Story
    other actors' work.
 
 .. ac:: Tool and infrastructure trouble has an accountable owner
-   :id: AC_TD_ADMIN_1
+   :id: AC_TD_ADMIN_INFRASTRUCTURE_OWNERSHIP
    :status: approved
    :validates: US_TD_ADMIN
 
@@ -45,6 +45,22 @@ Requirements
    infrastructure/CI/workflow claims directly rather than from Needs-only
    inference.
 
+.. vc:: Admin owns tool and infrastructure state with evidence
+   :id: VC_TD_ADMIN_INFRASTRUCTURE_EVIDENCE
+   :status: approved
+   :verifies: REQ_TD_ADMIN
+
+   Infrastructure evidence identifies affected tooling, actions and confirming
+   observations from the infrastructure, not Needs-only inference.
+
+.. vc:: Admin provides remote workflow evidence
+   :id: VC_TD_ADMIN_REMOTE_WORKFLOW
+   :status: approved
+   :verifies: REQ_TD_ADMIN
+
+   A release relying on remote runs has Admin's workflow/preflight comparison,
+   successful-run evidence and stale-evidence conditions.
+
 .. req:: Admin Contract-Specific Duties And Boundaries
    :id: REQ_TD_ADMIN_CONTRACT_DUTIES
    :status: approved
@@ -61,24 +77,8 @@ Requirements
    ``Quality``, Release scope/gate/closure with ``Project Manager``, and code
    with ``Developer``.
 
-.. vc:: Admin owns tool and infrastructure state with evidence
-   :id: VC_TD_ADMIN_1
-   :status: approved
-   :verifies: REQ_TD_ADMIN
-
-   Infrastructure evidence identifies affected tooling, actions and confirming
-   observations from the infrastructure, not Needs-only inference.
-
-.. vc:: Admin provides remote workflow evidence
-   :id: VC_TD_ADMIN_2
-   :status: approved
-   :verifies: REQ_TD_ADMIN
-
-   A release relying on remote runs has Admin's workflow/preflight comparison,
-   successful-run evidence and stale-evidence conditions.
-
 .. vc:: Admin acknowledges Setup in the transferred record
-   :id: VC_TD_ADMIN_3
+   :id: VC_TD_ADMIN_SETUP_ACKNOWLEDGEMENT
    :status: approved
    :verifies: REQ_TD_ADMIN_CONTRACT_DUTIES
 
@@ -88,7 +88,7 @@ Requirements
    acknowledgement in the Stage 2 record before execution.
 
 .. vc:: Admin executes release preflight, archiving, and publication while preserving gate authority
-   :id: VC_TD_ADMIN_4
+   :id: VC_TD_ADMIN_EXECUTES_RELEASE
    :status: approved
    :verifies: REQ_TD_ADMIN_CONTRACT_DUTIES
 

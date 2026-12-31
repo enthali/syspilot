@@ -16,7 +16,7 @@ User Story
    checkable with explicit peer-comparison limits.
 
 .. ac:: Adopter can follow a process-document change from its Contract
-   :id: AC_PROCESS_MAINTENANCE_1
+   :id: AC_PROCESS_MAINTENANCE_ADOPTER_FOLLOW
    :status: approved
    :validates: US_PROCESS_MAINTENANCE
 
@@ -44,6 +44,15 @@ Requirements
    the Goal table, headers, and artifact enumeration; this requirement does not
    duplicate them inline.
 
+.. vc:: Process Change is an optional adopter Contract
+   :id: VC_PROCESS_MAINTENANCE_OPTIONAL_CONTRACT
+   :status: approved
+   :verifies: REQ_PROCESS_MAINTENANCE
+
+   Both shipped ``process-change.md`` templates follow two-part structure with
+   instance path ``docs/changes/process-change-{name}.md`` and link only
+   Contract Documents and Change.
+
 .. req:: Process Change Adoption Boundary
    :id: REQ_PROCESS_MAINTENANCE_AUTHORITY
    :status: approved
@@ -53,17 +62,8 @@ Requirements
    registry listing (requiring Change and Contract Documents), while Syspilot's
    own process changes continue through Change.
 
-.. vc:: Process Change is an optional adopter Contract
-   :id: VC_PROCESS_MAINTENANCE_1
-   :status: approved
-   :verifies: REQ_PROCESS_MAINTENANCE
-
-   Both shipped ``process-change.md`` templates follow two-part structure with
-   instance path ``docs/changes/process-change-{name}.md`` and link only
-   Contract Documents and Change.
-
 .. vc:: Process Change gains authority only when installed
-   :id: VC_PROCESS_MAINTENANCE_AUTHORITY_1
+   :id: VC_PROCESS_MAINTENANCE_AUTHORITY_CHANGE_GAINS
    :status: approved
    :verifies: REQ_PROCESS_MAINTENANCE_AUTHORITY
 
@@ -81,7 +81,7 @@ Requirements
    responsibility.
 
 .. vc:: Process Change consultations preserve factual authority
-   :id: VC_PROCESS_MAINTENANCE_2
+   :id: VC_PROCESS_MAINTENANCE_CHANGE_CONSULTATIONS
    :status: approved
    :verifies: REQ_PROCESS_MAINTENANCE_CONSULTATION
 
@@ -105,7 +105,7 @@ Requirements
    consistency.
 
 .. vc:: Process Change review states its semantic limits
-   :id: VC_PROCESS_MAINTENANCE_3
+   :id: VC_PROCESS_MAINTENANCE_CHANGE_REVIEW
    :status: approved
    :verifies: REQ_PROCESS_MAINTENANCE_REVIEW
 
@@ -122,7 +122,7 @@ Requirements
    integration target and actual integration commit evidence in ``Records``.
 
 .. vc:: Process Change has evidenced integration
-   :id: VC_PROCESS_MAINTENANCE_4
+   :id: VC_PROCESS_MAINTENANCE_CHANGE_EVIDENCED
    :status: approved
    :verifies: REQ_PROCESS_MAINTENANCE_INTEGRATION
 
@@ -138,7 +138,7 @@ Requirements
    shall receive ``Quality``'s direct ``proceed`` judgment and evidence.
 
 .. vc:: Process Change presents Quality's direct result
-   :id: VC_PROCESS_MAINTENANCE_5
+   :id: VC_PROCESS_MAINTENANCE_CHANGE_PRESENTS
    :status: approved
    :verifies: REQ_PROCESS_MAINTENANCE_VALIDATION
 

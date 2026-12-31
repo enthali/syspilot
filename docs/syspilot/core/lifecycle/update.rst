@@ -35,6 +35,15 @@ provide one. Project Manager owns the Update Contract.
    resolved commit as read-only governing references (stopping if either file
    is absent there).
 
+.. vc:: First Update uses an approved pinned governing pair
+   :id: VC_UPDATE_CONTRACT_APPROVED_PINNED
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_GOVERNING_PAIR
+
+   For both shipped profiles, missing either local governing file blocks the
+   Update unless the User approves both files from the same trusted repo, tag,
+   and commit (and still stops if either file is absent at that target).
+
 .. req:: Record Pinned Governing Pair Binding
    :id: REQ_UPDATE_CONTRACT_GOVERNING_PAIR_HOLD
    :status: approved
@@ -44,6 +53,15 @@ provide one. Project Manager owns the Update Contract.
    record the trusted pin, both repository-relative source paths, and the
    explicit User approval in its ``Definitions`` pointer.
 
+.. vc:: Pinned governing pair records pin, paths, and approval in Definitions
+   :id: VC_UPDATE_CONTRACT_GOVERNING_PAIR_PIN_APPROVAL
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_GOVERNING_PAIR_HOLD
+
+   Inspecting the Update instance confirms its ``Definitions`` pointer records
+   the trusted pin, both repository-relative source paths, and the User's
+   explicit approval.
+
 .. req:: Pinned Governing Pair Write Hold
    :id: REQ_UPDATE_CONTRACT_GOVERNING_PAIR_WRITE_HOLD
    :status: approved
@@ -52,26 +70,8 @@ provide one. Project Manager owns the Update Contract.
    Approval of a pinned governing pair shall leave local governing files and
    the contract registry untouched until ``Delta and Pin Check`` is approved.
 
-.. vc:: First Update uses an approved pinned governing pair
-   :id: VC_UPDATE_CONTRACT_3
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_GOVERNING_PAIR
-
-   For both shipped profiles, missing either local governing file blocks the
-   Update unless the User approves both files from the same trusted repo, tag,
-   and commit (and still stops if either file is absent at that target).
-
-.. vc:: Pinned governing pair records pin, paths, and approval in Definitions
-   :id: VC_UPDATE_CONTRACT_GOVERNING_PAIR_HOLD_1
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_GOVERNING_PAIR_HOLD
-
-   Inspecting the Update instance confirms its ``Definitions`` pointer records
-   the trusted pin, both repository-relative source paths, and the User's
-   explicit approval.
-
 .. vc:: Pinned governing approval leaves local files and registry untouched
-   :id: VC_UPDATE_CONTRACT_GOVERNING_PAIR_WRITE_HOLD_1
+   :id: VC_UPDATE_CONTRACT_GOVERNING_PAIR_WRITE_HOLD_PINNED_APPROVAL
    :status: approved
    :verifies: REQ_UPDATE_CONTRACT_GOVERNING_PAIR_WRITE_HOLD
 
@@ -89,6 +89,15 @@ provide one. Project Manager owns the Update Contract.
    (``git diff --stat <baseline> <target> -- profiles/<id>`` plus a one-line
    non-profile summary).
 
+.. vc:: Update records baseline, target pin, and profile delta before edits
+   :id: VC_UPDATE_CONTRACT_RECORDS_BASELINE
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_DELTA
+
+   Inspecting the Update record before any target edit confirms the installed
+   baseline, trusted target pin, profile diff stat, and one-line non-profile
+   summary are all recorded.
+
 .. req:: User Delta And Pin Check Approval Gate
    :id: REQ_UPDATE_CONTRACT_DELTA_GATE
    :status: approved
@@ -96,6 +105,15 @@ provide one. Project Manager owns the Update Contract.
 
    Target Update edits shall begin only after ``User`` sets
    ``Delta and Pin Check`` to ``checked @ <sha>``.
+
+.. vc:: Target edits block until User checks Delta and Pin Check
+   :id: VC_UPDATE_CONTRACT_DELTA_GATE_TARGET_EDITS
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_DELTA_GATE
+
+   An Update whose ``Delta and Pin Check`` is ``open``, ``reopened``, or
+   ``done @ <sha>`` (not yet ``checked @ <sha>`` by ``User``) permits zero
+   target edits.
 
 .. req:: Update Reads Trusted Commit Objects
    :id: REQ_UPDATE_CONTRACT_DELTA_SOURCES
@@ -106,6 +124,15 @@ provide one. Project Manager owns the Update Contract.
    commit objects in the configured trusted repository (never an unchecked
    working tree or sibling checkout).
 
+.. vc:: Update reads commit objects from the trusted repository
+   :id: VC_UPDATE_CONTRACT_DELTA_SOURCES_READS_COMMIT
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_DELTA_SOURCES
+
+   Evidence confirms baseline and pinned governing reads came from commit
+   objects in the configured trusted repository, not a working tree or sibling
+   checkout.
+
 .. req:: Untagged Target Pin User Approval
    :id: REQ_UPDATE_CONTRACT_DELTA_UNTAGGED
    :status: approved
@@ -114,6 +141,14 @@ provide one. Project Manager owns the Update Contract.
    Where the target pin is untagged, ``Admin`` shall obtain explicit User
    approval before proceeding with that pin.
 
+.. vc:: Untagged target pins require explicit User approval
+   :id: VC_UPDATE_CONTRACT_DELTA_UNTAGGED_TARGET_PINS
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_DELTA_UNTAGGED
+
+   An untagged target pin without explicit User approval blocks the Update
+   before delta approval or target edits.
+
 .. req:: Untagged Target Pin Full Identity Record
    :id: REQ_UPDATE_CONTRACT_DELTA_UNTAGGED_RECORD
    :status: approved
@@ -121,6 +156,14 @@ provide one. Project Manager owns the Update Contract.
 
    Where an untagged target pin is used, ``Admin`` shall record an empty tag
    beside the exact 40-character commit SHA and its containing branch or ref.
+
+.. vc:: Untagged target pins record empty tag, 40-char SHA, and containing ref
+   :id: VC_UPDATE_CONTRACT_DELTA_UNTAGGED_RECORD_TARGET_PINS
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_DELTA_UNTAGGED_RECORD
+
+   Inspecting an approved untagged pin record confirms an empty tag, the full
+   40-character commit SHA, and its containing branch or ref.
 
 .. req:: Complete Update Delta Accounting
    :id: REQ_UPDATE_CONTRACT_DELTA_INVENTORY
@@ -132,6 +175,15 @@ provide one. Project Manager owns the Update Contract.
    behavior comparison), and affected test, parser, or workflow, treating
    missing old evidence as uncertainty.
 
+.. vc:: Update delta accounts for all artifacts, dependents, and missing evidence
+   :id: VC_UPDATE_CONTRACT_DELTA_INVENTORY_ACCOUNTS_ARTIFACTS
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_DELTA_INVENTORY
+
+   Checking the delta confirms dispositions for installed artifacts, additions,
+   ``project-owned equivalent`` comparisons, affected checks/parsers/workflows,
+   and explicit uncertainty when old upstream evidence is missing.
+
 .. req:: User Walkthrough For Non-Mechanical Update Decisions
    :id: REQ_UPDATE_CONTRACT_DELTA_DECISIONS
    :status: approved
@@ -142,60 +194,8 @@ provide one. Project Manager owns the Update Contract.
    and record each decision and deviation reason per row, obtaining User
    approval before applying any new deviation.
 
-.. vc:: Update records baseline, target pin, and profile delta before edits
-   :id: VC_UPDATE_CONTRACT_1
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_DELTA
-
-   Inspecting the Update record before any target edit confirms the installed
-   baseline, trusted target pin, profile diff stat, and one-line non-profile
-   summary are all recorded.
-
-.. vc:: Target edits block until User checks Delta and Pin Check
-   :id: VC_UPDATE_CONTRACT_DELTA_GATE_1
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_DELTA_GATE
-
-   An Update whose ``Delta and Pin Check`` is ``open``, ``reopened``, or
-   ``done @ <sha>`` (not yet ``checked @ <sha>`` by ``User``) permits zero
-   target edits.
-
-.. vc:: Update reads commit objects from the trusted repository
-   :id: VC_UPDATE_CONTRACT_DELTA_SOURCES_1
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_DELTA_SOURCES
-
-   Evidence confirms baseline and pinned governing reads came from commit
-   objects in the configured trusted repository, not a working tree or sibling
-   checkout.
-
-.. vc:: Untagged target pins require explicit User approval
-   :id: VC_UPDATE_CONTRACT_DELTA_UNTAGGED_1
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_DELTA_UNTAGGED
-
-   An untagged target pin without explicit User approval blocks the Update
-   before delta approval or target edits.
-
-.. vc:: Untagged target pins record empty tag, 40-char SHA, and containing ref
-   :id: VC_UPDATE_CONTRACT_DELTA_UNTAGGED_RECORD_1
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_DELTA_UNTAGGED_RECORD
-
-   Inspecting an approved untagged pin record confirms an empty tag, the full
-   40-character commit SHA, and its containing branch or ref.
-
-.. vc:: Update delta accounts for all artifacts, dependents, and missing evidence
-   :id: VC_UPDATE_CONTRACT_DELTA_INVENTORY_1
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_DELTA_INVENTORY
-
-   Checking the delta confirms dispositions for installed artifacts, additions,
-   ``project-owned equivalent`` comparisons, affected checks/parsers/workflows,
-   and explicit uncertainty when old upstream evidence is missing.
-
 .. vc:: Non-mechanical Update decisions and parameters are decided by User
-   :id: VC_UPDATE_CONTRACT_DELTA_DECISIONS_1
+   :id: VC_UPDATE_CONTRACT_DELTA_DECISIONS_NON_MECHANICAL
    :status: approved
    :verifies: REQ_UPDATE_CONTRACT_DELTA_DECISIONS
 
@@ -213,6 +213,15 @@ provide one. Project Manager owns the Update Contract.
    default with any prescribed profile substitutions and recording the reason
    for each approved deviation.
 
+.. vc:: Applied Update matches approved decisions and shipped-content default
+   :id: VC_UPDATE_CONTRACT_APPLY_APPROVED_DECISIONS
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_APPLY
+
+   Comparing the applied diff against the approved delta confirms exact target
+   adherence, shipped content adopted unchanged by default with prescribed
+   profile substitutions, and a recorded reason for each approved deviation.
+
 .. req:: Direct Migration Of Update Dependents
    :id: REQ_UPDATE_CONTRACT_APPLY_MIGRATE
    :status: approved
@@ -222,6 +231,14 @@ provide one. Project Manager owns the Update Contract.
    parsers, and workflows directly, treating any compatibility shim as an
    exception requiring an explicit decision.
 
+.. vc:: Update migrates dependents directly without unapproved shims
+   :id: VC_UPDATE_CONTRACT_APPLY_MIGRATE_MIGRATES_DEPENDENTS
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_APPLY_MIGRATE
+
+   Inspecting changed checks, parsers, and workflows confirms direct migration
+   with explicit recorded decisions for any compatibility shim.
+
 .. req:: Preserve Historical Contract And Release Records
    :id: REQ_UPDATE_CONTRACT_APPLY_HISTORY
    :status: approved
@@ -230,25 +247,8 @@ provide one. Project Manager owns the Update Contract.
    During Update application, ``Developer`` shall leave historical Contract and
    Release records untouched.
 
-.. vc:: Applied Update matches approved decisions and shipped-content default
-   :id: VC_UPDATE_CONTRACT_APPLY_1
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_APPLY
-
-   Comparing the applied diff against the approved delta confirms exact target
-   adherence, shipped content adopted unchanged by default with prescribed
-   profile substitutions, and a recorded reason for each approved deviation.
-
-.. vc:: Update migrates dependents directly without unapproved shims
-   :id: VC_UPDATE_CONTRACT_APPLY_MIGRATE_1
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_APPLY_MIGRATE
-
-   Inspecting changed checks, parsers, and workflows confirms direct migration
-   with explicit recorded decisions for any compatibility shim.
-
 .. vc:: Historical records remain unchanged during Update
-   :id: VC_UPDATE_CONTRACT_APPLY_HISTORY_1
+   :id: VC_UPDATE_CONTRACT_APPLY_HISTORY_UNCHANGED
    :status: approved
    :verifies: REQ_UPDATE_CONTRACT_APPLY_HISTORY
 
@@ -263,6 +263,14 @@ provide one. Project Manager owns the Update Contract.
    When agreed Update checks pass, ``Quality`` shall record the exact target
    pin as the verified installed baseline.
 
+.. vc:: Verified baseline updates only after checks succeed
+   :id: VC_UPDATE_CONTRACT_VERIFIED_BASELINE
+   :status: approved
+   :verifies: REQ_UPDATE_CONTRACT_VERIFY
+
+   The installed baseline records the verified target pin only after agreed
+   checks succeed; any failing check leaves it unverified.
+
 .. req:: Separate Inherited Failures From Update Regressions
    :id: REQ_UPDATE_CONTRACT_VERIFY_INHERITED
    :status: approved
@@ -273,16 +281,8 @@ provide one. Project Manager owns the Update Contract.
    conditions separately (routing them to ``Project Manager``) from update
    regressions and unresolved unconfirmed failures.
 
-.. vc:: Verified baseline updates only after checks succeed
-   :id: VC_UPDATE_CONTRACT_2
-   :status: approved
-   :verifies: REQ_UPDATE_CONTRACT_VERIFY
-
-   The installed baseline records the verified target pin only after agreed
-   checks succeed; any failing check leaves it unverified.
-
 .. vc:: Inherited failures are reproduced on base under comparable conditions
-   :id: VC_UPDATE_CONTRACT_VERIFY_INHERITED_1
+   :id: VC_UPDATE_CONTRACT_VERIFY_INHERITED_FAILURES_REPRODUCED
    :status: approved
    :verifies: REQ_UPDATE_CONTRACT_VERIFY_INHERITED
 

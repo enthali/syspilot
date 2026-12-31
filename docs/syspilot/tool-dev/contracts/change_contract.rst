@@ -26,7 +26,7 @@ User Story
    include only the artifacts it needs.
 
 .. ac:: Stakeholder can assess a completed change from its outcome
-   :id: AC_TD_CHANGE_CONTRACT_1
+   :id: AC_TD_CHANGE_CONTRACT_STAKEHOLDER_ASSESS
    :status: approved
    :validates: US_TD_CHANGE_CONTRACT
 
@@ -57,17 +57,8 @@ Requirements
    ``profiles/tool-dev/contracts/change.md`` is the single source for the full
    template wording; this requirement does not duplicate its prose inline.
 
-.. req:: Change Work Waits For User Release Gate
-   :id: REQ_TD_CHANGE_RELEASE_GATE
-   :status: approved
-   :implements: US_TD_CHANGE_CONTRACT
-   :realized_by: profiles/tool-dev/contracts/change.md
-
-   No work on other Change Contract Goals shall start before ``User`` checks
-   ``Intent & Release`` (``checked @ <sha>``).
-
 .. vc:: Change Contract uses declarative Definitions and nine Goals
-   :id: VC_TD_CHANGE_CONTRACT_1
+   :id: VC_TD_CHANGE_CONTRACT_DECLARATIVE_DEFINITIONS
    :status: approved
    :verifies: REQ_TD_CHANGE_CONTRACT
 
@@ -84,8 +75,17 @@ Requirements
    ``Intent & Release`` asks for ``Intent``, ``Oracle``, mode, and feature
    branch only.
 
+.. req:: Change Work Waits For User Release Gate
+   :id: REQ_TD_CHANGE_RELEASE_GATE
+   :status: approved
+   :implements: US_TD_CHANGE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/change.md
+
+   No work on other Change Contract Goals shall start before ``User`` checks
+   ``Intent & Release`` (``checked @ <sha>``).
+
 .. vc:: Change start authorization and unattended ownership remain unambiguous
-   :id: VC_TD_CHANGE_CONTRACT_2
+   :id: VC_TD_CHANGE_CONTRACT_START_AUTHORIZATION
    :status: approved
    :verifies: REQ_TD_CHANGE_RELEASE_GATE
 
@@ -109,28 +109,8 @@ Requirements
    retaining resolved findings as ``resolved @ <sha>`` with max-5 rounds and
    Round-3 ``Look-back:``).
 
-.. req:: Executable And Structural Verification Is Automated
-   :id: REQ_TD_CHANGE_VERIFICATION_AUTOMATION
-   :status: approved
-   :implements: US_TD_CHANGE_CONTRACT
-   :realized_by: profiles/tool-dev/contracts/change.md
-
-   Where a Change affects executable or machine-checkable structural behavior
-   (``REQ_TD_CODING_GUIDELINES``), the responsible Actor shall provide
-   automated verification rather than manual-only claims.
-
-.. req:: Quality Checks Technical Goals Against Recorded Evidence
-   :id: REQ_TD_CHANGE_VERIFICATION_QUALITY_CHECK
-   :status: approved
-   :implements: US_TD_CHANGE_CONTRACT
-   :realized_by: profiles/tool-dev/contracts/change.md
-
-   While checking technical Goals (except ``Design Review``), ``Quality`` shall
-   review recorded evidence first, guard against workflow-prose creep, mark
-   passing Goals ``checked @ <sha>``, and mark failing Goals ``reopened``.
-
 .. vc:: Change Records capture hash-anchored proof of work
-   :id: VC_TD_CHANGE_VERIFICATION_1
+   :id: VC_TD_CHANGE_VERIFICATION_RECORDS_CAPTURE
    :status: approved
    :verifies: REQ_TD_CHANGE_VERIFICATION
 
@@ -143,8 +123,37 @@ Requirements
    Round-3 ``Look-back:`` row when triggered, explicit ``No findings`` row when
    clean, and final approval), each anchored with Git commit hashes.
 
+.. req:: Executable And Structural Verification Is Automated
+   :id: REQ_TD_CHANGE_VERIFICATION_AUTOMATION
+   :status: approved
+   :implements: US_TD_CHANGE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/change.md
+
+   Where a Change affects executable or machine-checkable structural behavior
+   (``REQ_TD_CODING_GUIDELINES``), the responsible Actor shall provide
+   automated verification rather than manual-only claims.
+
+.. vc:: Applicable executable and structural checks are automated
+   :id: VC_TD_CHANGE_VERIFICATION_APPLICABLE_EXECUTABLE
+   :status: approved
+   :verifies: REQ_TD_CHANGE_VERIFICATION_AUTOMATION
+
+   A Change altering executable or machine-checkable structural behavior
+   records automated check commands and outcomes; missing applicable automation
+   remains an open Quality finding.
+
+.. req:: Quality Checks Technical Goals Against Recorded Evidence
+   :id: REQ_TD_CHANGE_VERIFICATION_QUALITY_CHECK
+   :status: approved
+   :implements: US_TD_CHANGE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/change.md
+
+   While checking technical Goals (except ``Design Review``), ``Quality`` shall
+   review recorded evidence first, guard against workflow-prose creep, mark
+   passing Goals ``checked @ <sha>``, and mark failing Goals ``reopened``.
+
 .. vc:: Tiered verification and Quality Goal checking remain distinct
-   :id: VC_TD_CHANGE_VERIFICATION_2
+   :id: VC_TD_CHANGE_VERIFICATION_TIERED_QUALITY
    :status: approved
    :verifies: REQ_TD_CHANGE_VERIFICATION_QUALITY_CHECK
 
@@ -154,15 +163,6 @@ Requirements
    ``Checked by`` on the remaining technical Goals — reviewing recorded results first,
    reopening failing Goals directly to their Owners, and guarding against
    workflow prose.
-
-.. vc:: Applicable executable and structural checks are automated
-   :id: VC_TD_CHANGE_VERIFICATION_3
-   :status: approved
-   :verifies: REQ_TD_CHANGE_VERIFICATION_AUTOMATION
-
-   A Change altering executable or machine-checkable structural behavior
-   records automated check commands and outcomes; missing applicable automation
-   remains an open Quality finding.
 
 .. req:: Change Integration And Closure
    :id: REQ_TD_CHANGE_CLOSURE
@@ -176,6 +176,17 @@ Requirements
    ``{integration branch}``, pushing, recording contract statistics, and
    releasing locks).
 
+.. vc:: Change closure enforces integration, push, statistics, and lock release
+   :id: VC_TD_CHANGE_CLOSURE_ENFORCES_INTEGRATION
+   :status: approved
+   :verifies: REQ_TD_CHANGE_CLOSURE
+
+   ``Integration & Closure`` requires all other active Goals to be
+   ``checked @ <sha>`` and enforces squash-integration into ``development`` /
+   ``{integration branch}``, remote push (or local-only record; failed push
+   blocks), contract statistics capture, and Resource Mutex lock release
+   without promotion to ``main``.
+
 .. req:: Change User Validation In Crew Worktree
    :id: REQ_TD_CHANGE_USER_VALIDATION
    :status: approved
@@ -186,21 +197,10 @@ Requirements
    checked directly by ``User`` (``n/a`` only via explicit User delegation).
 
 .. vc:: User Validation occurs in the crew worktree with direct User acceptance
-   :id: VC_TD_CHANGE_CLOSURE_1
+   :id: VC_TD_CHANGE_CLOSURE_USER_VALIDATION
    :status: approved
    :verifies: REQ_TD_CHANGE_USER_VALIDATION
 
    ``User Validation`` is owned by ``Quality`` in the assigned crew worktree
    and checked directly by ``User`` (or explicit delegation), never inferred
    from ``Operation Mode`` or forwarded claims.
-
-.. vc:: Change closure enforces integration, push, statistics, and lock release
-   :id: VC_TD_CHANGE_CLOSURE_2
-   :status: approved
-   :verifies: REQ_TD_CHANGE_CLOSURE
-
-   ``Integration & Closure`` requires all other active Goals to be
-   ``checked @ <sha>`` and enforces squash-integration into ``development`` /
-   ``{integration branch}``, remote push (or local-only record; failed push
-   blocks), contract statistics capture, and Resource Mutex lock release
-   without promotion to ``main``.

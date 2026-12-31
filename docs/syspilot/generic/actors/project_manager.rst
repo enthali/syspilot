@@ -16,7 +16,7 @@ User Story
    value without me coordinating technical owners.
 
 .. ac:: Product intent reaches a checkable outcome
-   :id: AC_GEN_PROJECT_MANAGER_1
+   :id: AC_GEN_PROJECT_MANAGER_PRODUCT_INTENT
    :status: approved
    :validates: US_GEN_PROJECT_MANAGER
 
@@ -41,6 +41,15 @@ Requirements
    Contract, keeping main checkout on ``{integration branch}``), running
    ``syspilot.contract-statistics`` at closure, and releasing locks afterward.
 
+.. vc:: Project Manager governs intent and closure
+   :id: VC_GEN_PROJECT_MANAGER_GOVERNS_INTENT
+   :status: approved
+   :verifies: REQ_GEN_PROJECT_MANAGER
+
+   Role card and Contracts assign strategy, intent, initialization, lock
+   management, closure, and statistics to an agentless PM handing Change to
+   Architect and Release to Admin.
+
 .. req:: Project Manager Release Gate And Validation Ownership
    :id: REQ_GEN_PROJECT_MANAGER_RELEASE
    :status: approved
@@ -53,17 +62,8 @@ Requirements
    and present verified outcomes to ``User`` for ``User Validation`` in
    Process Change and Migration after ``Quality``'s direct ``proceed``.
 
-.. vc:: Project Manager governs intent and closure
-   :id: VC_GEN_PROJECT_MANAGER_1
-   :status: approved
-   :verifies: REQ_GEN_PROJECT_MANAGER
-
-   Role card and Contracts assign strategy, intent, initialization, lock
-   management, closure, and statistics to an agentless PM handing Change to
-   Architect and Release to Admin.
-
 .. vc:: Project Manager records decisions with direct provenance
-   :id: VC_GEN_PROJECT_MANAGER_2
+   :id: VC_GEN_PROJECT_MANAGER_RECORDS_DECISIONS
    :status: approved
    :verifies: REQ_GEN_PROJECT_MANAGER_RELEASE
 

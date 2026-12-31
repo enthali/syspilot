@@ -16,8 +16,31 @@ User Story
    scaffold, and Actor-scoped analysis, statistics, and Retrospective skills
    so my team can run traceable Changes and Releases from day one.
 
+.. ac:: Setup creates usable Actors and a building documentation
+   :id: AC_TD_SETUP_USABLE_ACTORS_DOCS
+   :status: approved
+   :validates: US_TD_PROFILE_TOOL_DEV
+
+   Given a pristine project (possibly with pre-existing Actors), when Setup
+   completes, then root Actors (``Project Manager``, ``Research@Lab``,
+   ``Admin``) and ``Crew1`` (six ``Role@Crew1`` Actors) are created via Jarvis
+   with Resource Mutex declarations, pre-existing Actors stay unchanged, Actor
+   directories have worktree-aware ignore handling, starter ``context.md``
+   links resolve, and docs build with zero warnings and zero source-project
+   assets.
+
+.. ac:: Setup claims only what its Goal evidence shows
+   :id: AC_TD_SETUP_GOAL_EVIDENCE
+   :status: approved
+   :validates: US_TD_PROFILE_TOOL_DEV
+
+   Given incomplete Actor discovery or a warning in the Tool Development docs
+   build, when Admin checks baseline readiness, then the baseline remains
+   unverified, the Contract blocks with a named blocker, and no handoff to
+   ``Project Manager`` occurs.
+
 .. ac:: Tool Development profile supplies a complete self-contained SDD package
-   :id: AC_TD_PROFILE_TOOL_DEV_1
+   :id: AC_TD_PROFILE_TOOL_DEV_SDD_PACKAGE
    :status: approved
    :validates: US_TD_PROFILE_TOOL_DEV
 
@@ -37,7 +60,7 @@ User Story
    directories in the repository.
 
 .. ac:: Tool Development profile includes a working Sphinx-Needs ontology
-   :id: AC_TD_PROFILE_TOOL_DEV_2
+   :id: AC_TD_PROFILE_TOOL_DEV_SPHINX_ONTOLOGY
    :status: approved
    :validates: US_TD_PROFILE_TOOL_DEV
 
@@ -47,7 +70,7 @@ User Story
    renders cleanly under a strict Sphinx build with zero warnings.
 
 .. ac:: Tool Development profile scopes its skills to the relevant roles
-   :id: AC_TD_PROFILE_TOOL_DEV_3
+   :id: AC_TD_PROFILE_TOOL_DEV_ROLE_SKILL_SCOPING
    :status: approved
    :validates: US_TD_PROFILE_TOOL_DEV
 
@@ -99,7 +122,7 @@ Requirements
    role-by-role descriptions owned by the linked skill and role Requirements.
 
 .. vc:: Tool Development package layout, seeds, and neutral content are complete
-   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_1
+   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_LAYOUT_SEEDS
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_PACKAGE
 
@@ -112,7 +135,7 @@ Requirements
    directories are absent.
 
 .. vc:: Tool Development skills and seeds obey Actor-scoped placement
-   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_2
+   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_SKILL_PLACEMENT
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_PACKAGE
 

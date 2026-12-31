@@ -14,7 +14,7 @@ User Story
    the roles, Contracts, skills, and optional ontology that fit its discipline.
 
 .. ac:: Setup presents Flight Profile Cards for single-profile selection
-   :id: AC_FLIGHT_PROFILES_1
+   :id: AC_FLIGHT_PROFILES_SETUP_PRESENTS
    :status: approved
    :validates: US_FLIGHT_PROFILES
 
@@ -25,7 +25,7 @@ User Story
    ``setup-admin.md``.
 
 .. ac:: Each Flight Profile is self-contained and extensible without Core edits
-   :id: AC_FLIGHT_PROFILES_2
+   :id: AC_FLIGHT_PROFILES_EXTENSIBLE_WITHOUT_CORE_EDITS
    :status: approved
    :validates: US_FLIGHT_PROFILES
 
@@ -34,7 +34,7 @@ User Story
    and records its ``flight_profile`` ID without changes to Core Bootstrap.
 
 .. ac:: Profile skills stay scoped to the Actor folder instead of global skills
-   :id: AC_FLIGHT_PROFILES_3
+   :id: AC_FLIGHT_PROFILES_ACTOR_FOLDER_SCOPING
    :status: approved
    :validates: US_FLIGHT_PROFILES
 
@@ -62,6 +62,25 @@ Requirements
    optional ``ontology/`` and ``scaffold/``); this requirement does not
    duplicate every field inline.
 
+.. vc:: Shipped Flight Profiles conform to the package interface
+   :id: VC_FLIGHT_PROFILE_PACKAGE_SHIPPED_PROFILES
+   :status: approved
+   :verifies: REQ_FLIGHT_PROFILE_PACKAGE
+
+   Inspecting every directory under ``profiles/`` confirms a non-empty
+   ``profile.md``, ``setup-admin.md``, ``actors/``, ``seeds/``, ``contracts/``,
+   ``instructions/``, and ``skills/`` with no inheritance or multi-profile
+   merge configuration.
+
+.. vc:: External Flight Profiles plug in without Core changes
+   :id: VC_FLIGHT_PROFILE_PACKAGE_EXTERNAL_PROFILES
+   :status: approved
+   :verifies: REQ_FLIGHT_PROFILE_PACKAGE
+
+   Inspecting ``profiles/bootstrap.md`` confirms discovery via
+   ``profiles/*/profile.toml`` with no hardcoded profile-specific Stage 2 steps
+   and acceptance of an external path conforming to the same interface.
+
 .. req:: Single Flight Profile Selection
    :id: REQ_FLIGHT_PROFILE_SINGLE_SELECTION
    :status: approved
@@ -69,6 +88,14 @@ Requirements
    :realized_by: profiles/
 
    At Setup, a target project shall select exactly one Flight Profile.
+
+.. vc:: Setup enforces single Flight Profile selection
+   :id: VC_FLIGHT_PROFILE_SINGLE_SELECTION_ONE_PROFILE
+   :status: approved
+   :verifies: REQ_FLIGHT_PROFILE_SINGLE_SELECTION
+
+   Walkthrough confirms Setup accepts exactly one Flight Profile ID and rejects
+   multi-profile merging.
 
 .. req:: Flight Profile Manifest Matches Contracts
    :id: REQ_FLIGHT_PROFILE_MANIFEST
@@ -81,35 +108,8 @@ Requirements
    ``entry = "setup-admin.md"``, ``card = "profile.md"``, and ``contracts``
    matching its installable ``contracts/*.md`` files (excluding ``index.md``).
 
-.. vc:: Shipped Flight Profiles conform to the package interface
-   :id: VC_FLIGHT_PROFILE_PACKAGE_1
-   :status: approved
-   :verifies: REQ_FLIGHT_PROFILE_PACKAGE
-
-   Inspecting every directory under ``profiles/`` confirms a non-empty
-   ``profile.md``, ``setup-admin.md``, ``actors/``, ``seeds/``, ``contracts/``,
-   ``instructions/``, and ``skills/`` with no inheritance or multi-profile
-   merge configuration.
-
-.. vc:: External Flight Profiles plug in without Core changes
-   :id: VC_FLIGHT_PROFILE_PACKAGE_2
-   :status: approved
-   :verifies: REQ_FLIGHT_PROFILE_PACKAGE
-
-   Inspecting ``profiles/bootstrap.md`` confirms discovery via
-   ``profiles/*/profile.toml`` with no hardcoded profile-specific Stage 2 steps
-   and acceptance of an external path conforming to the same interface.
-
-.. vc:: Setup enforces single Flight Profile selection
-   :id: VC_FLIGHT_PROFILE_SINGLE_SELECTION_1
-   :status: approved
-   :verifies: REQ_FLIGHT_PROFILE_SINGLE_SELECTION
-
-   Walkthrough confirms Setup accepts exactly one Flight Profile ID and rejects
-   multi-profile merging.
-
 .. vc:: Profile manifest matches installable Contracts
-   :id: VC_FLIGHT_PROFILE_MANIFEST_1
+   :id: VC_FLIGHT_PROFILE_MANIFEST_MATCHES_INSTALLABLE
    :status: approved
    :verifies: REQ_FLIGHT_PROFILE_MANIFEST
 
@@ -130,7 +130,7 @@ Requirements
    explicitly scopes a divergence.
 
 .. vc:: Declared shared Core files remain consistent across shipped profiles
-   :id: VC_FLIGHT_PROFILE_PACKAGE_3
+   :id: VC_FLIGHT_PROFILE_PACKAGE_SHARED_CORE_CONSISTENCY
    :status: approved
    :verifies: REQ_FLIGHT_PROFILE_SHARED_CORE
 
@@ -156,7 +156,7 @@ Requirements
    auto-surfacing in ``<available_skills>``.
 
 .. vc:: Profile skills install under the Jarvis Actors folder without polluting workspace skills
-   :id: VC_ACTOR_SKILLS_PLACEMENT_1
+   :id: VC_ACTOR_SKILLS_PLACEMENT_ACTORS_FOLDER
    :status: approved
    :verifies: REQ_ACTOR_SKILLS_PLACEMENT
 
@@ -174,6 +174,15 @@ Requirements
    via ``[<name>]({skills relpath}/<name>/SKILL.md)`` (``../skills`` for root
    Actors, ``../../skills`` for crew Actors).
 
+.. vc:: Role seeds link required skills with context-relative paths
+   :id: VC_ACTOR_SKILLS_LINKS_ROLE_SEEDS
+   :status: approved
+   :verifies: REQ_ACTOR_SKILLS_LINKS
+
+   Inspecting every single-line seed in ``profiles/*/seeds/`` confirms required
+   profile skills use ``[<name>]({skills relpath}/<name>/SKILL.md)`` and roles
+   that do not use a skill omit it.
+
 .. req:: Conditional Code Spans For Optional Profile Skills
    :id: REQ_ACTOR_SKILLS_OPTIONAL_REFS
    :status: approved
@@ -187,17 +196,8 @@ Requirements
    Code spans prevent dead links in ``context.md`` when optional skills are
    omitted.
 
-.. vc:: Role seeds link required skills with context-relative paths
-   :id: VC_ACTOR_SKILLS_LINKS_1
-   :status: approved
-   :verifies: REQ_ACTOR_SKILLS_LINKS
-
-   Inspecting every single-line seed in ``profiles/*/seeds/`` confirms required
-   profile skills use ``[<name>]({skills relpath}/<name>/SKILL.md)`` and roles
-   that do not use a skill omit it.
-
 .. vc:: Optional profile skills use conditional code spans without dead links
-   :id: VC_ACTOR_SKILLS_OPTIONAL_REFS_1
+   :id: VC_ACTOR_SKILLS_OPTIONAL_REFS_CODE_SPANS
    :status: approved
    :verifies: REQ_ACTOR_SKILLS_OPTIONAL_REFS
 
@@ -215,6 +215,16 @@ Requirements
    resolve the target project root from ``Path.cwd()`` (overridden by
    ``--project-root`` when supplied) rather than from ``__file__``.
 
+.. vc:: Skill scripts resolve project root from working directory and explicit override
+   :id: VC_ACTOR_SKILLS_PLACEMENT_SKILL_SCRIPTS
+   :status: approved
+   :verifies: REQ_ACTOR_SKILLS_ROOT_RESOLUTION
+
+   Copying ``syspilot.impact-python``, ``syspilot.mece``, ``syspilot.trace``,
+   and ``syspilot.contract-statistics`` outside the target repository and
+   running each succeeds with both ``Path.cwd()`` and ``--project-root``
+   without ``__file__`` ancestor traversal.
+
 .. req:: Sibling Skill Script Discovery Order
    :id: REQ_ACTOR_SKILLS_SIBLING_LOOKUP
    :status: approved
@@ -225,18 +235,8 @@ Requirements
    resolve that sibling relative to its own installed skill directory before
    falling back to ``<project-root>/.github/skills/``.
 
-.. vc:: Skill scripts resolve project root from working directory and explicit override
-   :id: VC_ACTOR_SKILLS_PLACEMENT_2
-   :status: approved
-   :verifies: REQ_ACTOR_SKILLS_ROOT_RESOLUTION
-
-   Copying ``syspilot.impact-python``, ``syspilot.mece``, ``syspilot.trace``,
-   and ``syspilot.contract-statistics`` outside the target repository and
-   running each succeeds with both ``Path.cwd()`` and ``--project-root``
-   without ``__file__`` ancestor traversal.
-
 .. vc:: Skill scripts locate sibling scripts locally before fallback
-   :id: VC_ACTOR_SKILLS_SIBLING_LOOKUP_1
+   :id: VC_ACTOR_SKILLS_SIBLING_LOOKUP_SKILL_SCRIPTS
    :status: approved
    :verifies: REQ_ACTOR_SKILLS_SIBLING_LOOKUP
 

@@ -18,7 +18,7 @@ User Story
    before the outcome is accepted.
 
 .. ac:: Specified behavior is tested independently
-   :id: AC_TD_TESTER_1
+   :id: AC_TD_TESTER_SPECIFIED_BEHAVIOR
    :status: approved
    :validates: US_TD_TESTER
 
@@ -45,7 +45,7 @@ Requirements
    User-validation means while surfacing unclear specs to their owner.
 
 .. vc:: Tester provides requirement-based black-box evidence
-   :id: VC_TD_TESTER_1
+   :id: VC_TD_TESTER_REQUIREMENT_BASED
    :status: approved
    :verifies: REQ_TD_TESTER
 
@@ -55,7 +55,7 @@ Requirements
    implementation knowledge.
 
 .. vc:: Tester delivers reproducible validation support
-   :id: VC_TD_TESTER_2
+   :id: VC_TD_TESTER_DELIVERS_REPRODUCIBLE
    :status: approved
    :verifies: REQ_TD_TESTER
 
@@ -64,7 +64,7 @@ Requirements
    the reproducible outcome and means for User validation.
 
 .. vc:: Tester returns specification questions to their owner
-   :id: VC_TD_TESTER_3
+   :id: VC_TD_TESTER_RETURNS_SPECIFICATION
    :status: approved
    :verifies: REQ_TD_TESTER
 
@@ -72,7 +72,7 @@ Requirements
    owner rather than unowned assumptions in the test result.
 
 .. vc:: Tester follows the coding guidelines
-   :id: VC_TD_TESTER_4
+   :id: VC_TD_TESTER_FOLLOWS_CODING
    :status: approved
    :verifies: REQ_TD_TESTER
 

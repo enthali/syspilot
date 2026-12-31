@@ -21,6 +21,16 @@ from behavioral verification.
    per-unit non-duplicate ``allow_empty`` entries matching declared targets,
    exiting non-zero on ``stderr`` otherwise.
 
+.. vc:: Migration map validates input schema and project-root paths
+   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_VALIDATES_INPUT
+   :status: approved
+   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP
+
+   Automated tests confirm ``Path.cwd()`` and ``--project-root`` resolution and
+   non-zero ``stderr`` exits on malformed JSON, empty ``units``, duplicate/
+   unknown/self-referential IDs, missing source files, absolute or ``..``-
+   escaping paths, and duplicate or out-of-unit ``allow_empty`` entries.
+
 .. req:: Migration Map Deterministic Waves And Disk Status
    :id: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_WAVES
    :status: approved
@@ -36,6 +46,15 @@ from behavioral verification.
    JSON schema and sorting rules; this requirement does not duplicate them
    inline.
 
+.. vc:: Migration map computes deterministic waves, SCCs, status, and ready flags
+   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_WAVES_COMPUTES_DETERMINISTIC
+   :status: approved
+   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_WAVES
+
+   Automated tests confirm multi-wave DAGs, cycle SCCs, lexical tie-breaking,
+   byte-safe ``missing``/``empty``/``done`` (including non-UTF-8 bytes and
+   ``allow_empty``), ``ready`` transitions, and ``markdown``/``json`` schemas.
+
 .. req:: Migration Map Require-Done Exit Gate
    :id: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_REQUIRE_DONE
    :status: approved
@@ -44,6 +63,14 @@ from behavioral verification.
 
    Where ``--require-done`` is passed, ``migration_map.py`` shall exit non-zero
    unless every unit has status ``done``.
+
+.. vc:: Migration map require-done exits non-zero on incomplete units
+   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_INCOMPLETE_EXIT
+   :status: approved
+   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_REQUIRE_DONE
+
+   Running with ``--require-done`` exits ``0`` when all units are ``done`` and
+   non-zero when any unit is ``missing`` or undeclared ``empty``.
 
 .. req:: Migration Contract Handoff Consistency Check
    :id: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_CONTRACT
@@ -56,6 +83,15 @@ from behavioral verification.
    ``Handover log`` ``To Actor`` (skipping transfer checks in ``consult``
    mode).
 
+.. vc:: Migration Contract checker enforces handoff consistency
+   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_CONTRACT_HANDOFF
+   :status: approved
+   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_CONTRACT
+
+   Automated tests verify recipient mismatch detection, valid handoffs,
+   ``consult`` mode skipping transfer checks, and exit codes ``0``/``1``/``2``
+   with diagnostics naming conflicting fields.
+
 .. req:: Migration Contract Goal Transition Check
    :id: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_TRANSITIONS
    :status: approved
@@ -67,44 +103,8 @@ from behavioral verification.
    ``Records`` parsing) and require prior ``done @ <sha>`` or
    ``checked @ <sha>`` before transitioning to ``checked @ <sha>``.
 
-.. vc:: Migration map validates input schema and project-root paths
-   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_1
-   :status: approved
-   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP
-
-   Automated tests confirm ``Path.cwd()`` and ``--project-root`` resolution and
-   non-zero ``stderr`` exits on malformed JSON, empty ``units``, duplicate/
-   unknown/self-referential IDs, missing source files, absolute or ``..``-
-   escaping paths, and duplicate or out-of-unit ``allow_empty`` entries.
-
-.. vc:: Migration map computes deterministic waves, SCCs, status, and ready flags
-   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_WAVES_1
-   :status: approved
-   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_WAVES
-
-   Automated tests confirm multi-wave DAGs, cycle SCCs, lexical tie-breaking,
-   byte-safe ``missing``/``empty``/``done`` (including non-UTF-8 bytes and
-   ``allow_empty``), ``ready`` transitions, and ``markdown``/``json`` schemas.
-
-.. vc:: Migration map require-done exits non-zero on incomplete units
-   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_REQUIRE_DONE_1
-   :status: approved
-   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_REQUIRE_DONE
-
-   Running with ``--require-done`` exits ``0`` when all units are ``done`` and
-   non-zero when any unit is ``missing`` or undeclared ``empty``.
-
-.. vc:: Migration Contract checker enforces handoff consistency
-   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_CONTRACT_1
-   :status: approved
-   :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_CONTRACT
-
-   Automated tests verify recipient mismatch detection, valid handoffs,
-   ``consult`` mode skipping transfer checks, and exit codes ``0``/``1``/``2``
-   with diagnostics naming conflicting fields.
-
 .. vc:: Migration Contract checker enforces Goal syntax and transitions
-   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_TRANSITIONS_1
+   :id: VC_GEN_PROFILE_GENERIC_MIGRATION_MAP_TRANSITIONS_CONTRACT_CHECKER
    :status: approved
    :verifies: REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP_TRANSITIONS
 

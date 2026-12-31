@@ -23,7 +23,7 @@ User Story
    the Contract and do not replace its evidence.
 
 .. ac:: A finished Contract has a usage record
-   :id: AC_TD_CONTRACT_STATISTICS_1
+   :id: AC_TD_CONTRACT_STATISTICS_FINISHED_USAGE
    :status: approved
    :validates: US_TD_CONTRACT_STATISTICS
 
@@ -54,6 +54,38 @@ Requirements
    included Changes. ``scripts/contract_stats.py`` is the single source for
    exact CLI options and parsing rules.
 
+.. vc:: The window start is found from the gate, not from a message
+   :id: VC_TD_CONTRACT_STATISTICS_SKILL_WINDOW_START
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_STATISTICS_SKILL
+
+   Consolidated and legacy Change and Release records select the first
+   committed User start gate, including after a move. Open or done Goals,
+   checked non-start Goals and re-release do not start a window.
+
+.. vc:: Explicit times produce the validated figures
+   :id: VC_TD_CONTRACT_STATISTICS_SKILL_EXPLICIT_TIMES
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_STATISTICS_SKILL
+
+   For ``ontology-example``-era data, the start 2026-11-16 22:03:00Z and end
+   2026-11-16 22:12:00Z give 79 calls and 158.4 AIU, the figures the Project
+   Manager validated against the session store.
+
+.. vc:: Sessions in repository worktrees are included and unrelated siblings excluded
+   :id: VC_TD_CONTRACT_STATISTICS_SKILL_SESSIONS_REPOSITORY
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_STATISTICS_SKILL
+
+   For a session store containing main-checkout sessions, active Git worktree
+   sessions (reported by ``git worktree list --porcelain``), historical
+   ``<repo>.worktrees/<worktree>`` sessions whose worktree was removed, and
+   unrelated sibling-repository sessions (including prefix-sharing names such
+   as ``<repo>-other`` and ``<repo>.worktrees-other``), the skill attributes
+   all main-checkout and worktree Actor sessions (including ``<Role>@<worktree>``
+   names) to the usage and activity tables and excludes all unrelated sibling
+   sessions.
+
 .. req:: Contract Statistics Crew Filter Precedence
    :id: REQ_TD_CONTRACT_STATISTICS_CREW_FILTER
    :status: approved
@@ -66,6 +98,21 @@ Requirements
    header's ``**Assigned crew:** <name>``; and the header field applies only
    when neither flag is passed (retaining main-checkout root sessions and
    matching ``<name>`` case-insensitively on a path-segment boundary).
+
+.. vc:: Crew filtering isolates the assigned crew while retaining root Actors and historical fallback
+   :id: VC_TD_CONTRACT_STATISTICS_SKILL_CREW_FILTERING
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_STATISTICS_CREW_FILTER
+
+   For parallel worktree sessions (such as ``Crew1`` and ``Crew2``) and
+   main-checkout root Actor sessions within the same window: automatic
+   detection of ``**Assigned crew:** Crew1`` and explicit ``--crew Crew1`` each
+   include main-checkout sessions and ``Crew1`` sessions (active Git worktree
+   named ``Crew1`` and ``<repo>.worktrees/Crew1``, including removed ``Crew1``
+   worktrees) while excluding ``Crew2`` and prefix-sharing ``Crew10`` sessions;
+   ``--all-crews`` and Contracts without ``Assigned crew`` include all
+   repository worktrees; and ``--crew`` combined with ``--all-crews`` or a
+   non-plain crew name exits non-zero without writing a record.
 
 .. req:: Contract Statistics Input And Empty-Window Errors
    :id: REQ_TD_CONTRACT_STATISTICS_ERRORS
@@ -80,26 +127,8 @@ Requirements
    ``syspilot.contract-statistics`` shall exit non-zero without writing a
    record.
 
-.. vc:: The window start is found from the gate, not from a message
-   :id: VC_TD_CONTRACT_STATISTICS_SKILL_1
-   :status: approved
-   :verifies: REQ_TD_CONTRACT_STATISTICS_SKILL
-
-   Consolidated and legacy Change and Release records select the first
-   committed User start gate, including after a move. Open or done Goals,
-   checked non-start Goals and re-release do not start a window.
-
-.. vc:: Explicit times produce the validated figures
-   :id: VC_TD_CONTRACT_STATISTICS_SKILL_2
-   :status: approved
-   :verifies: REQ_TD_CONTRACT_STATISTICS_SKILL
-
-   For ``ontology-example``-era data, the start 2026-11-16 22:03:00Z and end
-   2026-11-16 22:12:00Z give 79 calls and 158.4 AIU, the figures the Project
-   Manager validated against the session store.
-
 .. vc:: Missing inputs fail without a record
-   :id: VC_TD_CONTRACT_STATISTICS_SKILL_3
+   :id: VC_TD_CONTRACT_STATISTICS_SKILL_MISSING_INPUTS
    :status: approved
    :verifies: REQ_TD_CONTRACT_STATISTICS_ERRORS
 
@@ -107,35 +136,6 @@ Requirements
    given start, an empty window, and a name that is not a plain file name each
    end with a non-zero exit and a message
    naming the cause; no record is written.
-
-.. vc:: Sessions in repository worktrees are included and unrelated siblings excluded
-   :id: VC_TD_CONTRACT_STATISTICS_SKILL_4
-   :status: approved
-   :verifies: REQ_TD_CONTRACT_STATISTICS_SKILL
-
-   For a session store containing main-checkout sessions, active Git worktree
-   sessions (reported by ``git worktree list --porcelain``), historical
-   ``<repo>.worktrees/<worktree>`` sessions whose worktree was removed, and
-   unrelated sibling-repository sessions (including prefix-sharing names such
-   as ``<repo>-other`` and ``<repo>.worktrees-other``), the skill attributes
-   all main-checkout and worktree Actor sessions (including ``<Role>@<worktree>``
-   names) to the usage and activity tables and excludes all unrelated sibling
-   sessions.
-
-.. vc:: Crew filtering isolates the assigned crew while retaining root Actors and historical fallback
-   :id: VC_TD_CONTRACT_STATISTICS_SKILL_5
-   :status: approved
-   :verifies: REQ_TD_CONTRACT_STATISTICS_CREW_FILTER
-
-   For parallel worktree sessions (such as ``Crew1`` and ``Crew2``) and
-   main-checkout root Actor sessions within the same window: automatic
-   detection of ``**Assigned crew:** Crew1`` and explicit ``--crew Crew1`` each
-   include main-checkout sessions and ``Crew1`` sessions (active Git worktree
-   named ``Crew1`` and ``<repo>.worktrees/Crew1``, including removed ``Crew1``
-   worktrees) while excluding ``Crew2`` and prefix-sharing ``Crew10`` sessions;
-   ``--all-crews`` and Contracts without ``Assigned crew`` include all
-   repository worktrees; and ``--crew`` combined with ``--all-crews`` or a
-   non-plain crew name exits non-zero without writing a record.
 
 .. req:: Contract Statistics Record
    :id: REQ_TD_CONTRACT_STATISTICS_RECORD
@@ -151,7 +151,7 @@ Requirements
    not judgment).
 
 .. vc:: The record holds the specified tables and limits
-   :id: VC_TD_CONTRACT_STATISTICS_RECORD_1
+   :id: VC_TD_CONTRACT_STATISTICS_RECORD_HOLDS_SPECIFIED
    :status: approved
    :verifies: REQ_TD_CONTRACT_STATISTICS_RECORD
 
@@ -172,7 +172,7 @@ Requirements
    the usage figures remain in the local statistics record.
 
 .. vc:: Closure Goals require statistics at checkout
-   :id: VC_TD_CONTRACT_STATISTICS_CLOSURE_1
+   :id: VC_TD_CONTRACT_STATISTICS_CLOSURE_GOALS_REQUIRE
    :status: approved
    :verifies: REQ_TD_CONTRACT_STATISTICS_CLOSURE
 
@@ -195,7 +195,7 @@ Requirements
    generated destinations.
 
 .. vc:: Setup prepares the ignored statistics folder
-   :id: VC_TD_SETUP_STATISTICS_1
+   :id: VC_TD_SETUP_STATISTICS_PREPARES_IGNORED
    :status: approved
    :verifies: REQ_TD_SETUP_STATISTICS
 

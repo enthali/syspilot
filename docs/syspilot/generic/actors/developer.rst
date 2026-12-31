@@ -16,7 +16,7 @@ User Story
    artifacts work as intended and trace to requirements.
 
 .. ac:: Implementation realizes the specification
-   :id: AC_GEN_DEVELOPER_1
+   :id: AC_GEN_DEVELOPER_IMPLEMENTATION_REALIZES
    :status: approved
    :validates: US_GEN_DEVELOPER
 
@@ -41,7 +41,7 @@ Requirements
    improvements to the responsible owner.
 
 .. vc:: Developer provides a verified realization
-   :id: VC_GEN_DEVELOPER_1
+   :id: VC_GEN_DEVELOPER_VERIFIED_REALIZATION
    :status: approved
    :verifies: REQ_GEN_DEVELOPER
 
@@ -50,7 +50,7 @@ Requirements
    executable or machine-checkable surface changed).
 
 .. vc:: Developer surfaces decisions outside implementation authority
-   :id: VC_GEN_DEVELOPER_2
+   :id: VC_GEN_DEVELOPER_SURFACES_DECISIONS
    :status: approved
    :verifies: REQ_GEN_DEVELOPER
 
@@ -58,7 +58,7 @@ Requirements
    material improvements with the responsible owner.
 
 .. vc:: Developer follows the coding guidelines
-   :id: VC_GEN_DEVELOPER_3
+   :id: VC_GEN_DEVELOPER_FOLLOWS_CODING
    :status: approved
    :verifies: REQ_GEN_DEVELOPER
 

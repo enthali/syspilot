@@ -16,7 +16,7 @@ User Story
    fit the whole product.
 
 .. ac:: Change fits the product architecture
-   :id: AC_GEN_ARCHITECT_1
+   :id: AC_GEN_ARCHITECT_CHANGE_FITS
    :status: approved
    :validates: US_GEN_ARCHITECT
 
@@ -41,7 +41,7 @@ Requirements
    prescribing an actor workflow.
 
 .. vc:: Architect establishes a coherent specification
-   :id: VC_GEN_ARCHITECT_1
+   :id: VC_GEN_ARCHITECT_ESTABLISHES_COHERENT
    :status: approved
    :verifies: REQ_GEN_ARCHITECT
 
@@ -49,7 +49,7 @@ Requirements
    applicability, and first Change responsibility to Architect.
 
 .. vc:: Architecture evidence resolves intent into realization
-   :id: VC_GEN_ARCHITECT_2
+   :id: VC_GEN_ARCHITECT_ARCHITECTURE_EVIDENCE
    :status: approved
    :verifies: REQ_GEN_ARCHITECT
 

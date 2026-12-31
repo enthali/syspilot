@@ -24,7 +24,7 @@ User Story
    not independently decide scope or replace Contract-owned judgment.
 
 .. ac:: Ontology-defined relationships inform Contract scope
-   :id: AC_TD_IMPACT_QUERY_1
+   :id: AC_TD_IMPACT_QUERY_ONTOLOGY_DEFINED
    :status: approved
    :validates: US_TD_IMPACT_QUERY
 
@@ -55,6 +55,31 @@ Requirements
    Query results supply candidate scope and traceability evidence; the
    applicable Contract retains scope authority.
 
+.. vc:: Impact Python traverses active ontology links
+   :id: VC_TD_IMPACT_QUERY_PYTHON_TRAVERSES
+   :status: approved
+   :verifies: REQ_TD_IMPACT_QUERY
+
+    Automated fixtures discover the expected standard, configured Syspilot and
+    synthetic customer-defined links for each direction and depth, without
+    duplicates or unbounded cycles.
+
+.. vc:: Impact query outputs preserve the selected relationship information
+   :id: VC_TD_IMPACT_QUERY_OUTPUTS_PRESERVE
+   :status: approved
+   :verifies: REQ_TD_IMPACT_QUERY
+
+   Tree, flat and direct outputs match their expected shapes. Requested
+   per-pair output names link option and direction; default output is unchanged.
+
+.. vc:: Impact guidance preserves Contract authority
+   :id: VC_TD_IMPACT_QUERY_CONTRACT_AUTHORITY
+   :status: approved
+   :verifies: REQ_TD_IMPACT_QUERY
+
+   Skill guidance matches tested discovery behavior and assigns scope decisions
+   and evidence disposition to the applicable Contract.
+
 .. req:: Impact Query Failure Diagnostics
    :id: REQ_TD_IMPACT_QUERY_ERRORS
    :status: approved
@@ -65,35 +90,10 @@ Requirements
    invalid, then ``syspilot.impact-python`` shall fail with a non-zero exit code
    and a diagnostic message.
 
-.. vc:: Impact Python traverses active ontology links
-   :id: VC_TD_IMPACT_QUERY_1
-   :status: approved
-   :verifies: REQ_TD_IMPACT_QUERY
-
-    Automated fixtures discover the expected standard, configured Syspilot and
-    synthetic customer-defined links for each direction and depth, without
-    duplicates or unbounded cycles.
-
-.. vc:: Impact query outputs preserve the selected relationship information
-   :id: VC_TD_IMPACT_QUERY_2
-   :status: approved
-   :verifies: REQ_TD_IMPACT_QUERY
-
-   Tree, flat and direct outputs match their expected shapes. Requested
-   per-pair output names link option and direction; default output is unchanged.
-
 .. vc:: Impact query failures are explicit
-   :id: VC_TD_IMPACT_QUERY_3
+   :id: VC_TD_IMPACT_QUERY_EXPLICIT_FAILURES
    :status: approved
    :verifies: REQ_TD_IMPACT_QUERY_ERRORS
 
    Unknown Needs, missing or invalid ontology, missing built data and failed
    build prerequisites each produce a non-success result with a diagnostic.
-
-.. vc:: Impact guidance preserves Contract authority
-   :id: VC_TD_IMPACT_QUERY_4
-   :status: approved
-   :verifies: REQ_TD_IMPACT_QUERY
-
-   Skill guidance matches tested discovery behavior and assigns scope decisions
-   and evidence disposition to the applicable Contract.

@@ -19,7 +19,7 @@ User Story
    reconstructing prior conversations.
 
 .. ac:: Participants can determine the valid process state
-   :id: AC_CONTRACT_DOCUMENTS_1
+   :id: AC_CONTRACT_DOCUMENTS_PARTICIPANTS_DETERMINE
    :status: approved
    :validates: US_CONTRACT_DOCUMENTS
 
@@ -40,6 +40,15 @@ Contract Structure & Two-Part Rules
    release, validation, and integration boundary without method-level operation
    modes.
 
+.. vc:: Contract method distinguishes shared Intent from accountable Goals
+   :id: VC_CONTRACT_DOCUMENTS_METHOD_DISTINGUISHES
+   :status: approved
+   :verifies: REQ_CONTRACT_DOCUMENTS
+
+   Inspecting ``contract-documents.md`` confirms Contracts organize around
+   Definitions, Intent, Goals, and Records without runbook prose or
+   method-level operation modes.
+
 .. req:: Single Shared Rules Source And Compactness Reference
    :id: REQ_CONTRACT_DOCUMENTS_SINGLE_SOURCE
    :status: approved
@@ -49,6 +58,14 @@ Contract Structure & Two-Part Rules
    Contract rules once, citing ``model-considerations.md`` as compactness
    reference.
 
+.. vc:: Shared rules live once in contract-documents.md
+   :id: VC_CONTRACT_DOCUMENTS_SINGLE_SOURCE_SHARED_RULES
+   :status: approved
+   :verifies: REQ_CONTRACT_DOCUMENTS_SINGLE_SOURCE
+
+   Inspecting ``contract-documents.md`` confirms shared rules live there once
+   and cite ``model-considerations.md`` as compactness reference.
+
 .. req:: Individual Contracts Link Shared Rules On Line One
    :id: REQ_CONTRACT_DOCUMENTS_OPENING_LINK
    :status: approved
@@ -56,6 +73,14 @@ Contract Structure & Two-Part Rules
 
    Each individual Contract template shall link ``contract-documents.md`` in
    its opening line rather than repeating shared rules.
+
+.. vc:: Individual Contract templates open by linking contract-documents.md
+   :id: VC_CONTRACT_DOCUMENTS_OPENING_LINK_INDIVIDUAL_TEMPLATES
+   :status: approved
+   :verifies: REQ_CONTRACT_DOCUMENTS_OPENING_LINK
+
+   Inspecting every individual Contract template confirms line 1 links
+   ``contract-documents.md`` without repeating shared rules.
 
 .. req:: Intent Section Placement And Fields
    :id: REQ_CONTRACT_DOCUMENTS_INTENT
@@ -65,33 +90,8 @@ Contract Structure & Two-Part Rules
    Each Contract Document shall place ``## Intent`` immediately before
    ``## Goals``, containing only ``**Intent:**`` and ``**Oracle:**``.
 
-.. vc:: Contract method distinguishes shared Intent from accountable Goals
-   :id: VC_CONTRACT_DOCUMENTS_1
-   :status: approved
-   :verifies: REQ_CONTRACT_DOCUMENTS
-
-   Inspecting ``contract-documents.md`` confirms Contracts organize around
-   Definitions, Intent, Goals, and Records without runbook prose or
-   method-level operation modes.
-
-.. vc:: Shared rules live once in contract-documents.md
-   :id: VC_CONTRACT_DOCUMENTS_SINGLE_SOURCE_1
-   :status: approved
-   :verifies: REQ_CONTRACT_DOCUMENTS_SINGLE_SOURCE
-
-   Inspecting ``contract-documents.md`` confirms shared rules live there once
-   and cite ``model-considerations.md`` as compactness reference.
-
-.. vc:: Individual Contract templates open by linking contract-documents.md
-   :id: VC_CONTRACT_DOCUMENTS_OPENING_LINK_1
-   :status: approved
-   :verifies: REQ_CONTRACT_DOCUMENTS_OPENING_LINK
-
-   Inspecting every individual Contract template confirms line 1 links
-   ``contract-documents.md`` without repeating shared rules.
-
 .. vc:: Intent appears immediately before Goals with Intent and Oracle only
-   :id: VC_CONTRACT_DOCUMENTS_INTENT_1
+   :id: VC_CONTRACT_DOCUMENTS_INTENT_APPEARS_IMMEDIATELY
    :status: approved
    :verifies: REQ_CONTRACT_DOCUMENTS_INTENT
 
@@ -109,6 +109,14 @@ Contract Structure & Two-Part Rules
    ``## Goals`` table (``Goal | Owner | Oracle | Checked by | Status``), with
    each Goal producing its own result (artifact, changed state, or decision).
 
+.. vc:: Goals table enforces single ownership and one result per row
+   :id: VC_CONTRACT_GOALS_SINGLE_OWNERSHIP
+   :status: approved
+   :verifies: REQ_CONTRACT_GOALS
+
+   Inspecting ``## Goals`` confirms the five required columns as sole owner
+   declaration and one produced result per row (no check-only rows).
+
 .. req:: Goal State Definitions And Write Authority
    :id: REQ_CONTRACT_GOALS_STATES
    :status: approved
@@ -119,6 +127,15 @@ Contract Structure & Two-Part Rules
    shall live only in ``contract-documents.md`` and the compact handling
    instruction.
 
+.. vc:: Goal state definitions and asymmetric authority have one home
+   :id: VC_CONTRACT_GOALS_STATES_GOAL_STATE
+   :status: approved
+   :verifies: REQ_CONTRACT_GOALS_STATES
+
+   State definitions appear only in ``contract-documents.md`` and the handling
+   instruction, enforcing ``Owner``-only ``done``, ``Checked by``-only
+   ``checked``, and reasoned ``reopened``.
+
 .. req:: Contract Closure Gate
    :id: REQ_CONTRACT_GOALS_CLOSURE
    :status: approved
@@ -128,6 +145,16 @@ Contract Structure & Two-Part Rules
    checker is ``checked @ <sha>`` and any terminal administrative closure Goal
    (``Checked by: —``) is ``done @ <sha>``.
 
+.. vc:: Closure requires every non-n/a Goal with an assigned checker checked
+   :id: VC_CONTRACT_GOALS_CLOSURE_GATE
+   :status: approved
+   :verifies: REQ_CONTRACT_GOALS_CLOSURE
+
+   A Contract with any non-``n/a`` Goal that has an assigned checker still
+   ``open``, ``reopened``, or ``done @ <sha>`` (not yet ``checked @ <sha>``)
+   cannot close; closure passes only once all such Goals are ``checked @ <sha>``
+   and any ``Checked by: —`` administrative closure Goal is ``done @ <sha>``.
+
 .. req:: Terminal Administrative Closure Completion
    :id: REQ_CONTRACT_GOALS_ADMIN_CLOSURE
    :status: approved
@@ -136,6 +163,15 @@ Contract Structure & Two-Part Rules
    When all prior active Goals are ``checked @ <sha>``, the ``Owner`` shall
    mark a terminal administrative closure Goal (``Checked by: —``)
    ``done @ <sha>`` with traceable closure evidence in ``## Records``.
+
+.. vc:: Terminal administrative closure requires prior checks and recorded evidence
+   :id: VC_CONTRACT_GOALS_ADMIN_CLOSURE_TERMINAL_ADMINISTRATIVE
+   :status: approved
+   :verifies: REQ_CONTRACT_GOALS_ADMIN_CLOSURE
+
+   Marking a ``Checked by: —`` Goal ``done @ <sha>`` before every prior active
+   Goal is ``checked @ <sha>`` or without traceable closure evidence in
+   ``## Records`` fails verification, even if final Goal statuses later match.
 
 .. req:: Direct Checker Handoff On Goal Completion
    :id: REQ_CONTRACT_GOALS_HANDOFF
@@ -147,52 +183,8 @@ Contract Structure & Two-Part Rules
    requesting any ``User``-checked Goal in chat with the Contract presented in
    the same step.
 
-.. req:: Scope-Widening Goal Reopening
-   :id: REQ_CONTRACT_GOALS_REOPEN
-   :status: approved
-   :implements: US_CONTRACT_DOCUMENTS
-
-   When scope widens, affected Goals shall become ``reopened`` with the reason
-   recorded in ``## Records`` identifying the ``Owner`` who must act again.
-
-.. vc:: Goals table enforces single ownership and one result per row
-   :id: VC_CONTRACT_GOALS_1
-   :status: approved
-   :verifies: REQ_CONTRACT_GOALS
-
-   Inspecting ``## Goals`` confirms the five required columns as sole owner
-   declaration and one produced result per row (no check-only rows).
-
-.. vc:: Goal state definitions and asymmetric authority have one home
-   :id: VC_CONTRACT_GOALS_STATES_1
-   :status: approved
-   :verifies: REQ_CONTRACT_GOALS_STATES
-
-   State definitions appear only in ``contract-documents.md`` and the handling
-   instruction, enforcing ``Owner``-only ``done``, ``Checked by``-only
-   ``checked``, and reasoned ``reopened``.
-
-.. vc:: Closure requires every non-n/a Goal with an assigned checker checked
-   :id: VC_CONTRACT_GOALS_2
-   :status: approved
-   :verifies: REQ_CONTRACT_GOALS_CLOSURE
-
-   A Contract with any non-``n/a`` Goal that has an assigned checker still
-   ``open``, ``reopened``, or ``done @ <sha>`` (not yet ``checked @ <sha>``)
-   cannot close; closure passes only once all such Goals are ``checked @ <sha>``
-   and any ``Checked by: —`` administrative closure Goal is ``done @ <sha>``.
-
-.. vc:: Terminal administrative closure requires prior checks and recorded evidence
-   :id: VC_CONTRACT_GOALS_ADMIN_CLOSURE_1
-   :status: approved
-   :verifies: REQ_CONTRACT_GOALS_ADMIN_CLOSURE
-
-   Marking a ``Checked by: —`` Goal ``done @ <sha>`` before every prior active
-   Goal is ``checked @ <sha>`` or without traceable closure evidence in
-   ``## Records`` fails verification, even if final Goal statuses later match.
-
 .. vc:: Goal completion hands off directly to Checked by with User-gate presentation
-   :id: VC_CONTRACT_GOALS_HANDOFF_1
+   :id: VC_CONTRACT_GOALS_HANDOFF_GOAL_COMPLETION
    :status: approved
    :verifies: REQ_CONTRACT_GOALS_HANDOFF
 
@@ -201,8 +193,16 @@ Contract Structure & Two-Part Rules
    ``User``-checked Goal asks in chat and presents the Contract in the same
    step.
 
+.. req:: Scope-Widening Goal Reopening
+   :id: REQ_CONTRACT_GOALS_REOPEN
+   :status: approved
+   :implements: US_CONTRACT_DOCUMENTS
+
+   When scope widens, affected Goals shall become ``reopened`` with the reason
+   recorded in ``## Records`` identifying the ``Owner`` who must act again.
+
 .. vc:: Scope widening reopens affected Goals to their Owners
-   :id: VC_CONTRACT_GOALS_REOPEN_1
+   :id: VC_CONTRACT_GOALS_REOPEN_SCOPE_WIDENING
    :status: approved
    :verifies: REQ_CONTRACT_GOALS_REOPEN
 
@@ -221,6 +221,15 @@ Contract Structure & Two-Part Rules
    table, and treat header ``Current responsibility`` as authoritative over the
    log.
 
+.. vc:: Contract state replaces stale fields and keeps Handover log append-only
+   :id: VC_CONTRACT_STATE_REPLACES_STALE
+   :status: approved
+   :verifies: REQ_CONTRACT_STATE
+
+   Blockers and stale facts are replaced in place, ``## Handover log`` is the
+   sole append-only table (``Date-Time | From Actor | To Actor | Note``), and
+   header ``Current responsibility`` overrides the log.
+
 .. req:: Uniform Quality Findings Retention
    :id: REQ_CONTRACT_STATE_FINDINGS
    :status: approved
@@ -235,6 +244,16 @@ Contract Structure & Two-Part Rules
    Retaining ``resolved @ <sha>`` preserves finding history across squash
    integration without adding columns.
 
+.. vc:: Findings table retains resolved findings in place
+   :id: VC_CONTRACT_STATE_FINDINGS_RETAINED_IN_PLACE
+   :status: approved
+   :verifies: REQ_CONTRACT_STATE_FINDINGS
+
+   ``### Findings & Final Approval`` uses the six-column schema (``blocker |
+   major | minor | —``), keeps resolved rows marked ``resolved @ <sha>`` citing
+   the resolving working-branch commit (not the re-check commit; no extra
+   column), and preserves discovery round on open rows.
+
 .. req:: Max-5 Quality Review Rounds Escalation
    :id: REQ_CONTRACT_STATE_MAX_ROUNDS
    :status: approved
@@ -244,27 +263,8 @@ Contract Structure & Two-Part Rules
    the loop, set ``Current blocker``, and escalate to ``Project Manager`` and
    ``User``.
 
-.. vc:: Contract state replaces stale fields and keeps Handover log append-only
-   :id: VC_CONTRACT_STATE_1
-   :status: approved
-   :verifies: REQ_CONTRACT_STATE
-
-   Blockers and stale facts are replaced in place, ``## Handover log`` is the
-   sole append-only table (``Date-Time | From Actor | To Actor | Note``), and
-   header ``Current responsibility`` overrides the log.
-
-.. vc:: Findings table retains resolved findings in place
-   :id: VC_CONTRACT_STATE_FINDINGS_1
-   :status: approved
-   :verifies: REQ_CONTRACT_STATE_FINDINGS
-
-   ``### Findings & Final Approval`` uses the six-column schema (``blocker |
-   major | minor | —``), keeps resolved rows marked ``resolved @ <sha>`` citing
-   the resolving working-branch commit (not the re-check commit; no extra
-   column), and preserves discovery round on open rows.
-
 .. vc:: Quality review escalates after Round 5
-   :id: VC_CONTRACT_STATE_MAX_ROUNDS_1
+   :id: VC_CONTRACT_STATE_MAX_ROUNDS_QUALITY_REVIEW
    :status: approved
    :verifies: REQ_CONTRACT_STATE_MAX_ROUNDS
 
@@ -284,6 +284,16 @@ Contract Structure & Two-Part Rules
    The shipped templates are the authoritative source for exact header fields
    and section layout; this requirement does not duplicate them inline.
 
+.. vc:: Multi-instance Contract templates link Part 1 and omit duplicated prose
+   :id: VC_CONTRACT_TWO_PART_MULTI_INSTANCE
+   :status: approved
+   :verifies: REQ_CONTRACT_TWO_PART
+
+   Every consolidated multi-instance template links ``contract-documents.md``,
+   separates Part 1 ``## Definitions`` from slim Part 2 (omitting
+   ``**Contract owner:**`` and workflow prose), and includes
+   ``**Assigned crew:**`` and ``## Resources`` in execution Contracts.
+
 .. req:: Compactness And Jarvis Instruction Preservation
    :id: REQ_CONTRACT_TWO_PART_COMPACT
    :status: approved
@@ -293,6 +303,14 @@ Contract Structure & Two-Part Rules
    ``.github/instructions/syspilot.contract-handling.instructions.md`` compact
    while preserving binding invariants and filenames.
 
+.. vc:: Compacted instruction and Contracts preserve invariants and filenames
+   :id: VC_CONTRACT_TWO_PART_COMPACTED_INSTRUCTION
+   :status: approved
+   :verifies: REQ_CONTRACT_TWO_PART_COMPACT
+
+   ``syspilot.contract-handling.instructions.md`` retains ``applyTo: "**"``
+   and all binding invariants concisely, and Contract filenames stay stable.
+
 .. req:: Leave Jarvis-Managed Instructions Untouched
    :id: REQ_CONTRACT_TWO_PART_JARVIS_FILES
    :status: approved
@@ -301,26 +319,8 @@ Contract Structure & Two-Part Rules
    Syspilot shall leave Jarvis-managed
    ``.github/instructions/jarvis-*.instructions.md`` files untouched.
 
-.. vc:: Multi-instance Contract templates link Part 1 and omit duplicated prose
-   :id: VC_CONTRACT_TWO_PART_1
-   :status: approved
-   :verifies: REQ_CONTRACT_TWO_PART
-
-   Every consolidated multi-instance template links ``contract-documents.md``,
-   separates Part 1 ``## Definitions`` from slim Part 2 (omitting
-   ``**Contract owner:**`` and workflow prose), and includes
-   ``**Assigned crew:**`` and ``## Resources`` in execution Contracts.
-
-.. vc:: Compacted instruction and Contracts preserve invariants and filenames
-   :id: VC_CONTRACT_TWO_PART_2
-   :status: approved
-   :verifies: REQ_CONTRACT_TWO_PART_COMPACT
-
-   ``syspilot.contract-handling.instructions.md`` retains ``applyTo: "**"``
-   and all binding invariants concisely, and Contract filenames stay stable.
-
 .. vc:: Jarvis-managed instruction files remain unchanged
-   :id: VC_CONTRACT_TWO_PART_JARVIS_FILES_1
+   :id: VC_CONTRACT_TWO_PART_JARVIS_FILES_MANAGED_INSTRUCTION
    :status: approved
    :verifies: REQ_CONTRACT_TWO_PART_JARVIS_FILES
 
@@ -343,6 +343,23 @@ Contract Responsibility Handling
 
    Single-writer consistency outranks uninterrupted notification.
 
+.. vc:: Handoff refers to an already committed consistent state
+   :id: VC_CONTRACT_HANDLING_COMMITTED_STATE
+   :status: approved
+   :verifies: REQ_CONTRACT_HANDLING
+
+   A completed ``HANDOFF`` message names only the Contract path and commit,
+   and that commit already holds status, evidence, owned work, and next
+   ``Current responsibility`` as one consistent state.
+
+.. vc:: Handoff policy accepts the notification gap
+   :id: VC_CONTRACT_HANDLING_HANDOFF_POLICY
+   :status: approved
+   :verifies: REQ_CONTRACT_HANDLING
+
+   The instruction states explicitly that committed single-writer consistency
+   outranks uninterrupted notification without permitting a second writer.
+
 .. req:: Concise Factual Contract Messages
    :id: REQ_CONTRACT_HANDLING_STYLE
    :status: approved
@@ -350,6 +367,14 @@ Contract Responsibility Handling
 
    Contract handover notes and messages shall remain short and factual, leaving
    outcome in the last log line and remaining work in open Goals.
+
+.. vc:: Handoff communication leaves detail in the Contract
+   :id: VC_CONTRACT_HANDLING_HANDOFF_COMMUNICATION
+   :status: approved
+   :verifies: REQ_CONTRACT_HANDLING_STYLE
+
+   Notes and messages stay short and factual without repeating evidence or
+   owner instructions; outcome sits in the last log line and work in open rows.
 
 .. req:: Receiver Refresh And Handoff Verification Gate
    :id: REQ_CONTRACT_HANDLING_ACK
@@ -363,7 +388,7 @@ Contract Responsibility Handling
    as ``Current responsibility``.
 
 .. vc:: Receiver refreshes context and verifies committed authority
-   :id: VC_CONTRACT_HANDLING_2
+   :id: VC_CONTRACT_HANDLING_RECEIVER_REFRESHES
    :status: approved
    :verifies: REQ_CONTRACT_HANDLING_ACK
 
@@ -439,6 +464,14 @@ Contract Responsibility Handling
    or versioned artifacts, actors shall use ``CONSULT`` / ``CONSULTRESPOND``
    via Kernel ``SEND`` / ``RESPOND``.
 
+.. vc:: Consultation returns advice without state transfer
+   :id: VC_CONTRACT_HANDLING_CONSULT_NO_TRANSFER
+   :status: approved
+   :verifies: REQ_CONTRACT_HANDLING_CONSULT
+
+   A consultation returns advice via Kernel ``SEND``/``RESPOND`` without
+   modifying ``Current responsibility``, Contract files, or versioned artifacts.
+
 .. req:: Actionable Blocker Escalation
    :id: REQ_CONTRACT_HANDLING_BLOCKER
    :status: approved
@@ -447,46 +480,13 @@ Contract Responsibility Handling
    When no included owner can progress a Contract, actors shall record an
    actionable blocker and escalate without transferring responsibility.
 
-.. vc:: Handoff refers to an already committed consistent state
-   :id: VC_CONTRACT_HANDLING_1
-   :status: approved
-   :verifies: REQ_CONTRACT_HANDLING
-
-   A completed ``HANDOFF`` message names only the Contract path and commit,
-   and that commit already holds status, evidence, owned work, and next
-   ``Current responsibility`` as one consistent state.
-
-.. vc:: Consultation returns advice without state transfer
-   :id: VC_CONTRACT_HANDLING_3
-   :status: approved
-   :verifies: REQ_CONTRACT_HANDLING_CONSULT
-
-   A consultation returns advice via Kernel ``SEND``/``RESPOND`` without
-   modifying ``Current responsibility``, Contract files, or versioned artifacts.
-
 .. vc:: An unprogressable Contract escalates an actionable blocker
-   :id: VC_CONTRACT_HANDLING_4
+   :id: VC_CONTRACT_HANDLING_UNPROGRESSABLE_ESCALATES
    :status: approved
    :verifies: REQ_CONTRACT_HANDLING_BLOCKER
 
    A blocked Contract states the needed action and escalation; questions and
    escalations leave ``Current responsibility`` unchanged.
-
-.. vc:: Handoff communication leaves detail in the Contract
-   :id: VC_CONTRACT_HANDLING_5
-   :status: approved
-   :verifies: REQ_CONTRACT_HANDLING_STYLE
-
-   Notes and messages stay short and factual without repeating evidence or
-   owner instructions; outcome sits in the last log line and work in open rows.
-
-.. vc:: Handoff policy accepts the notification gap
-   :id: VC_CONTRACT_HANDLING_6
-   :status: approved
-   :verifies: REQ_CONTRACT_HANDLING
-
-   The instruction states explicitly that committed single-writer consistency
-   outranks uninterrupted notification without permitting a second writer.
 
 Model Considerations Contract
 -----------------------------
@@ -507,6 +507,16 @@ Model Considerations Contract
    for Part 1 definitions and Part 2 layout; this requirement does not
    duplicate them inline.
 
+.. vc:: Model Considerations ships as registered two-part compactness reference
+   :id: VC_MODEL_CONSIDERATIONS_SHIPS_REGISTERED
+   :status: approved
+   :verifies: REQ_MODEL_CONSIDERATIONS
+
+   Both shipped ``profiles/<id>/contracts/model-considerations.md`` files are
+   listed in ``contracts/index.md`` and ``profile.toml``, ship no
+   ``scaffold/`` copy, follow two-part structure, and keep ``generic`` free of
+   forbidden SDD/ontology terms.
+
 .. req:: User-Owned Min Index Thresholds
    :id: REQ_MODEL_CONSIDERATIONS_MIN_INDEX
    :status: approved
@@ -514,6 +524,14 @@ Model Considerations Contract
 
    ``Min Index`` thresholds in Model Considerations shall be set and changed
    solely by ``User``.
+
+.. vc:: Min Index values change only with User authority
+   :id: VC_MODEL_CONSIDERATIONS_MIN_INDEX_VALUES_CHANGE
+   :status: approved
+   :verifies: REQ_MODEL_CONSIDERATIONS_MIN_INDEX
+
+   Inspecting ``model-considerations.md`` confirms ``Min Index`` is declared
+   User-owned and cannot be modified by Actors.
 
 .. req:: Model Selection Cost And Diversity Rule
    :id: REQ_MODEL_CONSIDERATIONS_SELECTION
@@ -525,6 +543,15 @@ Model Considerations Contract
    ``Quality`` on a different model family than ``Architect``, ``Developer``,
    and ``Tester``.
 
+.. vc:: Decision selects lowest cost eligible model with independent Quality family
+   :id: VC_MODEL_CONSIDERATIONS_SELECTION_COST_DIVERSITY
+   :status: approved
+   :verifies: REQ_MODEL_CONSIDERATIONS_SELECTION
+
+   Inspecting ``Decision`` rules confirms eligibility against ``Min Index``,
+   lowest-cost tie-broken by higher index, and ``Quality`` on a distinct model
+   family from ``Architect``, ``Developer``, and ``Tester``.
+
 .. req:: Model Considerations Agent File Application
    :id: REQ_MODEL_CONSIDERATIONS_APPLY
    :status: approved
@@ -534,35 +561,8 @@ Model Considerations Contract
    match ``Decision`` (recorded in ``Applied``), with Subagents configured via
    ``/subagents``.
 
-.. vc:: Model Considerations ships as registered two-part compactness reference
-   :id: VC_MODEL_CONSIDERATIONS_1
-   :status: approved
-   :verifies: REQ_MODEL_CONSIDERATIONS
-
-   Both shipped ``profiles/<id>/contracts/model-considerations.md`` files are
-   listed in ``contracts/index.md`` and ``profile.toml``, ship no
-   ``scaffold/`` copy, follow two-part structure, and keep ``generic`` free of
-   forbidden SDD/ontology terms.
-
-.. vc:: Min Index values change only with User authority
-   :id: VC_MODEL_CONSIDERATIONS_MIN_INDEX_1
-   :status: approved
-   :verifies: REQ_MODEL_CONSIDERATIONS_MIN_INDEX
-
-   Inspecting ``model-considerations.md`` confirms ``Min Index`` is declared
-   User-owned and cannot be modified by Actors.
-
-.. vc:: Decision selects lowest cost eligible model with independent Quality family
-   :id: VC_MODEL_CONSIDERATIONS_SELECTION_1
-   :status: approved
-   :verifies: REQ_MODEL_CONSIDERATIONS_SELECTION
-
-   Inspecting ``Decision`` rules confirms eligibility against ``Min Index``,
-   lowest-cost tie-broken by higher index, and ``Quality`` on a distinct model
-   family from ``Architect``, ``Developer``, and ``Tester``.
-
 .. vc:: Applied agent model lines match Decision
-   :id: VC_MODEL_CONSIDERATIONS_APPLY_1
+   :id: VC_MODEL_CONSIDERATIONS_APPLY_APPLIED_AGENT
    :status: approved
    :verifies: REQ_MODEL_CONSIDERATIONS_APPLY
 

@@ -20,7 +20,7 @@ User Story
    manual comparison can and cannot show.
 
 .. ac:: Adopter can follow a process-document change from its Contract
-   :id: AC_TD_PROCESS_MAINTENANCE_1
+   :id: AC_TD_PROCESS_MAINTENANCE_ADOPTER_FOLLOW
    :status: approved
    :validates: US_TD_PROCESS_MAINTENANCE
 
@@ -51,6 +51,33 @@ Requirements
    ``profiles/tool-dev/contracts/process-change.md`` is the single source for
    the template wording; Syspilot itself continues to use Change.
 
+.. vc:: Process Change is an optional adopter Contract
+   :id: VC_TD_PROCESS_MAINTENANCE_OPTIONAL_CONTRACT
+   :status: approved
+   :verifies: REQ_TD_PROCESS_MAINTENANCE
+
+   ``profiles/tool-dev/contracts/process-change.md`` uses Definitions, Intent,
+   Goals and Records, with the required Goal authority, separate evidence, and
+   instance pattern ``docs/changes/process-change-{name}.md``; links target
+   only Contract Documents and Change. Adopter registries list it only when
+   installed, while Syspilot still uses Change.
+
+.. vc:: Process Change has evidenced integration
+   :id: VC_TD_PROCESS_MAINTENANCE_CHANGE_EVIDENCED
+   :status: approved
+   :verifies: REQ_TD_PROCESS_MAINTENANCE
+
+   Closure evidence includes the agreed integration target and actual
+   integration commit.
+
+.. vc:: Process Change presents Quality's direct result
+   :id: VC_TD_PROCESS_MAINTENANCE_CHANGE_PRESENTS
+   :status: approved
+   :verifies: REQ_TD_PROCESS_MAINTENANCE
+
+   Quality communicates proceed and evidence directly to Project Manager before
+   that actor presents the verified outcome to the User.
+
 .. req:: Process Change Consultations Preserve Ownership
    :id: REQ_TD_PROCESS_MAINTENANCE_EXECUTION
    :status: approved
@@ -59,6 +86,14 @@ Requirements
 
    When a Process Change Contract is used, ``Admin`` shall record consultations
    with affected process owners without transferring responsibility.
+
+.. vc:: Process Change consultations preserve factual authority
+   :id: VC_TD_PROCESS_MAINTENANCE_CHANGE_CONSULTATIONS
+   :status: approved
+   :verifies: REQ_TD_PROCESS_MAINTENANCE_EXECUTION
+
+   Admin's evidence enumerates affected paths and records responses and
+   dispositions from each process owner and described actor, without transfer.
 
 .. req:: Process Change Manual Peer Review States Limits
    :id: REQ_TD_PROCESS_MAINTENANCE_REVIEW
@@ -70,46 +105,11 @@ Requirements
    peers manually, explicitly stating the four manual-comparison limits and
    recording automated checks separately.
 
-.. vc:: Process Change is an optional adopter Contract
-   :id: VC_TD_PROCESS_MAINTENANCE_1
-   :status: approved
-   :verifies: REQ_TD_PROCESS_MAINTENANCE
-
-   ``profiles/tool-dev/contracts/process-change.md`` uses Definitions, Intent,
-   Goals and Records, with the required Goal authority, separate evidence, and
-   instance pattern ``docs/changes/process-change-{name}.md``; links target
-   only Contract Documents and Change. Adopter registries list it only when
-   installed, while Syspilot still uses Change.
-
-.. vc:: Process Change consultations preserve factual authority
-   :id: VC_TD_PROCESS_MAINTENANCE_2
-   :status: approved
-   :verifies: REQ_TD_PROCESS_MAINTENANCE_EXECUTION
-
-   Admin's evidence enumerates affected paths and records responses and
-   dispositions from each process owner and described actor, without transfer.
-
 .. vc:: Process Change review states its semantic limits
-   :id: VC_TD_PROCESS_MAINTENANCE_3
+   :id: VC_TD_PROCESS_MAINTENANCE_CHANGE_REVIEW
    :status: approved
    :verifies: REQ_TD_PROCESS_MAINTENANCE_REVIEW
 
    Quality records same-kind peers and semantic findings with all four manual
    limits; automated supporting checks are separate and claim no Markdown
    consistency guarantee from the Needs graph.
-
-.. vc:: Process Change has evidenced integration
-   :id: VC_TD_PROCESS_MAINTENANCE_4
-   :status: approved
-   :verifies: REQ_TD_PROCESS_MAINTENANCE
-
-   Closure evidence includes the agreed integration target and actual
-   integration commit.
-
-.. vc:: Process Change presents Quality's direct result
-   :id: VC_TD_PROCESS_MAINTENANCE_5
-   :status: approved
-   :verifies: REQ_TD_PROCESS_MAINTENANCE
-
-   Quality communicates proceed and evidence directly to Project Manager before
-   that actor presents the verified outcome to the User.

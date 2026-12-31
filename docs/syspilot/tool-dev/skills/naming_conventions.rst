@@ -21,7 +21,7 @@ Naming Conventions
    requirement does not duplicate them inline.
 
 .. vc:: Naming conventions skill is Markdown-only and covers naming rules
-   :id: VC_TD_NAMING_CONVENTIONS_SKILL_1
+   :id: VC_TD_NAMING_CONVENTIONS_SKILL_MARKDOWN_COVERS
    :status: approved
    :verifies: REQ_TD_NAMING_CONVENTIONS_SKILL
 
@@ -34,7 +34,7 @@ Naming Conventions
    prefix boundaries aligned with ``docs/namingconventions.md``.
 
 .. vc:: Naming conventions skill is linked from Architect and Quality seeds and absent from generic
-   :id: VC_TD_NAMING_CONVENTIONS_SKILL_2
+   :id: VC_TD_NAMING_CONVENTIONS_SKILL_LINKED_ARCHITECT
    :status: approved
    :verifies: REQ_TD_NAMING_CONVENTIONS_SKILL
 

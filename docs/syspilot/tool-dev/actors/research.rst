@@ -18,7 +18,7 @@ User Story
    models, tools, ecosystems, or feasibility.
 
 .. ac:: Uncertain question receives decision-ready evidence
-   :id: AC_TD_RESEARCH_1
+   :id: AC_TD_RESEARCH_UNCERTAIN_QUESTION
    :status: approved
    :validates: US_TD_RESEARCH
 
@@ -44,7 +44,7 @@ Requirements
    decision.
 
 .. vc:: Research returns evidence without taking decision ownership
-   :id: VC_TD_RESEARCH_1
+   :id: VC_TD_RESEARCH_RETURNS_EVIDENCE
    :status: approved
    :verifies: REQ_TD_RESEARCH
 
@@ -52,7 +52,7 @@ Requirements
    facts from uncertainty, and retains decision-relevant negative results.
 
 .. vc:: Research findings leave the product decision with its owner
-   :id: VC_TD_RESEARCH_2
+   :id: VC_TD_RESEARCH_FINDINGS_LEAVE
    :status: approved
    :verifies: REQ_TD_RESEARCH
 

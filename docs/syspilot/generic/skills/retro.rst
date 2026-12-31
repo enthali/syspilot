@@ -20,6 +20,15 @@ scripts, rules matching ``profiles/tool-dev/skills/syspilot.retro/SKILL.md``).
    source for counterpart sets, turn gating, and reply limits; this
    requirement does not duplicate them inline.
 
+.. vc:: Generic Retro skill matches Tool Development dispatch and peer-sync rules
+   :id: VC_GEN_PROFILE_GENERIC_RETRO_DISPATCH_PARITY
+   :status: approved
+   :verifies: REQ_GEN_PROFILE_GENERIC_RETRO
+
+   Structural checks confirm ``SKILL.md`` frontmatter, zero Python scripts, and
+   rules matching ``tool-dev``; adversarial checks cover single/multi-crew
+   Admin exchange, unequal completion order, and 3+-crew peer coverage.
+
 .. req:: Retro Cross-Role Rules Boundary
    :id: REQ_GEN_PROFILE_GENERIC_RETRO_BOUNDARY
    :status: approved
@@ -29,6 +38,15 @@ scripts, rules matching ``profiles/tool-dev/skills/syspilot.retro/SKILL.md``).
    Retro lessons shall be stored solely in each Actor's ``context.md`` or
    ``memory/``, with cross-role rule proposals becoming binding only through a
    Process Change Contract.
+
+.. vc:: Retro keeps lessons local and routes cross-role rules via Process Change
+   :id: VC_GEN_PROFILE_GENERIC_RETRO_LOCAL_LESSONS_BOUNDARY
+   :status: approved
+   :verifies: REQ_GEN_PROFILE_GENERIC_RETRO_BOUNDARY
+
+   Walkthrough confirms Actors modify only their own ``context.md``/``memory/``
+   and ``Project Manager`` presents cross-role rule proposals as binding only
+   via Process Change.
 
 .. req:: Retro Shared-Git And Local Memory Persistence
    :id: REQ_GEN_PROFILE_GENERIC_RETRO_GIT
@@ -41,6 +59,15 @@ scripts, rules matching ``profiles/tool-dev/skills/syspilot.retro/SKILL.md``).
    ``git commit --only --`` on only the Actor's own directory followed by
    ``git push`` (local unversioned folders omit Git commands).
 
+.. vc:: Retro persistence protects concurrent Actor directories
+   :id: VC_GEN_PROFILE_GENERIC_RETRO_GIT_PERSISTENCE_PROTECTS
+   :status: approved
+   :verifies: REQ_GEN_PROFILE_GENERIC_RETRO_GIT
+
+   Walkthroughs confirm path-scoped ``git add --``/``git commit --only --``
+   includes new ``memory/`` files while excluding other Actors' dirty files,
+   and unversioned folders omit Git commands.
+
 .. req:: Post-Retro Compaction Dispatch
    :id: REQ_GEN_PROFILE_GENERIC_RETRO_COMPACT
    :status: approved
@@ -52,35 +79,8 @@ scripts, rules matching ``profiles/tool-dev/skills/syspilot.retro/SKILL.md``).
    participating session using its unchanged ``list_sessions.session`` ID
    (excluding itself; deferring busy sessions and reporting dispatched-only).
 
-.. vc:: Generic Retro skill matches Tool Development dispatch and peer-sync rules
-   :id: VC_GEN_PROFILE_GENERIC_RETRO_1
-   :status: approved
-   :verifies: REQ_GEN_PROFILE_GENERIC_RETRO
-
-   Structural checks confirm ``SKILL.md`` frontmatter, zero Python scripts, and
-   rules matching ``tool-dev``; adversarial checks cover single/multi-crew
-   Admin exchange, unequal completion order, and 3+-crew peer coverage.
-
-.. vc:: Retro keeps lessons local and routes cross-role rules via Process Change
-   :id: VC_GEN_PROFILE_GENERIC_RETRO_BOUNDARY_1
-   :status: approved
-   :verifies: REQ_GEN_PROFILE_GENERIC_RETRO_BOUNDARY
-
-   Walkthrough confirms Actors modify only their own ``context.md``/``memory/``
-   and ``Project Manager`` presents cross-role rule proposals as binding only
-   via Process Change.
-
-.. vc:: Retro persistence protects concurrent Actor directories
-   :id: VC_GEN_PROFILE_GENERIC_RETRO_GIT_1
-   :status: approved
-   :verifies: REQ_GEN_PROFILE_GENERIC_RETRO_GIT
-
-   Walkthroughs confirm path-scoped ``git add --``/``git commit --only --``
-   includes new ``memory/`` files while excluding other Actors' dirty files,
-   and unversioned folders omit Git commands.
-
 .. vc:: Post-Retro compaction targets only idle unique sessions
-   :id: VC_GEN_PROFILE_GENERIC_RETRO_COMPACT_1
+   :id: VC_GEN_PROFILE_GENERIC_RETRO_COMPACT_POST_COMPACTION
    :status: approved
    :verifies: REQ_GEN_PROFILE_GENERIC_RETRO_COMPACT
 

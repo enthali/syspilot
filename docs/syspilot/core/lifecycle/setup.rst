@@ -17,7 +17,7 @@ User Story
    Setup actor.
 
 .. ac:: A pristine project receives a verified pinned baseline
-   :id: AC_SETUP_1
+   :id: AC_SETUP_PRISTINE_PROJECT
    :status: approved
    :validates: US_SETUP
 
@@ -29,7 +29,7 @@ User Story
    with actionable evidence without claiming success).
 
 .. ac:: Bootstrap commits the Setup records and supplies Admin continuation
-   :id: AC_SETUP_2
+   :id: AC_SETUP_BOOTSTRAP_COMMITS
    :status: approved
    :validates: US_SETUP
 
@@ -39,31 +39,8 @@ User Story
    delivered to a newly created root Admin (Terra or Sonnet model requested)
    or provided to the User for an approved existing Admin.
 
-.. ac:: Setup creates usable Actors and a building documentation
-   :id: AC_SETUP_3
-   :status: approved
-   :validates: US_TD_PROFILE_TOOL_DEV
-
-   Given a pristine project (possibly with pre-existing Actors), when Setup
-   completes, then root Actors (``Project Manager``, ``Research@Lab``,
-   ``Admin``) and ``Crew1`` (six ``Role@Crew1`` Actors) are created via Jarvis
-   with Resource Mutex declarations, pre-existing Actors stay unchanged, Actor
-   directories have worktree-aware ignore handling, starter ``context.md``
-   links resolve, and docs build with zero warnings and zero source-project
-   assets.
-
-.. ac:: Setup claims only what its Goal evidence shows
-   :id: AC_SETUP_4
-   :status: approved
-   :validates: US_TD_PROFILE_TOOL_DEV
-
-   Given incomplete Actor discovery or a warning in the Tool Development docs
-   build, when Admin checks baseline readiness, then the baseline remains
-   unverified, the Contract blocks with a named blocker, and no handoff to
-   ``Project Manager`` occurs.
-
 .. ac:: Setup finds Jarvis Core where the session runs
-   :id: AC_SETUP_5
+   :id: AC_SETUP_FINDS_JARVIS_CORE
    :status: approved
    :validates: US_SETUP
 
@@ -74,7 +51,7 @@ User Story
    path on refusal or failure.
 
 .. ac:: Installed folders carry the project's name
-   :id: AC_SETUP_6
+   :id: AC_SETUP_INSTALLED_FOLDERS
    :status: approved
    :validates: US_SETUP
 
@@ -103,6 +80,15 @@ Requirements
    :doc:`Tool Development Setup <../../tool-dev/setup>` and
    :doc:`Generic Flight Profile <../../generic/profile>`).
 
+.. vc:: Setup has one authoritative record and executor
+   :id: VC_SETUP_AUTHORITATIVE_RECORD
+   :status: approved
+   :verifies: REQ_SETUP
+
+   Bootstrap uses Oracles as the only Goal criteria with Flight Profile
+   selection as its sole planned User choice, and hands off to one Stage 2
+   executor via ``.syspilot/setup-admin-contract.md``.
+
 .. req:: External Profile Setup Keeps Core Pin
    :id: REQ_SETUP_CORE_PIN
    :status: approved
@@ -112,6 +98,15 @@ Requirements
    While using an external Flight Profile source, Stage 2 shall keep Core
    release identity, ``.syspilot/LICENSE``, and ``.syspilot/NOTICE`` pinned to
    the Core commit.
+
+.. vc:: External profile Setup preserves Core release identity and notices
+   :id: VC_SETUP_CORE_PIN_RELEASE_IDENTITY
+   :status: approved
+   :verifies: REQ_SETUP_CORE_PIN
+
+   Walkthrough with an external Flight Profile confirms ``.syspilot/LICENSE``,
+   ``.syspilot/NOTICE``, and Core release identity remain pinned to the Core
+   commit.
 
 .. req:: Stage 2 Admin Setup Contract Shape
    :id: REQ_SETUP_STAGE2_CONTRACT
@@ -124,26 +119,8 @@ Requirements
    ``Handoff Readiness`` checked by ``Project Manager``), recording the
    selected profile and verified baseline in ``.syspilot/project.toml``.
 
-.. vc:: Setup has one authoritative record and executor
-   :id: VC_SETUP_1
-   :status: approved
-   :verifies: REQ_SETUP
-
-   Bootstrap uses Oracles as the only Goal criteria with Flight Profile
-   selection as its sole planned User choice, and hands off to one Stage 2
-   executor via ``.syspilot/setup-admin-contract.md``.
-
-.. vc:: External profile Setup preserves Core release identity and notices
-   :id: VC_SETUP_CORE_PIN_1
-   :status: approved
-   :verifies: REQ_SETUP_CORE_PIN
-
-   Walkthrough with an external Flight Profile confirms ``.syspilot/LICENSE``,
-   ``.syspilot/NOTICE``, and Core release identity remain pinned to the Core
-   commit.
-
 .. vc:: Stage 2 Admin Setup uses single-part Contract and records baseline
-   :id: VC_SETUP_STAGE2_CONTRACT_1
+   :id: VC_SETUP_STAGE2_CONTRACT_STAGE_ADMIN
    :status: approved
    :verifies: REQ_SETUP_STAGE2_CONTRACT
 
@@ -165,6 +142,15 @@ Requirements
    User confirmation while preserving Stage 2 collision and preservation
    checks).
 
+.. vc:: Setup distinguishes baselines from possible artifacts
+   :id: VC_SETUP_SOURCE_DISTINGUISHES_BASELINES
+   :status: approved
+   :verifies: REQ_SETUP_SOURCE
+
+   A new repository starts on ``main``; with an existing
+   ``.syspilot/project.toml``, User refusal halts before any commit and
+   approval keeps Stage 2 preservation and collision checks enforced.
+
 .. req:: Clean Pre-Setup Commit
    :id: REQ_SETUP_SOURCE_PRE_COMMIT
    :status: approved
@@ -176,22 +162,13 @@ Requirements
    2 starts on a clean tree.
 
 .. vc:: Setup establishes a clean pre-Setup workspace
-   :id: VC_SETUP_SOURCE_2
+   :id: VC_SETUP_SOURCE_CLEAN_WORKSPACE
    :status: approved
    :verifies: REQ_SETUP_SOURCE_PRE_COMMIT
 
    Any uncommitted project changes (respecting ``.gitignore``) land in a
    separate pre-Setup commit so Setup commits hold only Setup records and
    Stage 2 begins on a clean tree.
-
-.. vc:: Setup distinguishes baselines from possible artifacts
-   :id: VC_SETUP_SOURCE_4
-   :status: approved
-   :verifies: REQ_SETUP_SOURCE
-
-   A new repository starts on ``main``; with an existing
-   ``.syspilot/project.toml``, User refusal halts before any commit and
-   approval keeps Stage 2 preservation and collision checks enforced.
 
 .. req:: Setup Pinned Release Identity
    :id: REQ_SETUP_SOURCE_IDENTITY
@@ -206,7 +183,7 @@ Requirements
    re-resolution by Admin Setup.
 
 .. vc:: Setup uses the supplied release identity
-   :id: VC_SETUP_SOURCE_1
+   :id: VC_SETUP_SOURCE_SUPPLIED_RELEASE
    :status: approved
    :verifies: REQ_SETUP_SOURCE_IDENTITY
 
@@ -224,7 +201,7 @@ Requirements
    branch ``setup/syspilot-<tag>``, blocking if that branch cannot be selected.
 
 .. vc:: Setup selects the required branch before Setup commits
-   :id: VC_SETUP_SOURCE_3
+   :id: VC_SETUP_SOURCE_REQUIRED_BRANCH
    :status: approved
    :verifies: REQ_SETUP_SOURCE_BRANCH
 
@@ -243,7 +220,7 @@ Requirements
    reporting success.
 
 .. vc:: Missing mandatory prerequisites block Setup explicitly
-   :id: VC_SETUP_SOURCE_PREREQS_1
+   :id: VC_SETUP_SOURCE_PREREQS_BLOCK_SETUP
    :status: approved
    :verifies: REQ_SETUP_SOURCE_PREREQS
 
@@ -264,7 +241,7 @@ Requirements
    from that exact tag (or the User-supplied tag when given).
 
 .. vc:: Setup bootstrap looks up and selects the latest version tag automatically
-   :id: VC_SETUP_BOOTSTRAP_1
+   :id: VC_SETUP_BOOTSTRAP_LATEST_VERSION_TAG
    :status: approved
    :verifies: REQ_SETUP_BOOTSTRAP
 
@@ -273,7 +250,7 @@ Requirements
    tags cannot be queried.
 
 .. vc:: Setup bootstrap prompts use the same resolved tag
-   :id: VC_SETUP_BOOTSTRAP_2
+   :id: VC_SETUP_BOOTSTRAP_PROMPTS_RESOLVED
    :status: approved
    :verifies: REQ_SETUP_BOOTSTRAP
 
@@ -292,6 +269,38 @@ Requirements
    listing tools callable in the initiating session, reporting an actionable
    blocker if the host cannot be identified or Core is not ready.
 
+.. vc:: Jarvis detection addresses the actual host
+   :id: VC_SETUP_JARVIS_DETECTION_ADDRESSES
+   :status: approved
+   :verifies: REQ_SETUP_JARVIS
+
+   With two VS Code installations or profiles, only readiness in the actual
+   hosting profile satisfies Bootstrap.
+
+.. vc:: Jarvis installation targets the hosting instance and profile
+   :id: VC_SETUP_JARVIS_INSTALLATION_TARGETS
+   :status: approved
+   :verifies: REQ_SETUP_JARVIS
+
+   Missing or older ``enthali.jarvis-core`` is upgraded to ``>= 0.42.0`` in
+   the hosting profile (never only in another installation).
+
+.. vc:: Jarvis readiness is established in the initiating session
+   :id: VC_SETUP_JARVIS_READINESS_ESTABLISHED
+   :status: approved
+   :verifies: REQ_SETUP_JARVIS
+
+   Extension presence alone fails; the initiating session must be able to call
+   the Actor creation and model listing tools.
+
+.. vc:: Jarvis installation failure remains explicit
+   :id: VC_SETUP_JARVIS_INSTALLATION_FAILURE
+   :status: approved
+   :verifies: REQ_SETUP_JARVIS
+
+   An unidentified host or unavailable Core readiness records an actionable
+   blocker and leaves the Jarvis Goal incomplete.
+
 .. req:: Setup Ensures Jarvis Flow In Host
    :id: REQ_SETUP_JARVIS_FLOW
    :status: approved
@@ -301,40 +310,8 @@ Requirements
    Bootstrap shall ensure ``enthali.jarvis-flow`` is available in the same
    hosting VS Code profile as Jarvis Core.
 
-.. vc:: Jarvis detection addresses the actual host
-   :id: VC_SETUP_JARVIS_1
-   :status: approved
-   :verifies: REQ_SETUP_JARVIS
-
-   With two VS Code installations or profiles, only readiness in the actual
-   hosting profile satisfies Bootstrap.
-
-.. vc:: Jarvis installation targets the hosting instance and profile
-   :id: VC_SETUP_JARVIS_2
-   :status: approved
-   :verifies: REQ_SETUP_JARVIS
-
-   Missing or older ``enthali.jarvis-core`` is upgraded to ``>= 0.42.0`` in
-   the hosting profile (never only in another installation).
-
-.. vc:: Jarvis readiness is established in the initiating session
-   :id: VC_SETUP_JARVIS_3
-   :status: approved
-   :verifies: REQ_SETUP_JARVIS
-
-   Extension presence alone fails; the initiating session must be able to call
-   the Actor creation and model listing tools.
-
-.. vc:: Jarvis installation failure remains explicit
-   :id: VC_SETUP_JARVIS_5
-   :status: approved
-   :verifies: REQ_SETUP_JARVIS
-
-   An unidentified host or unavailable Core readiness records an actionable
-   blocker and leaves the Jarvis Goal incomplete.
-
 .. vc:: Jarvis Flow is available in the hosting profile
-   :id: VC_SETUP_JARVIS_6
+   :id: VC_SETUP_JARVIS_FLOW_AVAILABILITY
    :status: approved
    :verifies: REQ_SETUP_JARVIS_FLOW
 
@@ -354,7 +331,7 @@ Requirements
    handoff so ``Admin`` executes Stage 2 after verifying the committed record.
 
 .. vc:: Setup routes by actually offered tools
-   :id: VC_SETUP_CONTINUATION_1
+   :id: VC_SETUP_CONTINUATION_ROUTES_ACTUALLY
    :status: approved
    :verifies: REQ_SETUP_CONTINUATION
 
@@ -375,6 +352,15 @@ Requirements
    ``Initiator -> Admin`` ``Handover log`` entry (containing no self-SHA or
    post-transfer creation output).
 
+.. vc:: Setup commits Admin authority before requesting continuation
+   :id: VC_SETUP_CONTINUATION_COMMITS_ADMIN
+   :status: approved
+   :verifies: REQ_SETUP_ADMIN_TRANSFER
+
+   Git history confirms the ``.syspilot/bootstrap.md`` transfer commit (with
+   required fields, ``Initiator -> Admin`` log line, and no self-SHA or
+   creation placeholders) precedes Admin creation or continuation delivery.
+
 .. req:: Setup Existing Admin Preservation
    :id: REQ_SETUP_ADMIN_TRANSFER_EXISTING
    :status: approved
@@ -384,6 +370,14 @@ Requirements
    When an ``Admin`` Actor already exists, Bootstrap shall leave its files
    unchanged and request User confirmation before reuse, stopping without
    transfer on refusal.
+
+.. vc:: Setup respects the existing Admin disposition
+   :id: VC_SETUP_CONTINUATION_ADMIN_DISPOSITION
+   :status: approved
+   :verifies: REQ_SETUP_ADMIN_TRANSFER_EXISTING
+
+   Existing ``Admin`` files stay byte-unchanged; User refusal stops Bootstrap
+   with no handover committed.
 
 .. req:: Setup Admin Single Stage 2 Executor
    :id: REQ_SETUP_ADMIN_TRANSFER_EXECUTOR
@@ -396,25 +390,8 @@ Requirements
    root ``Admin`` alone shall execute Stage 2 installation, verification,
    baseline sealing, and the logged ``Project Manager`` handoff.
 
-.. vc:: Setup commits Admin authority before requesting continuation
-   :id: VC_SETUP_CONTINUATION_2
-   :status: approved
-   :verifies: REQ_SETUP_ADMIN_TRANSFER
-
-   Git history confirms the ``.syspilot/bootstrap.md`` transfer commit (with
-   required fields, ``Initiator -> Admin`` log line, and no self-SHA or
-   creation placeholders) precedes Admin creation or continuation delivery.
-
-.. vc:: Setup respects the existing Admin disposition
-   :id: VC_SETUP_CONTINUATION_6
-   :status: approved
-   :verifies: REQ_SETUP_ADMIN_TRANSFER_EXISTING
-
-   Existing ``Admin`` files stay byte-unchanged; User refusal stops Bootstrap
-   with no handover committed.
-
 .. vc:: Transferred Setup work has one executor
-   :id: VC_SETUP_CONTINUATION_7
+   :id: VC_SETUP_CONTINUATION_TRANSFERRED_WORK
    :status: approved
    :verifies: REQ_SETUP_ADMIN_TRANSFER_EXECUTOR
 
@@ -438,7 +415,7 @@ Requirements
    separately from the transfer commit.
 
 .. vc:: New Admin delivery uses only Jarvis creation
-   :id: VC_SETUP_CONTINUATION_8
+   :id: VC_SETUP_CONTINUATION_ADMIN_DELIVERY
    :status: approved
    :verifies: REQ_SETUP_ADMIN_DELIVERY
 
@@ -446,7 +423,7 @@ Requirements
    initial message; Bootstrap does not inspect Admin's chat or await receipt.
 
 .. vc:: Existing Admin receives a manual continuation prompt
-   :id: VC_SETUP_CONTINUATION_9
+   :id: VC_SETUP_CONTINUATION_MANUAL_PROMPT
    :status: approved
    :verifies: REQ_SETUP_ADMIN_DELIVERY
 
@@ -454,7 +431,7 @@ Requirements
    reports manual continuation pending.
 
 .. vc:: New Admin creation requests a listed Terra or Sonnet model
-   :id: VC_SETUP_CONTINUATION_14
+   :id: VC_SETUP_CONTINUATION_ADMIN_CREATION
    :status: approved
    :verifies: REQ_SETUP_ADMIN_DELIVERY
 
@@ -477,7 +454,7 @@ Requirements
    Setup Decision Records supply source, version, and selected entry identity.
 
 .. vc:: Setup continuation identifies where Admin resumes
-   :id: VC_SETUP_CONTINUATION_4
+   :id: VC_SETUP_CONTINUATION_IDENTIFIES_ADMIN
    :status: approved
    :verifies: REQ_SETUP_CONTINUATION_REQUEST
 
@@ -497,7 +474,7 @@ Requirements
    file names verbatim.
 
 .. vc:: Setup continuation preserves the recorded language choice
-   :id: VC_SETUP_CONTINUATION_11
+   :id: VC_SETUP_CONTINUATION_PRESERVES_RECORDED
    :status: approved
    :verifies: REQ_SETUP_CONTINUATION_LANGUAGE
 
@@ -516,7 +493,7 @@ Requirements
    next step, and manual continuation prompt once a transfer is committed.
 
 .. vc:: Continuation failure leaves an actionable manual recovery
-   :id: VC_SETUP_CONTINUATION_13
+   :id: VC_SETUP_CONTINUATION_MANUAL_RECOVERY
    :status: approved
    :verifies: REQ_SETUP_CONTINUATION_FAILURE
 

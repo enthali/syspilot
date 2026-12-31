@@ -18,7 +18,7 @@ User Story
    behavior from specifications, actor internals, or historical material.
 
 .. ac:: User-facing documentation is coherent and authoritative
-   :id: AC_TD_TECHNICAL_WRITER_1
+   :id: AC_TD_TECHNICAL_WRITER_USER_FACING
    :status: approved
    :validates: US_TD_TECHNICAL_WRITER
 
@@ -44,7 +44,7 @@ Requirements
    keep consultation distinct from Contract handoff.
 
 .. vc:: Technical Writer maintains complete documentation traceability
-   :id: VC_TD_TECHNICAL_WRITER_1
+   :id: VC_TD_TECHNICAL_WRITER_DOCS_TRACEABILITY
    :status: approved
    :verifies: REQ_TD_TECHNICAL_WRITER
 
@@ -52,7 +52,7 @@ Requirements
    surface, its realization, and its governing sources.
 
 .. vc:: Documentation preserves factual authority
-   :id: VC_TD_TECHNICAL_WRITER_2
+   :id: VC_TD_TECHNICAL_WRITER_FACTUAL_AUTHORITY
    :status: approved
    :verifies: REQ_TD_TECHNICAL_WRITER
 

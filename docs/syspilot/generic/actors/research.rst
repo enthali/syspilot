@@ -16,7 +16,7 @@ User Story
    rather than assumptions.
 
 .. ac:: Uncertain question receives decision-ready evidence
-   :id: AC_GEN_RESEARCH_1
+   :id: AC_GEN_RESEARCH_UNCERTAIN_QUESTION
    :status: approved
    :validates: US_GEN_RESEARCH
 
@@ -40,7 +40,7 @@ Requirements
    returning decision-ready findings without taking product-decision ownership.
 
 .. vc:: Research returns evidence without taking decision ownership
-   :id: VC_GEN_RESEARCH_1
+   :id: VC_GEN_RESEARCH_RETURNS_EVIDENCE
    :status: approved
    :verifies: REQ_GEN_RESEARCH
 
@@ -48,7 +48,7 @@ Requirements
    uncertainty, and records relevant negative results or dead ends.
 
 .. vc:: Research findings leave the product decision with its owner
-   :id: VC_GEN_RESEARCH_2
+   :id: VC_GEN_RESEARCH_FINDINGS_LEAVE
    :status: approved
    :verifies: REQ_GEN_RESEARCH
 

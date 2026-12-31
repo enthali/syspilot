@@ -27,7 +27,7 @@ User Story
    the applicable Contract, which retains scope and decision authority.
 
 .. ac:: Both review methods produce inspectable evidence
-   :id: AC_TD_QUALITY_METHODS_1
+   :id: AC_TD_QUALITY_METHODS_REVIEW_PRODUCE
    :status: approved
    :validates: US_TD_QUALITY_METHODS
 
@@ -55,7 +55,7 @@ Requirements
    incomplete.
 
 .. vc:: MECE reports a deterministic peer set and coverage findings
-   :id: VC_TD_MECE_ANALYSIS_1
+   :id: VC_TD_MECE_ANALYSIS_REPORTS_DETERMINISTIC
    :status: approved
    :verifies: REQ_TD_MECE_ANALYSIS
 
@@ -63,7 +63,7 @@ Requirements
    for current project data and synthetic type names; repeated runs agree.
 
 .. vc:: MECE reports semantic findings and data limits
-   :id: VC_TD_MECE_ANALYSIS_2
+   :id: VC_TD_MECE_ANALYSIS_REPORTS_SEMANTIC
    :status: approved
    :verifies: REQ_TD_MECE_ANALYSIS
 
@@ -72,7 +72,7 @@ Requirements
    empty result.
 
 .. vc:: MECE reports its exact coverage scope
-   :id: VC_TD_MECE_ANALYSIS_3
+   :id: VC_TD_MECE_ANALYSIS_COVERAGE_SCOPE
    :status: approved
    :verifies: REQ_TD_MECE_ANALYSIS
 
@@ -80,7 +80,7 @@ Requirements
    boundaries.
 
 .. vc:: MECE retains read-only authority
-   :id: VC_TD_MECE_ANALYSIS_4
+   :id: VC_TD_MECE_ANALYSIS_RETAINS_READ
    :status: approved
    :verifies: REQ_TD_MECE_ANALYSIS
 
@@ -103,7 +103,7 @@ Requirements
    outside this capability.
 
 .. vc:: Trace reports a depth-bounded typed relationship assessment
-   :id: VC_TD_TRACE_ANALYSIS_1
+   :id: VC_TD_TRACE_ANALYSIS_REPORTS_DEPTH
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 
@@ -112,7 +112,7 @@ Requirements
    both current and synthetic ontologies.
 
 .. vc:: Trace uses the shared impact traversal
-   :id: VC_TD_TRACE_ANALYSIS_2
+   :id: VC_TD_TRACE_ANALYSIS_SHARED_IMPACT
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 
@@ -120,7 +120,7 @@ Requirements
    second depth, de-duplication or cycle implementation.
 
 .. vc:: Trace distinguishes observed links from semantic conclusions
-   :id: VC_TD_TRACE_ANALYSIS_3
+   :id: VC_TD_TRACE_ANALYSIS_DISTINGUISHES_OBSERVED
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 
@@ -129,7 +129,7 @@ Requirements
    defect requires an explicit requiredness rule.
 
 .. vc:: Trace preserves artifact and Contract authority
-   :id: VC_TD_TRACE_ANALYSIS_4
+   :id: VC_TD_TRACE_ANALYSIS_PRESERVES_ARTIFACT
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 
@@ -137,7 +137,7 @@ Requirements
    authority.
 
 .. vc:: Trace assesses linked-content consistency
-   :id: VC_TD_TRACE_ANALYSIS_5
+   :id: VC_TD_TRACE_ANALYSIS_LINKED_CONSISTENCY
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 

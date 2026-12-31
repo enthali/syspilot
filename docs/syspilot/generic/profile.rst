@@ -15,7 +15,7 @@ User Story
    ``uv``, Sphinx-Needs, or ontology Setup gate.
 
 .. ac:: Generic profile supplies a complete ontology-free CDD package
-   :id: AC_GEN_PROFILE_GENERIC_1
+   :id: AC_GEN_PROFILE_GENERIC_CDD_PACKAGE
    :status: approved
    :validates: US_GEN_PROFILE_GENERIC
 
@@ -25,7 +25,7 @@ User Story
    Sphinx-Needs build files, or Sphinx-Needs skills.
 
 .. ac:: Generic Setup completes without Python, uv, Sphinx-Needs, or ontology gates
-   :id: AC_GEN_PROFILE_GENERIC_2
+   :id: AC_GEN_PROFILE_GENERIC_NO_SDD_GATES
    :status: approved
    :validates: US_GEN_PROFILE_GENERIC
 
@@ -35,7 +35,7 @@ User Story
    ``flight_profile = "generic"``, and hands off to ``Project Manager``.
 
 .. ac:: Generic Role Cards and Contracts contain no Sphinx-Needs obligations
-   :id: AC_GEN_PROFILE_GENERIC_3
+   :id: AC_GEN_PROFILE_GENERIC_ROLE_CARDS
    :status: approved
    :validates: US_GEN_PROFILE_GENERIC
 
@@ -44,7 +44,7 @@ User Story
    ``ontology.toml``, or ``impact-python``/``mece``/``trace`` skills.
 
 .. ac:: Generic Migration Contract and migration-map skill guide behavioral-oracle ports
-   :id: AC_GEN_PROFILE_GENERIC_4
+   :id: AC_GEN_PROFILE_GENERIC_MIGRATION_ORACLE_PORTS
    :status: approved
    :validates: US_GEN_PROFILE_GENERIC
 
@@ -72,6 +72,16 @@ Requirements
    authoritative source for the exact package inventory; this requirement does
    not duplicate them inline.
 
+.. vc:: Generic package layout is self-contained and free of Sphinx-Needs assets
+   :id: VC_GEN_PROFILE_GENERIC_PACKAGE_LAYOUT_FREE
+   :status: approved
+   :verifies: REQ_GEN_PROFILE_GENERIC_PACKAGE
+
+   Inspecting ``profiles/generic/`` confirms ``profile.toml`` matches
+   ``contracts/*.md`` and ``ontology/``, ``docs-build.py``,
+   ``requirements.txt``, ``scaffold/model-considerations.md``, and Sphinx-Needs
+   skills are absent.
+
 .. req:: Generic Seeds Bind Relative Paths And Skill Links
    :id: REQ_GEN_PROFILE_GENERIC_SEEDS
    :status: approved
@@ -85,6 +95,15 @@ Requirements
    ``migration-map`` and ``root-cause`` for ``Architect`` and ``Developer``;
    ``migration-map`` for ``Quality``).
 
+.. vc:: Generic seeds bind required placeholders and relative skill links
+   :id: VC_GEN_PROFILE_GENERIC_SEEDS_PLACEHOLDERS_LINKS
+   :status: approved
+   :verifies: REQ_GEN_PROFILE_GENERIC_SEEDS
+
+   Inspecting every file in ``profiles/generic/seeds/`` confirms single-line
+   format, project-root-relative path placeholders, and role-scoped
+   ``{skills relpath}`` links resolving under ``<jarvis-actors-folder>/skills/``.
+
 .. req:: Generic Profile Omits Sphinx-Needs Obligations
    :id: REQ_GEN_PROFILE_GENERIC_NO_SDD
    :status: approved
@@ -95,27 +114,8 @@ Requirements
    Sphinx-Needs, ``ontology.toml``, or Needs-graph skill obligations while
    preserving CDD, worktree crew execution, and branch placeholders.
 
-.. vc:: Generic package layout is self-contained and free of Sphinx-Needs assets
-   :id: VC_GEN_PROFILE_GENERIC_PACKAGE_1
-   :status: approved
-   :verifies: REQ_GEN_PROFILE_GENERIC_PACKAGE
-
-   Inspecting ``profiles/generic/`` confirms ``profile.toml`` matches
-   ``contracts/*.md`` and ``ontology/``, ``docs-build.py``,
-   ``requirements.txt``, ``scaffold/model-considerations.md``, and Sphinx-Needs
-   skills are absent.
-
-.. vc:: Generic seeds bind required placeholders and relative skill links
-   :id: VC_GEN_PROFILE_GENERIC_SEEDS_1
-   :status: approved
-   :verifies: REQ_GEN_PROFILE_GENERIC_SEEDS
-
-   Inspecting every file in ``profiles/generic/seeds/`` confirms single-line
-   format, project-root-relative path placeholders, and role-scoped
-   ``{skills relpath}`` links resolving under ``<jarvis-actors-folder>/skills/``.
-
 .. vc:: Generic Role Cards, seeds, and Contracts omit Sphinx-Needs obligations
-   :id: VC_GEN_PROFILE_GENERIC_PACKAGE_2
+   :id: VC_GEN_PROFILE_GENERIC_PACKAGE_ROLE_CARDS
    :status: approved
    :verifies: REQ_GEN_PROFILE_GENERIC_NO_SDD
 

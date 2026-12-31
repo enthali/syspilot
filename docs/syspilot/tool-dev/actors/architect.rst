@@ -18,7 +18,7 @@ User Story
    locally correct.
 
 .. ac:: Change fits the product architecture
-   :id: AC_TD_ARCHITECT_1
+   :id: AC_TD_ARCHITECT_CHANGE_FITS
    :status: approved
    :validates: US_TD_ARCHITECT
 
@@ -44,7 +44,7 @@ Requirements
    prescribed actor workflow.
 
 .. vc:: Architect establishes a coherent specification
-   :id: VC_TD_ARCHITECT_1
+   :id: VC_TD_ARCHITECT_ESTABLISHES_COHERENT
    :status: approved
    :verifies: REQ_TD_ARCHITECT
 
@@ -52,7 +52,7 @@ Requirements
    applicability and first responsibility to Architect.
 
 .. vc:: Architecture evidence resolves intent into realization
-   :id: VC_TD_ARCHITECT_2
+   :id: VC_TD_ARCHITECT_ARCHITECTURE_EVIDENCE
    :status: approved
    :verifies: REQ_TD_ARCHITECT
 

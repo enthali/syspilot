@@ -22,7 +22,7 @@ Contract Responsibility Handling
    communication; the brief notification gap is accepted.
 
 .. vc:: Handoff refers to an already committed consistent state
-   :id: VC_TD_CONTRACT_HANDLING_1
+   :id: VC_TD_CONTRACT_HANDLING_COMMITTED_STATE
    :status: approved
    :verifies: REQ_TD_CONTRACT_HANDLING
 
@@ -32,7 +32,7 @@ Contract Responsibility Handling
    when it owns no Goal), with a ``User`` check requested in chat.
 
 .. vc:: Consultation returns advice without state transfer
-   :id: VC_TD_CONTRACT_HANDLING_3
+   :id: VC_TD_CONTRACT_HANDLING_CONSULT_NO_TRANSFER
    :status: approved
    :verifies: REQ_TD_CONTRACT_HANDLING
 
@@ -40,7 +40,7 @@ Contract Responsibility Handling
    versioned artifacts, using Kernel SEND/RESPOND rather than a new transport.
 
 .. vc:: An unprogressable Contract escalates an actionable blocker
-   :id: VC_TD_CONTRACT_HANDLING_4
+   :id: VC_TD_CONTRACT_HANDLING_UNPROGRESSABLE_ESCALATES
    :status: approved
    :verifies: REQ_TD_CONTRACT_HANDLING
 
@@ -48,7 +48,7 @@ Contract Responsibility Handling
    escalation transfer no responsibility.
 
 .. vc:: Handoff communication leaves detail in the Contract
-   :id: VC_TD_CONTRACT_HANDLING_5
+   :id: VC_TD_CONTRACT_HANDLING_HANDOFF_COMMUNICATION
    :status: approved
    :verifies: REQ_TD_CONTRACT_HANDLING
 
@@ -56,7 +56,7 @@ Contract Responsibility Handling
    or owner instructions; the last log line and open rows carry outcome and work.
 
 .. vc:: Handoff policy accepts the notification gap
-   :id: VC_TD_CONTRACT_HANDLING_6
+   :id: VC_TD_CONTRACT_HANDLING_HANDOFF_POLICY
    :status: approved
    :verifies: REQ_TD_CONTRACT_HANDLING
 
@@ -75,7 +75,7 @@ Contract Responsibility Handling
    as ``Current responsibility``.
 
 .. vc:: Receiver refreshes context and verifies committed authority
-   :id: VC_TD_CONTRACT_HANDLING_2
+   :id: VC_TD_CONTRACT_HANDLING_RECEIVER_REFRESHES
    :status: approved
    :verifies: REQ_TD_CONTRACT_HANDLING_ACK
 

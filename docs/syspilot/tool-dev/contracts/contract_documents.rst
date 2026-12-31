@@ -25,7 +25,7 @@ User Story
    version control preserves how that state evolved.
 
 .. ac:: Participants can determine the valid process state
-   :id: AC_TD_CONTRACT_DOCUMENTS_1
+   :id: AC_TD_CONTRACT_DOCUMENTS_PARTICIPANTS_DETERMINE
    :status: approved
    :validates: US_TD_CONTRACT_DOCUMENTS
 
@@ -55,7 +55,7 @@ Contract Structure & Two-Part Rules
    as the compactness reference.
 
 .. vc:: Contract method distinguishes shared Intent from accountable Goals
-   :id: VC_TD_CONTRACT_DOCUMENTS_1
+   :id: VC_TD_CONTRACT_DOCUMENTS_METHOD_DISTINGUISHES
    :status: approved
    :verifies: REQ_TD_CONTRACT_DOCUMENTS
 
@@ -80,55 +80,8 @@ Contract Structure & Two-Part Rules
    states (``open``, ``done @ <sha>``, ``checked @ <sha>``, ``reopened``,
    ``n/a``) defined once in ``contract-documents.md``.
 
-.. req:: Contract Closure Requires Checked Active Goals
-   :id: REQ_TD_CONTRACT_HANDOFF_AND_CLOSURE
-   :status: approved
-   :implements: US_TD_CONTRACT_DOCUMENTS
-   :realized_by: profiles/tool-dev/contracts/contract-documents.md
-
-   A Contract shall close only once all active checker Goals are
-   ``checked @ <sha>`` and any terminal administrative closure Goal
-   (``Checked by: —``) is ``done @ <sha>``.
-
-.. req:: Contract Goals Reopen On Scope Widening
-   :id: REQ_TD_CONTRACT_SCOPE_REOPEN
-   :status: approved
-   :implements: US_TD_CONTRACT_DOCUMENTS
-   :realized_by: profiles/tool-dev/contracts/contract-documents.md
-
-   When Contract scope widens, affected Goals shall be set to ``reopened``
-   before further work proceeds on those Goals.
-
-.. req:: Contract Owner Hands Off Directly To Checker
-   :id: REQ_TD_CONTRACT_CHECKER_HANDOFF
-   :status: approved
-   :implements: US_TD_CONTRACT_DOCUMENTS
-   :realized_by: profiles/tool-dev/contracts/contract-documents.md
-
-   After setting a Goal to ``done @ <sha>``, the ``Owner`` shall hand off
-   directly to ``Checked by`` (and request ``User`` checks in chat with the
-   Contract open).
-
-.. vc:: Scope widening reopens affected Goals
-   :id: VC_TD_CONTRACT_GOALS_3
-   :status: approved
-   :verifies: REQ_TD_CONTRACT_SCOPE_REOPEN
-
-   When a Contract's scope widens, each affected previously completed or
-   checked Goal transitions to ``reopened`` with its reason recorded.
-
-.. vc:: Goal completion hands off directly to Checked by
-   :id: VC_TD_CONTRACT_GOALS_4
-   :status: approved
-   :verifies: REQ_TD_CONTRACT_CHECKER_HANDOFF
-
-   After marking a Goal ``done @ <sha>``, the ``Owner`` hands off directly to
-   the Goal's ``Checked by`` Actor (even when ``Checked by`` owns no Goal),
-   requesting ``User`` checks in chat with the Contract open when
-   ``Checked by`` is ``User``.
-
 .. vc:: Goals table enforces single ownership and asymmetric status authority
-   :id: VC_TD_CONTRACT_GOALS_1
+   :id: VC_TD_CONTRACT_GOALS_SINGLE_OWNERSHIP
    :status: approved
    :verifies: REQ_TD_CONTRACT_GOALS
 
@@ -142,14 +95,61 @@ Contract Structure & Two-Part Rules
    ``checked @ <sha>``, and ``Checked by`` or a blocked downstream actor may
    set ``reopened`` with a recorded reason.
 
+.. req:: Contract Closure Requires Checked Active Goals
+   :id: REQ_TD_CONTRACT_HANDOFF_AND_CLOSURE
+   :status: approved
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :realized_by: profiles/tool-dev/contracts/contract-documents.md
+
+   A Contract shall close only once all active checker Goals are
+   ``checked @ <sha>`` and any terminal administrative closure Goal
+   (``Checked by: —``) is ``done @ <sha>``.
+
 .. vc:: Closure requires all active Goals checked and closure evidence
-   :id: VC_TD_CONTRACT_GOALS_2
+   :id: VC_TD_CONTRACT_GOALS_CLOSURE_GATE
    :status: approved
    :verifies: REQ_TD_CONTRACT_HANDOFF_AND_CLOSURE
 
    Closure requires every non-``n/a`` Goal with an assigned checker to be
    ``checked @ <sha>`` and any terminal administrative closure Goal
    (``Checked by: —``) to be ``done @ <sha>`` with recorded closure evidence.
+
+.. req:: Contract Goals Reopen On Scope Widening
+   :id: REQ_TD_CONTRACT_SCOPE_REOPEN
+   :status: approved
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :realized_by: profiles/tool-dev/contracts/contract-documents.md
+
+   When Contract scope widens, affected Goals shall be set to ``reopened``
+   before further work proceeds on those Goals.
+
+.. vc:: Scope widening reopens affected Goals
+   :id: VC_TD_CONTRACT_GOALS_SCOPE_WIDENING
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_SCOPE_REOPEN
+
+   When a Contract's scope widens, each affected previously completed or
+   checked Goal transitions to ``reopened`` with its reason recorded.
+
+.. req:: Contract Owner Hands Off Directly To Checker
+   :id: REQ_TD_CONTRACT_CHECKER_HANDOFF
+   :status: approved
+   :implements: US_TD_CONTRACT_DOCUMENTS
+   :realized_by: profiles/tool-dev/contracts/contract-documents.md
+
+   After setting a Goal to ``done @ <sha>``, the ``Owner`` shall hand off
+   directly to ``Checked by`` (and request ``User`` checks in chat with the
+   Contract open).
+
+.. vc:: Goal completion hands off directly to Checked by
+   :id: VC_TD_CONTRACT_GOALS_GOAL_COMPLETION
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_CHECKER_HANDOFF
+
+   After marking a Goal ``done @ <sha>``, the ``Owner`` hands off directly to
+   the Goal's ``Checked by`` Actor (even when ``Checked by`` owns no Goal),
+   requesting ``User`` checks in chat with the Contract open when
+   ``Checked by`` is ``User``.
 
 .. req:: Contract Current State, Records And Handover Log
    :id: REQ_TD_CONTRACT_STATE
@@ -166,7 +166,7 @@ Contract Structure & Two-Part Rules
    five rounds before escalating to ``Project Manager`` and ``User``).
 
 .. vc:: Contract state replaces stale fields, retains resolved findings, and bounds append-only history
-   :id: VC_TD_CONTRACT_STATE_1
+   :id: VC_TD_CONTRACT_STATE_REPLACES_STALE
    :status: approved
    :verifies: REQ_TD_CONTRACT_STATE
 
@@ -195,7 +195,7 @@ Contract Structure & Two-Part Rules
    Contracts single-document and Jarvis instructions untouched.
 
 .. vc:: Multi-instance Contract templates link Part 1 and omit duplicated prose
-   :id: VC_TD_CONTRACT_TWO_PART_1
+   :id: VC_TD_CONTRACT_TWO_PART_MULTI_INSTANCE
    :status: approved
    :verifies: REQ_TD_CONTRACT_TWO_PART
 
@@ -208,7 +208,7 @@ Contract Structure & Two-Part Rules
    ``**Assigned crew:**`` and ``## Resources`` in execution Contracts.
 
 .. vc:: Compacted instruction and Contracts preserve invariants and leave Jarvis files untouched
-   :id: VC_TD_CONTRACT_TWO_PART_2
+   :id: VC_TD_CONTRACT_TWO_PART_COMPACTED_INSTRUCTION
    :status: approved
    :verifies: REQ_TD_CONTRACT_TWO_PART
 
@@ -239,7 +239,7 @@ Model Considerations Contract
    for the domain terms and exact template wording.
 
 .. vc:: Model Considerations separates refresh Intent from Decision and Agent files
-   :id: VC_TD_MODEL_CONSIDERATIONS_1
+   :id: VC_TD_MODEL_CONSIDERATIONS_SEPARATES_REFRESH
    :status: approved
    :verifies: REQ_TD_MODEL_CONSIDERATIONS
 

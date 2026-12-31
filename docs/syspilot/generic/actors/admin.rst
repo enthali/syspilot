@@ -16,7 +16,7 @@ User Story
    failures and infrastructure claims have one accountable owner.
 
 .. ac:: Tool and infrastructure trouble has an accountable owner
-   :id: AC_GEN_ADMIN_1
+   :id: AC_GEN_ADMIN_INFRASTRUCTURE_OWNERSHIP
    :status: approved
    :validates: US_GEN_ADMIN
 
@@ -40,6 +40,14 @@ Requirements
    infrastructure (root ``Admin`` owns repo-wide infrastructure, crews, and
    Resource Mutex pool; ``Admin@<crew>`` owns worktree-scoped tooling).
 
+.. vc:: Admin owns tool and infrastructure state with evidence
+   :id: VC_GEN_ADMIN_INFRASTRUCTURE_EVIDENCE
+   :status: approved
+   :verifies: REQ_GEN_ADMIN
+
+   Infrastructure evidence identifies affected tooling, actions, and direct
+   observations from that infrastructure rather than indirect inference.
+
 .. req:: Admin Release Workflow And Gate Execution
    :id: REQ_GEN_ADMIN_RELEASE
    :status: approved
@@ -54,6 +62,23 @@ Requirements
    ``Technical Writer``, verification with ``Quality``, gate content/scope/
    closure with ``Project Manager``, and code checks with ``Developer``.
 
+.. vc:: Admin provides remote workflow evidence
+   :id: VC_GEN_ADMIN_REMOTE_WORKFLOW
+   :status: approved
+   :verifies: REQ_GEN_ADMIN_RELEASE
+
+   A release relying on remote runs records Admin's workflow/preflight
+   comparison, last successful run, and stale-evidence conditions.
+
+.. vc:: Admin executes release preflight, archiving, and publication while preserving gate authority
+   :id: VC_GEN_ADMIN_EXECUTES_RELEASE
+   :status: approved
+   :verifies: REQ_GEN_ADMIN_RELEASE
+
+   Release evidence assigns inventory, version, archiving, revalidation,
+   preflight, publication, and workflow wiring to Admin while preserving PM
+   scope/gate/closure, Quality review, Technical Writer notes, and User checks.
+
 .. req:: Admin Model Considerations And Setup Continuation
    :id: REQ_GEN_ADMIN_SETUP_MODELS
    :status: approved
@@ -66,36 +91,11 @@ Requirements
    solely after refreshing context/role/Bootstrap records, verifying the
    committed handover, and committing its acknowledgement.
 
-.. vc:: Admin owns tool and infrastructure state with evidence
-   :id: VC_GEN_ADMIN_1
-   :status: approved
-   :verifies: REQ_GEN_ADMIN
-
-   Infrastructure evidence identifies affected tooling, actions, and direct
-   observations from that infrastructure rather than indirect inference.
-
-.. vc:: Admin provides remote workflow evidence
-   :id: VC_GEN_ADMIN_2
-   :status: approved
-   :verifies: REQ_GEN_ADMIN_RELEASE
-
-   A release relying on remote runs records Admin's workflow/preflight
-   comparison, last successful run, and stale-evidence conditions.
-
 .. vc:: Admin acknowledges Setup in the transferred record
-   :id: VC_GEN_ADMIN_3
+   :id: VC_GEN_ADMIN_SETUP_ACKNOWLEDGEMENT
    :status: approved
    :verifies: REQ_GEN_ADMIN_SETUP_MODELS
 
    The role card requires refreshing context, role, and Bootstrap record,
    verifying the committed handover, Decision Records, and Admin Setup record,
    and committing acknowledgement before Stage 2 execution.
-
-.. vc:: Admin executes release preflight, archiving, and publication while preserving gate authority
-   :id: VC_GEN_ADMIN_4
-   :status: approved
-   :verifies: REQ_GEN_ADMIN_RELEASE
-
-   Release evidence assigns inventory, version, archiving, revalidation,
-   preflight, publication, and workflow wiring to Admin while preserving PM
-   scope/gate/closure, Quality review, Technical Writer notes, and User checks.

@@ -19,7 +19,7 @@ User Story
    irreversible step.
 
 .. ac:: Stakeholder can assess a publication from its Contract
-   :id: AC_TD_RELEASE_CONTRACT_1
+   :id: AC_TD_RELEASE_CONTRACT_STAKEHOLDER_ASSESS
    :status: approved
    :validates: US_TD_RELEASE_CONTRACT
 
@@ -30,7 +30,7 @@ User Story
    publication evidence to the objective of the release.
 
 .. ac:: A release completes on local evidence with its limits stated
-   :id: AC_TD_RELEASE_CONTRACT_2
+   :id: AC_TD_RELEASE_CONTRACT_LOCAL_EVIDENCE_LIMITS
    :status: approved
    :validates: US_TD_RELEASE_CONTRACT
 
@@ -43,7 +43,7 @@ User Story
    requires a recorded revalidation before the tag.
 
 .. ac:: Release, notes, and documentation state one version
-   :id: AC_TD_RELEASE_CONTRACT_3
+   :id: AC_TD_RELEASE_CONTRACT_NOTES_DOCUMENTATION
    :status: approved
    :validates: US_TD_RELEASE_CONTRACT
 
@@ -54,7 +54,7 @@ User Story
    does not force a new preflight while any change to other paths does.
 
 .. ac:: A published release leaves a clean tree
-   :id: AC_TD_RELEASE_CONTRACT_4
+   :id: AC_TD_RELEASE_CONTRACT_CLEAN_PUBLISHED_TREE
    :status: approved
    :validates: US_TD_RELEASE_CONTRACT
 
@@ -86,6 +86,40 @@ Release Contract Rules
    ``profiles/tool-dev/contracts/release.md`` is the single source for full
    template wording and table layouts.
 
+.. vc:: Release initialization establishes an authorized Contract
+   :id: VC_TD_RELEASE_CONTRACT_INITIALIZATION_ESTABLISHES
+   :status: approved
+   :verifies: REQ_TD_RELEASE_CONTRACT
+
+   The registered Contract initializes the record at the stated path with
+   ``**Assigned crew:**``, ``## Resources``, ``Admin@<crew>`` as first receiver
+   after the User checks ``Release start``, and Project Manager as Contract and
+   closure owner.
+
+.. vc:: Release mode requires a reachable User
+   :id: VC_TD_RELEASE_CONTRACT_REACHABLE_USER
+   :status: approved
+   :verifies: REQ_TD_RELEASE_CONTRACT
+
+   The template offers complete autonomous/user-guided rules and no unattended
+   mode; publication evidence shows the User reachable.
+
+.. vc:: Release start request opens the governing Contract
+   :id: VC_TD_RELEASE_CONTRACT_START_REQUEST
+   :status: approved
+   :verifies: REQ_TD_RELEASE_CONTRACT
+
+   Project Manager opens the Contract in the User's editor in the same step
+   that requests the User's Release start check.
+
+.. vc:: Release work starts only with the User release gate
+   :id: VC_TD_RELEASE_CONTRACT_USER_RELEASE_GATE
+   :status: approved
+   :verifies: REQ_TD_RELEASE_CONTRACT
+
+   Every release start path requires the User's ``checked @ <sha>`` on
+   ``Release start``; this does not authorize push or publication.
+
 .. req:: Release Contract Intent, Goals And Escalation
    :id: REQ_TD_RELEASE_GOALS
    :status: approved
@@ -103,42 +137,8 @@ Release Contract Rules
    Release-Contract scope immediately block and escalate to abort for a Change
    Contract.
 
-.. vc:: Release initialization establishes an authorized Contract
-   :id: VC_TD_RELEASE_CONTRACT_1
-   :status: approved
-   :verifies: REQ_TD_RELEASE_CONTRACT
-
-   The registered Contract initializes the record at the stated path with
-   ``**Assigned crew:**``, ``## Resources``, ``Admin@<crew>`` as first receiver
-   after the User checks ``Release start``, and Project Manager as Contract and
-   closure owner.
-
-.. vc:: Release mode requires a reachable User
-   :id: VC_TD_RELEASE_CONTRACT_2
-   :status: approved
-   :verifies: REQ_TD_RELEASE_CONTRACT
-
-   The template offers complete autonomous/user-guided rules and no unattended
-   mode; publication evidence shows the User reachable.
-
-.. vc:: Release start request opens the governing Contract
-   :id: VC_TD_RELEASE_CONTRACT_4
-   :status: approved
-   :verifies: REQ_TD_RELEASE_CONTRACT
-
-   Project Manager opens the Contract in the User's editor in the same step
-   that requests the User's Release start check.
-
-.. vc:: Release work starts only with the User release gate
-   :id: VC_TD_RELEASE_CONTRACT_5
-   :status: approved
-   :verifies: REQ_TD_RELEASE_CONTRACT
-
-   Every release start path requires the User's ``checked @ <sha>`` on
-   ``Release start``; this does not authorize push or publication.
-
 .. vc:: Release artifact ownership has a single statement
-   :id: VC_TD_RELEASE_CONTRACT_3
+   :id: VC_TD_RELEASE_CONTRACT_ARTIFACT_OWNERSHIP
    :status: approved
    :verifies: REQ_TD_RELEASE_GOALS
 
@@ -165,7 +165,7 @@ Release Contract Rules
    Manager`` retains scope and open-Change inclusion authority.
 
 .. vc:: Release inventory has a disposition for every included Change
-   :id: VC_TD_RELEASE_INVENTORY_1
+   :id: VC_TD_RELEASE_INVENTORY_DISPOSITION_INCLUDED
    :status: approved
    :verifies: REQ_TD_RELEASE_INVENTORY
 
@@ -174,7 +174,7 @@ Release Contract Rules
    Example sync row is complete or reasoned not applicable.
 
 .. vc:: Release archives Change records before verification
-   :id: VC_TD_RELEASE_INVENTORY_2
+   :id: VC_TD_RELEASE_INVENTORY_ARCHIVES_CHANGE
    :status: approved
    :verifies: REQ_TD_RELEASE_INVENTORY
 
@@ -182,7 +182,7 @@ Release Contract Rules
    no included record remains flat, and a move after P fails the record rule.
 
 .. vc:: Release notes cover only user-facing Changes while inventory archives all
-   :id: VC_TD_RELEASE_INVENTORY_3
+   :id: VC_TD_RELEASE_INVENTORY_NOTES_COVER
    :status: approved
    :verifies: REQ_TD_RELEASE_INVENTORY
 
@@ -206,7 +206,7 @@ Release Contract Rules
    platform/publication limits.
 
 .. vc:: Preflight evidence covers the exact committed candidate
-   :id: VC_TD_RELEASE_PREFLIGHT_1
+   :id: VC_TD_RELEASE_PREFLIGHT_EVIDENCE_COVERS
    :status: approved
    :verifies: REQ_TD_RELEASE_PREFLIGHT
 
@@ -214,7 +214,7 @@ Release Contract Rules
    content and archive moves are final.
 
 .. vc:: Preflight evidence states its platform and publication limits
-   :id: VC_TD_RELEASE_PREFLIGHT_2
+   :id: VC_TD_RELEASE_PREFLIGHT_EVIDENCE_STATES
    :status: approved
    :verifies: REQ_TD_RELEASE_PREFLIGHT
 
@@ -239,7 +239,7 @@ Release Contract Rules
    build-tool versions as the next comparison baseline.
 
 .. vc:: Revalidation is conditional on observable staleness
-   :id: VC_TD_RELEASE_REVALIDATION_1
+   :id: VC_TD_RELEASE_REVALIDATION_CONDITIONAL_OBSERVABLE
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -248,7 +248,7 @@ Release Contract Rules
    are recorded as fired; no unconditional extra run is required.
 
 .. vc:: Revalidation paths cover project workflow inputs
-   :id: VC_TD_RELEASE_REVALIDATION_2
+   :id: VC_TD_RELEASE_REVALIDATION_PATHS_COVER
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -256,7 +256,7 @@ Release Contract Rules
    paths used to assess whether previous evidence is still applicable.
 
 .. vc:: Revalidation evidence is recorded by Admin and reviewed by Quality
-   :id: VC_TD_RELEASE_REVALIDATION_3
+   :id: VC_TD_RELEASE_REVALIDATION_EVIDENCE_RECORDED
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -265,7 +265,7 @@ Release Contract Rules
    verification.
 
 .. vc:: Revalidation branch push has explicit User authorization
-   :id: VC_TD_RELEASE_REVALIDATION_4
+   :id: VC_TD_RELEASE_REVALIDATION_BRANCH_PUSH
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -273,7 +273,7 @@ Release Contract Rules
    authorization naming that run.
 
 .. vc:: Successful tag runs establish the next comparison baseline
-   :id: VC_TD_RELEASE_REVALIDATION_5
+   :id: VC_TD_RELEASE_REVALIDATION_NEXT_BASELINE
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -296,7 +296,7 @@ Release Contract Rules
    (``REQ_TD_RELEASE_AUTHORIZATION``).
 
 .. vc:: Manual record review gates publication on evidence-only changes
-   :id: VC_TD_RELEASE_RECORD_REVIEW_1
+   :id: VC_TD_RELEASE_RECORD_REVIEW_MANUAL_GATES
    :status: approved
    :verifies: REQ_TD_RELEASE_RECORD_REVIEW
 
@@ -306,7 +306,7 @@ Release Contract Rules
    edits or a second changed path block reuse of preflight.
 
 .. vc:: Record isolation supports reuse of preflight evidence
-   :id: VC_TD_RELEASE_RECORD_REVIEW_2
+   :id: VC_TD_RELEASE_RECORD_REVIEW_ISOLATION_SUPPORTS
    :status: approved
    :verifies: REQ_TD_RELEASE_RECORD_REVIEW
 
@@ -326,7 +326,7 @@ Release Contract Rules
    local-only checks, runner-first execution, and no-tag-move remediation.
 
 .. vc:: Tagged state already contains the reviewed publication authorization
-   :id: VC_TD_RELEASE_AUTHORIZATION_1
+   :id: VC_TD_RELEASE_AUTHORIZATION_TAGGED_STATE
    :status: approved
    :verifies: REQ_TD_RELEASE_AUTHORIZATION
 
@@ -352,7 +352,7 @@ Release Contract Rules
    (typically 1–2 commits) without moving the tag.
 
 .. vc:: Publication follows verification on the authorized release commit
-   :id: VC_TD_RELEASE_PUBLICATION_1
+   :id: VC_TD_RELEASE_PUBLICATION_FOLLOWS_VERIFICATION
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION
 
@@ -364,7 +364,7 @@ Release Contract Rules
    proceed and ``No findings`` are required independently of the diff review.
 
 .. vc:: Post-tag evidence does not retroactively change the tagged state
-   :id: VC_TD_RELEASE_PUBLICATION_2
+   :id: VC_TD_RELEASE_PUBLICATION_POST_TAG_EVIDENCE
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION
 
@@ -373,7 +373,7 @@ Release Contract Rules
    it does not move the tag.
 
 .. vc:: Publication pushes the release branch before the release tag
-   :id: VC_TD_RELEASE_PUBLICATION_4
+   :id: VC_TD_RELEASE_PUBLICATION_PUSHES_BRANCH
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION
 
@@ -381,7 +381,7 @@ Release Contract Rules
    release commit ``R`` and is pushed afterwards.
 
 .. vc:: Publication confirms the configured target
-   :id: VC_TD_RELEASE_PUBLICATION_5
+   :id: VC_TD_RELEASE_PUBLICATION_CONFIRMS_CONFIGURED
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION
 
@@ -437,7 +437,7 @@ Release Contract Rules
    moving or deleting the tag.
 
 .. vc:: Post-tag workflow failure requires escalation
-   :id: VC_TD_RELEASE_PUBLICATION_3
+   :id: VC_TD_RELEASE_PUBLICATION_POST_TAG_WORKFLOW
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION_FAILURE
 
@@ -457,7 +457,7 @@ Release Contract Rules
    statistics and releasing held crew and ``release-slot`` locks.
 
 .. vc:: Release closure has complete terminal evidence
-   :id: VC_TD_RELEASE_CLOSURE_1
+   :id: VC_TD_RELEASE_CLOSURE_COMPLETE_TERMINAL
    :status: approved
    :verifies: REQ_TD_RELEASE_CLOSURE
 
@@ -523,7 +523,7 @@ Release Version Consistency
    of the check are project choices.
 
 .. vc:: Release version agrees in tag, notes, and documentation
-   :id: VC_TD_RELEASE_VERSION_1
+   :id: VC_TD_RELEASE_VERSION_TAG_NOTES_DOCS
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 
@@ -531,7 +531,7 @@ Release Version Consistency
    and version metadata. A mismatch prevents a successful Version Goal.
 
 .. vc:: The project identifies its release version evidence
-   :id: VC_TD_RELEASE_VERSION_2
+   :id: VC_TD_RELEASE_VERSION_PROJECT_IDENTIFIES
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 
@@ -539,14 +539,14 @@ Release Version Consistency
    independently of the installed Syspilot baseline and ontology schema.
 
 .. vc:: Preflight records the project's version check on P
-   :id: VC_TD_RELEASE_VERSION_3
+   :id: VC_TD_RELEASE_VERSION_PREFLIGHT_CHECK
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 
    Preflight names the version check and its result on the recorded P.
 
 .. vc:: Release notes identify the reviewed version
-   :id: VC_TD_RELEASE_VERSION_4
+   :id: VC_TD_RELEASE_VERSION_NOTES_IDENTIFY
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 
@@ -554,7 +554,7 @@ Release Version Consistency
    same version recorded in the Version Goal.
 
 .. vc:: Version evidence has independent review
-   :id: VC_TD_RELEASE_VERSION_5
+   :id: VC_TD_RELEASE_VERSION_INDEPENDENT_REVIEW
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 

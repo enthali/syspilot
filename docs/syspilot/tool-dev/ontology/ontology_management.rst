@@ -25,7 +25,7 @@ User Story
    ontology change.
 
 .. ac:: A Contract-owned ontology decision is safely realized
-   :id: AC_TD_ONTOLOGY_MANAGEMENT_1
+   :id: AC_TD_ONTOLOGY_MANAGEMENT_CONTRACT_OWNED
    :status: approved
    :validates: US_TD_ONTOLOGY_MANAGEMENT
 
@@ -52,7 +52,7 @@ Requirements
    leave ownership and governance to Contracts.
 
 .. vc:: Ontology guidance matches the current schema
-   :id: VC_TD_ONTOLOGY_SCHEMA_1
+   :id: VC_TD_ONTOLOGY_SCHEMA_GUIDANCE_SYNC
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_SCHEMA
 
@@ -61,7 +61,7 @@ Requirements
    removed types, obsolete actors and absent fields are not taught.
 
 .. vc:: Ontology guidance leaves governance with Contracts
-   :id: VC_TD_ONTOLOGY_SCHEMA_2
+   :id: VC_TD_ONTOLOGY_SCHEMA_CONTRACT_GOVERNANCE
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_SCHEMA
 
@@ -84,7 +84,7 @@ Requirements
    explicit Contract scope.
 
 .. vc:: Contract-owned ontology edits preserve unrelated configuration
-   :id: VC_TD_ONTOLOGY_EDITING_1
+   :id: VC_TD_ONTOLOGY_EDITING_CONTRACT_OWNED
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_EDITING
 
@@ -92,7 +92,7 @@ Requirements
    surfaces and preserves unrelated ontology content and Setup's install-only-when-absent behavior.
 
 .. vc:: Ontology editing records governance in the Contract
-   :id: VC_TD_ONTOLOGY_EDITING_2
+   :id: VC_TD_ONTOLOGY_EDITING_RECORDS_GOVERNANCE
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_EDITING
 
@@ -100,7 +100,7 @@ Requirements
    evidence in the applicable Contract, with no separate CR or migration gate.
 
 .. vc:: Ontology editing requires strict validation
-   :id: VC_TD_ONTOLOGY_EDITING_3
+   :id: VC_TD_ONTOLOGY_EDITING_REQUIRES_STRICT
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_EDITING
 
@@ -108,7 +108,7 @@ Requirements
    completion.
 
 .. vc:: Post-Setup ontology establishment needs explicit scope
-   :id: VC_TD_ONTOLOGY_EDITING_4
+   :id: VC_TD_ONTOLOGY_EDITING_EXPLICIT_SCOPE
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_EDITING
 
@@ -130,7 +130,7 @@ Requirements
    ``.syspilot/`` holds installation/runtime state, not the ontology.
 
 .. vc:: Syspilot binds its ontology in the specification tree
-   :id: VC_TD_ONTOLOGY_LOCATION_1
+   :id: VC_TD_ONTOLOGY_LOCATION_SPEC_TREE
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_LOCATION
 
@@ -139,7 +139,7 @@ Requirements
    ``.syspilot/ontology.toml`` or ``docs/ontology-reference.md``.
 
 .. vc:: The tracked ontology page follows the ontology
-   :id: VC_TD_ONTOLOGY_LOCATION_2
+   :id: VC_TD_ONTOLOGY_LOCATION_TRACKED_PAGE
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_LOCATION
 
@@ -149,7 +149,7 @@ Requirements
    unchanged; ``docs/conf.py`` contains no hook that writes it.
 
 .. vc:: The link diagram matches the ontology and the graph
-   :id: VC_TD_ONTOLOGY_LOCATION_3
+   :id: VC_TD_ONTOLOGY_LOCATION_LINK_DIAGRAM
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_LOCATION
 
@@ -174,7 +174,7 @@ Requirements
    obligations from Setup.
 
 .. vc:: A model lacking a mandatory link fails the strict build
-   :id: VC_TD_ONTOLOGY_LINK_OBLIGATIONS_1
+   :id: VC_TD_ONTOLOGY_LINK_OBLIGATIONS_MODEL_LACKING
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_LINK_OBLIGATIONS
 
@@ -186,7 +186,7 @@ Requirements
    build with zero warnings.
 
 .. vc:: Existing intended builds satisfy the obligations
-   :id: VC_TD_ONTOLOGY_LINK_OBLIGATIONS_2
+   :id: VC_TD_ONTOLOGY_LINK_OBLIGATIONS_INTENDED_BUILDS
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_LINK_OBLIGATIONS
 

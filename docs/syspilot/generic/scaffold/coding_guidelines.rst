@@ -17,7 +17,7 @@ its installed copy.
    code or tests, and zero Needs markup or Syspilot-specific references.
 
 .. vc:: Guidelines page is visible, owned and citable
-   :id: VC_GEN_CODING_GUIDELINES_1
+   :id: VC_GEN_CODING_GUIDELINES_PAGE_VISIBLE
    :status: approved
    :verifies: REQ_GEN_CODING_GUIDELINES
 
@@ -26,42 +26,10 @@ its installed copy.
    number.
 
 .. vc:: Guidelines page is copyable without Syspilot content
-   :id: VC_GEN_CODING_GUIDELINES_2
+   :id: VC_GEN_CODING_GUIDELINES_PAGE_COPYABLE
    :status: approved
    :verifies: REQ_GEN_CODING_GUIDELINES
 
    Inspecting ``profiles/generic/scaffold/coding-guidelines.md`` confirms zero
    Needs markup or Syspilot-specific references; Setup keeps pre-existing pages
    unchanged.
-
-.. vc:: Quality records an independent current judgment
-   :id: VC_GEN_QUALITY_1
-   :status: approved
-   :verifies: REQ_GEN_QUALITY
-
-   A completed review records an independent ``proceed`` or ``blocked``
-   judgment with only currently open issues, each naming correction and owner.
-
-.. vc:: Quality records both required review methods
-   :id: VC_GEN_QUALITY_2
-   :status: approved
-   :verifies: REQ_GEN_QUALITY
-
-   For impacted objects, review records horizontal coverage and relationship
-   analyses with scope, evidence, findings, and limits.
-
-.. vc:: Quality reviews existing verification before executing checks
-   :id: VC_GEN_QUALITY_3
-   :status: approved
-   :verifies: REQ_GEN_QUALITY
-
-   Recorded commands/results back the judgment; any check Quality runs itself
-   states why existing evidence was insufficient.
-
-.. vc:: Quality findings cite the applicable guideline
-   :id: VC_GEN_QUALITY_4
-   :status: approved
-   :verifies: REQ_GEN_QUALITY
-
-   Findings resting on coding guidelines name the rule number and deviation;
-   clean reviews show zero unresolved guideline deviations.

@@ -16,6 +16,23 @@ Contract Responsibility Handling
 
    Single-writer consistency outranks uninterrupted notification.
 
+.. vc:: Handoff refers to an already committed consistent state
+   :id: VC_GEN_CONTRACT_HANDLING_COMMITTED_STATE
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_HANDLING
+
+   A completed ``HANDOFF`` message names only the Contract path and commit,
+   and that commit already holds status, evidence, owned work, and next
+   ``Current responsibility`` as one consistent state.
+
+.. vc:: Handoff policy accepts the notification gap
+   :id: VC_GEN_CONTRACT_HANDLING_HANDOFF_POLICY
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_HANDLING
+
+   The instruction states explicitly that committed single-writer consistency
+   outranks uninterrupted notification without permitting a second writer.
+
 .. req:: Concise Factual Contract Messages
    :id: REQ_GEN_CONTRACT_HANDLING_STYLE
    :status: approved
@@ -24,6 +41,14 @@ Contract Responsibility Handling
 
    Contract handover notes and messages shall remain short and factual, leaving
    outcome in the last log line and remaining work in open Goals.
+
+.. vc:: Handoff communication leaves detail in the Contract
+   :id: VC_GEN_CONTRACT_HANDLING_HANDOFF_COMMUNICATION
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_HANDLING_STYLE
+
+   Notes and messages stay short and factual without repeating evidence or
+   owner instructions; outcome sits in the last log line and work in open rows.
 
 .. req:: Receiver Refresh And Handoff Verification Gate
    :id: REQ_GEN_CONTRACT_HANDLING_ACK
@@ -37,7 +62,7 @@ Contract Responsibility Handling
    as ``Current responsibility``.
 
 .. vc:: Receiver refreshes context and verifies committed authority
-   :id: VC_GEN_CONTRACT_HANDLING_2
+   :id: VC_GEN_CONTRACT_HANDLING_RECEIVER_REFRESHES
    :status: approved
    :verifies: REQ_GEN_CONTRACT_HANDLING_ACK
 
@@ -114,6 +139,14 @@ Contract Responsibility Handling
    or versioned artifacts, actors shall use ``CONSULT`` / ``CONSULTRESPOND``
    via Kernel ``SEND`` / ``RESPOND``.
 
+.. vc:: Consultation returns advice without state transfer
+   :id: VC_GEN_CONTRACT_HANDLING_CONSULT_NO_TRANSFER
+   :status: approved
+   :verifies: REQ_GEN_CONTRACT_HANDLING_CONSULT
+
+   A consultation returns advice via Kernel ``SEND``/``RESPOND`` without
+   modifying ``Current responsibility``, Contract files, or versioned artifacts.
+
 .. req:: Actionable Blocker Escalation
    :id: REQ_GEN_CONTRACT_HANDLING_BLOCKER
    :status: approved
@@ -123,43 +156,10 @@ Contract Responsibility Handling
    When no included owner can progress a Contract, actors shall record an
    actionable blocker and escalate without transferring responsibility.
 
-.. vc:: Handoff refers to an already committed consistent state
-   :id: VC_GEN_CONTRACT_HANDLING_1
-   :status: approved
-   :verifies: REQ_GEN_CONTRACT_HANDLING
-
-   A completed ``HANDOFF`` message names only the Contract path and commit,
-   and that commit already holds status, evidence, owned work, and next
-   ``Current responsibility`` as one consistent state.
-
-.. vc:: Consultation returns advice without state transfer
-   :id: VC_GEN_CONTRACT_HANDLING_3
-   :status: approved
-   :verifies: REQ_GEN_CONTRACT_HANDLING_CONSULT
-
-   A consultation returns advice via Kernel ``SEND``/``RESPOND`` without
-   modifying ``Current responsibility``, Contract files, or versioned artifacts.
-
 .. vc:: An unprogressable Contract escalates an actionable blocker
-   :id: VC_GEN_CONTRACT_HANDLING_4
+   :id: VC_GEN_CONTRACT_HANDLING_UNPROGRESSABLE_ESCALATES
    :status: approved
    :verifies: REQ_GEN_CONTRACT_HANDLING_BLOCKER
 
    A blocked Contract states the needed action and escalation; questions and
    escalations leave ``Current responsibility`` unchanged.
-
-.. vc:: Handoff communication leaves detail in the Contract
-   :id: VC_GEN_CONTRACT_HANDLING_5
-   :status: approved
-   :verifies: REQ_GEN_CONTRACT_HANDLING_STYLE
-
-   Notes and messages stay short and factual without repeating evidence or
-   owner instructions; outcome sits in the last log line and work in open rows.
-
-.. vc:: Handoff policy accepts the notification gap
-   :id: VC_GEN_CONTRACT_HANDLING_6
-   :status: approved
-   :verifies: REQ_GEN_CONTRACT_HANDLING
-
-   The instruction states explicitly that committed single-writer consistency
-   outranks uninterrupted notification without permitting a second writer.

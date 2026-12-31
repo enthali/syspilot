@@ -19,7 +19,7 @@ Retrospective
    does not duplicate them inline.
 
 .. vc:: Tool Development Retro skill defines one-round single-crew and multi-crew Retro rules
-   :id: VC_TD_PROFILE_TOOL_DEV_RETRO_1
+   :id: VC_TD_PROFILE_TOOL_DEV_RETRO_DISPATCH_RULES
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_RETRO
 

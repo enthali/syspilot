@@ -18,7 +18,7 @@ User Story
    to its requirements.
 
 .. ac:: Implementation realizes the specification
-   :id: AC_TD_DEVELOPER_1
+   :id: AC_TD_DEVELOPER_IMPLEMENTATION_REALIZES
    :status: approved
    :validates: US_TD_DEVELOPER
 
@@ -46,7 +46,7 @@ Requirements
    improvements to the responsible owner.
 
 .. vc:: Developer provides a verified realization
-   :id: VC_TD_DEVELOPER_1
+   :id: VC_TD_DEVELOPER_VERIFIED_REALIZATION
    :status: approved
    :verifies: REQ_TD_DEVELOPER
 
@@ -56,7 +56,7 @@ Requirements
    machine-checkable surface changed.
 
 .. vc:: Developer surfaces decisions outside implementation authority
-   :id: VC_TD_DEVELOPER_2
+   :id: VC_TD_DEVELOPER_SURFACES_DECISIONS
    :status: approved
    :verifies: REQ_TD_DEVELOPER
 
@@ -64,7 +64,7 @@ Requirements
    simpler alternatives and material improvements with the responsible owner.
 
 .. vc:: Developer follows the coding guidelines
-   :id: VC_TD_DEVELOPER_3
+   :id: VC_TD_DEVELOPER_FOLLOWS_CODING
    :status: approved
    :verifies: REQ_TD_DEVELOPER
 

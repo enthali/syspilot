@@ -17,7 +17,7 @@ User Story
    before the irreversible step.
 
 .. ac:: Stakeholder can assess a publication from its Contract
-   :id: AC_RELEASE_CONTRACT_1
+   :id: AC_RELEASE_CONTRACT_STAKEHOLDER_ASSESS
    :status: approved
    :validates: US_RELEASE_CONTRACT
 
@@ -26,7 +26,7 @@ User Story
    judgment, and publication evidence trace cleanly to the release objective.
 
 .. ac:: A release completes on local evidence with its limits stated
-   :id: AC_RELEASE_CONTRACT_2
+   :id: AC_RELEASE_CONTRACT_LOCAL_EVIDENCE_LIMITS
    :status: approved
    :validates: US_RELEASE_CONTRACT
 
@@ -36,7 +36,7 @@ User Story
    tagging.
 
 .. ac:: Release, notes, and documentation state one version
-   :id: AC_RELEASE_CONTRACT_3
+   :id: AC_RELEASE_CONTRACT_NOTES_DOCUMENTATION
    :status: approved
    :validates: US_RELEASE_CONTRACT
 
@@ -45,7 +45,7 @@ User Story
    agree (and record-only preflight edits leave preflight valid).
 
 .. ac:: A published release leaves a clean tree
-   :id: AC_RELEASE_CONTRACT_4
+   :id: AC_RELEASE_CONTRACT_CLEAN_PUBLISHED_TREE
    :status: approved
    :validates: US_RELEASE_CONTRACT
 
@@ -72,6 +72,16 @@ Release Contract Rules
    header, ``## Intent``, ``## Records``, and 11-Goal table structure; this
    requirement does not duplicate them inline.
 
+.. vc:: Release initialization establishes an authorized Contract
+   :id: VC_RELEASE_CONTRACT_INITIALIZATION_ESTABLISHES
+   :status: approved
+   :verifies: REQ_RELEASE_CONTRACT
+
+   The registered Contract initializes on ``release/v{version}`` with
+   ``**Assigned crew:**``, ``## Resources``, ``Admin@<crew>`` as first
+   receiver after ``Release start``, and ``Project Manager`` owning the
+   Contract and closure.
+
 .. req:: Release Scope And Gate Ownership
    :id: REQ_RELEASE_CONTRACT_OWNERSHIP
    :status: approved
@@ -79,6 +89,14 @@ Release Contract Rules
 
    In every Release Contract, ``Project Manager`` shall own scope, open-Change
    inclusion, and release-gate content.
+
+.. vc:: Release scope and gate content belong to Project Manager
+   :id: VC_RELEASE_CONTRACT_SCOPE_GATE
+   :status: approved
+   :verifies: REQ_RELEASE_CONTRACT_OWNERSHIP
+
+   Inspecting Part 2 confirms ``Project Manager`` owns Release scope,
+   open-Change inclusion, and release-gate content.
 
 .. req:: Release Notes And User Docs Ownership
    :id: REQ_RELEASE_CONTRACT_DOCS_OWNER
@@ -88,12 +106,28 @@ Release Contract Rules
    In every Release Contract, ``Technical Writer`` shall own release notes and
    user-facing documentation.
 
+.. vc:: Release notes and user docs belong to Technical Writer
+   :id: VC_RELEASE_CONTRACT_DOCS_OWNER_NOTES_USER
+   :status: approved
+   :verifies: REQ_RELEASE_CONTRACT_DOCS_OWNER
+
+   Inspecting Part 2 confirms ``Technical Writer`` owns ``Release notes`` and
+   ``Documentation``.
+
 .. req:: Release User Authorization Gates
    :id: REQ_RELEASE_CONTRACT_USER_GATES
    :status: approved
    :implements: US_RELEASE_CONTRACT
 
    In every Release Contract, ``User`` alone shall check ``Release start``
+   (preparation only) and ``Release notes`` (publication authorization).
+
+.. vc:: User alone checks Release start and Release notes gates
+   :id: VC_RELEASE_CONTRACT_USER_START_NOTES_GATES
+   :status: approved
+   :verifies: REQ_RELEASE_CONTRACT_USER_GATES
+
+   Inspecting Part 2 confirms ``User`` alone checks ``Release start``
    (preparation only) and ``Release notes`` (publication authorization).
 
 .. req:: Release Profile Toolchain Independence
@@ -103,6 +137,14 @@ Release Contract Rules
 
    Profile release commands and publication targets shall remain
    project-specific, with ``generic`` requiring no ``tool-dev`` toolchain.
+
+.. vc:: Generic Release stays independent of tool-dev toolchain
+   :id: VC_RELEASE_CONTRACT_GENERIC_BOUNDARY_NO_TOOLCHAIN
+   :status: approved
+   :verifies: REQ_RELEASE_CONTRACT_GENERIC_BOUNDARY
+
+   Inspecting ``profiles/generic/contracts/release.md`` confirms zero required
+   ``tool-dev`` commands or Sphinx-Needs tools.
 
 .. req:: Release Operation Mode And Start Gate
    :id: REQ_RELEASE_CONTRACT_GATE
@@ -114,6 +156,30 @@ Release Contract Rules
    ``Release start`` as ``checked @ <sha>`` with the Contract opened in the
    User's editor.
 
+.. vc:: Release mode requires a reachable User
+   :id: VC_RELEASE_CONTRACT_REACHABLE_USER
+   :status: approved
+   :verifies: REQ_RELEASE_CONTRACT_GATE
+
+   The template defines complete ``autonomous``/``user-guided`` rules with no
+   ``unattended`` mode, and publication evidence records the User reachable.
+
+.. vc:: Release start request opens the governing Contract
+   :id: VC_RELEASE_CONTRACT_START_REQUEST
+   :status: approved
+   :verifies: REQ_RELEASE_CONTRACT_GATE
+
+   ``Project Manager`` opens the Release Contract in the User's editor in the
+   same step requesting ``Release start``.
+
+.. vc:: Release work starts only with the User release gate
+   :id: VC_RELEASE_CONTRACT_USER_RELEASE_GATE
+   :status: approved
+   :verifies: REQ_RELEASE_CONTRACT_GATE
+
+   Every release start path requires ``User``'s ``checked @ <sha>`` on
+   ``Release start`` without authorizing push or publication.
+
 .. req:: Release Scope And Defect Escalation
    :id: REQ_RELEASE_CONTRACT_DEFECTS
    :status: approved
@@ -124,74 +190,8 @@ Release Contract Rules
    ``Project Manager`` to abort the release for remediation via a Change
    Contract (applying max-5 rounds only to Release-Contract artifacts).
 
-.. vc:: Release initialization establishes an authorized Contract
-   :id: VC_RELEASE_CONTRACT_1
-   :status: approved
-   :verifies: REQ_RELEASE_CONTRACT
-
-   The registered Contract initializes on ``release/v{version}`` with
-   ``**Assigned crew:**``, ``## Resources``, ``Admin@<crew>`` as first
-   receiver after ``Release start``, and ``Project Manager`` owning the
-   Contract and closure.
-
-.. vc:: Release mode requires a reachable User
-   :id: VC_RELEASE_CONTRACT_2
-   :status: approved
-   :verifies: REQ_RELEASE_CONTRACT_GATE
-
-   The template defines complete ``autonomous``/``user-guided`` rules with no
-   ``unattended`` mode, and publication evidence records the User reachable.
-
-.. vc:: Release start request opens the governing Contract
-   :id: VC_RELEASE_CONTRACT_4
-   :status: approved
-   :verifies: REQ_RELEASE_CONTRACT_GATE
-
-   ``Project Manager`` opens the Release Contract in the User's editor in the
-   same step requesting ``Release start``.
-
-.. vc:: Release work starts only with the User release gate
-   :id: VC_RELEASE_CONTRACT_5
-   :status: approved
-   :verifies: REQ_RELEASE_CONTRACT_GATE
-
-   Every release start path requires ``User``'s ``checked @ <sha>`` on
-   ``Release start`` without authorizing push or publication.
-
-.. vc:: Release scope and gate content belong to Project Manager
-   :id: VC_RELEASE_CONTRACT_3
-   :status: approved
-   :verifies: REQ_RELEASE_CONTRACT_OWNERSHIP
-
-   Inspecting Part 2 confirms ``Project Manager`` owns Release scope,
-   open-Change inclusion, and release-gate content.
-
-.. vc:: Release notes and user docs belong to Technical Writer
-   :id: VC_RELEASE_CONTRACT_DOCS_OWNER_1
-   :status: approved
-   :verifies: REQ_RELEASE_CONTRACT_DOCS_OWNER
-
-   Inspecting Part 2 confirms ``Technical Writer`` owns ``Release notes`` and
-   ``Documentation``.
-
-.. vc:: User alone checks Release start and Release notes gates
-   :id: VC_RELEASE_CONTRACT_USER_GATES_1
-   :status: approved
-   :verifies: REQ_RELEASE_CONTRACT_USER_GATES
-
-   Inspecting Part 2 confirms ``User`` alone checks ``Release start``
-   (preparation only) and ``Release notes`` (publication authorization).
-
-.. vc:: Generic Release stays independent of tool-dev toolchain
-   :id: VC_RELEASE_CONTRACT_GENERIC_BOUNDARY_1
-   :status: approved
-   :verifies: REQ_RELEASE_CONTRACT_GENERIC_BOUNDARY
-
-   Inspecting ``profiles/generic/contracts/release.md`` confirms zero required
-   ``tool-dev`` commands or Sphinx-Needs tools.
-
 .. vc:: Out-of-scope product defects abort Release remediation immediately
-   :id: VC_RELEASE_CONTRACT_DEFECTS_1
+   :id: VC_RELEASE_CONTRACT_DEFECTS_OUT_SCOPE
    :status: approved
    :verifies: REQ_RELEASE_CONTRACT_DEFECTS
 
@@ -210,6 +210,14 @@ Release Contract Rules
    verifying its ``Example Sync`` Goal (or legacy row) checked or reasoned
    ``n/a``.
 
+.. vc:: Release inventory has a disposition for every included Change
+   :id: VC_RELEASE_INVENTORY_DISPOSITION_INCLUDED
+   :status: approved
+   :verifies: REQ_RELEASE_INVENTORY
+
+   Every included Change is closed or User-approved while open, with
+   ``Example Sync`` checked or reasoned ``n/a`` (or legacy equivalent).
+
 .. req:: Release Notes Scope To User-Facing Changes
    :id: REQ_RELEASE_INVENTORY_NOTES_SCOPE
    :status: approved
@@ -218,6 +226,15 @@ Release Contract Rules
    ``### Change Inventory`` shall classify each included Change as user-facing,
    Process Change, or internal, with release notes and Quality coverage checks
    covering only user-facing Changes in integration order.
+
+.. vc:: Release notes cover only user-facing Changes while inventory archives all
+   :id: VC_RELEASE_INVENTORY_NOTES_COVER
+   :status: approved
+   :verifies: REQ_RELEASE_INVENTORY_NOTES_SCOPE
+
+   Templates classify all three Change kinds in ``Change Inventory``, archive
+   all under ``docs/changes/v{version}/``, and scope release notes and Quality
+   coverage checks to user-facing entries only.
 
 .. req:: Release Change Archive Move
    :id: REQ_RELEASE_INVENTORY_ARCHIVE
@@ -230,30 +247,13 @@ Release Contract Rules
    internal relative links or leaving shipped Contracts flat in
    ``docs/changes/``.
 
-.. vc:: Release inventory has a disposition for every included Change
-   :id: VC_RELEASE_INVENTORY_1
-   :status: approved
-   :verifies: REQ_RELEASE_INVENTORY
-
-   Every included Change is closed or User-approved while open, with
-   ``Example Sync`` checked or reasoned ``n/a`` (or legacy equivalent).
-
 .. vc:: Release archives Change records before verification
-   :id: VC_RELEASE_INVENTORY_2
+   :id: VC_RELEASE_INVENTORY_ARCHIVES_CHANGE
    :status: approved
    :verifies: REQ_RELEASE_INVENTORY_ARCHIVE
 
    Git history confirms content-unchanged moves into
    ``docs/changes/v{version}/`` prior to ``P`` with none left flat.
-
-.. vc:: Release notes cover only user-facing Changes while inventory archives all
-   :id: VC_RELEASE_INVENTORY_3
-   :status: approved
-   :verifies: REQ_RELEASE_INVENTORY_NOTES_SCOPE
-
-   Templates classify all three Change kinds in ``Change Inventory``, archive
-   all under ``docs/changes/v{version}/``, and scope release notes and Quality
-   coverage checks to user-facing entries only.
 
 .. req:: Release Local Preflight
    :id: REQ_RELEASE_PREFLIGHT
@@ -270,7 +270,7 @@ Release Contract Rules
    version check; Generic uses project-defined checks.
 
 .. vc:: Preflight evidence covers the exact committed candidate
-   :id: VC_RELEASE_PREFLIGHT_1
+   :id: VC_RELEASE_PREFLIGHT_EVIDENCE_COVERS
    :status: approved
    :verifies: REQ_RELEASE_PREFLIGHT
 
@@ -278,7 +278,7 @@ Release Contract Rules
    all release content and archive moves are committed.
 
 .. vc:: Preflight evidence states its platform and publication limits
-   :id: VC_RELEASE_PREFLIGHT_2
+   :id: VC_RELEASE_PREFLIGHT_EVIDENCE_STATES
    :status: approved
    :verifies: REQ_RELEASE_PREFLIGHT
 
@@ -296,6 +296,22 @@ Release Contract Rules
    then a validation-only workflow run on a pushed branch of ``P`` shall be
    required after recording separate prior User authorization naming that run.
 
+.. vc:: Revalidation is conditional on observable staleness
+   :id: VC_RELEASE_REVALIDATION_CONDITIONAL_OBSERVABLE
+   :status: approved
+   :verifies: REQ_RELEASE_REVALIDATION
+
+   Trigger rows cite the last successful run plus path/environment checks
+   (both fired when no prior tag run exists) with no unconditional extra run.
+
+.. vc:: Revalidation branch push has explicit User authorization
+   :id: VC_RELEASE_REVALIDATION_BRANCH_PUSH
+   :status: approved
+   :verifies: REQ_RELEASE_REVALIDATION
+
+   Before pushing a validation-only branch, the record holds User's explicit
+   authorization naming that run.
+
 .. req:: Release Revalidation Evidence
    :id: REQ_RELEASE_REVALIDATION_EVIDENCE
    :status: approved
@@ -304,6 +320,21 @@ Release Contract Rules
    When assessing release revalidation, ``Admin`` shall record workflow facts,
    project trigger paths, an environment-change statement, and fired triggers
    for ``Quality`` review in ``Release verification``.
+
+.. vc:: Revalidation paths cover project workflow inputs
+   :id: VC_RELEASE_REVALIDATION_PATHS_COVER
+   :status: approved
+   :verifies: REQ_RELEASE_REVALIDATION_EVIDENCE
+
+   Recorded paths cover the adopting project's workflow and protected inputs.
+
+.. vc:: Revalidation evidence is recorded by Admin and reviewed by Quality
+   :id: VC_RELEASE_REVALIDATION_EVIDENCE_RECORDED
+   :status: approved
+   :verifies: REQ_RELEASE_REVALIDATION_EVIDENCE
+
+   Admin records facts, path list, environment statement, and fired triggers,
+   and Quality reviews sufficiency in ``Release verification``.
 
 .. req:: Release Successful Tag Baseline
    :id: REQ_RELEASE_REVALIDATION_BASELINE
@@ -314,39 +345,8 @@ Release Contract Rules
    runner image, and resolved build-tool versions as the next release's
    environment-comparison baseline.
 
-.. vc:: Revalidation is conditional on observable staleness
-   :id: VC_RELEASE_REVALIDATION_1
-   :status: approved
-   :verifies: REQ_RELEASE_REVALIDATION
-
-   Trigger rows cite the last successful run plus path/environment checks
-   (both fired when no prior tag run exists) with no unconditional extra run.
-
-.. vc:: Revalidation paths cover project workflow inputs
-   :id: VC_RELEASE_REVALIDATION_2
-   :status: approved
-   :verifies: REQ_RELEASE_REVALIDATION_EVIDENCE
-
-   Recorded paths cover the adopting project's workflow and protected inputs.
-
-.. vc:: Revalidation evidence is recorded by Admin and reviewed by Quality
-   :id: VC_RELEASE_REVALIDATION_3
-   :status: approved
-   :verifies: REQ_RELEASE_REVALIDATION_EVIDENCE
-
-   Admin records facts, path list, environment statement, and fired triggers,
-   and Quality reviews sufficiency in ``Release verification``.
-
-.. vc:: Revalidation branch push has explicit User authorization
-   :id: VC_RELEASE_REVALIDATION_4
-   :status: approved
-   :verifies: REQ_RELEASE_REVALIDATION
-
-   Before pushing a validation-only branch, the record holds User's explicit
-   authorization naming that run.
-
 .. vc:: Successful tag runs establish the next comparison baseline
-   :id: VC_RELEASE_REVALIDATION_5
+   :id: VC_RELEASE_REVALIDATION_NEXT_BASELINE
    :status: approved
    :verifies: REQ_RELEASE_REVALIDATION_BASELINE
 
@@ -371,7 +371,7 @@ Release Contract Rules
    preflight reuse.
 
 .. vc:: Manual record review gates publication on evidence-only changes
-   :id: VC_RELEASE_RECORD_REVIEW_1
+   :id: VC_RELEASE_RECORD_REVIEW_MANUAL_GATES
    :status: approved
    :verifies: REQ_RELEASE_RECORD_REVIEW
 
@@ -381,7 +381,7 @@ Release Contract Rules
    or second path blocks reuse.
 
 .. vc:: Record isolation supports reuse of preflight evidence
-   :id: VC_RELEASE_RECORD_REVIEW_2
+   :id: VC_RELEASE_RECORD_REVIEW_ISOLATION_SUPPORTS
    :status: approved
    :verifies: REQ_RELEASE_RECORD_REVIEW
 
@@ -402,7 +402,7 @@ Release Contract Rules
    triggered validation-only run.
 
 .. vc:: Tagged state already contains the reviewed publication authorization
-   :id: VC_RELEASE_AUTHORIZATION_1
+   :id: VC_RELEASE_AUTHORIZATION_TAGGED_STATE
    :status: approved
    :verifies: REQ_RELEASE_AUTHORIZATION
 
@@ -424,6 +424,15 @@ Release Contract Rules
    reviews (``REQ_RELEASE_RECORD_REVIEW``), and the User-checked
    ``Release notes`` publication authorization.
 
+.. vc:: Publication follows verification on the authorized release commit
+   :id: VC_RELEASE_PUBLICATION_FOLLOWS_VERIFICATION
+   :status: approved
+   :verifies: REQ_RELEASE_PUBLICATION
+
+   Missing/failed preflight, required validation-only run, User-checked
+   ``Release notes``, direct Quality ``proceed``/``No findings``, or either
+   full-diff review blocks both pushes.
+
 .. req:: Release Publication Branch And Tag Topology
    :id: REQ_RELEASE_PUBLICATION_TOPOLOGY
    :status: approved
@@ -437,7 +446,7 @@ Release Contract Rules
    lock.
 
 .. vc:: Publication pushes the release branch before the release tag
-   :id: VC_RELEASE_PUBLICATION_4
+   :id: VC_RELEASE_PUBLICATION_PUSHES_BRANCH
    :status: approved
    :verifies: REQ_RELEASE_PUBLICATION_TOPOLOGY
 
@@ -490,6 +499,15 @@ Release Contract Rules
    before any main-checkout mutation so crew Actors stay off the main
    checkout.
 
+.. vc:: Single-branch Publication transfers to root Admin
+   :id: VC_RELEASE_PUBLICATION_SINGLE_BRANCH_TRANSFERS_ROOT
+   :status: approved
+   :verifies: REQ_RELEASE_PUBLICATION_SINGLE_BRANCH
+
+   Independently of merge/push order, single-branch walkthroughs verify a
+   committed ``Admin@<crew> -> root Admin`` handoff before any main-checkout
+   mutation.
+
 .. req:: Single-Branch Dirty-Checkout Safeguard
    :id: REQ_RELEASE_PUBLICATION_DIRTY_CHECKOUT
    :status: approved
@@ -498,6 +516,15 @@ Release Contract Rules
    If the main checkout is dirty during single-branch ``Publication``, then
    root ``Admin`` shall stop with a concrete blocker without stashing or
    discarding existing changes.
+
+.. vc:: Dirty main checkout blocks single-branch Publication without stash or discard
+   :id: VC_RELEASE_PUBLICATION_DIRTY_CHECKOUT_BLOCKS
+   :status: approved
+   :verifies: REQ_RELEASE_PUBLICATION_DIRTY_CHECKOUT
+
+   Independently of merge/push order, a dirty main checkout during
+   single-branch ``Publication`` stops with a concrete blocker while leaving
+   existing changes unstashed and undiscarded.
 
 .. req:: Post-Tag Evidence Commit
    :id: REQ_RELEASE_PUBLICATION_POST_TAG
@@ -508,6 +535,22 @@ Release Contract Rules
    workflow run, outcome, target evidence) in a later record-only commit
    without moving the tag.
 
+.. vc:: Post-tag evidence does not retroactively change the tagged state
+   :id: VC_RELEASE_PUBLICATION_POST_TAG_EVIDENCE
+   :status: approved
+   :verifies: REQ_RELEASE_PUBLICATION_POST_TAG
+
+   A post-tag record-only commit records ``R``, tag, run, outcome, and target
+   evidence without moving the tag.
+
+.. vc:: Publication confirms the configured target
+   :id: VC_RELEASE_PUBLICATION_CONFIRMS_CONFIGURED
+   :status: approved
+   :verifies: REQ_RELEASE_PUBLICATION_POST_TAG
+
+   Recorded publication evidence matches the configured target and authorized
+   tag; validation-only runs do not count as publication evidence.
+
 .. req:: Post-Tag Failure Escalation
    :id: REQ_RELEASE_PUBLICATION_FAILURE
    :status: approved
@@ -517,56 +560,13 @@ Release Contract Rules
    stop publication and escalate to ``User`` with the tag left unmoved pending
    a User decision.
 
-.. vc:: Publication follows verification on the authorized release commit
-   :id: VC_RELEASE_PUBLICATION_1
-   :status: approved
-   :verifies: REQ_RELEASE_PUBLICATION
-
-   Missing/failed preflight, required validation-only run, User-checked
-   ``Release notes``, direct Quality ``proceed``/``No findings``, or either
-   full-diff review blocks both pushes.
-
-.. vc:: Post-tag evidence does not retroactively change the tagged state
-   :id: VC_RELEASE_PUBLICATION_2
-   :status: approved
-   :verifies: REQ_RELEASE_PUBLICATION_POST_TAG
-
-   A post-tag record-only commit records ``R``, tag, run, outcome, and target
-   evidence without moving the tag.
-
 .. vc:: Post-tag workflow failure requires escalation
-   :id: VC_RELEASE_PUBLICATION_3
+   :id: VC_RELEASE_PUBLICATION_POST_TAG_WORKFLOW
    :status: approved
    :verifies: REQ_RELEASE_PUBLICATION_FAILURE
 
    Failed post-tag runs (including partial publication) leave a blocker,
    escalation to User, and an unmoved tag absent a User decision.
-
-.. vc:: Single-branch Publication transfers to root Admin
-   :id: VC_RELEASE_PUBLICATION_SINGLE_BRANCH_1
-   :status: approved
-   :verifies: REQ_RELEASE_PUBLICATION_SINGLE_BRANCH
-
-   Independently of merge/push order, single-branch walkthroughs verify a
-   committed ``Admin@<crew> -> root Admin`` handoff before any main-checkout
-   mutation.
-
-.. vc:: Dirty main checkout blocks single-branch Publication without stash or discard
-   :id: VC_RELEASE_PUBLICATION_DIRTY_CHECKOUT_1
-   :status: approved
-   :verifies: REQ_RELEASE_PUBLICATION_DIRTY_CHECKOUT
-
-   Independently of merge/push order, a dirty main checkout during
-   single-branch ``Publication`` stops with a concrete blocker while leaving
-   existing changes unstashed and undiscarded.
-
-.. vc:: Publication confirms the configured target
-   :id: VC_RELEASE_PUBLICATION_5
-   :status: approved
-   :verifies: REQ_RELEASE_PUBLICATION_POST_TAG
-
-   Recorded publication evidence matches the configured target and authorized
-   tag; validation-only runs do not count as publication evidence.
 
 .. req:: Release Closure
    :id: REQ_RELEASE_CLOSURE
@@ -578,6 +578,14 @@ Release Contract Rules
    evidence is recorded, ``Project Manager`` shall complete ``Closure``
    (``Checked by: —``, ``done @ <sha>``), run contract statistics, and release
    crew and ``release-slot`` locks.
+
+.. vc:: Release closure has complete terminal evidence
+   :id: VC_RELEASE_CLOSURE_COMPLETE_TERMINAL
+   :status: approved
+   :verifies: REQ_RELEASE_CLOSURE
+
+   Closure Goal and Records prove terminal Goal states, publication outcome,
+   checkout statistics, and release of crew and ``release-slot`` locks.
 
 .. req:: Release Two-Branch Back-Merge
    :id: REQ_RELEASE_CLOSURE_BACKMERGE
@@ -592,7 +600,7 @@ Release Contract Rules
    history.
 
 .. vc:: Two-branch release back-merges release branch into integration branch
-   :id: VC_RELEASE_CLOSURE_BACKMERGE_1
+   :id: VC_RELEASE_CLOSURE_BACKMERGE_INTEGRATION_BRANCH
    :status: approved
    :verifies: REQ_RELEASE_CLOSURE_BACKMERGE
 
@@ -600,14 +608,6 @@ Release Contract Rules
    ``{release branch}`` back-merged into ``{integration branch}`` with a
    normal (two-parent) merge commit and both branches pushed; single-branch
    mode skips back-merge.
-
-.. vc:: Release closure has complete terminal evidence
-   :id: VC_RELEASE_CLOSURE_1
-   :status: approved
-   :verifies: REQ_RELEASE_CLOSURE
-
-   Closure Goal and Records prove terminal Goal states, publication outcome,
-   checkout statistics, and release of crew and ``release-slot`` locks.
 
 Release Version Consistency
 ---------------------------
@@ -625,7 +625,7 @@ Release Version Consistency
    Tag form, metadata source, and check implementation are project choices.
 
 .. vc:: Release version agrees in tag, notes, and documentation
-   :id: VC_RELEASE_VERSION_1
+   :id: VC_RELEASE_VERSION_TAG_NOTES_DOCS
    :status: approved
    :verifies: REQ_RELEASE_VERSION
 
@@ -633,7 +633,7 @@ Release Version Consistency
    any mismatch fails the ``Version`` Goal.
 
 .. vc:: The project identifies its release version evidence
-   :id: VC_RELEASE_VERSION_2
+   :id: VC_RELEASE_VERSION_PROJECT_IDENTIFIES
    :status: approved
    :verifies: REQ_RELEASE_VERSION
 
@@ -641,14 +641,14 @@ Release Version Consistency
    the Syspilot baseline and ontology schema.
 
 .. vc:: Preflight records the project's version check on P
-   :id: VC_RELEASE_VERSION_3
+   :id: VC_RELEASE_VERSION_PREFLIGHT_CHECK
    :status: approved
    :verifies: REQ_RELEASE_VERSION
 
    Preflight names the version check command and result on recorded ``P``.
 
 .. vc:: Release notes identify the reviewed version
-   :id: VC_RELEASE_VERSION_4
+   :id: VC_RELEASE_VERSION_NOTES_IDENTIFY
    :status: approved
    :verifies: REQ_RELEASE_VERSION
 
@@ -656,7 +656,7 @@ Release Version Consistency
    Goal version.
 
 .. vc:: Version evidence has independent review
-   :id: VC_RELEASE_VERSION_5
+   :id: VC_RELEASE_VERSION_INDEPENDENT_REVIEW
    :status: approved
    :verifies: REQ_RELEASE_VERSION
 
