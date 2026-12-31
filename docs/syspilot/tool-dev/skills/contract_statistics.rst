@@ -46,7 +46,8 @@ Requirements
    ``syspilot.contract-statistics`` shall read the local Copilot session store
    read-only and attribute usage to matching repository sessions (main
    checkout, active Git worktrees, and path-segment-bounded
-   ``<repo>.worktrees/<worktree>``, excluding unrelated siblings) within the
+   ``<repo>.worktrees/<worktree>``, excluding unrelated siblings, with symbolic
+   links in the stored session path resolved) within the
    Contract window (first committed User start gate across branches/renames to
    invocation time, or explicit start/end overrides).
 
@@ -85,6 +86,16 @@ Requirements
    all main-checkout and worktree Actor sessions (including ``<Role>@<worktree>``
    names) to the usage and activity tables and excludes all unrelated sibling
    sessions.
+
+.. vc:: Sessions stored under a symbolic link are found
+   :id: VC_TD_CONTRACT_STATISTICS_SKILL_SESSIONS_LINKED_PATH
+   :status: approved
+   :verifies: REQ_TD_CONTRACT_STATISTICS_SKILL
+
+   For a session store whose main-checkout and removed
+   ``<repo>.worktrees/<worktree>`` sessions name the repository through a
+   symbolic link, the skill attributes both sessions and still excludes
+   sessions of other directories.
 
 .. req:: Contract Statistics Crew Filter Precedence
    :id: REQ_TD_CONTRACT_STATISTICS_CREW_FILTER

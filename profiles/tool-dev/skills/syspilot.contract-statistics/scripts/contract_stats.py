@@ -5,6 +5,7 @@ Exits non-zero and writes nothing when the store is missing, the window start
 cannot be determined, or the window holds no usage.
 """
 import argparse
+import os
 import re
 import sqlite3
 import subprocess
@@ -200,7 +201,10 @@ def fmt_int(n):
 
 
 def norm_path(value):
-    return (value or "").lower().replace("/", "\\").rstrip("\\")
+    value = value or ""
+    if os.path.isabs(value):
+        value = os.path.realpath(value)
+    return value.lower().replace("/", "\\").rstrip("\\")
 
 
 def worktree_roots(repo):
