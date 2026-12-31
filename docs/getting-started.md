@@ -41,14 +41,15 @@ For `tool-dev`, the current stack also uses:
 
 - Python 3.13 or newer and `uv`;
 - Sphinx for the rendered information space; and
-- Sphinx-Needs 4.1.0 or newer for ontology-backed Needs and traceability.
+- Sphinx-Needs 7.0.0 or newer for installing the shipped modern ontology (`fields`/`links`) and traceability.
 
 Sphinx, Sphinx-Needs, and the project ontology are not installed automatically
 by an extension. For `tool-dev`, Admin Setup reuses suitable Python, `uv`, and
 Sphinx-Needs tools or asks before installing what is missing. When Admin Setup
-has to bind an ontology and the environment's Sphinx-Needs is older than 4.1.0,
-it records the version and stops with a blocker; an ontology your project
-already configures is left alone whatever the version. For `generic`, Python,
+has to install the shipped modern ontology and create its `needs_from_toml`
+binding and the environment's Sphinx-Needs is older than 7.0.0, it records the
+version and stops with upgrade guidance; an ontology your project already
+configures is left alone whatever the version. For `generic`, Python,
 `uv`, Sphinx-Needs, a `.venv`, and an ontology are not required.
 
 ## Install Syspilot Into Your Project
@@ -118,9 +119,11 @@ executes a `--dry-run` on the execution path. Admin commits a reviewable
 **Setup Plan** and asks you to check that committed plan once. The plan covers:
 
 - the required **project name** (proposing the target folder name);
-- under `tool-dev`, required **Python 3.13+, `uv`, and Sphinx-Needs 4.1.0+**
-  tooling and `.venv` / `Crew1/.venv` provisioning (or host tool install
-  authorization when missing);
+- under `tool-dev`, required **Python 3.13+, `uv`, and Sphinx-Needs**
+  (`7.0.0+` when installing the shipped modern `fields`/`links` ontology and
+  creating its binding; existing compatible configurations are preserved
+  without forced migration) tooling and `.venv` / `Crew1/.venv` provisioning (or
+  host tool install authorization when missing);
 - **branch topology** (defaulting to the detected trunk as release branch plus
   `development` as integration branch; new repositories start on `main`;
   single-branch mode requires your

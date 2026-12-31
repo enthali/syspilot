@@ -11,87 +11,63 @@ User Story
    :tags: actor, strategy, change
    :tracked_by: AREA_GENERIC
 
-   **As** a user directing syspilot,
-   **I want** a Project Manager to turn product intent into prioritized,
-   outcome-oriented work and retain responsibility for its approval and
-   closure,
-   **so that** the work stays aligned with user value without requiring me to
-   coordinate technical artifact owners.
+   As a user directing Syspilot, I want a Project Manager turning product
+   intent into prioritized, closable work, so that outcomes align with user
+   value without me coordinating technical owners.
 
 .. ac:: Product intent reaches a checkable outcome
-   :id: AC_GEN_PROJECT_MANAGER_1
+   :id: AC_GEN_PROJECT_MANAGER_PRODUCT_INTENT
    :status: approved
    :validates: US_GEN_PROJECT_MANAGER
 
-   Given the user agrees to pursue a product change,
-   When the change progresses through its included artifacts,
-   Then its intent, user decisions, validation disposition, and final outcome
-   remain explicit from initialization through closure.
+   Given an agreed product change, when it progresses through its included
+   artifacts, then intent, user decisions, validation disposition, and closure
+   outcome stay explicit end to end.
 
 Requirements
 ------------
 
-.. req:: Project Manager Role
+.. req:: Project Manager Role And Contract Governance
    :id: REQ_GEN_PROJECT_MANAGER
    :status: approved
    :implements: US_GEN_PROJECT_MANAGER
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/generic/actors/Project Manager.md
 
-   The Project Manager shall:
-
-   - own strategy, intake, and portfolio management;
-   - establish and prioritize outcome-oriented work with the user;
-   - own the intent, user-decision, and closure artifacts assigned by the
-     applicable process;
-   - initialize Change Contracts with ``Architect@<crew>`` as first receiver
-     and initialize Release Contracts with ``Admin@<crew>`` as first receiver
-     after the User checks ``Release start``. Retain Release process ownership,
-     scope and open-Change inclusion authority, and ``Closure``, leaving
-     ``Change inventory`` preparation and ``Version`` to Admin. Acquire and
-     hold the assigned crew lock (and
-     ``release-slot`` for Release) via the Jarvis Resource Mutex for the full
-     Contract, recording ``**Assigned crew:**`` and ``## Resources``, creating
-     feature/release branches inside the assigned crew worktree without
-     switching the main checkout off ``development`` / ``{integration branch}``,
-     and releasing locks after closure (crew Actors never acquire their own
-     crew lock);
-   - own what the release gate checks and publishes (preflight content, the
-     release run, and tag-authorization rules) as Release process owner, and
-     decide as mandatory consultee whether a change to a release workflow
-     definition or release gate is acceptable, while leaving workflow wiring to
-     Admin and independent review to Quality;
-   - own ``User Validation`` in Process Change and Migration: present the
-     verified outcome after receiving Quality's ``proceed`` judgment and
-     evidence directly, and record the User's direct decision. In a Change,
-     Quality owns ``User Validation`` in the assigned crew worktree. The
-     User checks the Goal in each case;
-   - receive Contract responsibility again for closure (including Release
-     closure: back-merge from ``main`` to ``development``, pushing both
-     branches, and running ``syspilot.contract-statistics`` at checkout); and
-   - operate as an agentless Jarvis actor through the default Copilot session,
-     without a dedicated syspilot agent or prompt file.
+   The agentless ``Project Manager`` actor shall own strategy, intake,
+   portfolio, intent, user-decision, and closure artifacts — initializing
+   Change Contracts to ``Architect@<crew>`` and Release Contracts to
+   ``Admin@<crew>`` (holding crew and ``release-slot`` locks for the full
+   Contract, keeping main checkout on ``{integration branch}``), running
+   ``syspilot.contract-statistics`` at closure, and releasing locks afterward.
 
 .. vc:: Project Manager governs intent and closure
-   :id: VC_GEN_PROJECT_MANAGER_1
+   :id: VC_GEN_PROJECT_MANAGER_GOVERNS_INTENT
    :status: approved
    :verifies: REQ_GEN_PROJECT_MANAGER
 
-   The role card and applicable Contracts assign strategy, intent,
-   initialization, Release scope and open-Change inclusion authority,
-   closure, and release-gate content
-   ownership and mandatory-consultee workflow-gate acceptance decisions to an
-   agentless Project Manager, with first handoff to Architect on Change and to
-   Admin on Release. Inventory preparation, version, and workflow wiring
-   remain Admin's, independent review
-   remains Quality's, and other technical artifacts remain with their owners.
+   Role card and Contracts assign strategy, intent, initialization, lock
+   management, closure, and statistics to an agentless PM handing Change to
+   Architect and Release to Admin.
+
+.. req:: Project Manager Release Gate And Validation Ownership
+   :id: REQ_GEN_PROJECT_MANAGER_RELEASE
+   :status: approved
+   :implements: US_GEN_PROJECT_MANAGER
+   :realized_by: profiles/generic/actors/Project Manager.md
+
+   ``Project Manager`` shall own Release scope/open-Change inclusion,
+   release-gate content, and mandatory-consultee workflow-gate acceptance
+   (leaving inventory/version/wiring to ``Admin`` and review to ``Quality``),
+   and present verified outcomes to ``User`` for ``User Validation`` in
+   Process Change and Migration after ``Quality``'s direct ``proceed``.
 
 .. vc:: Project Manager records decisions with direct provenance
-   :id: VC_GEN_PROJECT_MANAGER_2
+   :id: VC_GEN_PROJECT_MANAGER_RECORDS_DECISIONS
    :status: approved
-   :verifies: REQ_GEN_PROJECT_MANAGER
+   :verifies: REQ_GEN_PROJECT_MANAGER_RELEASE
 
-   In Process Change and Migration, Project Manager presents the verified
-   outcome after Quality's direct ``proceed`` judgment and evidence and
-   records the User's direct decision. In a Change, Quality presents the
-   outcome and the User checks the Goal in the assigned crew worktree.
+   Process Change and Migration show PM presenting verified outcomes after
+   Quality's direct ``proceed`` and recording direct User decisions; Changes
+   keep Quality owning ``User Validation`` in the crew worktree; Release keeps
+   PM on scope, gate content, and mandatory-consultee acceptance.

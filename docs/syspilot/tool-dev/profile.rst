@@ -16,8 +16,31 @@ User Story
    scaffold, and Actor-scoped analysis, statistics, and Retrospective skills
    so my team can run traceable Changes and Releases from day one.
 
+.. ac:: Setup creates usable Actors and a building documentation
+   :id: AC_TD_SETUP_USABLE_ACTORS_DOCS
+   :status: approved
+   :validates: US_TD_PROFILE_TOOL_DEV
+
+   Given a pristine project (possibly with pre-existing Actors), when Setup
+   completes, then root Actors (``Project Manager``, ``Research@Lab``,
+   ``Admin``) and ``Crew1`` (six ``Role@Crew1`` Actors) are created via Jarvis
+   with Resource Mutex declarations, pre-existing Actors stay unchanged, Actor
+   directories have worktree-aware ignore handling, starter ``context.md``
+   links resolve, and docs build with zero warnings and zero source-project
+   assets.
+
+.. ac:: Setup claims only what its Goal evidence shows
+   :id: AC_TD_SETUP_GOAL_EVIDENCE
+   :status: approved
+   :validates: US_TD_PROFILE_TOOL_DEV
+
+   Given incomplete Actor discovery or a warning in the Tool Development docs
+   build, when Admin checks baseline readiness, then the baseline remains
+   unverified, the Contract blocks with a named blocker, and no handoff to
+   ``Project Manager`` occurs.
+
 .. ac:: Tool Development profile supplies a complete self-contained SDD package
-   :id: AC_TD_PROFILE_TOOL_DEV_1
+   :id: AC_TD_PROFILE_TOOL_DEV_SDD_PACKAGE
    :status: approved
    :validates: US_TD_PROFILE_TOOL_DEV
 
@@ -25,15 +48,19 @@ User Story
    supplies ``profile.toml``, ``profile.md``, ``setup-admin.md``, 8 Role Cards
    in ``actors/``, 8 single-line memory seeds in ``seeds/``, 5 flat Contracts
    plus ``index.md`` in ``contracts/``, ``instructions/``, ``ontology/``,
-   ``scaffold/``, and 7 skills in ``skills/``
+   ``scaffold/``, and Actor-Skills in ``skills/``
    (``REQ_TD_PROFILE_TOOL_DEV_PACKAGE``,
    ``REQ_TD_PROFILE_TOOL_DEV_RETRO``,
+   ``REQ_TD_PARALLEL_INTEGRATION_SKILL``,
    ``REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``,
+   ``REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING``,
+   ``REQ_TD_NAMING_CONVENTIONS_SKILL``,
+   ``REQ_TD_ROOT_CAUSE_SKILL``,
    ``REQ_MODEL_CONSIDERATIONS``) with no remaining ``docs/Example */``
    directories in the repository.
 
 .. ac:: Tool Development profile includes a working Sphinx-Needs ontology
-   :id: AC_TD_PROFILE_TOOL_DEV_2
+   :id: AC_TD_PROFILE_TOOL_DEV_SPHINX_ONTOLOGY
    :status: approved
    :validates: US_TD_PROFILE_TOOL_DEV
 
@@ -42,21 +69,33 @@ User Story
    SDD ontology (including ``area``, ``design`` and ``details``) and ``ontology.md``
    renders cleanly under a strict Sphinx build with zero warnings.
 
-.. ac:: Tool Development profile scopes its six skills to the relevant roles
-   :id: AC_TD_PROFILE_TOOL_DEV_3
+.. ac:: Tool Development profile scopes its skills to the relevant roles
+   :id: AC_TD_PROFILE_TOOL_DEV_ROLE_SKILL_SCOPING
    :status: approved
    :validates: US_TD_PROFILE_TOOL_DEV
 
    Given a target project installed with ``tool-dev``, when skills are
    installed into ``<jarvis-actors-folder>/skills/``, then root
    ``Project Manager`` links
-   ``[syspilot.contract-statistics](../skills/syspilot.contract-statistics/SKILL.md)``
-   and ``[syspilot.retro](../skills/syspilot.retro/SKILL.md)``
-   (``REQ_TD_PROFILE_TOOL_DEV_RETRO``), ``Architect@<Crew>`` links
-   ``syspilot.impact-python``, ``syspilot.ontology``, ``syspilot.mece``, and
-   ``syspilot.trace`` via ``../../skills/<name>/SKILL.md``, ``Quality@<Crew>``
-   links ``syspilot.mece`` and ``syspilot.trace`` via
-   ``../../skills/<name>/SKILL.md``, and ``.github/skills/`` receives no
+   ``[syspilot.contract-statistics](../skills/syspilot.contract-statistics/SKILL.md)``,
+   ``[syspilot.retro](../skills/syspilot.retro/SKILL.md)``
+   (``REQ_TD_PROFILE_TOOL_DEV_RETRO``), and
+   ``[syspilot.parallel-change-integration](../skills/syspilot.parallel-change-integration/SKILL.md)``
+   (``REQ_TD_PARALLEL_INTEGRATION_SKILL``), and
+   ``[syspilot.root-cause](../skills/syspilot.root-cause/SKILL.md)``
+   (``REQ_TD_ROOT_CAUSE_SKILL``),
+   ``Architect@<Crew>`` links
+   ``syspilot.impact-python``, ``syspilot.ontology``, ``syspilot.mece``,
+   ``syspilot.trace``, ``syspilot.need-authoring``,
+   ``syspilot.naming-conventions``, and ``syspilot.root-cause`` via
+   ``../../skills/<name>/SKILL.md``, ``Developer@<Crew>`` links
+   ``syspilot.root-cause`` via ``../../skills/<name>/SKILL.md``, ``Quality@<Crew>``
+   links ``syspilot.mece``, ``syspilot.trace``, ``syspilot.need-authoring``,
+   and ``syspilot.naming-conventions``
+   (plus conditional optional ``syspilot.needs-check`` code-span reference)
+   via ``../../skills/<name>/SKILL.md`` for linked skills, ``Tester@<Crew>``
+   conditionally references optional ``syspilot.needs-check`` as a code span
+   (avoiding dead links when omitted), and ``.github/skills/`` receives no
    profile skills.
 
 Requirements
@@ -68,55 +107,22 @@ Requirements
    :implements: US_TD_PROFILE_TOOL_DEV
    :realized_by: profiles/tool-dev/profile.toml
 
-   ``profiles/tool-dev/`` shall be the default shipped Flight Profile for
-   Specification-Driven Development of software tools (prime examples: VS Code
-   extensions, CLI tools, libraries), replacing the former ``docs/Example
-   Actors/``, ``docs/Example Contracts/``, ``docs/Example Ontology/``, and
-   ``docs/Example Actor Memory Seeds/`` folders. It shall contain:
+   ``profiles/tool-dev/`` shall ship a self-contained Sphinx-Needs Flight
+   Profile containing ``profile.toml``, ``profile.md``, ``setup-admin.md``,
+   ``actors/`` (8 neutral role cards + ``index.md``), ``seeds/`` (8
+   single-line seeds + ``index.md`` with ``{skills relpath}`` Markdown links
+   for required skills and conditional code spans for optional
+   ``syspilot.needs-check``), ``contracts/`` (6 flat two-part Contracts +
+   ``index.md``), ``instructions/syspilot.contract-handling.instructions.md``,
+   ``scaffold/`` (``docs-build.py``, ``requirements.txt``,
+   ``coding-guidelines.md``), and ``skills/`` (Actor-Skills).
 
-   - ``profile.toml`` (``id = "tool-dev"``, ``title = "Tool Development"``,
-     ``entry = "setup-admin.md"``, ``card = "profile.md"``, and ``contracts``
-     listing its installable Contracts) and ``profile.md``
-     (Flight Profile Card describing intended use, prime examples,
-     Sphinx-Needs SDD method, roles, Contracts, skills including
-     ``syspilot.retro``, prerequisites, and boundaries);
-   - ``setup-admin.md`` realizing the Stage 2 Sphinx-Needs Admin Setup rules
-     and writing ``flight_profile = "tool-dev"`` into ``.syspilot/project.toml``;
-   - ``actors/`` with ``index.md`` and 8 neutral Role Cards (``Project
-     Manager``, ``Architect``, ``Developer``, ``Tester``, ``Technical
-     Writer``, ``Quality``, ``Research``, ``Admin``) carrying no Syspilot-only
-     paths or project names;
-   - ``seeds/`` with one single-line starter memory seed per Role Card plus
-     ``index.md``, using project-root-relative code spans
-     ``{role card path}``, ``{contract registry path}`` (Project Manager), and
-     ``{coding guidelines path}`` (Developer, Tester, Quality) for repository
-     files, plus ``context.md``-relative Markdown links
-     ``[<name>]({skills relpath}/<name>/SKILL.md)`` (``{skills relpath}`` =
-     ``../skills`` for root Actors and ``../../skills`` for crew Actors;
-     read-only references to shared ``<jarvis-actors-folder>/skills/``) for
-     profile skills (Project Manager: ``syspilot.contract-statistics``,
-     ``syspilot.retro``; Architect: ``syspilot.impact-python``,
-     ``syspilot.ontology``, ``syspilot.mece``, ``syspilot.trace``; Quality:
-     ``syspilot.mece``, ``syspilot.trace``);
-   - ``contracts/`` with ``index.md`` preamble and flat Contracts
-     (``contract-documents.md``, ``change.md``, ``release.md``,
-     ``process-change.md``, ``model-considerations.md`` per
-     ``REQ_MODEL_CONSIDERATIONS``, and ``update.md`` per
-     ``REQ_TD_PROFILE_TOOL_DEV_UPDATE``) using ``{integration branch}`` and
-     ``{release branch}`` placeholders in ``change.md`` and ``release.md``;
-   - ``instructions/syspilot.contract-handling.instructions.md``;
-   - ``scaffold/`` containing ``docs-build.py``, ``requirements.txt``, and
-     ``coding-guidelines.md``;
-   - ``skills/`` containing Python-script skills
-     ``syspilot.contract-statistics``, ``syspilot.impact-python``,
-     ``syspilot.ontology``, ``syspilot.mece``, ``syspilot.trace``, and the
-     optional ``syspilot.needs-check`` oracle
-     (``REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``) with working-directory root
-     resolution (``REQ_ACTOR_SKILLS_PLACEMENT``), plus Markdown-only
-     ``syspilot.retro`` (``REQ_TD_PROFILE_TOOL_DEV_RETRO``).
+   ``profiles/tool-dev/profile.toml`` and its sibling directories are the
+   single source for the exact file list; this requirement does not duplicate
+   role-by-role descriptions owned by the linked skill and role Requirements.
 
 .. vc:: Tool Development package layout, seeds, and neutral content are complete
-   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_1
+   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_LAYOUT_SEEDS
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_PACKAGE
 
@@ -124,20 +130,24 @@ Requirements
    ``contracts`` inventory), Flight Profile Card,
    ``setup-admin.md``, 8 neutral Role Cards, 8 single-line seeds with exact
    placeholder and skill-link bindings, the listed flat Contracts + ``index.md``,
-   instruction file, 3 scaffold files, and 7 skills per
+   instruction file, 3 scaffold files, and Actor-Skills in ``skills/`` per
    ``REQ_TD_PROFILE_TOOL_DEV_PACKAGE``; the former ``docs/Example */``
    directories are absent.
 
 .. vc:: Tool Development skills and seeds obey Actor-scoped placement
-   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_2
+   :id: VC_TD_PROFILE_TOOL_DEV_PACKAGE_SKILL_PLACEMENT
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_PACKAGE
 
-   ``profiles/tool-dev/setup-admin.md`` installs the 7 skills per
+   ``profiles/tool-dev/setup-admin.md`` installs the shipped skills per
    ``REQ_TD_PROFILE_TOOL_DEV_PACKAGE`` into
    ``<jarvis-actors-folder>/skills/<name>/``, installs zero profile skills into
    ``.github/skills/``, and renders role seeds with ``context.md``-relative
    Markdown links (``../skills/<name>/SKILL.md`` for root ``Project Manager``
-   and ``../../skills/<name>/SKILL.md`` for ``Architect@<Crew>`` and
-   ``Quality@<Crew>``) for Project Manager, Architect, and Quality only
-   (optional ``syspilot.needs-check`` is not linked in default starter seeds).
+   and ``../../skills/<name>/SKILL.md`` for ``Architect@<Crew>``,
+   ``Developer@<Crew>``, and ``Quality@<Crew>``) for required profile skills
+   only; optional
+   ``syspilot.needs-check`` is referenced conditionally as a code span in
+   ``Quality@<Crew>`` and ``Tester@<Crew>`` seeds (using
+   ``../../skills/<name>/SKILL.md``) so no dead Markdown link appears when
+   omitted.

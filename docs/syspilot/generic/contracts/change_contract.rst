@@ -11,272 +11,309 @@ User Story
    :tags: change, contract, traceability
    :tracked_by: AREA_GENERIC
 
-   **As** a stakeholder of a change to versioned source code or documentation,
-   **I want** every change to have a Change Contract that connects its intent,
-   owned artifacts, durable decisions, evidence, quality judgment, validation
-   disposition, and final outcome,
-   **so that** I can understand what the change achieves and trust that it is
-   complete without auditing the sequence of activities that produced it.
-
-   **Context:**
-
-   The Change Contract applies the generic Contract Document method to product
-   changes. It makes the persistent outcome of architecture, implementation,
-   testing, quality, and closure work inspectable while allowing each change to
-   include only the artifacts it needs.
+   As a stakeholder of a versioned change, I want each change governed by a
+   Change Contract linking intent, owned artifacts, decisions, evidence, and
+   closure, so that completeness is verifiable without auditing prior chats.
 
 .. ac:: Stakeholder can assess a completed change from its outcome
-   :id: AC_GEN_CHANGE_CONTRACT_1
+   :id: AC_GEN_CHANGE_CONTRACT_STAKEHOLDER_ASSESS
    :status: approved
    :validates: US_GEN_CHANGE_CONTRACT
 
-   Given a change to versioned source code or documentation is complete,
-   When a stakeholder inspects its Change Contract,
-   Then the stakeholder can relate the intended outcome to the included
-   artifacts, durable decisions, completion evidence, quality judgment, user
-   validation disposition, and closure outcome.
+   Given a change to versioned source or docs completes, when a stakeholder
+   inspects its Change Contract, then they can trace the Intent to included
+   artifacts, decisions, evidence, Quality judgment, User validation, and
+   closure outcome.
 
 Requirements
 ------------
 
-.. req:: Change Contract Definitions And Goals
+.. req:: Two-Part Change Contract Structure
    :id: REQ_GEN_CHANGE_CONTRACT
    :status: approved
    :implements: US_GEN_CHANGE_CONTRACT
    :specializes: REQ_GEN_CONTRACT_DOCUMENTS, REQ_GEN_CONTRACT_HANDLING
    :realized_by: profiles/generic/contracts/change.md
 
-   Every modification to versioned source code or documentation shall use a
-   two-part Change Contract structured per ``REQ_GEN_CONTRACT_DOCUMENTS``
-   without repeating shared handling or Goal-state rules.
-   Part 2 shall carry a compact header with ``Definitions``,
-   ``Current responsibility``,
-   ``Assigned crew``, ``Branch``, and ``Operation Mode``.
+   Every versioned source or documentation change shall use a two-part Change
+   Contract (per ``REQ_GEN_CONTRACT_DOCUMENTS``) with ``## Intent`` containing
+   only ``**Intent:**`` and ``**Oracle:**`` and without repeating shared rules.
 
-   Part 1 ``## Definitions`` shall define only Change-specific terms:
+   ``profiles/generic/contracts/change.md`` is the authoritative source for the
+   slim Part 2 header and nine-Goal table structure (omitting impact-script and
+   ontology build gates); this requirement does not duplicate them inline.
 
-   - ``Operation Mode``: ``user-guided (default) | autonomous | unattended``
-     with one concise rule each; the User agrees one mode before start and the
-     instance retains only that rule. In ``unattended`` mode, an Actor unable
-     to reach the User records ``USER REVIEW REQUIRED``, takes the simplest
-     reversible path, keeps decision ownership, and leaves User checks open.
-   - ``Start gate``: no work on other Goals starts until ``Intent & Release``
-     is ``checked @ <sha>`` by ``User``; Project Manager opens the Contract in
-     the User's editor when requesting release.
-   - ``Execution topology``: Project Manager acquires an available crew lock
-     via the Jarvis Resource Mutex, creates the feature branch inside
-     ``<repo>.worktrees/<crew>`` (keeping the main checkout on
-     ``{integration branch}``), holds the crew lock
-     until closure, and acquires the integration-branch lock only for
-     squash-integration and push. Crew Actors (``Role@<crew>``) never acquire
-     their own crew lock. Promotion to a distinct ``{release branch}`` remains in a
-     Release Contract.
-   - ``Look-back``: if findings remain open in review round 3, before handing
-     back, ``Quality`` shall commission a fresh subagent with the ``Intent``,
-     handover log, findings history, and current diff asking *"What is the
-     actual problem? Do we know the root cause? Is there a simpler way,
-     including dropping a part or a requirement?"*. ``Quality`` revises its
-     findings accordingly and records the outcome as a ``Look-back:`` row in
-     ``### Findings & Final Approval``. ``Intent`` stays fixed unless changed
-     by ``User``; the max-5 review rounds limit is unchanged.
-
-   Part 2 ``## Intent`` shall contain only ``**Intent:**`` (what needs to
-   change and why, leaving the solution space open) and ``**Oracle:**`` (the
-   observable result proving the Intent). ``Intent & Release`` checks that the
-   Intent and execution context are ready; it does not duplicate the Intent.
-
-   ``## Goals`` (``Goal | Owner | Oracle | Checked by | Status``) shall carry
-   the Change Goals:
-
-   1. ``Intent & Release`` (``Project Manager`` / ``User``) — complete
-      ``## Intent`` (``Intent`` and ``Oracle``), agreed Operation Mode, and
-      feature branch in the assigned crew worktree.
-   2. ``Architecture & Specification`` (``Architect`` / ``Quality``) —
-      optional (``n/a`` with reason); affected Needs and architecture updated
-      with clean strict docs build. Ontology-free ``profiles/generic/contracts/change.md`` omits the
-      impact-script and ontology build gates.
-   3. ``Design Review`` (``Developer`` / ``Architect``) — optional (``n/a``
-      with reason reserved for skipping the Goal itself); one round before
-      ``Implementation``, independent of ``Infrastructure Impact`` (either may
-      run first, sequentially under single-writer ``Current responsibility``).
-      ``### Design Review`` records up to three simpler alternatives (or one
-      row reading ``"none"`` when none are proposed) with what each drops, and
-      ``Architect`` records ``accept``/``reject`` decisions with reasons.
-      Explicit exception to ``Quality`` checking technical Goals.
-   4. ``Infrastructure Impact`` (``Admin`` / ``Quality``) — optional (``n/a``
-      with reason); direct CI, workflow, packaging, runtime, and tooling
-      confirmation in ``### Infrastructure & Tooling``, not Needs-only inference.
-   5. ``Implementation`` (``Developer`` / ``Quality``) — optional (``n/a``
-      with reason); realized code/templates match the specification.
-   6. ``User Documentation`` (``Technical Writer`` / ``Quality``) — optional
-      (``n/a`` with reason); affected guides updated with factual-owner review and
-      applicable project documentation checks. Uses the project documentation map.
-   7. ``Acceptance Testing`` (``Tester`` / ``Quality``) — optional (``n/a``
-      with reason); domain requirement checks, adversarial walkthroughs for
-      unautomated Markdown behavior, and the Change's single full-suite gate.
-   8. ``User Validation`` (``Quality`` / ``User``) — observable outcome
-      presented from the crew worktree and accepted directly by the User
-      (``n/a`` only via explicit User delegation).
-   9. ``Integration & Closure`` (``Project Manager`` / ``—``) — administrative
-      closure completed with ``done @ <sha>`` once all prior active Goals are
-      ``checked @ <sha>``: squash-integration into ``{integration branch}``,
-      remote push, applicable contract statistics, and mutex
-      release.
-
-.. vc:: Change Contract uses declarative Definitions and nine Goals
-   :id: VC_GEN_CHANGE_CONTRACT_1
+.. vc:: Change Contract uses two-part structure and nine Goals
+   :id: VC_GEN_CHANGE_CONTRACT_PART_STRUCTURE
    :status: approved
    :verifies: REQ_GEN_CHANGE_CONTRACT
 
-   ``profiles/generic/contracts/change.md`` follows
-   ``REQ_CONTRACT_DOCUMENTS`` (Core shared policy) with concise ``## Definitions``
-   (``Operation Mode``, ``Start gate``, ``Execution topology``, ``Look-back``),
-   no repeated shared handling or Goal-state prose, and only ``**Intent:**``
-   and ``**Oracle:**`` in ``## Intent`` immediately before the
-   nine-Goal ``## Goals`` table. ``Design Review`` assigns
-   ``Owner: Developer`` and ``Checked by: Architect`` (explicit exception),
-   runs before ``Implementation`` independently of ``Infrastructure Impact``,
-   and reserves ``n/a (reason)`` for skipping the Goal while an empty table
-   uses one row reading ``"none"``. Part 2 omits ``**Contract owner:**``, and
-   ``Intent & Release`` asks for ``Intent``, ``Oracle``, mode, and feature
-   branch only.
+   ``profiles/generic/contracts/change.md`` omits ``**Contract owner:**`` and
+   shared rules, keeps only ``**Intent:**`` and ``**Oracle:**`` in ``## Intent``,
+   and lists the nine Goals without impact-script or ontology build gates.
 
-.. vc:: Change start authorization and unattended ownership remain unambiguous
-   :id: VC_GEN_CHANGE_CONTRACT_2
+.. req:: Pre-Implementation Design Review Goal
+   :id: REQ_GEN_CHANGE_CONTRACT_DESIGN_REVIEW
    :status: approved
-   :verifies: REQ_GEN_CHANGE_CONTRACT
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
 
-   No work on other Goals starts before ``User`` sets ``Intent & Release`` to
-   ``checked @ <sha>`` (with Project Manager opening the Contract in the
-   User's editor), an instance retains only its chosen ``Operation Mode`` rule,
-   and ``unattended`` decisions record ``USER REVIEW REQUIRED`` with
-   reversible disposition while preserving Actor ownership and open User
-   checks.
+   ``Design Review`` (``Developer`` / ``Architect``, explicit exception to
+   ``Quality`` checking) shall run one round before ``Implementation``,
+   independently of ``Infrastructure Impact``, recording up to three simpler
+   alternatives (or one ``"none"`` row) with ``Architect`` accept/reject
+   decisions (``n/a (reason)`` reserved for skipping the Goal).
 
-.. req:: Change Records And Tiered Verification
+.. vc:: Design Review runs one round checked by Architect before Implementation
+   :id: VC_GEN_CHANGE_CONTRACT_DESIGN_REVIEW_ROUND_CHECKED
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_CONTRACT_DESIGN_REVIEW
+
+   ``profiles/generic/contracts/change.md`` assigns ``Design Review`` to
+   ``Developer`` / ``Architect`` (exception) before ``Implementation``, allows
+   one ``"none"`` row when empty, and reserves ``n/a (reason)`` for skipping the
+   Goal itself.
+
+.. req:: Change Operation Mode
+   :id: REQ_GEN_CHANGE_CONTRACT_MODE
+   :status: approved
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
+
+   Part 1 ``## Definitions`` shall define ``Operation Mode``
+   (``user-guided (default) | autonomous | unattended``; each instance retains
+   one rule; ``unattended`` marks ``USER REVIEW REQUIRED``, takes the simplest
+   reversible path, keeps ownership, and leaves User checks open).
+
+.. vc:: Operation Mode retains one rule and preserves unattended ownership
+   :id: VC_GEN_CHANGE_CONTRACT_MODE_UNATTENDED_OWNERSHIP
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_CONTRACT_MODE
+
+   Instances retain exactly one mode rule, and ``unattended`` marks
+   ``USER REVIEW REQUIRED`` with reversible disposition while keeping Actor
+   ownership and User checks open.
+
+.. req:: Change Start Gate
+   :id: REQ_GEN_CHANGE_CONTRACT_START
+   :status: approved
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
+
+   No work on other Change Goals shall start until ``User`` sets
+   ``Intent & Release`` to ``checked @ <sha>`` with the Contract opened in the
+   User's editor.
+
+.. vc:: Change start gate blocks other Goals before User release
+   :id: VC_GEN_CHANGE_CONTRACT_START_GATE
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_CONTRACT_START
+
+   No other Goal starts before ``User`` sets ``Intent & Release`` to
+   ``checked @ <sha>`` with the Contract opened in the User's editor.
+
+.. req:: Change Crew Lock And Main Checkout Isolation
+   :id: REQ_GEN_CHANGE_CONTRACT_TOPOLOGY
+   :status: approved
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
+
+   ``Project Manager`` shall hold the assigned crew lock from feature-branch
+   creation in ``<repo>.worktrees/<crew>`` until closure while keeping the main
+   checkout on ``{integration branch}``.
+
+.. vc:: Change crew lock keeps main checkout on integration branch
+   :id: VC_GEN_CHANGE_CONTRACT_TOPOLOGY_CREW_LOCK
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_CONTRACT_TOPOLOGY
+
+   ``profiles/generic/contracts/change.md`` specifies PM's full-Contract crew
+   lock in ``<repo>.worktrees/<crew>`` and main checkout on
+   ``{integration branch}``.
+
+.. req:: Crew Actors Never Acquire Own Crew Lock
+   :id: REQ_GEN_CHANGE_CONTRACT_CREW_NO_SELF_LOCK
+   :status: approved
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
+
+   Crew Actors (``Role@<crew>``) shall never acquire their own crew lock.
+
+.. vc:: Crew Actors never acquire their own crew lock
+   :id: VC_GEN_CHANGE_CONTRACT_CREW_NO_SELF_LOCK_ACTORS_ACQUIRE
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_CONTRACT_CREW_NO_SELF_LOCK
+
+   ``profiles/generic/contracts/change.md`` states explicitly that
+   ``Role@<crew>`` Actors never acquire their own crew lock.
+
+.. req:: Integration Lock And Release Promotion Boundary
+   :id: REQ_GEN_CHANGE_CONTRACT_RELEASE_BOUNDARY
+   :status: approved
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
+
+   ``Project Manager`` shall acquire the integration-branch lock only for
+   squash-integration and push, leaving promotion to a distinct
+   ``{release branch}`` in Release Contracts.
+
+.. vc:: Integration lock covers only squash/push and distinct release stays in Release
+   :id: VC_GEN_CHANGE_CONTRACT_RELEASE_BOUNDARY_INTEGRATION_LOCK
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_CONTRACT_RELEASE_BOUNDARY
+
+   ``profiles/generic/contracts/change.md`` scopes the integration lock strictly
+   to squash/push and keeps distinct ``{release branch}`` promotion in Release
+   Contracts.
+
+.. req:: Round-3 Look-Back Rule
+   :id: REQ_GEN_CHANGE_CONTRACT_LOOKBACK
+   :status: approved
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
+
+   If findings remain open in review round 3, then before handing back
+   ``Quality`` shall commission a fresh subagent (given Intent, handover log,
+   findings history, and diff) asking *"What is the actual problem? Do we know
+   the root cause? Is there a simpler way, including dropping a part or a
+   requirement?"*, revise its findings accordingly, and record the outcome as a
+   ``Look-back:`` row in ``### Findings & Final Approval``.
+
+   Intent stays fixed unless changed by ``User``; max-5 rounds is unchanged.
+
+.. vc:: Round-3 Look-back triggers only on open round-3 findings
+   :id: VC_GEN_CHANGE_CONTRACT_LOOKBACK_ROUND_LOOK
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_CONTRACT_LOOKBACK
+
+   ``profiles/generic/contracts/change.md`` includes the verbatim ``Look-back``
+   question, requires a fresh subagent only when findings remain open in round
+   3, requires ``Quality`` to revise its findings in light of that look-back
+   before recording the ``Look-back:`` row in ``### Findings & Final Approval``
+   (not merely logging the row), and keeps Intent fixed and max-5 rounds
+   unchanged.
+
+.. req:: Hash-Anchored Change Proof-Of-Work Records
    :id: REQ_GEN_CHANGE_VERIFICATION
    :status: approved
    :implements: US_GEN_CHANGE_CONTRACT
    :specializes: REQ_GEN_CHANGE_CONTRACT
    :realized_by: profiles/generic/contracts/change.md
 
-   Part 2 ``## Records`` shall capture durable proof-of-work tables, with
-   every substantive entry anchored to a Git commit hash:
+   Part 2 ``## Records`` shall capture hash-anchored proof-of-work records
+   covering decisions, ``Design Review``, ``Infrastructure & Tooling``,
+   ``Verification``, and ``Findings & Final Approval`` (omitting
+   ``### Impact``).
 
-   - ``### Impact`` is omitted in ontology-free ``profiles/generic/contracts/change.md``.
-   - ``### Architecture Decision Records (ADR)`` — ``Architect``'s durable
-     architecture decisions with rationale and Git hash (plus an optional
-     ``Ontology Binding`` note only when an SDD ontology lacks ``doc`` Needs
-     or typed links).
-   - ``### Design Decision Records (DDR)`` — ``Developer``'s durable
-     implementation and design decisions with rationale and Git hash.
-   - ``### Design Review`` — records the one-round pre-``Implementation``
-     simplicity review as
-     ``Suggestion | Drops | Architect decision | Reason | Commit`` (up to
-     three simpler alternatives, or one row reading ``"none"`` when none are
-     proposed; ``n/a (reason)`` on the Goal row is reserved for skipping the
-     Goal itself).
-   - ``### Infrastructure & Tooling`` — follows ``Design Review`` and records ``Admin``'s
-     directly confirmed changes or no-change assessments as
-     ``Surface | Change or assessment | Rationale | Commit``; left empty when
-     ``Infrastructure Impact`` is ``n/a``.
-   - ``### Verification`` — tiered verification records with commands,
-     outcomes, and Git hashes: ``Developer`` targeted checks (or reasoned
-     non-applicability), ``Tester`` domain requirement tests, adversarial
-     scenario walkthroughs for unautomated Markdown behavior, single
-     full-suite gate run, and User-validation means, ``Admin`` verification
-     checks, and ``Technical Writer`` factual-owner review. Standard Change
-     templates do not require a separate executed-test-case register;
-     projects with formal evidence requirements may add one.
-   - ``### Findings & Final Approval`` — ``Quality``'s findings table using
-     the uniform ``Round | Severity | Goal | Owner | Finding or approval |
-     Commit`` schema and max-5 review rounds escalation from
-     ``REQ_GEN_CONTRACT_STATE`` (retaining resolved findings marked
-     ``resolved @ <sha>`` with ``<sha>`` being the working-branch commit that
-     resolves the finding, recording any Round-3 ``Look-back:`` outcome, or
-     one explicit ``No findings`` row when clean) and ``Quality``'s final
-     approval record, both with Git hash.
-
-   Executable and machine-checkable structural verification (per
-   ``REQ_GEN_CODING_GUIDELINES``) shall be automated; missing applicable
-   automation remains an open finding. As ``Checked by`` on all technical
-   Goals except ``Design Review`` (checked by ``Architect``), ``Quality`` shall review recorded evidence and applicable analysis results
-   first (running its own checks only with a recorded insufficiency reason),
-   guard Contracts against procedural workflow-prose creep, mark passing Goals
-   ``checked @ <sha>``, and mark any failing Goal ``reopened`` back to its
-   ``Owner``.
+   ``profiles/generic/contracts/change.md`` is the authoritative source for
+   exact table schemas; this requirement does not duplicate them inline.
 
 .. vc:: Change Records capture hash-anchored proof of work
-   :id: VC_GEN_CHANGE_VERIFICATION_1
+   :id: VC_GEN_CHANGE_VERIFICATION_RECORDS_CAPTURE
    :status: approved
    :verifies: REQ_GEN_CHANGE_VERIFICATION
 
-   Part 2 ``## Records`` omits ``Impact`` (ontology-free
-   ``profiles/generic/contracts/change.md``) and provides ``ADR`` (Architect), ``DDR``
-   (Developer), ``Design Review`` (Developer suggestions / Architect decisions,
-   with ``"none"`` row when empty), ``Infrastructure & Tooling`` (Admin),
-   ``Verification``, and ``Findings & Final Approval`` (retaining resolved
-   findings as ``resolved @ <sha>`` with the resolving working-branch commit,
-   Round-3 ``Look-back:`` row when triggered, explicit ``No findings`` row when
-   clean, and final approval), each anchored with Git commit hashes.
+   Part 2 ``## Records`` omits ``### Impact`` and provides every template table
+   anchored with Git commit hashes.
+
+.. req:: Automated Verification Requirement
+   :id: REQ_GEN_CHANGE_VERIFICATION_AUTOMATION
+   :status: approved
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
+
+   Where executable or machine-checkable behavior changes (per
+   ``REQ_GEN_CODING_GUIDELINES``), verification shall be automated; missing
+   applicable automation remains an open finding.
+
+.. vc:: Missing applicable test automation stays an open finding
+   :id: VC_GEN_CHANGE_VERIFICATION_MISSING_AUTOMATION_FINDING
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_VERIFICATION_AUTOMATION
+
+   A change to executable or machine-checkable behavior lacking automated
+   checks remains an open finding rather than passing on manual inspection.
+
+.. req:: Quality Evidence-First Technical Checking
+   :id: REQ_GEN_CHANGE_VERIFICATION_QUALITY
+   :status: approved
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
+
+   As ``Checked by`` on all technical Goals except ``Design Review``
+   (``Architect``), ``Quality`` shall review recorded evidence first (re-running
+   checks only with a recorded insufficiency reason), guard against workflow
+   prose creep, mark passing Goals ``checked @ <sha>``, and reopen failing
+   Goals directly to their ``Owner``.
 
 .. vc:: Tiered verification and Quality Goal checking remain distinct
-   :id: VC_GEN_CHANGE_VERIFICATION_2
+   :id: VC_GEN_CHANGE_VERIFICATION_TIERED_QUALITY
    :status: approved
-   :verifies: REQ_GEN_CHANGE_VERIFICATION
+   :verifies: REQ_GEN_CHANGE_VERIFICATION_QUALITY
 
-   Developer runs targeted checks, Tester runs domain checks, adversarial
-   walkthroughs, and the single full-suite gate, Architect checks
-   ``Design Review`` (explicit exception), and Quality acts as
-   ``Checked by`` on the remaining technical Goals — reviewing recorded results first,
-   reopening failing Goals directly to their Owners, and guarding against
-   workflow prose.
+   Evidence shows Developer targeted checks, Tester domain checks/walkthroughs/
+   single full-suite gate, Architect checking ``Design Review``, and Quality
+   checking remaining technical Goals — reviewing evidence first, reopening
+   failures to Owners, and flagging workflow prose.
 
-.. req:: Change Validation And Closure
+.. req:: Change User Validation Gate
    :id: REQ_GEN_CHANGE_CLOSURE
    :status: approved
    :implements: US_GEN_CHANGE_CONTRACT
    :specializes: REQ_GEN_CHANGE_CONTRACT
    :realized_by: profiles/generic/contracts/change.md
 
-   ``Quality`` shall own ``User Validation`` inside the assigned crew
-   worktree, where the feature branch and built environment are active, and
-   present the observable outcome directly to the ``User`` after all technical
-   Goals are ``checked @ <sha>`` and ``Findings & Final Approval`` records
-   ``No findings`` and final approval. ``User`` shall set ``User Validation``
-   to ``checked @ <sha>`` directly; forwarded claims establish neither Quality
-   nor User decisions, and ``n/a`` applies only through explicit User
-   delegation (never through ``Operation Mode``).
-
-   ``Project Manager`` shall complete ``Integration & Closure`` only when all
-   other non-``n/a`` Goals are ``checked @ <sha>``. Closure shall:
-
-   - squash-integrate the feature branch into ``{integration branch}`` under the
-     integration-branch Resource Mutex lock (unless ``Branch`` is recorded
-     ``n/a`` with reason),
-   - commit the closure record and push ``{integration branch}``
-     to its configured remote (recording local-only when no remote
-     is configured; a failed push blocks closure; feature branches stay
-     local),
-   - record the applicable profile's contract statistics, and
-   - release the integration-branch and crew Resource Mutex locks.
+   Once all technical Goals are ``checked @ <sha>`` and
+   ``### Findings & Final Approval`` records ``No findings`` and approval,
+   ``Quality`` shall present the observable outcome from the crew worktree
+   directly to ``User`` for ``checked @ <sha>`` on ``User Validation``
+   (``n/a`` only via explicit User delegation, never from mode or forwarded
+   claims).
 
 .. vc:: User Validation occurs in the crew worktree with direct User acceptance
-   :id: VC_GEN_CHANGE_CLOSURE_1
+   :id: VC_GEN_CHANGE_CLOSURE_USER_VALIDATION
    :status: approved
    :verifies: REQ_GEN_CHANGE_CLOSURE
 
-   ``User Validation`` is owned by ``Quality`` in the assigned crew worktree
-   and checked directly by ``User`` (or explicit delegation), never inferred
-   from ``Operation Mode`` or forwarded claims.
+   ``User Validation`` runs in the crew worktree owned by ``Quality`` and is
+   checked directly by ``User`` (or explicit delegation), never inferred from
+   ``Operation Mode`` or forwarded claims.
 
-.. vc:: Change closure enforces integration, push, statistics, and lock release
-   :id: VC_GEN_CHANGE_CLOSURE_2
+.. req:: Change Squash Integration And Lock Release
+   :id: REQ_GEN_CHANGE_CLOSURE_INTEGRATION
    :status: approved
-   :verifies: REQ_GEN_CHANGE_CLOSURE
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
 
-   ``Integration & Closure`` requires all other active Goals to be
-   ``checked @ <sha>`` and enforces squash-integration into ``development`` /
-   ``{integration branch}``, remote push (or local-only record; failed push
-   blocks), contract statistics capture, and Resource Mutex lock release
-   without promotion to ``main``.
+   Once all other non-``n/a`` Goals are ``checked @ <sha>``,
+   ``Project Manager`` shall squash-integrate the feature branch into
+   ``{integration branch}`` under its lock (unless ``Branch`` is
+   ``n/a (reason)``), record contract statistics, and release integration and
+   crew locks.
+
+.. vc:: Change closure enforces squash-integration, statistics, and lock release
+   :id: VC_GEN_CHANGE_CLOSURE_ENFORCES_SQUASH
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_CLOSURE_INTEGRATION
+
+   ``Integration & Closure`` verifies prior active Goals ``checked @ <sha>``,
+   squash-integration into ``{integration branch}``, contract statistics, and
+   lock release with no promotion to ``main``.
+
+.. req:: Change Closure Remote Push Rule
+   :id: REQ_GEN_CHANGE_CLOSURE_PUSH
+   :status: approved
+   :implements: US_GEN_CHANGE_CONTRACT
+   :realized_by: profiles/generic/contracts/change.md
+
+   At Change closure, ``Project Manager`` shall push ``{integration branch}``
+   to its configured remote (recording local-only if no remote exists, blocking
+   closure if push fails, and keeping feature branches local).
+
+.. vc:: Change closure pushes integration branch and keeps feature branches local
+   :id: VC_GEN_CHANGE_CLOSURE_PUSH_PUSHES_INTEGRATION
+   :status: approved
+   :verifies: REQ_GEN_CHANGE_CLOSURE_PUSH
+
+   Closure records remote push success (or local-only with no remote), blocks
+   on failed push, and leaves feature branches unpushed.

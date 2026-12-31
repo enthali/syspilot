@@ -147,14 +147,17 @@ done and the facts that change the next owner's situation. Evidence stays in
 `## Records` and open work in `## Goals`. The log explains transitions; the
 header's `Current responsibility` stays the only authority.
 
-Before acknowledging (`ACK`) and starting work, the receiving actor re-reads its
-own `context.md`, its role card, the Contract instance, and the Part 1
-`Definitions` document named in the header (or `Process` in legacy records),
-and verifies that the committed header names it. On a mismatch, it escalates
-instead of acknowledging.
+Before starting work, the receiving actor re-reads its own `context.md`, its
+role card, the Contract instance, and the Part 1 `Definitions` document named
+in the header (or `Process` in legacy records), and verifies that the
+committed header names it. On success, it begins work without sending a
+standalone `ACK` when it can proceed. On a mismatch, it reports the concrete
+mismatch without acting on the unverified handoff or transferring
+responsibility; if verified but unable to proceed, it escalates the concrete
+blocker via Kernel escalation.
 
 None of this is special to Change Contracts. The Handover log, scope-widening
-reopening, single Goal ownership, and refresh before acknowledgement come from
+reopening, single Goal ownership, and refresh before starting work come from
 the shared [Contract Documents](Syspilot%20Contracts/contract-documents.md)
 method and workspace handling instruction; the [methodology](methodology.md)
 explains why.

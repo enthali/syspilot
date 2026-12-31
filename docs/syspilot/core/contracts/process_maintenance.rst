@@ -11,114 +11,136 @@ User Story
    :tags: contract, process, example, adoption
    :tracked_by: AREA_CORE
 
-   **As** a project that adopts syspilot and keeps its own process documents
-   as Markdown Contracts and role cards,
-   **I want** a worked Process Change Contract in which an Admin changes
-   those documents and Quality compares the affected Contracts against their
-   peers,
-   **so that** I can change my own process in a checkable way and know what a
-   manual comparison can and cannot show.
+   As a project adopting Syspilot, I want a worked Process Change Contract for
+   editing Markdown Contracts and role cards, so that process changes remain
+   checkable with explicit peer-comparison limits.
 
 .. ac:: Adopter can follow a process-document change from its Contract
-   :id: AC_PROCESS_MAINTENANCE_1
+   :id: AC_PROCESS_MAINTENANCE_ADOPTER_FOLLOW
    :status: approved
    :validates: US_PROCESS_MAINTENANCE
 
-   Given a project changes its own process documents,
-   When it follows the Process Change example,
-   Then one Contract shows the Admin's changed documents, the affected
-   Contracts that Quality compared, the limits of that manual comparison, and
-   the User's validation.
+   Given a project changes its process documents, when it follows the Process
+   Change example, then one Contract shows changed documents, compared peers,
+   manual comparison limits, and User validation.
 
 Requirements
 ------------
 
-.. req:: Process Change Contract Example
+.. req:: Process Change Contract Template
    :id: REQ_PROCESS_MAINTENANCE
    :status: approved
    :implements: US_PROCESS_MAINTENANCE
    :specializes: REQ_CONTRACT_DOCUMENTS
 
-   Syspilot shall provide an optional Process Change example that:
+   Syspilot shall ship an optional two-part Process Change template
+   (``profiles/tool-dev/contracts/process-change.md`` and
+   ``profiles/generic/contracts/process-change.md``) following
+   ``REQ_CONTRACT_TWO_PART`` with instances at
+   ``docs/changes/process-change-{name}.md`` unless an adopter selects another
+   path.
 
-   - uses ``REQ_CONTRACT_TWO_PART``, with shared Intent stating the
-     process-document outcome and scope, and Operation Mode defined by the
-     adopting project;
-   - assigns ``Intent & Release`` to Project Manager / User, ``Changed
-     process documents`` to Admin / Quality, ``User Validation`` to Project
-     Manager / User, and ``Integration & Closure`` to Project Manager / ``—``
-     (administrative completion at ``done @ <sha>``); artifact work requires a
-     checked start Goal;
-   - enumerates included templates, registry, role cards, governing instructions
-     and skills, assigning changed process documents to Admin;
-   - requires Admin's recorded consultation and disposition with every affected
-     process owner and, for changed role cards, the described actor, without
-     transferring responsibility;
-   - records the User-agreed integration target and requires integration
-     commit evidence in Records at closure;
-   - requires Quality's same-kind peer comparison for duplication, overlap,
-     contradiction, missing coverage and responsibility collision, recording
-     peer set, evidence, findings and limits;
-   - states that the reviewer enumerates peers manually, unlisted peers are
-     unexamined, reading-based judgments may differ, and a clean result applies
-     only to listed peers;
-   - records build, link, schema and mechanical inventories separately as
-     supporting checks, not proof of semantic consistency;
-   - gains adopter authority only when installed, requires Change and Contract
-     Documents, and appears in an adopting registry only after installation; and
-   - names the Project Manager as the actor that presents the verified outcome
-     after Quality's direct ``proceed`` judgment and evidence.
-
-   The template shall live at ``profiles/tool-dev/contracts/process-change.md``
-   (with its ontology-free counterpart at
-   ``profiles/generic/contracts/process-change.md``), its concrete instances
-   shall use ``docs/changes/process-change-{name}.md`` unless the adopting
-   project explicitly selects another location, and Setup shall list it in the
-   adopting project's contract registry when selected. Syspilot's own
-   process changes shall continue through Change; its Needs graph covers
-   specification and realization links, while Quality's review verifies
-   Markdown content.
+   The shipped ``process-change.md`` templates are the authoritative source for
+   the Goal table, headers, and artifact enumeration; this requirement does not
+   duplicate them inline.
 
 .. vc:: Process Change is an optional adopter Contract
-   :id: VC_PROCESS_MAINTENANCE_1
+   :id: VC_PROCESS_MAINTENANCE_OPTIONAL_CONTRACT
    :status: approved
    :verifies: REQ_PROCESS_MAINTENANCE
 
-   Both profile templates use Definitions, Intent, Goals and Records, with
-   the required Goal authority and separate evidence, and the
-   instance pattern ``docs/changes/process-change-{name}.md``; links target
-   only Contract Documents and Change. Adopter registries list it only when
-   installed, while Syspilot still uses Change.
+   Both shipped ``process-change.md`` templates follow two-part structure with
+   instance path ``docs/changes/process-change-{name}.md`` and link only
+   Contract Documents and Change.
+
+.. req:: Process Change Adoption Boundary
+   :id: REQ_PROCESS_MAINTENANCE_AUTHORITY
+   :status: approved
+   :implements: US_PROCESS_MAINTENANCE
+
+   Process Change shall gain adopter authority only after installation and
+   registry listing (requiring Change and Contract Documents), while Syspilot's
+   own process changes continue through Change.
+
+.. vc:: Process Change gains authority only when installed
+   :id: VC_PROCESS_MAINTENANCE_AUTHORITY_CHANGE_GAINS
+   :status: approved
+   :verifies: REQ_PROCESS_MAINTENANCE_AUTHORITY
+
+   Adopter registries list ``process-change.md`` only when installed, and
+   Syspilot's own process changes remain on Change.
+
+.. req:: Process Change Owner Consultation
+   :id: REQ_PROCESS_MAINTENANCE_CONSULTATION
+   :status: approved
+   :implements: US_PROCESS_MAINTENANCE
+
+   When ``Admin`` changes process documents under a Process Change Contract,
+   ``Admin`` shall record consultations and dispositions with every affected
+   process owner and, for role cards, the described actor without transferring
+   responsibility.
 
 .. vc:: Process Change consultations preserve factual authority
-   :id: VC_PROCESS_MAINTENANCE_2
+   :id: VC_PROCESS_MAINTENANCE_CHANGE_CONSULTATIONS
    :status: approved
-   :verifies: REQ_PROCESS_MAINTENANCE
+   :verifies: REQ_PROCESS_MAINTENANCE_CONSULTATION
 
-   Admin's evidence enumerates affected paths and records responses and
-   dispositions from each process owner and described actor, without transfer.
+   Inspecting Admin's evidence confirms affected paths, responses, and
+   dispositions from every affected process owner and described actor without
+   responsibility transfer.
+
+.. req:: Process Change Peer Comparison And Limits
+   :id: REQ_PROCESS_MAINTENANCE_REVIEW
+   :status: approved
+   :implements: US_PROCESS_MAINTENANCE
+
+   When reviewing a Process Change Contract, ``Quality`` shall compare
+   same-kind peers for duplication, overlap, contradiction, missing coverage,
+   and responsibility collision, recording peer set, findings, limits, and
+   separate supporting automated checks.
+
+   Recorded limits state that peers are enumerated manually, unlisted peers are
+   unexamined, reading-based judgments may differ, and a clean result covers
+   only listed peers; build/link/schema checks do not prove semantic
+   consistency.
 
 .. vc:: Process Change review states its semantic limits
-   :id: VC_PROCESS_MAINTENANCE_3
+   :id: VC_PROCESS_MAINTENANCE_CHANGE_REVIEW
    :status: approved
-   :verifies: REQ_PROCESS_MAINTENANCE
+   :verifies: REQ_PROCESS_MAINTENANCE_REVIEW
 
-   Quality records same-kind peers and semantic findings with all four manual
-   limits; automated supporting checks are separate and claim no Markdown
+   Inspecting Quality's review confirms same-kind peers, semantic findings, all
+   four manual limits, and separate supporting checks claiming no Markdown
    consistency guarantee from the Needs graph.
 
-.. vc:: Process Change has evidenced integration
-   :id: VC_PROCESS_MAINTENANCE_4
+.. req:: Process Change Integration Evidence
+   :id: REQ_PROCESS_MAINTENANCE_INTEGRATION
    :status: approved
-   :verifies: REQ_PROCESS_MAINTENANCE
+   :implements: US_PROCESS_MAINTENANCE
 
-   Closure evidence includes the agreed integration target and actual
-   integration commit.
+   At Process Change closure, ``Project Manager`` shall record the User-agreed
+   integration target and actual integration commit evidence in ``Records``.
+
+.. vc:: Process Change has evidenced integration
+   :id: VC_PROCESS_MAINTENANCE_CHANGE_EVIDENCED
+   :status: approved
+   :verifies: REQ_PROCESS_MAINTENANCE_INTEGRATION
+
+   Inspecting closure Records confirms both the User-agreed integration target
+   and the actual integration commit hash.
+
+.. req:: Process Change Validation Handoff
+   :id: REQ_PROCESS_MAINTENANCE_VALIDATION
+   :status: approved
+   :implements: US_PROCESS_MAINTENANCE
+
+   Before presenting the verified outcome to ``User``, ``Project Manager``
+   shall receive ``Quality``'s direct ``proceed`` judgment and evidence.
 
 .. vc:: Process Change presents Quality's direct result
-   :id: VC_PROCESS_MAINTENANCE_5
+   :id: VC_PROCESS_MAINTENANCE_CHANGE_PRESENTS
    :status: approved
-   :verifies: REQ_PROCESS_MAINTENANCE
+   :verifies: REQ_PROCESS_MAINTENANCE_VALIDATION
 
-   Quality communicates proceed and evidence directly to Project Manager before
-   that actor presents the verified outcome to the User.
+   Inspecting the handover record confirms Quality communicated ``proceed`` and
+   evidence directly to Project Manager before User presentation.

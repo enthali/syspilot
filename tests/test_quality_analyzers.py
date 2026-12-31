@@ -321,7 +321,6 @@ name = "verified"
         skill_md = (self.installed_skill / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("name: syspilot.needs-check", skill_md)
         self.assertIn("group: verification", skill_md)
-        self.assertIn("REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK", skill_md)
         script_source = self.script.read_text(encoding="utf-8")
         self.assertNotIn("SYSP_", script_source)
         self.assertNotIn("SYSPILOT_", script_source)

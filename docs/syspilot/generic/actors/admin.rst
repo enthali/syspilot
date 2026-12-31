@@ -11,113 +11,91 @@ User Story
    :tags: actor, admin, tools
    :tracked_by: AREA_GENERIC
 
-   **As** a project team using syspilot,
-   **I want** an Admin actor to own the project's tools, repository
-   infrastructure, and assigned process documents,
-   **so that** tool failures, repository conflicts, and infrastructure claims
-   have one accountable owner instead of surfacing as unowned blockers inside
-   other actors' work.
+   As a project team using Syspilot, I want an Admin actor owning tools,
+   repository infrastructure, and assigned process documents, so that tool
+   failures and infrastructure claims have one accountable owner.
 
 .. ac:: Tool and infrastructure trouble has an accountable owner
-   :id: AC_GEN_ADMIN_1
+   :id: AC_GEN_ADMIN_INFRASTRUCTURE_OWNERSHIP
    :status: approved
    :validates: US_GEN_ADMIN
 
-   Given a tool failure, repository conflict, or claim about workflow, CI, or
-   packaging infrastructure,
-   When Admin completes the work assigned by the applicable process,
-   Then the infrastructure state, the confirmation evidence, and any assigned
-   process document are current and inspectable.
+   Given a tool failure, repository conflict, or infrastructure claim, when
+   Admin completes the assigned work, then infrastructure state, confirming
+   evidence, and any assigned process document are current and inspectable.
 
 Requirements
 ------------
 
-.. req:: Admin Role
+.. req:: Admin Infrastructure And Tooling Ownership
    :id: REQ_GEN_ADMIN
    :status: approved
    :implements: US_GEN_ADMIN
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/generic/actors/Admin.md
 
-   The Admin actor shall:
-
-   - own the tools and repository infrastructure assigned by the applicable
-     process, including build, test, and documentation tooling, workflow and
-     CI definitions, and repository conflicts, with root ``Admin`` owning
-     repo-wide infrastructure, crew worktree creation/decommissioning and the
-     Jarvis Resource Mutex pool, and crew ``Admin@<crew>`` owning
-     worktree-scoped tools, environment and execution infrastructure;
-   - troubleshoot tool and repository problems that arise outside the
-     development flow and return the project to a working state;
-   - own process documents when an applicable process assigns them;
-   - confirm claims about workflow, CI, and packaging infrastructure against
-     that infrastructure rather than inferring them from Needs-only impact
-     results;
-   - own release workflow definitions as tooling, meaning job and step wiring,
-     runners, and dependencies, treat Project Manager (as Release process
-     owner) as mandatory consultee on every change to them, and preserve
-     independent Quality review of workflow and gate changes;
-   - act as first receiver as ``Admin@<crew>`` after the User checks
-     ``Release start``, owning ``Change inventory``, ``Version``, and Change
-     archiving (``git mv`` to
-     ``docs/changes/v{version}/`` before preflight), ``Infrastructure impact``
-     and revalidation trigger assessment, ``Preflight``, and ``Publication``
-     (form R, review the full P-to-R diff with Quality, tag and push,
-     workflow monitoring, post-tag evidence and next-release environment
-     baseline);
-   - supply workflow/preflight comparison, last successful run evidence and
-     stale-evidence paths and environment changes when a release relies on
-     workflow runs from a different platform;
-   - own the ``Decision`` and ``Agent files`` Goals when assigned the Model
-     Considerations Contract (``REQ_GEN_MODEL_CONSIDERATIONS``); apply the
-     chosen model assignments only after the User checks the Decision;
-   - continue pristine Setup after refreshing its context, role card and
-     Bootstrap record, verifying the committed Handover entry, Setup Decision
-     Records and Admin Setup record under ``REQ_GEN_SETUP_ADMIN_TRANSFER``, and committing its
-     acknowledgement in the Stage 2 record before executing Stage 2 as its
-     sole executor; and
-   - leave release notes and user-facing documentation with the Technical
-     Writer, release verification and independent review with Quality, release
-     process ownership, release-gate content, workflow-gate acceptance
-     decisions, scope and open-Change inclusion authority, and closure with
-     the Project Manager, and
-     code and unit verification with the Developer.
+   The Admin actor shall own assigned tools, repository infrastructure, CI/
+   workflow definitions, troubleshooting, repository conflicts, and assigned
+   process documents — confirming infrastructure claims directly against that
+   infrastructure (root ``Admin`` owns repo-wide infrastructure, crews, and
+   Resource Mutex pool; ``Admin@<crew>`` owns worktree-scoped tooling).
 
 .. vc:: Admin owns tool and infrastructure state with evidence
-   :id: VC_GEN_ADMIN_1
+   :id: VC_GEN_ADMIN_INFRASTRUCTURE_EVIDENCE
    :status: approved
    :verifies: REQ_GEN_ADMIN
 
-   Infrastructure evidence identifies affected tooling, actions and confirming
-   observations from the infrastructure, not Needs-only inference.
+   Infrastructure evidence identifies affected tooling, actions, and direct
+   observations from that infrastructure rather than indirect inference.
+
+.. req:: Admin Release Workflow And Gate Execution
+   :id: REQ_GEN_ADMIN_RELEASE
+   :status: approved
+   :implements: US_GEN_ADMIN
+   :realized_by: profiles/generic/actors/Admin.md
+
+   During a Release Contract, ``Admin`` shall own workflow wiring (with
+   ``Project Manager`` as mandatory consultee and independent ``Quality``
+   review) and execute ``Change inventory``, ``Version``, archiving,
+   ``Infrastructure impact``/revalidation (including remote workflow
+   evidence), ``Preflight``, and ``Publication``, leaving notes/docs with
+   ``Technical Writer``, verification with ``Quality``, gate content/scope/
+   closure with ``Project Manager``, and code checks with ``Developer``.
 
 .. vc:: Admin provides remote workflow evidence
-   :id: VC_GEN_ADMIN_2
+   :id: VC_GEN_ADMIN_REMOTE_WORKFLOW
    :status: approved
-   :verifies: REQ_GEN_ADMIN
+   :verifies: REQ_GEN_ADMIN_RELEASE
 
-   A release relying on remote runs has Admin's workflow/preflight comparison,
-   successful-run evidence and stale-evidence conditions.
-
-.. vc:: Admin acknowledges Setup in the transferred record
-   :id: VC_GEN_ADMIN_3
-   :status: approved
-   :verifies: REQ_GEN_ADMIN
-
-   The role card requires context, role and Bootstrap record refresh, checks
-   of the committed Handover entry, Setup Decision Records and Admin Setup
-   record, and committed
-   acknowledgement in the Stage 2 record before execution.
+   A release relying on remote runs records Admin's workflow/preflight
+   comparison, last successful run, and stale-evidence conditions.
 
 .. vc:: Admin executes release preflight, archiving, and publication while preserving gate authority
-   :id: VC_GEN_ADMIN_4
+   :id: VC_GEN_ADMIN_EXECUTES_RELEASE
    :status: approved
-   :verifies: REQ_GEN_ADMIN
+   :verifies: REQ_GEN_ADMIN_RELEASE
 
-   Release Contract evidence assigns inventory preparation, version, archiving,
-   infrastructure/revalidation assessment, preflight, publication, and workflow
-   wiring to Admin, while Project Manager retains scope and open-Change
-   inclusion authority, owns release-gate content, and decides as mandatory consultee
-   whether workflow-gate changes are acceptable, Quality independently reviews
-   release readiness and workflow-gate changes, Technical Writer owns release
-   notes, and the User checks ``Release start`` and ``Release notes``.
+   Release evidence assigns inventory, version, archiving, revalidation,
+   preflight, publication, and workflow wiring to Admin while preserving PM
+   scope/gate/closure, Quality review, Technical Writer notes, and User checks.
+
+.. req:: Admin Model Considerations And Setup Continuation
+   :id: REQ_GEN_ADMIN_SETUP_MODELS
+   :status: approved
+   :implements: US_GEN_ADMIN
+   :realized_by: profiles/generic/actors/Admin.md
+
+   When assigned Model Considerations (``REQ_GEN_MODEL_CONSIDERATIONS``) or
+   Stage 2 Setup (``REQ_SETUP_ADMIN_TRANSFER``), ``Admin`` shall apply
+   model changes only after ``User`` checks ``Decision`` and execute Stage 2
+   solely after refreshing context/role/Bootstrap records, verifying the
+   committed handover, and committing its acknowledgement.
+
+.. vc:: Admin acknowledges Setup in the transferred record
+   :id: VC_GEN_ADMIN_SETUP_ACKNOWLEDGEMENT
+   :status: approved
+   :verifies: REQ_GEN_ADMIN_SETUP_MODELS
+
+   The role card requires refreshing context, role, and Bootstrap record,
+   verifying the committed handover, Decision Records, and Admin Setup record,
+   and committing acknowledgement before Stage 2 execution.

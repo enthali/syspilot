@@ -8,6 +8,8 @@ import tomllib
 import unittest
 from pathlib import Path
 
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ROOT / "profiles"
@@ -33,7 +35,9 @@ CONTRACTS = {
 MIGRATION_CONTRACT = "migration.md"
 MODEL_CONSIDERATIONS = "model-considerations.md"
 GENERIC_MIGRATION_SKILL = "syspilot.migration-map"
+PARALLEL_INTEGRATION_SKILL = "syspilot.parallel-change-integration"
 RETRO_SKILL = "syspilot.retro"
+ROOT_CAUSE_SKILL = "syspilot.root-cause"
 GENERIC = PROFILES / "generic"
 MIGRATION_SCRIPT = GENERIC / "skills" / GENERIC_MIGRATION_SKILL / "scripts" / "migration_map.py"
 CHECK_MIGRATION_SCRIPT = (
@@ -86,15 +90,25 @@ class ProfilePackageTests(unittest.TestCase):
                     "syspilot.contract-statistics",
                     "syspilot.impact-python",
                     "syspilot.mece",
+                    "syspilot.naming-conventions",
+                    "syspilot.need-authoring",
                     "syspilot.needs-check",
                     "syspilot.ontology",
+                    PARALLEL_INTEGRATION_SKILL,
                     RETRO_SKILL,
+                    ROOT_CAUSE_SKILL,
                     "syspilot.trace",
                 },
             },
             "generic": {
                 "scaffold": {"coding-guidelines.md"},
-                "skills": {"syspilot.contract-statistics", GENERIC_MIGRATION_SKILL, RETRO_SKILL},
+                "skills": {
+                    "syspilot.contract-statistics",
+                    GENERIC_MIGRATION_SKILL,
+                    PARALLEL_INTEGRATION_SKILL,
+                    RETRO_SKILL,
+                    ROOT_CAUSE_SKILL,
+                },
             },
         }
         for name, layout in expected.items():
@@ -240,17 +254,50 @@ class ProfilePackageTests(unittest.TestCase):
     def test_seed_skill_links_are_role_scoped_and_resolvable(self):
         expected = {
             "tool-dev": {
-                "Project Manager": ("../skills", {"syspilot.contract-statistics", RETRO_SKILL}),
+                "Project Manager": (
+                    "../skills",
+                    {
+                        "syspilot.contract-statistics",
+                        PARALLEL_INTEGRATION_SKILL,
+                        RETRO_SKILL,
+                        ROOT_CAUSE_SKILL,
+                    },
+                ),
                 "Architect": (
                     "../../skills",
-                    {"syspilot.impact-python", "syspilot.ontology", "syspilot.mece", "syspilot.trace"},
+                    {
+                        "syspilot.impact-python",
+                        "syspilot.ontology",
+                        "syspilot.mece",
+                        "syspilot.trace",
+                        "syspilot.need-authoring",
+                        "syspilot.naming-conventions",
+                        ROOT_CAUSE_SKILL,
+                    },
                 ),
-                "Quality": ("../../skills", {"syspilot.mece", "syspilot.trace"}),
+                "Developer": ("../../skills", {ROOT_CAUSE_SKILL}),
+                "Quality": (
+                    "../../skills",
+                    {
+                        "syspilot.mece",
+                        "syspilot.trace",
+                        "syspilot.need-authoring",
+                        "syspilot.naming-conventions",
+                    },
+                ),
             },
             "generic": {
-                "Project Manager": ("../skills", {"syspilot.contract-statistics", RETRO_SKILL}),
-                "Architect": ("../../skills", {GENERIC_MIGRATION_SKILL}),
-                "Developer": ("../../skills", {GENERIC_MIGRATION_SKILL}),
+                "Project Manager": (
+                    "../skills",
+                    {
+                        "syspilot.contract-statistics",
+                        PARALLEL_INTEGRATION_SKILL,
+                        RETRO_SKILL,
+                        ROOT_CAUSE_SKILL,
+                    },
+                ),
+                "Architect": ("../../skills", {GENERIC_MIGRATION_SKILL, ROOT_CAUSE_SKILL}),
+                "Developer": ("../../skills", {GENERIC_MIGRATION_SKILL, ROOT_CAUSE_SKILL}),
                 "Quality": ("../../skills", {GENERIC_MIGRATION_SKILL}),
             },
         }
@@ -310,7 +357,116 @@ class ProfilePackageTests(unittest.TestCase):
             )
             value = text(skill)
             self.assertRegex(value, r"(?m)^name: syspilot\.retro$")
-            self.assertIn("requirements: [REQ_TD_PROFILE_TOOL_DEV_RETRO, REQ_GEN_PROFILE_GENERIC_RETRO]", value)
+
+    def test_parallel_change_integration_skill_is_markdown_only_and_identical_across_profiles(self):
+        skills = [
+            PROFILES / profile / "skills" / PARALLEL_INTEGRATION_SKILL / "SKILL.md"
+            for profile in ("tool-dev", "generic")
+        ]
+        self.assertEqual(skills[0].read_bytes(), skills[1].read_bytes())
+        for skill in skills:
+            self.assertEqual(
+                {path.relative_to(skill.parent).as_posix() for path in skill.parent.rglob("*") if path.is_file()},
+                {"SKILL.md"},
+            )
+            value = text(skill)
+            match = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", value, re.S)
+            self.assertIsNotNone(match, f"missing leading YAML frontmatter in {skill}")
+            frontmatter = yaml.safe_load(match.group(1))
+            self.assertIsInstance(frontmatter, dict, skill)
+            self.assertEqual(frontmatter.get("name"), PARALLEL_INTEGRATION_SKILL)
+            self.assertIsInstance(frontmatter.get("description"), str)
+            self.assertTrue(frontmatter["description"].strip())
+
+    def test_shipped_skill_frontmatter_excludes_internal_ids(self):
+        internal_id = re.compile(r"\b(?:REQ|DES)_[A-Z0-9_]+")
+        forbidden_keys = {"requirements", "design"}
+
+        def assert_clean(node, skill):
+            if isinstance(node, dict):
+                for key, val in node.items():
+                    key_str = str(key)
+                    self.assertNotIn(key_str, forbidden_keys, f"forbidden key {key_str!r} in {skill}")
+                    self.assertIsNone(
+                        internal_id.search(key_str),
+                        f"internal ID in frontmatter key {key_str!r} in {skill}",
+                    )
+                    assert_clean(val, skill)
+            elif isinstance(node, list):
+                for item in node:
+                    assert_clean(item, skill)
+            elif isinstance(node, str):
+                self.assertIsNone(
+                    internal_id.search(node),
+                    f"internal ID in frontmatter value {node!r} in {skill}",
+                )
+
+        skill_files = sorted(
+            [
+                *PROFILES.rglob("SKILL.md"),
+                *(ROOT / ".github" / "skills").rglob("SKILL.md"),
+            ]
+        )
+        self.assertTrue(skill_files)
+        for skill in skill_files:
+            value = text(skill)
+            match = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", value, re.S)
+            self.assertIsNotNone(match, f"missing leading YAML frontmatter in {skill}")
+            frontmatter = yaml.safe_load(match.group(1))
+            self.assertIsInstance(frontmatter, dict, skill)
+            assert_clean(frontmatter, skill)
+
+    def test_root_cause_skill_is_markdown_only_and_identical_across_profiles(self):
+        skills = [
+            PROFILES / profile / "skills" / ROOT_CAUSE_SKILL / "SKILL.md"
+            for profile in ("tool-dev", "generic")
+        ]
+        self.assertEqual(skills[0].read_bytes(), skills[1].read_bytes())
+        self.assertFalse((ROOT / ".github" / "skills" / ROOT_CAUSE_SKILL).exists())
+        for skill in skills:
+            self.assertEqual(
+                {path.relative_to(skill.parent).as_posix() for path in skill.parent.rglob("*") if path.is_file()},
+                {"SKILL.md"},
+            )
+            value = text(skill)
+            match = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", value, re.S)
+            self.assertIsNotNone(match, f"missing leading YAML frontmatter in {skill}")
+            frontmatter = yaml.safe_load(match.group(1))
+            self.assertIsInstance(frontmatter, dict, skill)
+            self.assertEqual(frontmatter.get("name"), ROOT_CAUSE_SKILL)
+            self.assertIsInstance(frontmatter.get("description"), str)
+            self.assertTrue(frontmatter["description"].strip())
+
+    def test_need_authoring_skill_is_markdown_only_and_tool_dev_scoped(self):
+        skill_dir = PROFILES / "tool-dev" / "skills" / "syspilot.need-authoring"
+        self.assertEqual(
+            {path.relative_to(skill_dir).as_posix() for path in skill_dir.rglob("*") if path.is_file()},
+            {"SKILL.md"},
+        )
+        self.assertFalse((PROFILES / "generic" / "skills" / "syspilot.need-authoring").exists())
+        self.assertFalse((ROOT / ".github" / "skills" / "syspilot.need-authoring").exists())
+        value = text(skill_dir / "SKILL.md")
+        self.assertRegex(value, r"(?m)^name: syspilot\.need-authoring$")
+        self.assertRegex(value, r"(?m)^group: authoring$")
+        for need_type in ("`story`", "`req`", "`design`", "`ac`", "`vc`", "`doc`"):
+            self.assertIn(need_type, value)
+        for role in ("Quality", "Tester"):
+            seed = text(PROFILES / "tool-dev" / "seeds" / f"{role}.md")
+            self.assertIn("`syspilot.needs-check`", seed)
+            self.assertIn("`{skills relpath}/syspilot.needs-check/SKILL.md`", seed)
+            self.assertNotIn("[syspilot.needs-check](", seed)
+
+    def test_naming_conventions_skill_is_markdown_only_and_tool_dev_scoped(self):
+        skill_dir = PROFILES / "tool-dev" / "skills" / "syspilot.naming-conventions"
+        self.assertEqual(
+            {path.relative_to(skill_dir).as_posix() for path in skill_dir.rglob("*") if path.is_file()},
+            {"SKILL.md"},
+        )
+        self.assertFalse((PROFILES / "generic" / "skills" / "syspilot.naming-conventions").exists())
+        self.assertFalse((ROOT / ".github" / "skills" / "syspilot.naming-conventions").exists())
+        value = text(skill_dir / "SKILL.md")
+        self.assertRegex(value, r"(?m)^name: syspilot\.naming-conventions$")
+        self.assertRegex(value, r"(?m)^group: authoring$")
 
 
 class InstalledSkillTests(unittest.TestCase):
@@ -1095,7 +1251,6 @@ class GenericMigrationStructureTests(unittest.TestCase):
         self.assertTrue(CHECK_MIGRATION_SCRIPT.is_file())
         value = text(skill)
         self.assertIn("name: syspilot.migration-map", value)
-        self.assertIn("requirements: [REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP]", value)
 
     def test_profile_has_seven_contracts_and_all_actor_skills(self):
         contracts = {path.name for path in (GENERIC / "contracts").glob("*.md")}
@@ -1107,7 +1262,9 @@ class GenericMigrationStructureTests(unittest.TestCase):
         self.assertEqual(skills, {
             "syspilot.contract-statistics",
             GENERIC_MIGRATION_SKILL,
+            PARALLEL_INTEGRATION_SKILL,
             RETRO_SKILL,
+            ROOT_CAUSE_SKILL,
         })
         self.assertEqual(sorted(path.stem for path in (GENERIC / "seeds").glob("*.md")), [
             "Admin", "Architect", "Developer", "Project Manager", "Quality",

@@ -255,7 +255,7 @@ outgoing = "customer outgoing"
             env=environment,
         )
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Could not run sphinx-build", result.stderr)
+        self.assertIn("'uv' not found on PATH", result.stderr)
         self.assertIn("Needs data", result.stderr)
 
 

@@ -8,16 +8,15 @@ Update Contract
    :specializes: REQ_UPDATE_CONTRACT
    :realized_by: profiles/generic/contracts/update.md
 
-   Generic shall supply its own ontology-free ``contracts/update.md`` with
-   the shared Update structure, listed in ``profile.toml`` and the Contract
-   registry. Its delta and revalidation use the project's affected artifacts
-   and checks without requiring a specification graph or an SDD toolchain.
+   Generic shall ship a registered, ontology-free two-part
+   ``contracts/update.md`` following the shared Update method with no
+   specification graph or SDD toolchain requirement.
 
 .. vc:: Generic registers its reviewed Update Contract
-   :id: VC_GEN_PROFILE_GENERIC_UPDATE_1
+   :id: VC_GEN_PROFILE_GENERIC_UPDATE_REGISTERS_REVIEWED
    :status: approved
    :verifies: REQ_GEN_PROFILE_GENERIC_UPDATE
 
-   The manifest and registry reference the shipped two-part template, a
-   project can open an instance from it, and its Goals and Records expose
-   the shared method without ontology obligations.
+   ``profile.toml`` and the Contract registry reference the shipped two-part
+   ``update.md``, and its Goals/Records expose the shared Update method with
+   zero ontology obligations.

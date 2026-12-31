@@ -10,4 +10,8 @@ Actor-scoped skills shipped with the ``tool-dev`` Flight Profile.
    quality_methods
    contract_statistics
    needs_check
+   need_authoring
+   naming_conventions
    retro
+   parallel_change_integration
+   root_cause

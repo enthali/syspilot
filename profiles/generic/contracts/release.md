@@ -8,8 +8,15 @@ Syspilot's toolchain.
 
 - **Candidate P:** final `release/v{version}` commit prepared and checked
   locally before release-commit R.
-- **Release commit R:** merge into `{release branch}` that differs from P only
-  by this release record.
+- **Release commit R:** in two-branch mode, a single-parent squash-merge of
+  `release/v{version}` into `{release branch}` (sole parent equals the prior
+  `{release branch}` tip; `R` does not descend from `P`). In single-branch
+  mode, a normal merge of `release/v{version}` into the shared branch. In both
+  modes, `git diff P R` (comparing tree states directly) contains only
+  publication-evidence lines inside this release record (recording `P`'s full
+  SHA and the User's `Release notes` publication authorization); any
+  non-evidence change or path outside this release record blocks reuse of
+  preflight.
 - **Preflight:** the adopting project's build, strict documentation, QA, and
   version checks on P.
 - **Revalidation:** changed workflow/input environment or no comparable tag
@@ -18,11 +25,32 @@ Syspilot's toolchain.
 - **Release start:** User authorization to prepare; it does not authorize
   branch/tag pushes.
 - **Release notes authorization:** the User-checked `Release notes` Goal is the
-  single combined notes review and publication authorization. Release start and
-  any triggered validation-only push permission remain distinct.
-- **Execution:** immediately after Release start, `Admin@<crew>` prepares and
-  executes two-branch publication in the crew; root Admin handles only a single
-  shared branch, with a dirty checkout as a blocker rather than stashing.
+  single combined notes review and publication authorization. It is committed
+  on `release/v{version}` after `P` and before forming `R`, and exact local `R`
+  carries the matching explicit authorization for both the publication branch
+  and tag pushes plus acknowledgements of local-only checks, first runner proof
+  at tag time, new-version remediation without moving a failed tag, and any
+  triggered validation-only run (in two-branch squash mode, provenance is
+  verified on `release/v{version}` because `R` does not descend from it).
+  Release start and any triggered validation-only push permission remain
+  distinct.
+- **Execution:** immediately after `Release start`, `Admin@<crew>` prepares
+  `release/v{version}` in the crew (preparation never authorizes publication).
+  Only after all pre-`R` gates, `Quality` `proceed` / `No findings`, and
+  `Release notes` authorization pass — and under the release-branch lock — the
+  publishing Admin (`Admin@<crew>` in two-branch mode; root `Admin` on a clean
+  shared branch in single-branch mode, with a dirty checkout as a blocker
+  rather than stashing) forms local `R` (two-branch: single-parent
+  squash-merge; single-branch: normal merge), completes both evidence-only
+  `git diff P R` reviews after local `R` exists and before either push, pushes
+  `{release branch}` before the tag on `R`, and commits post-tag hash/evidence
+  entries (typically 1–2 commits) without moving, rewriting, or deleting
+  existing published tags or prior release-branch history (prior release tip
+  remains an ancestor of the final published tip). At `Closure`,
+  `Project Manager` performs a normal (two-parent) merge of the final post-tag
+  evidence tip of `{release branch}` back into `{integration branch}` with both
+  branches pushed in two-branch mode, or pushes the shared branch's final
+  post-tag evidence tip in single-branch mode while the tag stays on exact `R`.
 
 ## Template (Part 2)
 
@@ -68,8 +96,8 @@ Syspilot's toolchain.
 | **Release notes** | Technical Writer | One entry exists for each and only each user-facing Change; the User's check is the combined notes review and publication authorization after technical gates pass. | User | open |
 | **Documentation** | Technical Writer | Release-facing docs and version evidence are coherent and verified. | Quality | open / n/a (reason) |
 | **Release verification** | Quality | Recorded evidence supports proceed with no open issue. | Admin | open |
-| **Publication** | Admin@<crew> | Admin and Quality record passing full P-to-R diff reviews; two-branch publication runs in the crew; release branch precedes tag and publication succeeds. | Project Manager | open |
-| **Closure** | Project Manager | Post-tag evidence, branch disposition, statistics, and locks are complete. | — | open |
+| **Publication** | Admin@<crew> | Publishing Admin (`Admin@<crew>` in two-branch mode; root `Admin` in single-branch mode) acts only after pre-`R` gates, `Quality` `proceed` / `No findings`, `Release notes` authorization, and the release-branch lock are in place: form local `R` (two-branch: single-parent squash-merge; single-branch: normal merge); Admin and Quality record passing tree-state `git diff P R` reviews after local `R` exists and before either push (evidence-only lines inside this release record recording `P`'s full SHA and User authorization; any non-evidence change or other path blocks reuse of preflight); push release branch before the tag on `R`; prior release tip remains reachable and existing published tags are unchanged; post-tag hash/evidence entries (typically 1–2 commits) and publication succeed without moving the tag. | Project Manager | open |
+| **Closure** | Project Manager | Post-tag evidence, two-branch normal (two-parent) back-merge of the final post-tag evidence tip into `{integration branch}` with both branches pushed (or single-branch push of the shared branch's final post-tag evidence tip while the tag stays on exact `R`), statistics, and locks are complete. | — | open |
 
 ## Records
 

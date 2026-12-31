@@ -44,7 +44,8 @@
   the plan for the User's single confirmation (`checked @ <plan-sha>`).
   Material changes require approval of the revised committed plan.
 - **Tools and documentation:** The plan identifies Python 3.13+, `uv` and
-  Sphinx-Needs 4.1.0+, their paths and versions, and any installation method
+  Sphinx-Needs 7.0.0+ (for installing the shipped modern `fields`/`links`
+  ontology), their paths and versions, and any installation method
   and destination. Reuse suitable environments; authorize additions before
   installation and verify them in a fresh process. Preserve an existing
   ontology and documentation environment independently; otherwise install the

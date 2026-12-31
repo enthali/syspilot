@@ -128,8 +128,8 @@ leave before new actors arrive, for the reason given under Pitfalls.
    knowledge in actor memory or in the project-owned levels that
    [Customization](customization.md) describes.
 7. **Replace old skills** with the selected Flight Profile's skills
-   (`profiles/tool-dev/skills/` for impact, MECE, trace, the ontology,
-   Contract statistics, Retro, and optional Needs-Check;
+   (`profiles/tool-dev/skills/` for impact, MECE, trace, the ontology, need
+   authoring, Contract statistics, Retro, and optional Needs-Check;
    `profiles/generic/skills/` for Contract statistics, Migration Map, and
    Retro). Install them under `<jarvis-actors-folder>/skills/` (default
    `.jarvis/actors/skills/`) so `.github/skills/` stays free of profile skills,
@@ -146,9 +146,13 @@ leave before new actors arrive, for the reason given under Pitfalls.
    TOML file that `conf.py` reads through a top-level literal string
    `needs_from_toml` binding.
    Each `needs_<name>` setting in `conf.py`, such as `needs_types`,
-   `needs_statuses`, `needs_extra_links`, and `needs_extra_options`, becomes the
-   matching entry without the prefix under the `[needs]` table, for example
-   `[[needs.types]]`. Keeping it in `docs/<Project name> Ontology/` beside your
+   `needs_statuses`, `needs_extra_links`, and `needs_extra_options`, maps to the
+   current `sphinx-needs` 7+ TOML schema under `[needs]` (`[[needs.types]]`,
+   `[needs.fields.status.schema]` with `enum`, `[needs.links.<option>]`, and
+   `[needs.fields.<name>]`). Tooling still reads legacy `[[needs.statuses]]`,
+   `[[needs.extra_links]]`, and `extra_options` with a deprecation warning on
+   `stderr` only, so already-configured legacy projects are not forced to
+   migrate. Keeping the file in `docs/<Project name> Ontology/` beside your
    specifications matches what Setup does; the selected release's
    `profiles/tool-dev/ontology/` is a ready starting point if you want a `design`
    level.

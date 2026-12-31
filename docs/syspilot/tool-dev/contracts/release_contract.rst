@@ -19,7 +19,7 @@ User Story
    irreversible step.
 
 .. ac:: Stakeholder can assess a publication from its Contract
-   :id: AC_TD_RELEASE_CONTRACT_1
+   :id: AC_TD_RELEASE_CONTRACT_STAKEHOLDER_ASSESS
    :status: approved
    :validates: US_TD_RELEASE_CONTRACT
 
@@ -30,7 +30,7 @@ User Story
    publication evidence to the objective of the release.
 
 .. ac:: A release completes on local evidence with its limits stated
-   :id: AC_TD_RELEASE_CONTRACT_2
+   :id: AC_TD_RELEASE_CONTRACT_LOCAL_EVIDENCE_LIMITS
    :status: approved
    :validates: US_TD_RELEASE_CONTRACT
 
@@ -43,7 +43,7 @@ User Story
    requires a recorded revalidation before the tag.
 
 .. ac:: Release, notes, and documentation state one version
-   :id: AC_TD_RELEASE_CONTRACT_3
+   :id: AC_TD_RELEASE_CONTRACT_NOTES_DOCUMENTATION
    :status: approved
    :validates: US_TD_RELEASE_CONTRACT
 
@@ -54,7 +54,7 @@ User Story
    does not force a new preflight while any change to other paths does.
 
 .. ac:: A published release leaves a clean tree
-   :id: AC_TD_RELEASE_CONTRACT_4
+   :id: AC_TD_RELEASE_CONTRACT_CLEAN_PUBLISHED_TREE
    :status: approved
    :validates: US_TD_RELEASE_CONTRACT
 
@@ -68,83 +68,26 @@ User Story
 Release Contract Rules
 ----------------------
 
-.. req:: Release Contract Definitions, Intent And Goals
+.. req:: Release Contract Initialization And Mode
    :id: REQ_TD_RELEASE_CONTRACT
    :status: approved
    :implements: US_TD_RELEASE_CONTRACT
    :specializes: REQ_TD_CONTRACT_HANDLING
    :realized_by: profiles/tool-dev/contracts/release.md
 
-   Every publication shall use a Release Contract initialized by Project Manager
-   from the selected profile's template at the project's release record path after
-   acquiring ``release-slot`` and an assigned crew lock via the Jarvis Resource
-   Mutex, creating and checking out a distinct release preparation branch
-   ``release/v{version}`` from ``{integration branch}``
-   inside ``<repo>.worktrees/<crew>``, recording ``**Assigned crew:**`` and
-   ``## Resources`` (covering ``release-slot``, the assigned crew,
-   ``{integration branch}`` and ``{release branch}``, deduplicated in
-   single-branch mode), and committing before first handoff to
-   ``Admin@<crew>``. Release preparation work shall execute on
-   ``release/v{version}`` inside the assigned crew worktree without switching
-   the main checkout off ``{integration branch}``.
-   Project Manager shall own the Contract, what the release gate checks and
-   publishes, and mandatory-consultee
-   acceptance decisions on release workflow or gate changes (while Admin owns
-   workflow wiring and Quality independently reviews changes).
-   The Contract shall be listed in the registry.
+   Every publication shall use the registered two-part
+   ``profiles/tool-dev/contracts/release.md`` Contract
+   (``REQ_CONTRACT_TWO_PART``), initialized by ``Project Manager`` on
+   ``release/v{version}`` inside ``<repo>.worktrees/<crew>`` under
+   ``release-slot`` and crew locks, offering only ``autonomous | user-guided``
+   (reachable ``User`` required for publication) and starting release work only
+   after ``User`` checks ``Release start``.
 
-   Its template shall offer only ``autonomous | user-guided`` with their complete
-   rules, agreed with the User; publication shall require the User reachable.
-   Only the User checking ``Release start`` as ``checked @ <sha>`` shall
-   authorize release work.
-
-   ``profiles/tool-dev/contracts/release.md`` shall use ``REQ_CONTRACT_TWO_PART`` (Core shared policy).
-   Intent shall contain only ``**Intent:**`` (what this version makes
-   available) and ``**Oracle:**`` (verified release candidate, publication
-   target, and post-tag evidence); included scope and known limitations are
-   recorded under ``## Records`` (``### Change Inventory``). Immediately after the User checks
-   ``Release start``, Project Manager hands off to ``Admin@<crew>`` on
-   ``release/v{version}`` inside the assigned crew worktree. The Goals table
-   shall assign these Owner / Checked by pairs (11 Goals):
-
-   - ``Release start``: Project Manager / User (authorizes release preparation
-     only; never authorizes branch or tag push);
-   - ``Change inventory``: Admin / Quality (``Admin@<crew>`` prepares the
-     inventory table and classifications in the crew worktree; Project Manager
-     retains scope and open-Change inclusion authority);
-   - ``Version``, ``Archive``, ``Infrastructure`` and ``Preflight``: Admin /
-     Quality;
-   - ``Release notes``: Technical Writer / User (User reviews the candidate's
-     release notes and checking this Goal explicitly authorizes publication —
-     pushing the release branch and tag — once all technical gates pass);
-   - ``Documentation``: Technical Writer / Quality;
-   - ``Release verification``: Quality / Admin (Admin confirms receipt of
-     Quality's direct proceed and no open findings, not a second Quality
-     review);
-   - ``Publication``: publishing Admin / Project Manager (``Admin@<crew>`` in
-     two-branch mode inside the crew worktree; root ``Admin`` only in
-     single-branch mode on a clean shared main checkout);
-   - ``Closure``: Project Manager / ``—`` (administrative completion at
-     ``done @ <sha>`` once all prior active Goals are ``checked @ <sha>``).
-
-   Quality's max-5 review rounds rule (``REQ_TD_CONTRACT_STATE``) applies in
-   a Release only to findings against Release-Contract work itself (such as
-   archive, release notes, version, or release docs); any product or code
-   defect outside Release-Contract scope cannot be fixed inside a Release and
-   shall immediately block and escalate to Project Manager to abort the
-   release for remediation via a Change Contract.
-
-   Records shall hold the version, inventory, preflight commands and results,
-   trigger and runner evidence, verification, uniform
-   ``### Findings & Final Approval``
-   (``Round | Severity | Goal | Owner | Finding or approval | Commit``),
-   authorizations and publication/closure evidence. Profile commands and
-   publication destinations shall stay project-specific; Generic shall not
-   require tool-dev's toolchain. Technical Writer shall own the project's
-   release notes and user-facing documentation.
+   ``profiles/tool-dev/contracts/release.md`` is the single source for full
+   template wording and table layouts.
 
 .. vc:: Release initialization establishes an authorized Contract
-   :id: VC_TD_RELEASE_CONTRACT_1
+   :id: VC_TD_RELEASE_CONTRACT_INITIALIZATION_ESTABLISHES
    :status: approved
    :verifies: REQ_TD_RELEASE_CONTRACT
 
@@ -154,7 +97,7 @@ Release Contract Rules
    closure owner.
 
 .. vc:: Release mode requires a reachable User
-   :id: VC_TD_RELEASE_CONTRACT_2
+   :id: VC_TD_RELEASE_CONTRACT_REACHABLE_USER
    :status: approved
    :verifies: REQ_TD_RELEASE_CONTRACT
 
@@ -162,7 +105,7 @@ Release Contract Rules
    mode; publication evidence shows the User reachable.
 
 .. vc:: Release start request opens the governing Contract
-   :id: VC_TD_RELEASE_CONTRACT_4
+   :id: VC_TD_RELEASE_CONTRACT_START_REQUEST
    :status: approved
    :verifies: REQ_TD_RELEASE_CONTRACT
 
@@ -170,17 +113,34 @@ Release Contract Rules
    that requests the User's Release start check.
 
 .. vc:: Release work starts only with the User release gate
-   :id: VC_TD_RELEASE_CONTRACT_5
+   :id: VC_TD_RELEASE_CONTRACT_USER_RELEASE_GATE
    :status: approved
    :verifies: REQ_TD_RELEASE_CONTRACT
 
    Every release start path requires the User's ``checked @ <sha>`` on
    ``Release start``; this does not authorize push or publication.
 
-.. vc:: Release artifact ownership has a single statement
-   :id: VC_TD_RELEASE_CONTRACT_3
+.. req:: Release Contract Intent, Goals And Escalation
+   :id: REQ_TD_RELEASE_GOALS
    :status: approved
-   :verifies: REQ_TD_RELEASE_CONTRACT
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   Part 2 ``## Intent`` shall hold only ``**Intent:**`` and ``**Oracle:**``
+   (scope and limitations live under ``## Records`` → ``### Change Inventory``).
+   The eleven Goals assign ``Release start`` and ``Release notes`` to ``User``
+   checks, ``Change inventory``/``Version``/``Archive``/``Infrastructure``/
+   ``Preflight`` to ``Admin`` / ``Quality``, ``Documentation`` to
+   ``Technical Writer`` / ``Quality``, ``Release verification`` to ``Quality``
+   / ``Admin``, ``Publication`` to publishing ``Admin`` / ``Project Manager``,
+   and ``Closure`` to ``Project Manager`` / ``—``; product defects outside
+   Release-Contract scope immediately block and escalate to abort for a Change
+   Contract.
+
+.. vc:: Release artifact ownership has a single statement
+   :id: VC_TD_RELEASE_CONTRACT_ARTIFACT_OWNERSHIP
+   :status: approved
+   :verifies: REQ_TD_RELEASE_GOALS
 
    All declared Goals have one Owner and one checker (or ``—`` on
    administrative ``Closure``) in Part 2, with Intent immediately before Goals
@@ -195,33 +155,17 @@ Release Contract Rules
    :specializes: REQ_TD_RELEASE_CONTRACT
    :realized_by: profiles/tool-dev/contracts/release.md
 
-   Project Manager shall retain scope and open-Change inclusion authority,
-   requiring each included Change closed or a recorded User decision for its
-   inclusion while open. Immediately after ``Release start``,
-   ``Admin@<crew>`` shall prepare ``Change Inventory`` on
-   ``release/v{version}`` inside the assigned crew worktree, verifying the
-   ``Example Sync`` Goal of each included Change that carries one as checked
-   or reasoned ``n/a`` (recognizing legacy ``complete`` or reasoned
-   ``not applicable`` rows and recording absence for older Changes).
-   Flight Profile sync updates shall not be deferred to release-time merging.
+   When preparing a release, ``Admin@<crew>`` shall classify every included
+   Change in ``Change Inventory`` (user-facing vs. Process Change vs. internal;
+   verifying each existing ``Example Sync`` Goal as checked or reasoned
+   ``n/a``) and commit content-unchanged moves of all included Change Contracts
+   to ``docs/changes/v{version}/`` before preflight.
 
-   Before preflight, ``Admin@<crew>`` shall commit content-unchanged moves of
-   all included Change Contracts to ``docs/changes/v{version}/`` on the release
-   preparation branch ``release/v{version}`` inside the assigned crew worktree.
-   Internal relative links shall not be rewritten. No shipped Contract shall
-   remain directly in ``docs/changes/``.
-
-   ``Change Inventory`` shall explicitly distinguish user-facing Changes from
-   Process Change contracts and purely internal Changes (those with no
-   user-facing product impact). All included Changes stay in ``Change Inventory``
-   and are archived under ``docs/changes/v{version}/``, while the project's
-   release notes cover only user-facing Changes in integration order
-   and exclude Process Change contracts and purely internal Changes. Quality's
-   independent release verification shall check release-notes coverage only for
-   user-facing entries.
+   Release notes cover only user-facing Changes in integration order; ``Project
+   Manager`` retains scope and open-Change inclusion authority.
 
 .. vc:: Release inventory has a disposition for every included Change
-   :id: VC_TD_RELEASE_INVENTORY_1
+   :id: VC_TD_RELEASE_INVENTORY_DISPOSITION_INCLUDED
    :status: approved
    :verifies: REQ_TD_RELEASE_INVENTORY
 
@@ -230,7 +174,7 @@ Release Contract Rules
    Example sync row is complete or reasoned not applicable.
 
 .. vc:: Release archives Change records before verification
-   :id: VC_TD_RELEASE_INVENTORY_2
+   :id: VC_TD_RELEASE_INVENTORY_ARCHIVES_CHANGE
    :status: approved
    :verifies: REQ_TD_RELEASE_INVENTORY
 
@@ -238,7 +182,7 @@ Release Contract Rules
    no included record remains flat, and a move after P fails the record rule.
 
 .. vc:: Release notes cover only user-facing Changes while inventory archives all
-   :id: VC_TD_RELEASE_INVENTORY_3
+   :id: VC_TD_RELEASE_INVENTORY_NOTES_COVER
    :status: approved
    :verifies: REQ_TD_RELEASE_INVENTORY
 
@@ -255,22 +199,14 @@ Release Contract Rules
    :specializes: REQ_TD_RELEASE_CONTRACT
    :realized_by: profiles/tool-dev/contracts/release.md
 
-   Preflight shall run on the intended commit P on the release preparation
-   branch ``release/v{version}`` (branched from ``{integration branch}``
-   inside the assigned crew worktree) after notes,
-   version heading, documentation and archived Changes are committed.
-   It shall record the project's protected local checks, commands, commit and
-   results, including the version check in ``REQ_TD_RELEASE_VERSION``.
-   Tool Development supplies slots for documentation build checks, a strict
-   documentation build, release QA, and the version check; Generic uses the
-   checks defined by the project.
-
-   Local evidence proves neither runner-platform execution nor publication.
-   The Contract identifies configured publication gates and, where applicable,
-   records which targets succeeded before a failure.
+   After notes, version heading, docs, and archived Changes are committed at
+   candidate ``P`` on ``release/v{version}``, ``Admin@<crew>`` shall run the
+   protected local checks (docs tests, strict clean build, release QA, and
+   ``REQ_TD_RELEASE_VERSION`` check) and record commands, ``P``, results, and
+   platform/publication limits.
 
 .. vc:: Preflight evidence covers the exact committed candidate
-   :id: VC_TD_RELEASE_PREFLIGHT_1
+   :id: VC_TD_RELEASE_PREFLIGHT_EVIDENCE_COVERS
    :status: approved
    :verifies: REQ_TD_RELEASE_PREFLIGHT
 
@@ -278,7 +214,7 @@ Release Contract Rules
    content and archive moves are final.
 
 .. vc:: Preflight evidence states its platform and publication limits
-   :id: VC_TD_RELEASE_PREFLIGHT_2
+   :id: VC_TD_RELEASE_PREFLIGHT_EVIDENCE_STATES
    :status: approved
    :verifies: REQ_TD_RELEASE_PREFLIGHT
 
@@ -293,25 +229,17 @@ Release Contract Rules
    :specializes: REQ_TD_RELEASE_CONTRACT
    :realized_by: profiles/tool-dev/contracts/release.md
 
-   A validation-only workflow run on a pushed branch of P shall be required
-   only when an input path differs from the last successful tag run or Admin
-   records an environment change since that run. When no successful tag run
-   exists to compare against, both triggers count as fired. Before pushing the
-   branch, the Contract shall record the User's explicit authorization naming
-   that run.
+   If a workflow input path differs from the last successful tag run, an
+   environment change occurred, or no prior successful tag run exists, then
+   ``Admin`` shall record the fired triggers and run a User-authorized
+   validation-only workflow run on a pushed branch of ``P`` (reviewed by
+   ``Quality``).
 
-   The trigger list shall cover the adopting project's workflow and protected
-   inputs. Its environment comparison uses the runner and tools relevant to
-   that project.
-
-   Admin shall record workflow facts, the trigger path list, the
-   environment-change statement and which triggers fired, and Quality shall
-   review their sufficiency in Release verification. Every successful tag run
-   shall record run, commit, runner image and resolved build-tool versions in
-   the release record as the next environment-comparison baseline.
+   Every successful tag run records run, commit, runner image, and resolved
+   build-tool versions as the next comparison baseline.
 
 .. vc:: Revalidation is conditional on observable staleness
-   :id: VC_TD_RELEASE_REVALIDATION_1
+   :id: VC_TD_RELEASE_REVALIDATION_CONDITIONAL_OBSERVABLE
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -320,7 +248,7 @@ Release Contract Rules
    are recorded as fired; no unconditional extra run is required.
 
 .. vc:: Revalidation paths cover project workflow inputs
-   :id: VC_TD_RELEASE_REVALIDATION_2
+   :id: VC_TD_RELEASE_REVALIDATION_PATHS_COVER
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -328,7 +256,7 @@ Release Contract Rules
    paths used to assess whether previous evidence is still applicable.
 
 .. vc:: Revalidation evidence is recorded by Admin and reviewed by Quality
-   :id: VC_TD_RELEASE_REVALIDATION_3
+   :id: VC_TD_RELEASE_REVALIDATION_EVIDENCE_RECORDED
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -337,7 +265,7 @@ Release Contract Rules
    verification.
 
 .. vc:: Revalidation branch push has explicit User authorization
-   :id: VC_TD_RELEASE_REVALIDATION_4
+   :id: VC_TD_RELEASE_REVALIDATION_BRANCH_PUSH
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -345,7 +273,7 @@ Release Contract Rules
    authorization naming that run.
 
 .. vc:: Successful tag runs establish the next comparison baseline
-   :id: VC_TD_RELEASE_REVALIDATION_5
+   :id: VC_TD_RELEASE_REVALIDATION_NEXT_BASELINE
    :status: approved
    :verifies: REQ_TD_RELEASE_REVALIDATION
 
@@ -359,30 +287,26 @@ Release Contract Rules
    :specializes: REQ_TD_RELEASE_CONTRACT
    :realized_by: profiles/tool-dev/contracts/release.md
 
-   Before either publication push, Quality and Admin shall each review the
-   complete, unfiltered ``git diff P R`` between the preflighted commit P and
-   the exact release commit R, and record their dispositions. R shall descend
-   from P. The diff shall show only evidence lines in
-   the project's release record, with no rename, deletion, or mode change.
-   Reviewers shall confirm that R records P's full SHA and contains the
-   User-checked ``Release notes`` Goal and explicit publication authorization
-   required by ``REQ_TD_RELEASE_AUTHORIZATION``. Non-evidence changes,
-   including any other changed path, shall be rejected or require new preflight.
-
-   The record-only exception applies only to evidence that does not change
-   any input protected by the recorded preflight.
+   Before either publication push, ``Quality`` and ``Admin`` shall each review
+   the complete ``git diff P R`` (comparing tree states directly; in two-branch
+   mode, squash commit ``R`` has a single parent on ``{release branch}`` and
+   does not descend from ``P``) and reject any
+   non-evidence change or path outside the release record, confirming ``R``
+   records ``P``'s full SHA and the User's publication authorization
+   (``REQ_TD_RELEASE_AUTHORIZATION``).
 
 .. vc:: Manual record review gates publication on evidence-only changes
-   :id: VC_TD_RELEASE_RECORD_REVIEW_1
+   :id: VC_TD_RELEASE_RECORD_REVIEW_MANUAL_GATES
    :status: approved
    :verifies: REQ_TD_RELEASE_RECORD_REVIEW
 
-   Quality and Admin's dispositions for the exact P and R confirm the
+   Quality and Admin's dispositions for the exact P and R occur after local
+   ``R`` exists and before either publication push, confirming the
    evidence-only diff and the recorded P and User authorization. Non-evidence
    edits or a second changed path block reuse of preflight.
 
 .. vc:: Record isolation supports reuse of preflight evidence
-   :id: VC_TD_RELEASE_RECORD_REVIEW_2
+   :id: VC_TD_RELEASE_RECORD_REVIEW_ISOLATION_SUPPORTS
    :status: approved
    :verifies: REQ_TD_RELEASE_RECORD_REVIEW
 
@@ -396,76 +320,39 @@ Release Contract Rules
    :specializes: REQ_TD_RELEASE_CONTRACT
    :realized_by: profiles/tool-dev/contracts/release.md
 
-   Publication shall require the User's review of the candidate's release
-   notes and explicit authorization to push ``{release branch}``
-   and the tag once all technical gates pass, recorded as the User-checked
-   ``Release notes`` Goal (``checked @ <sha>``) distinct from
-   ``Release start``. When requesting this check, Technical Writer shall
-   present the release-notes file and Contract to the User.
-   The combined authorization shall acknowledge local-only tests, runner
-   execution first proven by the tag run, a new-version fix without moving the
-   tag after failure, and any triggered validation-only run before push.
-   It shall be committed in the record on ``release/v{version}`` before the
-   merge to R, and reviewed by Quality; no append-only mechanism shall be
-   claimed.
+   Before merging to ``R``, ``Technical Writer`` shall present the release
+   notes and Contract so the ``User`` checks ``Release notes`` (distinct from
+   ``Release start``), explicitly authorizing branch/tag push and acknowledging
+   local-only checks, runner-first execution, and no-tag-move remediation.
 
 .. vc:: Tagged state already contains the reviewed publication authorization
-   :id: VC_TD_RELEASE_AUTHORIZATION_1
+   :id: VC_TD_RELEASE_AUTHORIZATION_TAGGED_STATE
    :status: approved
    :verifies: REQ_TD_RELEASE_AUTHORIZATION
 
-   Git history places the record-only User-checked ``Release notes``
-   publication authorization before R; R contains all acknowledgements and
-   Quality's review covers them.
+   ``release/v{version}`` carries the record-only User-checked
+   ``Release notes`` authorization commit before forming ``R``, and the exact
+   local ``R`` contains that matching authorization with all required
+   acknowledgements (in two-branch squash mode, provenance is verified on
+   ``release/v{version}`` because ``R`` does not descend from it).
 
-.. req:: Release Publication Evidence And Failure
+.. req:: Release Publication Sequence
    :id: REQ_TD_RELEASE_PUBLICATION
    :status: approved
    :implements: US_TD_RELEASE_CONTRACT
    :specializes: REQ_TD_RELEASE_CONTRACT
    :realized_by: profiles/tool-dev/contracts/release.md
 
-   Before any publication branch or tag push, the candidate P shall have
-   passed preflight and any validation-only run required by
-   ``REQ_TD_RELEASE_REVALIDATION``. The validation-only branch push requires
-   its own prior User permission naming that run, distinct from the User's
-   ``Release start`` check and the User-checked ``Release notes`` publication
-   authorization.
-   Publication also requires Quality's direct ``proceed`` judgment with
-   ``No findings`` in ``### Findings & Final Approval`` and completed Admin and
-   Quality full-diff review of P to R (``REQ_TD_RELEASE_RECORD_REVIEW``).
-
-   In two-branch mode (``{release branch}``
-   distinct from ``{integration branch}``), ``Admin@<crew>`` shall acquire the
-   ``{release branch}`` Resource Mutex lock, check out ``{release branch}``
-   inside the assigned crew worktree, merge ``release/v{version}`` to form R,
-   push ``{release branch}``
-   before the tag, place the tag only on R on ``{release branch}``,
-   and release the lock. In single-branch mode (``{release branch}`` equals
-   ``{integration branch}``, which remains checked out in the main checkout),
-   ``Admin@<crew>`` shall hand off Publication to root ``Admin`` (so no crew
-   Actor mutates the main checkout): root ``Admin`` shall acquire the shared
-   branch Resource Mutex lock, verify the main checkout is clean (stopping with
-   a concrete blocker if dirty, never stashing or discarding), merge
-   ``release/v{version}`` into ``{release branch}`` on the main checkout to
-   form R, push ``{release branch}``
-   before the tag, record post-tag evidence on ``{release branch}``, release
-   the branch lock, and hand back to root Project Manager for Closure (with no
-   separate back-merge needed).
-   The tag shall satisfy ``REQ_TD_RELEASE_VERSION``.
-
-   The record shall contain P and push authorization before R.
-   Evidence unavailable in R (R SHA, tag, workflow run, outcome, and evidence
-   for the configured publication targets) shall be committed after the tag
-   in a later record-only commit without moving the tag.
-
-   Any workflow failure after tagging, including partial publication where
-   applicable, shall stop publication work, record a blocker and escalate to
-   the User. The tag shall remain; moving/deleting it or force-pushing shall
-   require the User's decision.
+   When all pre-``R`` gates, ``Quality`` ``proceed`` / ``No findings``, and
+   ``Release notes`` authorization pass, the publishing ``Admin`` shall form
+   local ``R`` (``Admin@<crew>`` in the crew worktree in two-branch mode; root
+   ``Admin`` on a clean main checkout in single-branch mode), complete both
+   ``git diff P R`` reviews before either push, push ``{release branch}``
+   before the tag on ``R``, and commit post-tag hash/evidence entries
+   (typically 1–2 commits) without moving the tag.
 
 .. vc:: Publication follows verification on the authorized release commit
-   :id: VC_TD_RELEASE_PUBLICATION_1
+   :id: VC_TD_RELEASE_PUBLICATION_FOLLOWS_VERIFICATION
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION
 
@@ -477,7 +364,7 @@ Release Contract Rules
    proceed and ``No findings`` are required independently of the diff review.
 
 .. vc:: Post-tag evidence does not retroactively change the tagged state
-   :id: VC_TD_RELEASE_PUBLICATION_2
+   :id: VC_TD_RELEASE_PUBLICATION_POST_TAG_EVIDENCE
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION
 
@@ -485,29 +372,77 @@ Release Contract Rules
    for the configured publication targets;
    it does not move the tag.
 
-.. vc:: Post-tag workflow failure requires escalation
-   :id: VC_TD_RELEASE_PUBLICATION_3
-   :status: approved
-   :verifies: REQ_TD_RELEASE_PUBLICATION
-
-   Failed post-tag runs, including partial publication where applicable, have
-   a blocker/escalation disposition and an unmoved tag absent a User decision.
-
 .. vc:: Publication pushes the release branch before the release tag
-   :id: VC_TD_RELEASE_PUBLICATION_4
+   :id: VC_TD_RELEASE_PUBLICATION_PUSHES_BRANCH
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION
 
    ``{release branch}`` is pushed first; the conforming tag sits only on
-   release commit R and is pushed afterwards.
+   release commit ``R`` and is pushed afterwards.
 
 .. vc:: Publication confirms the configured target
-   :id: VC_TD_RELEASE_PUBLICATION_5
+   :id: VC_TD_RELEASE_PUBLICATION_CONFIRMS_CONFIGURED
    :status: approved
    :verifies: REQ_TD_RELEASE_PUBLICATION
 
    The publication evidence corresponds to the project's recorded target and
    authorized tag. Validation-only runs are not evidence of publication.
+
+.. req:: Two-Branch Release Squash-Merges Candidate Into Release Branch
+   :id: REQ_TD_RELEASE_PUBLICATION_SQUASH
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   In two-branch mode, ``Admin@<crew>`` shall squash-merge
+   ``release/v{version}`` into ``{release branch}`` so ``R`` has exactly one
+   parent equal to the prior ``{release branch}`` tip (single-branch mode
+   retains a normal merge on the shared branch).
+
+.. vc:: Two-branch release commit has sole parent equal to prior release tip
+   :id: VC_TD_RELEASE_PUBLICATION_SQUASH
+   :status: approved
+   :verifies: REQ_TD_RELEASE_PUBLICATION_SQUASH
+
+   In two-branch mode, ``R`` has exactly one parent and that parent equals the
+   prior ``{release branch}`` tip; in single-branch mode, ``release/v{version}``
+   is merged onto the shared branch without squashing.
+
+.. req:: Release Publication Preserves Existing Tags And History
+   :id: REQ_TD_RELEASE_HISTORY_PRESERVED
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   Release publication shall not rewrite, move, or delete existing published
+   tags or prior commits on ``{release branch}``.
+
+.. vc:: Existing published tags and release history remain unchanged
+   :id: VC_TD_RELEASE_HISTORY_PRESERVED
+   :status: approved
+   :verifies: REQ_TD_RELEASE_HISTORY_PRESERVED
+
+   The prior ``{release branch}`` tip remains an ancestor of the final
+   published ``{release branch}`` tip, and comparing pre- and post-publication
+   published tag refs and targets shows no moved, rewritten, or deleted tag.
+
+.. req:: Release Post-Tag Failure Handling
+   :id: REQ_TD_RELEASE_PUBLICATION_FAILURE
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   If any post-tag workflow fails (including partial publication), then
+   publication shall stop with a blocker escalated to the ``User`` without
+   moving or deleting the tag.
+
+.. vc:: Post-tag workflow failure requires escalation
+   :id: VC_TD_RELEASE_PUBLICATION_POST_TAG_WORKFLOW
+   :status: approved
+   :verifies: REQ_TD_RELEASE_PUBLICATION_FAILURE
+
+   Failed post-tag runs, including partial publication where applicable, have
+   a blocker/escalation disposition and an unmoved tag absent a User decision.
 
 .. req:: Release Closure
    :id: REQ_TD_RELEASE_CLOSURE
@@ -516,24 +451,60 @@ Release Contract Rules
    :specializes: REQ_TD_RELEASE_CONTRACT
    :realized_by: profiles/tool-dev/contracts/release.md
 
-   Project Manager shall complete administrative ``Closure`` (``Checked by: —``,
-   set to ``done @ <sha>``) only when all other active Goals are
-   ``checked @ <sha>`` and publication evidence is recorded. In two-branch mode
-   the release state on ``{release branch}`` shall be merged back into
-   ``{integration branch}``
-   before both branches are pushed with the post-release evidence and closure
-   record. In single-branch mode the shared branch shall be pushed without a
-   back-merge. At checkout the Project Manager runs statistics and releases
-   the held crew and release-slot locks.
+   When all other active Goals are ``checked @ <sha>`` and publication
+   evidence is recorded, ``Project Manager`` shall complete administrative
+   ``Closure`` (``Checked by: —``, ``done @ <sha>``), running contract
+   statistics and releasing held crew and ``release-slot`` locks.
 
 .. vc:: Release closure has complete terminal evidence
-   :id: VC_TD_RELEASE_CLOSURE_1
+   :id: VC_TD_RELEASE_CLOSURE_COMPLETE_TERMINAL
    :status: approved
    :verifies: REQ_TD_RELEASE_CLOSURE
 
    The Closure Goal and Records establish terminal Goal evidence, publication
-   outcome, applicable back-merge and pushes, checkout statistics and lock
-   release, with Project Manager responsible for closure.
+   outcome, checkout statistics, and lock release, with Project Manager
+   responsible for closure.
+
+.. req:: Release Two-Branch Back-Merge
+   :id: REQ_TD_RELEASE_CLOSURE_BACKMERGE
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   Where ``{release branch}`` differs from ``{integration branch}``,
+   ``Project Manager`` shall perform a normal merge (not squash or rebase) of
+   the final post-tag evidence tip of ``{release branch}`` back into
+   ``{integration branch}`` and push both branches at closure so ``R`` and its
+   post-tag evidence commits are anchored in ``{integration branch}``'s
+   history.
+
+.. vc:: Two-branch release back-merges release branch into integration branch
+   :id: VC_TD_RELEASE_CLOSURE_BACKMERGE_FINAL_TIP
+   :status: approved
+   :verifies: REQ_TD_RELEASE_CLOSURE_BACKMERGE
+
+   In two-branch mode, Git history shows the final post-tag evidence tip of
+   ``{release branch}`` back-merged into ``{integration branch}`` with a
+   normal (two-parent) merge commit and both branches pushed; single-branch
+   mode skips back-merge.
+
+.. req:: Single-Branch Release Pushes Final Post-Tag Evidence
+   :id: REQ_TD_RELEASE_CLOSURE_SINGLE_BRANCH_PUSH
+   :status: approved
+   :implements: US_TD_RELEASE_CONTRACT
+   :realized_by: profiles/tool-dev/contracts/release.md
+
+   Where ``{release branch}`` equals ``{integration branch}``,
+   ``Project Manager`` shall push the shared branch's final post-tag evidence
+   tip at closure without moving the release tag from ``R``.
+
+.. vc:: Single-branch release publishes post-tag evidence while tag stays on R
+   :id: VC_TD_RELEASE_CLOSURE_SINGLE_BRANCH_PUSH
+   :status: approved
+   :verifies: REQ_TD_RELEASE_CLOSURE_SINGLE_BRANCH_PUSH
+
+   In single-branch mode, the published shared branch contains the final
+   post-tag evidence tip while the release tag still points to exact ``R``.
 
 Release Version Consistency
 ---------------------------
@@ -552,7 +523,7 @@ Release Version Consistency
    of the check are project choices.
 
 .. vc:: Release version agrees in tag, notes, and documentation
-   :id: VC_TD_RELEASE_VERSION_1
+   :id: VC_TD_RELEASE_VERSION_TAG_NOTES_DOCS
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 
@@ -560,7 +531,7 @@ Release Version Consistency
    and version metadata. A mismatch prevents a successful Version Goal.
 
 .. vc:: The project identifies its release version evidence
-   :id: VC_TD_RELEASE_VERSION_2
+   :id: VC_TD_RELEASE_VERSION_PROJECT_IDENTIFIES
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 
@@ -568,14 +539,14 @@ Release Version Consistency
    independently of the installed Syspilot baseline and ontology schema.
 
 .. vc:: Preflight records the project's version check on P
-   :id: VC_TD_RELEASE_VERSION_3
+   :id: VC_TD_RELEASE_VERSION_PREFLIGHT_CHECK
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 
    Preflight names the version check and its result on the recorded P.
 
 .. vc:: Release notes identify the reviewed version
-   :id: VC_TD_RELEASE_VERSION_4
+   :id: VC_TD_RELEASE_VERSION_NOTES_IDENTIFY
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 
@@ -583,7 +554,7 @@ Release Version Consistency
    same version recorded in the Version Goal.
 
 .. vc:: Version evidence has independent review
-   :id: VC_TD_RELEASE_VERSION_5
+   :id: VC_TD_RELEASE_VERSION_INDEPENDENT_REVIEW
    :status: approved
    :verifies: REQ_TD_RELEASE_VERSION
 

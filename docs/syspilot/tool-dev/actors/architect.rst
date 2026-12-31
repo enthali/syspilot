@@ -18,7 +18,7 @@ User Story
    locally correct.
 
 .. ac:: Change fits the product architecture
-   :id: AC_TD_ARCHITECT_1
+   :id: AC_TD_ARCHITECT_CHANGE_FITS
    :status: approved
    :validates: US_TD_ARCHITECT
 
@@ -37,19 +37,14 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Architect.md
 
-   The Architect shall:
-
-   - own product architecture, design guidelines, stories, requirements, and
-     architecture decisions assigned by the applicable process;
-   - receive first responsibility for an approved Change Contract and
-     determine the applicable architecture and specification work;
-   - maintain consistency between intent, specifications, realized artifacts,
-     and the wider product architecture; and
-   - resolve ambiguity through explicit decisions or escalation rather than
-     embedding a prescribed actor workflow.
+   When assigned an approved Change Contract, ``Architect`` shall own product
+   architecture, design guidelines, stories, requirements, and ADRs, keep
+   intent, specifications, realizations, and wider architecture consistent, and
+   resolve ambiguity via explicit decisions or escalation without embedding a
+   prescribed actor workflow.
 
 .. vc:: Architect establishes a coherent specification
-   :id: VC_TD_ARCHITECT_1
+   :id: VC_TD_ARCHITECT_ESTABLISHES_COHERENT
    :status: approved
    :verifies: REQ_TD_ARCHITECT
 
@@ -57,7 +52,7 @@ Requirements
    applicability and first responsibility to Architect.
 
 .. vc:: Architecture evidence resolves intent into realization
-   :id: VC_TD_ARCHITECT_2
+   :id: VC_TD_ARCHITECT_ARCHITECTURE_EVIDENCE
    :status: approved
    :verifies: REQ_TD_ARCHITECT
 

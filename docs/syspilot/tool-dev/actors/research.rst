@@ -18,7 +18,7 @@ User Story
    models, tools, ecosystems, or feasibility.
 
 .. ac:: Uncertain question receives decision-ready evidence
-   :id: AC_TD_RESEARCH_1
+   :id: AC_TD_RESEARCH_UNCERTAIN_QUESTION
    :status: approved
    :validates: US_TD_RESEARCH
 
@@ -37,20 +37,14 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Research.md
 
-   The Research actor shall:
-
-   - investigate material questions that do not yet fit specification-driven
-     work, including model viability, tool behavior, ecosystem changes, and
-     feasibility;
-   - ground findings in inspectable evidence and distinguish verified facts
-     from assumptions and remaining uncertainty;
-   - retain relevant negative results and dead ends when they affect a later
-     decision; and
-   - return decision-ready findings without making the product decision owned
-     by another actor.
+   When investigating material uncertainty outside specification-driven work,
+   ``Research`` shall ground findings in inspectable evidence, separate verified
+   facts from uncertainty, retain decision-relevant negative results, and
+   return decision-ready findings without making the receiving owner's product
+   decision.
 
 .. vc:: Research returns evidence without taking decision ownership
-   :id: VC_TD_RESEARCH_1
+   :id: VC_TD_RESEARCH_RETURNS_EVIDENCE
    :status: approved
    :verifies: REQ_TD_RESEARCH
 
@@ -58,7 +52,7 @@ Requirements
    facts from uncertainty, and retains decision-relevant negative results.
 
 .. vc:: Research findings leave the product decision with its owner
-   :id: VC_TD_RESEARCH_2
+   :id: VC_TD_RESEARCH_FINDINGS_LEAVE
    :status: approved
    :verifies: REQ_TD_RESEARCH
 

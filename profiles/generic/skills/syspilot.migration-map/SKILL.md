@@ -3,7 +3,6 @@ name: syspilot.migration-map
 description: >
   Deterministic dependency-wave planning, source-to-target manifest mapping,
   and target completion status for behavioral-oracle migrations.
-requirements: [REQ_GEN_PROFILE_GENERIC_MIGRATION_MAP]
 ---
 
 # Migration Map

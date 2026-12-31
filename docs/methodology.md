@@ -59,7 +59,10 @@ a `User` check presents the Contract in that step; handing-over actors commit
 Contract state, records, responsibility, and owned artifacts before `HANDOFF`
 and append one `## Handover log` line; and receiving actors re-read `context.md`,
 role card, Contract, and named `Definitions` (or `Process` on legacy records
-in flight) before verifying `Current responsibility` and sending `ACK`. A
+in flight) and verify `Current responsibility` before starting work (starting
+silently on success when they can proceed, reporting a concrete mismatch on
+verification failure, or escalating a concrete blocker via Kernel escalation
+when verified but unable to proceed). A
 Contract closes when every active Goal with an assigned checker is
 `checked @ <sha>` and any terminal administrative Closure with `Checked by: —`
 is `done @ <sha>` with recorded evidence.

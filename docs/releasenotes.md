@@ -1,10 +1,29 @@
 # syspilot Release Notes
 
-> **Versioning scheme:** syspilot uses Semantic Versioning (semver,
-> `MAJOR.MINOR.PATCH`) as of v0.8.0. The `v2026.06.19` (CalVer) release is
-> relabeled `v0.7.0` in the archive/changelog to keep the version sequence
-> consistent; CalVer was a brief interlude, reverted per the Release Agent
-> Tailoring Workflow (see `release-agent-tailoring-semver`).
+## v0.15.0 - New Skills and Modern Sphinx-Needs
+
+*2026-12-31*
+
+### Changes
+
+15 Change Contracts adding authoring and governance skills, modernizing `tool-dev` for `sphinx-needs` 7+ and `uv`-only builds, and upgrading GitHub Actions to Node.js 24.
+
+- **Need authoring skill:** `tool-dev` now ships `syspilot.need-authoring`, giving authors and reviewers concise MECE and type-specific rules for `story`, `req`, optional `design`, `ac`, `vc`, and `doc` Needs based on the active project ontology.
+- **Role-scoped skill links on seeds:** The `tool-dev` `Quality` and `Tester` starter seeds now link directly to the skills each role uses.
+- **Tighter atomicity and criterion placement rules:** `syspilot.need-authoring` now rejects independently failable obligations packed under one `shall` and requires new or changed `ac`/`vc` Needs to sit in the contiguous block immediately after their parent (`:validates:` / `:verifies:`).
+- **Standalone naming conventions skill:** `tool-dev` now ships `syspilot.naming-conventions` (linked from `Architect` and `Quality` seeds), covering descriptive Need IDs, area prefixes, and positive examples by ontology type without duplicating rules inside `syspilot.need-authoring`.
+- **Parallel Change integration guidance:** Both `tool-dev` and `generic` now ship `syspilot.parallel-change-integration` (linked from the `Project Manager` seed), guiding safe rebasing, reopened Goals, and fresh evidence when `development` moves during a Change.
+- **Reconciling private Actor-Skills during Retro:** `syspilot.retro` now reconciles newly created or changed private Actor-Skills across same-role counterparts toward one shared copy under `<actors-folder>/skills/` when authorized, flagging pending promotions otherwise.
+- **GitHub Actions upgraded to Node.js 24:** Both `.github/workflows/release.yml` and `.github/workflows/pages.yml` update their SHA-pinned actions to Node.js 24-compatible versions ahead of the Node.js 20 deprecation.
+- **Silent handoff acknowledgements:** In all three copies of `syspilot.contract-handling.instructions.md`, receiving Actors proceed directly without sending a separate `ACK` message when the handoff check passes, cutting down extra chatter and wake-ups.
+- **Root-cause analysis before bug fixes:** Both profiles now ship `syspilot.root-cause` (linked from `Project Manager`, `Architect`, and `Developer` seeds), adding a pre-`Implementation` `Root Cause` Goal, an open Why-chain ending with *"Why wasn't it noticed earlier?"*, a plain-chat review gate before coding, and a failing reproduction before each fix.
+- **Cleaner skill frontmatter:** All shipped `SKILL.md` files remove internal repository `requirements:` IDs from YAML frontmatter, keeping installed skills clean and self-contained in downstream projects.
+- **Modern `sphinx-needs` 7+ ontology schema and `uv`-only builds (`#71`, `#70`):** Both Syspilot's and `tool-dev`'s ontologies now use `fields` (with `status` enum constraint) and `links` instead of deprecated `extra_options`, `[[needs.statuses]]`, and `[[needs.extra_links]]`, and `docs/conf.py` drops `needs.deprecated` warning suppression. Installing the shipped modern ontology and creating its `needs_from_toml` binding requires `sphinx-needs >= 7.0.0` (`4.x`–`6.x` stops with upgrade guidance), while already-configured legacy projects remain untouched without forced migration. Both `get_need_links.py` copies and `check_contract_needs.py` accept both modern and legacy keys (emitting deprecation warnings to `stderr` only) and build exclusively via `uv run sphinx-build` with no bare `sphinx-build` fallback: when `uv` is missing, they exit with their own failure status (`get_need_links.py` exits `3`, `check_contract_needs.py` exits `2`) and report a clear missing-`uv` message on `stderr`; when `uv` fails, they exit with that same status (`3` / `2`) and report `uv`'s exit code and full `stderr`/`stdout` diagnostics on `stderr`.
+
+### Limits
+
+- Setup requires Jarvis Core 0.42.0 or newer and the separate Jarvis Flow extension.
+- Installing the shipped modern `tool-dev` ontology and creating its `needs_from_toml` binding requires `sphinx-needs >= 7.0.0`; existing compatible legacy configurations are preserved without forced migration.
 
 ## v0.14.1 - Offline Documentation, Cleaner Contracts, and Simpler Need IDs
 

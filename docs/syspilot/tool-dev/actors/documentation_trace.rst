@@ -8,13 +8,13 @@ Tool Development Documentation Trace
    :specializes: REQ_TD_TECHNICAL_WRITER
    :realized_by: profiles/tool-dev/actors/Technical Writer.md
 
-   The tool-dev Technical Writer maintains one ``doc`` Need per independently
-   maintained user-facing surface. ``realized_by`` points to the user document
-   and ``includes`` links the requirements that it presents. The documents
-   themselves carry user-oriented prose without Needs markup.
+   The ``tool-dev`` ``Technical Writer`` shall maintain one ``doc`` Need per
+   independently maintained user-facing surface (``:realized_by:`` pointing to
+   the document and ``:includes:`` listing the covered requirements) while
+   keeping the realized document free of Needs markup.
 
 .. vc:: Tool Development documentation links the requirements it explains
-   :id: VC_TD_TECHNICAL_WRITER_3
+   :id: VC_TD_TECHNICAL_WRITER_REQUIREMENT_LINKS
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_DOCUMENTATION_TRACE
 
@@ -23,7 +23,7 @@ Tool Development Documentation Trace
    ``included_in``.
 
 .. vc:: Realized user documentation remains markup-free
-   :id: VC_TD_TECHNICAL_WRITER_4
+   :id: VC_TD_TECHNICAL_WRITER_REALIZED_USER
    :status: approved
    :verifies: REQ_TD_PROFILE_TOOL_DEV_DOCUMENTATION_TRACE
 

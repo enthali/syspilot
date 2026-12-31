@@ -7,8 +7,15 @@ It governs publication of a prepared integration state.
 
 - **Candidate P:** final `release/v{version}` commit prepared and checked
   locally before release-commit R.
-- **Release commit R:** merge of `release/v{version}` into the release branch
-  that differs from P only by this release record.
+- **Release commit R:** in two-branch mode, a single-parent squash-merge of
+  `release/v{version}` into the release branch (sole parent equals the prior
+  release branch tip; `R` does not descend from `P`). In single-branch mode, a
+  normal merge of `release/v{version}` into the shared branch. In both modes,
+  `git diff P R` (comparing tree states directly) contains only
+  publication-evidence lines inside this release record (recording `P`'s full
+  SHA and the User's `Release notes` publication authorization); any
+  non-evidence change or path outside this release record blocks reuse of
+  preflight.
 - **Preflight:** build-runner checks, strict documentation build, release QA,
   and shared version check on P.
 - **Revalidation trigger:** changed workflow/input environment or no comparable
@@ -18,9 +25,12 @@ It governs publication of a prepared integration state.
   authorizes a branch or tag push.
 - **Release notes authorization:** the User-checked `Release notes` Goal is
   the single combined notes review and publication authorization. It is
-  checked after P and before R and acknowledges local-only evidence, first
-  runner proof at tag time, and new-version remediation without moving a
-  failed tag. Release start and any triggered validation-only push permission
+  committed on `release/v{version}` after `P` and before forming `R`, and
+  exact local `R` carries the matching authorization with all acknowledgements
+  of local-only evidence, first runner proof at tag time, and new-version
+  remediation without moving a failed tag (in two-branch squash mode,
+  provenance is verified on `release/v{version}` because `R` does not descend
+  from it). Release start and any triggered validation-only push permission
   remain distinct.
 - **Evidence limits:** local preflight does not prove runner or publication
   behavior. Tag failure leaves the tag unmoved and is a blocker; partial
@@ -41,10 +51,23 @@ It governs publication of a prepared integration state.
   deployment succeeded or that it constitutes release publication evidence.
   This step stays decoupled from `.github/workflows/release.yml` and never
   blocks publication or closure.
-- **Execution:** immediately after Release start, `Admin@<crew>` prepares
-  `release/v{version}` and executes two-branch publication inside the assigned
-  crew worktree. Single-branch publication remains with root Admin on a clean
-  shared branch.
+- **Execution:** immediately after `Release start`, `Admin@<crew>` prepares
+  `release/v{version}` in the assigned crew worktree (preparation never
+  authorizes publication). Only after all pre-`R` gates, `Quality` `proceed` /
+  `No findings`, and `Release notes` authorization pass — and under the
+  release-branch lock — the publishing Admin (`Admin@<crew>` in two-branch
+  mode; root `Admin` on a clean shared branch in single-branch mode) forms
+  local `R` (two-branch: single-parent squash-merge; single-branch: normal
+  merge), completes both evidence-only `git diff P R` reviews after local `R`
+  exists and before either push, pushes `{release branch}` before the tag on
+  `R`, and commits post-tag hash/evidence entries (typically 1–2 commits)
+  without moving, rewriting, or deleting existing published tags or prior
+  release-branch history (prior release tip remains an ancestor of the final
+  published tip). At `Closure`, `Project Manager` performs the final branch
+  publication: in two-branch mode, a normal (two-parent) merge of the final
+  post-tag evidence tip of `{release branch}` back into `{integration branch}`
+  with both branches pushed; in single-branch mode, pushing the shared branch's
+  final post-tag evidence tip while the release tag stays on exact `R`.
 
 ## Template (Part 2)
 
@@ -90,8 +113,8 @@ It governs publication of a prepared integration state.
 | **Release notes** | Technical Writer | One entry exists for every and only user-facing Change, in integration order; the User's check is the combined notes review and publication authorization after technical gates pass. | User | open |
 | **Documentation** | Technical Writer | Release-facing docs and version evidence are coherent and strictly build. | Quality | open |
 | **Release verification** | Quality | Preflight, revalidation, inventory, notes, and no-open-issue judgment support publication. | Admin | open |
-| **Publication** | Admin@<crew> | Admin and Quality record passing full P-to-R diff reviews; two-branch publication runs in the assigned crew; release branch is pushed before the tag; tagged workflow and targets are verified. | Project Manager | open |
-| **Closure** | Project Manager | Post-tag evidence, integration-branch back-merge/push or single-branch disposition, statistics, lock release, and optional manual Pages dispatch disposition (`dispatched`, `skipped`, or `failed`; never blocking, and distinct from deployment/publication evidence) are recorded. | — | open |
+| **Publication** | Admin@<crew> | Publishing Admin (`Admin@<crew>` in two-branch mode; root `Admin` in single-branch mode) acts only after pre-`R` gates, `Quality` `proceed` / `No findings`, `Release notes` authorization, and the release-branch lock are in place: form local `R` (two-branch: single-parent squash-merge; single-branch: normal merge); Admin and Quality record passing tree-state `git diff P R` reviews after local `R` exists and before either push (evidence-only lines inside this release record recording `P`'s full SHA and User authorization; any non-evidence change or other path blocks reuse of preflight); push release branch before the tag on `R`; prior release tip remains reachable and existing published tags are unchanged; post-tag hash/evidence entries (typically 1–2 commits) and tagged workflow/targets are verified without moving the tag. | Project Manager | open |
+| **Closure** | Project Manager | Post-tag evidence, two-branch normal (two-parent) back-merge of the final post-tag evidence tip into `{integration branch}` with both branches pushed (or single-branch push of the shared branch's final post-tag evidence tip while the tag stays on exact `R`), statistics, lock release, and optional manual Pages dispatch disposition (`dispatched`, `skipped`, or `failed`; never blocking, and distinct from deployment/publication evidence) are recorded. | — | open |
 
 ## Records
 

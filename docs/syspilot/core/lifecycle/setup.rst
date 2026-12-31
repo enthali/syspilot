@@ -11,263 +11,221 @@ User Story
    :tags: setup, bootstrap, installation
    :tracked_by: AREA_CORE
 
-   **As** a project lead adopting syspilot in a new project,
-   **I want** a minimal bootstrap prompt to load, materialize, and execute the
-   Setup Contract of a selected release,
-   **so that** the project receives a reproducible, verified, and permanently
-   pinned syspilot baseline without installing a persistent Setup actor.
+   As a project lead adopting Syspilot, I want a minimal bootstrap prompt to
+   run the Setup Contract of a selected release, so that the project receives a
+   reproducible, verified, and pinned baseline without installing a persistent
+   Setup actor.
 
 .. ac:: A pristine project receives a verified pinned baseline
-   :id: AC_SETUP_1
+   :id: AC_SETUP_PRISTINE_PROJECT
    :status: approved
    :validates: US_SETUP
 
-   Given a supported project with no confirmed Syspilot installation and the
-   exact release tag supplied by the bootstrap prompt (or automatically
-   resolved to the latest published SemVer tag when omitted),
-   When the initiating session establishes Jarvis, the User selects a Flight
-   Profile, Bootstrap commits its Admin Setup Contract on the Setup branch,
-   and Admin verifies the handoff and runs the selected profile's committed
-   Contract with its consolidated Stage 2 plan confirmation,
-   Then the installed project records and verifies the supplied release and
-   commit, preserves existing project work and documentation infrastructure,
-   and completes the pre-approved commit and merge into the confirmed
-   ``{integration branch}`` before the Project Manager receives the successful
-   handoff; or the active Contract remains blocked with actionable evidence and
-   does not claim installation success.
+   Given a supported project without a confirmed Syspilot installation, when
+   Bootstrap establishes Jarvis, the User selects a Flight Profile, and Admin
+   executes the committed Stage 2 Contract with confirmed plan, then Setup
+   verifies the pinned release, preserves existing work, integrates into
+   ``{integration branch}``, and hands off to ``Project Manager`` (or blocks
+   with actionable evidence without claiming success).
 
 .. ac:: Bootstrap commits the Setup records and supplies Admin continuation
-   :id: AC_SETUP_2
+   :id: AC_SETUP_BOOTSTRAP_COMMITS
    :status: approved
    :validates: US_SETUP
 
-   Given an initiating Copilot session starting Pristine Setup,
-   When Bootstrap completes,
-   Then Jarvis Core and Flow are available in the hosting VS Code profile,
-   and the Bootstrap and selected Admin Setup records are committed on the
-   Setup branch. A new root Admin is created with a listed Terra or Sonnet
-   model requested and the continuation supplied as its initial message, or
-   the User receives the continuation prompt for an approved existing Admin.
-   Admin's later committed acknowledgement records continuation.
-
-.. ac:: Setup creates usable Actors and a building documentation
-   :id: AC_SETUP_3
-   :status: approved
-   :validates: US_TD_PROFILE_TOOL_DEV
-
-   Given a pristine project, possibly with some of the target Actors present,
-   When Setup completes,
-   Then the root Actors (``Project Manager``, ``Research``, ``Admin``) and the
-   default ``Crew1`` worktree crew (six ``Role@Crew1`` Actors with
-   ``<repo>.worktrees/Crew1`` registered as a Git worktree) were created
-   through Jarvis with Resource Mutex declarations and pre-existing Actors
-   unchanged, every recorded Actor directory is probed for its actual enclosing
-   Git worktree (main-checkout directories ignored additively in ``.gitignore``;
-   nested-repository or other-worktree directories verified for ignore state
-   without silently changing another repository's policy; non-Git locations
-   recorded with no entry), each created Actor's ``context.md`` carries the
-   exact starter references defined for its role in the selected Flight
-   Profile's seeds (``REQ_FLIGHT_PROFILE_PACKAGE``) — project-root-relative
-   code spans resolving to installed or confirmed repository files plus
-   ``context.md``-relative Markdown links (``../skills/`` for root Actors and
-   ``../../skills/`` for crew Actors) resolving to installed profile skills —
-   and the project's documentation builds with zero warnings without any page
-   or asset of the source project.
-
-.. ac:: Setup claims only what its Goal evidence shows
-   :id: AC_SETUP_4
-   :status: approved
-   :validates: US_TD_PROFILE_TOOL_DEV
-
-   Given incomplete Actor discovery or a warning in the pre-integration
-   Tool Development documentation build,
-   When Admin evaluates readiness to verify the baseline,
-   Then the baseline remains unverified, the Contract is blocked with a named blocker,
-   and Setup does not hand off to the Project Manager.
+   Given an initiating Copilot session running Pristine Setup, when Bootstrap
+   completes, then Jarvis Core and Flow are ready in the hosting profile,
+   Setup records are committed on the Setup branch, and continuation is
+   delivered to a newly created root Admin (Terra or Sonnet model requested)
+   or provided to the User for an approved existing Admin.
 
 .. ac:: Setup finds Jarvis Core where the session runs
-   :id: AC_SETUP_5
+   :id: AC_SETUP_FINDS_JARVIS_CORE
    :status: approved
    :validates: US_SETUP
 
-   Given a Copilot session in a VS Code instance and profile that lack
-   Jarvis Core, possibly while another VS Code installation on the machine has
-   it,
-   When Setup checks its prerequisites,
-   Then it detects the missing extension in the instance that hosts the
-   session, installs it from the Marketplace only after the User's consent
-   there, rechecks the version and the tools the session actually offers, asks
-   for a reload only when the installed extension's tools are not offered, and
-   reports a refusal or a failed installation as a blocker with a manual path.
+   Given a VS Code instance and profile lacking Jarvis Core (even when another
+   installation has it), when Setup checks prerequisites, then it detects the
+   missing extension in the host, installs only with User consent, verifies
+   callable tools (requesting reload only if absent), and blocks with a manual
+   path on refusal or failure.
 
 .. ac:: Installed folders carry the project's name
-   :id: AC_SETUP_6
+   :id: AC_SETUP_INSTALLED_FOLDERS
    :status: approved
    :validates: US_SETUP
 
-   Given a project whose name differs from Syspilot,
-   When Setup installs the role cards and Contract processes,
-   Then they are in two folders named after the project that the User
-   confirmed before anything was written, every reference to them resolves, the
-   copies are unchanged, and no folder carries Syspilot's name.
+   Given a project whose name differs from Syspilot, when Setup installs role
+   cards and Contract processes, then both folders carry the User-confirmed
+   project name, all references resolve, copies stay unchanged, and no folder
+   carries Syspilot's name.
 
 Requirements
 ------------
 
-.. req:: Pristine Setup Contract
+.. req:: Two-Stage Pristine Setup Split
    :id: REQ_SETUP
    :status: approved
    :implements: US_SETUP
    :specializes: REQ_CONTRACT_DOCUMENTS
    :realized_by: profiles/bootstrap.md
 
-   Pristine Setup shall split into two Contracts — Core Bootstrap fetched from
-   the pinned Syspilot release commit and Stage 2 Admin Setup fetched from the
-   validated, recorded Flight Profile source (that same pinned Syspilot commit
-   for shipped profiles, or the validated external profile source for external
-   profiles):
+   Pristine Setup shall split into Core Bootstrap (``.syspilot/bootstrap.md``
+   from the pinned Core commit) and Stage 2 Admin Setup
+   (``.syspilot/setup-admin-contract.md`` from the validated recorded Flight
+   Profile source), with one executor acting on its Contract at a time.
 
-   - the Core Bootstrap Contract (``profiles/bootstrap.md``, materialized
-     as ``.syspilot/bootstrap.md``), executed by the initiating session in the
-     compact goal-driven format (``Intent``, ``Goals``,
-     ``Handover log``, ``Setup Decision Records``). Oracles state observable outcomes
-     and essential blockers rather than prescribing a runbook. The
-     initiating session owns the Bootstrap Goals. The transfer commit records
-     the outcomes of the five pre-handoff Goals and leaves Admin Handoff open.
-     The initiating session reports the observed handoff outcome separately
-     after the transfer commit, as specified by ``REQ_SETUP_ADMIN_DELIVERY``.
-     Bootstrap covers
-     the following Goals:
-     ``Git Workspace`` and ``Setup Branch`` under ``REQ_SETUP_SOURCE``,
-     ``Jarvis`` (establish Core and Flow readiness under
-     ``REQ_SETUP_JARVIS``), ``User Selects Flight Profile`` (one
-     conforming shipped or explicitly supplied external profile under
-     ``REQ_FLIGHT_PROFILE_PACKAGE``), and ``Admin Setup Contract`` and
-     ``Admin Handoff`` under ``REQ_SETUP_CONTINUATION``; and
-   - the selected Flight Profile's Admin Setup Contract
-     (the profile's entry, committed by Bootstrap as
-     ``.syspilot/setup-admin-contract.md`` from the recorded profile source
-     while keeping Core release identity and ``.syspilot/LICENSE`` /
-     ``.syspilot/NOTICE`` pinned to the Core commit), structured as a single-part
-     Contract conforming to ``REQ_CONTRACT_DOCUMENTS`` (standard Contract
-     header with ``**Status:** active | blocked | closed``, inline
-     ``## Definitions``, ``## Handover log``, ``## Intent``, ``## Goals``, and
-     ``## Records``) and executed by root Admin. Admin records continuation
-     receipt and presents the consolidated Stage 2 plan before executing its
-     approved work. Each profile owns its preflight, checks and installation
-     choices. Successful Stage 2
-     records the selected profile and verified baseline in
-     ``.syspilot/project.toml`` before handoff to Project Manager.
-
-   For detailed Stage 2 installation and preservation requirements, see:
-
-   - :doc:`Tool Development Setup <../../tool-dev/setup>`
-     (``docs/syspilot/tool-dev/setup.rst``, starting at
-     ``REQ_TD_SETUP_INSTALLATION``).
-   - :doc:`Generic Flight Profile <../../generic/profile>`
-     (``docs/syspilot/generic/profile.rst``, starting at
-     ``REQ_GEN_PROFILE_GENERIC_SETUP``).
-
-   The concrete next Contract named in ``.syspilot/bootstrap.md`` is the
-   Flight Profile boundary enabling shipped and external profiles to supply
-   their own Stage 2 Admin Setup without modifying Core Bootstrap. One
-   executor shall act on its Contract at a time.
-
-   Bootstrap records its single ``Initiator -> Admin`` Handover log entry in
-   the committed ``.syspilot/bootstrap.md``; Stage 2 uses ``## Goals`` as its
-   sole ownership and verification table (Admin owns all Goals; User checks
-   ``Setup Plan``; Project Manager checks ``Handoff Readiness`` after
-   refresh and authority verification).
+   ``profiles/bootstrap.md`` and each profile's ``setup-admin.md`` own the
+   exact Goal tables and sections (see
+   :doc:`Tool Development Setup <../../tool-dev/setup>` and
+   :doc:`Generic Flight Profile <../../generic/profile>`).
 
 .. vc:: Setup has one authoritative record and executor
-   :id: VC_SETUP_1
+   :id: VC_SETUP_AUTHORITATIVE_RECORD
    :status: approved
    :verifies: REQ_SETUP
 
-   Bootstrap (``.syspilot/bootstrap.md`` from ``profiles/bootstrap.md`` of the
-   pinned Core commit) uses Oracles as the only Goal criteria, without a
-   separate Rules section or verifier. Flight Profile selection is its only
-   planned User choice;
-   Admin Setup (``.syspilot/setup-admin-contract.md``) from the recorded
-   profile source is a single-part standard Contract (header, inline
-   ``## Definitions``, ``## Handover log``, ``## Intent``, ``## Goals``,
-   ``## Records``) with one executor, committed transfers, ``## Goals`` as the
-   sole ownership and verification table, and one consolidated Stage 2 plan
-   confirmation checked by the User.
+   Bootstrap uses Oracles as the only Goal criteria with Flight Profile
+   selection as its sole planned User choice, and hands off to one Stage 2
+   executor via ``.syspilot/setup-admin-contract.md``.
 
-.. req:: Setup Source And Target Identity
+.. req:: External Profile Setup Keeps Core Pin
+   :id: REQ_SETUP_CORE_PIN
+   :status: approved
+   :implements: US_SETUP
+   :realized_by: profiles/bootstrap.md
+
+   While using an external Flight Profile source, Stage 2 shall keep Core
+   release identity, ``.syspilot/LICENSE``, and ``.syspilot/NOTICE`` pinned to
+   the Core commit.
+
+.. vc:: External profile Setup preserves Core release identity and notices
+   :id: VC_SETUP_CORE_PIN_RELEASE_IDENTITY
+   :status: approved
+   :verifies: REQ_SETUP_CORE_PIN
+
+   Walkthrough with an external Flight Profile confirms ``.syspilot/LICENSE``,
+   ``.syspilot/NOTICE``, and Core release identity remain pinned to the Core
+   commit.
+
+.. req:: Stage 2 Admin Setup Contract Shape
+   :id: REQ_SETUP_STAGE2_CONTRACT
+   :status: approved
+   :implements: US_SETUP
+   :realized_by: profiles/bootstrap.md
+
+   Stage 2 Admin Setup shall run as a single-part standard Contract owned by
+   root ``Admin`` (with ``Setup Plan`` checked by ``User`` and
+   ``Handoff Readiness`` checked by ``Project Manager``), recording the
+   selected profile and verified baseline in ``.syspilot/project.toml``.
+
+.. vc:: Stage 2 Admin Setup uses single-part Contract and records baseline
+   :id: VC_SETUP_STAGE2_CONTRACT_STAGE_ADMIN
+   :status: approved
+   :verifies: REQ_SETUP_STAGE2_CONTRACT
+
+   Inspecting Stage 2 confirms single-part Contract structure, root ``Admin``
+   ownership, ``User`` check on ``Setup Plan``, ``Project Manager`` check on
+   ``Handoff Readiness``, and profile/baseline persisted in
+   ``.syspilot/project.toml``.
+
+.. req:: Setup Workspace Initialization Confirmation
    :id: REQ_SETUP_SOURCE
    :status: approved
    :implements: US_SETUP
    :specializes: REQ_SETUP
    :realized_by: profiles/bootstrap.md
 
-   Bootstrap shall establish Git and ensure the workspace is a Git repository.
-   A new repository starts on ``main``; initializing a non-Git workspace
-   containing project files requires User confirmation. If
-   ``.syspilot/project.toml`` already exists, Bootstrap proceeds only after
-   User confirmation, including before committing any pre-existing project
-   changes. Confirmation does not authorize replacing an existing baseline or
-   bypassing Stage 2's collision and preservation checks. Before Bootstrap
-   commits Setup records, any uncommitted project changes (respecting
-   ``.gitignore``) are committed as a separate pre-Setup commit so Setup starts
-   on a clean working tree. The Bootstrap record itself belongs to the Setup
-   branch.
-
-   Bootstrap shall verify that the exact supplied SemVer tag (or the latest
-   published SemVer tag resolved automatically under
-   ``REQ_SETUP_BOOTSTRAP`` when none was supplied) from the start prompt's
-   source repository identifies one full Syspilot Git commit tree without
-   silently selecting another version, record the source repo, pinned Core tag
-   and full commit SHA, and validated profile source in
-   ``.syspilot/bootstrap.md``. Before committing Setup records, the current
-   branch shall be ``setup/syspilot-<tag>``; if it cannot be selected,
-   Bootstrap cannot proceed. Setup commits contain only Setup records; the
-   Admin Setup record and transfer record may be committed together.
-   Admin Setup shall reuse the recorded Setup branch, source repo, pinned Core
-   commit, and recorded profile source from ``.syspilot/bootstrap.md`` without
-   independently resolving another version or source.
-   Unavailable mandatory prerequisites (VS Code with GitHub Copilot and Git in
-   Bootstrap; target tools in Admin Setup under ``REQ_TD_SETUP_TOOLS``) shall
-   be explicit blockers, not success.
-
-.. vc:: Setup uses the supplied release identity
-   :id: VC_SETUP_SOURCE_1
-   :status: approved
-   :verifies: REQ_SETUP_SOURCE
-
-   The record and inventory identify the source repository, supplied (or
-   automatically resolved latest) Core SemVer tag, verified full Core commit,
-   and recorded profile source (the pinned Core commit for shipped profiles or
-   the validated external profile source); no independently resolved version or
-   source replaces them.
-
-.. vc:: Setup establishes a clean pre-Setup workspace
-   :id: VC_SETUP_SOURCE_2
-   :status: approved
-   :verifies: REQ_SETUP_SOURCE
-
-   A new repository starts on ``main``. Before Bootstrap commits Setup records,
-   any uncommitted project changes (respecting ``.gitignore``) are committed in
-   a separate pre-Setup commit so Setup commits contain only Setup records and
-   Stage 2 begins with a clean working tree.
-
-.. vc:: Setup selects the required branch before Setup commits
-   :id: VC_SETUP_SOURCE_3
-   :status: approved
-   :verifies: REQ_SETUP_SOURCE
-
-   The current branch is ``setup/syspilot-<tag>`` before Bootstrap commits
-   Setup records. If that branch cannot be selected, Bootstrap cannot proceed.
+   Before committing Setup records, Bootstrap shall ensure the workspace is a
+   Git repository (new repos start on ``main``; initializing non-empty
+   workspaces or proceeding with an existing ``.syspilot/project.toml`` requires
+   User confirmation while preserving Stage 2 collision and preservation
+   checks).
 
 .. vc:: Setup distinguishes baselines from possible artifacts
-   :id: VC_SETUP_SOURCE_4
+   :id: VC_SETUP_SOURCE_DISTINGUISHES_BASELINES
    :status: approved
    :verifies: REQ_SETUP_SOURCE
 
-   With an existing ``.syspilot/project.toml``, refusal leaves Setup stopped
-   before the pre-Setup commit or any Setup-record commit; approval permits
-   continuation while Stage 2 still applies preservation and collision checks.
+   A new repository starts on ``main``; with an existing
+   ``.syspilot/project.toml``, User refusal halts before any commit and
+   approval keeps Stage 2 preservation and collision checks enforced.
+
+.. req:: Clean Pre-Setup Commit
+   :id: REQ_SETUP_SOURCE_PRE_COMMIT
+   :status: approved
+   :implements: US_SETUP
+   :realized_by: profiles/bootstrap.md
+
+   Before committing Setup records, Bootstrap shall commit pending project
+   changes (respecting ``.gitignore``) in a separate pre-Setup commit so Stage
+   2 starts on a clean tree.
+
+.. vc:: Setup establishes a clean pre-Setup workspace
+   :id: VC_SETUP_SOURCE_CLEAN_WORKSPACE
+   :status: approved
+   :verifies: REQ_SETUP_SOURCE_PRE_COMMIT
+
+   Any uncommitted project changes (respecting ``.gitignore``) land in a
+   separate pre-Setup commit so Setup commits hold only Setup records and
+   Stage 2 begins on a clean tree.
+
+.. req:: Setup Pinned Release Identity
+   :id: REQ_SETUP_SOURCE_IDENTITY
+   :status: approved
+   :implements: US_SETUP
+   :realized_by: profiles/bootstrap.md
+
+   Bootstrap shall verify that the supplied SemVer tag (or latest published
+   SemVer tag per ``REQ_SETUP_BOOTSTRAP``) in the source repository resolves to
+   one full Core commit tree and record source repo, Core tag, full SHA, and
+   validated profile source in ``.syspilot/bootstrap.md`` for reuse without
+   re-resolution by Admin Setup.
+
+.. vc:: Setup uses the supplied release identity
+   :id: VC_SETUP_SOURCE_SUPPLIED_RELEASE
+   :status: approved
+   :verifies: REQ_SETUP_SOURCE_IDENTITY
+
+   Bootstrap records source repo, exact Core SemVer tag, full Core commit SHA,
+   and recorded profile source; Stage 2 reuses those exact values with no
+   independent version or source resolution.
+
+.. req:: Setup Branch Selection
+   :id: REQ_SETUP_SOURCE_BRANCH
+   :status: approved
+   :implements: US_SETUP
+   :realized_by: profiles/bootstrap.md
+
+   Before committing Setup records, Bootstrap shall place the workspace on
+   branch ``setup/syspilot-<tag>``, blocking if that branch cannot be selected.
+
+.. vc:: Setup selects the required branch before Setup commits
+   :id: VC_SETUP_SOURCE_REQUIRED_BRANCH
+   :status: approved
+   :verifies: REQ_SETUP_SOURCE_BRANCH
+
+   The current branch is ``setup/syspilot-<tag>`` before the first Setup
+   commit; inability to select it blocks Setup with no Setup commits created.
+
+.. req:: Setup Mandatory Prerequisite Blocking
+   :id: REQ_SETUP_SOURCE_PREREQS
+   :status: approved
+   :implements: US_SETUP
+   :realized_by: profiles/bootstrap.md
+
+   If mandatory prerequisites (VS Code with GitHub Copilot and Git in
+   Bootstrap; target tools in Admin Setup under ``REQ_TD_SETUP_TOOLS``) are
+   unavailable, then Setup shall record an explicit blocker rather than
+   reporting success.
+
+.. vc:: Missing mandatory prerequisites block Setup explicitly
+   :id: VC_SETUP_SOURCE_PREREQS_BLOCK_SETUP
+   :status: approved
+   :verifies: REQ_SETUP_SOURCE_PREREQS
+
+   Simulating a missing mandatory prerequisite in Bootstrap or Stage 2 leaves
+   an explicit blocker recorded and prevents claiming Setup completion.
 
 .. req:: Setup Bootstrap Version Selection
    :id: REQ_SETUP_BOOTSTRAP
@@ -276,83 +234,89 @@ Requirements
    :specializes: REQ_SETUP_SOURCE
    :realized_by: README.md
 
-   The README and Getting Started Setup prompts shall have identical wording.
-   When the User supplies no explicit SemVer tag, the prompt shall instruct
-   the session to look up the repository's published SemVer version tags
-   without requiring a Release page, automatically select the latest published
-   SemVer tag (stopping ``exception-only`` with a concrete blocker if tags
-   cannot be queried), and fetch ``profiles/bootstrap.md`` from that exact tag;
-   when the User names an explicit tag, that exact tag shall be used.
+   When the User supplies no SemVer tag, the identical README and Getting
+   Started Setup prompts shall instruct the session to query published SemVer
+   tags (without requiring a Release page), select the latest tag automatically
+   (blocking if tags cannot be queried), and fetch ``profiles/bootstrap.md``
+   from that exact tag (or the User-supplied tag when given).
 
 .. vc:: Setup bootstrap looks up and selects the latest version tag automatically
-   :id: VC_SETUP_BOOTSTRAP_1
+   :id: VC_SETUP_BOOTSTRAP_LATEST_VERSION_TAG
    :status: approved
    :verifies: REQ_SETUP_BOOTSTRAP
 
-   Each prompt instructs the session to look up the repository's version tags
-   without requiring a Release page and automatically select the latest
-   published SemVer tag when the User did not supply one (blocking only if
-   tags cannot be queried).
+   Each prompt directs the session to look up published SemVer tags without
+   requiring a Release page, pick the latest automatically, and block only if
+   tags cannot be queried.
 
 .. vc:: Setup bootstrap prompts use the same resolved tag
-   :id: VC_SETUP_BOOTSTRAP_2
+   :id: VC_SETUP_BOOTSTRAP_PROMPTS_RESOLVED
    :status: approved
    :verifies: REQ_SETUP_BOOTSTRAP
 
-   The two prompts are identical and fetch ``profiles/bootstrap.md`` from the
-   resolved exact SemVer tag.
+   Comparing README and Getting Started confirms byte-identical Setup prompts
+   fetching ``profiles/bootstrap.md`` from the resolved exact SemVer tag.
 
-.. req:: Setup Establishes Jarvis In The Hosting Instance
+.. req:: Setup Establishes Jarvis Core In Host
    :id: REQ_SETUP_JARVIS
    :status: approved
    :implements: US_SETUP
    :specializes: REQ_SETUP
    :realized_by: profiles/bootstrap.md
 
-   The hosting VS Code instance and profile shall have
-   ``enthali.jarvis-core`` 0.42.0 or newer with the Actor creation and model
-   listing tools callable in the initiating session. If the host cannot be
-   identified or Core is not ready, Bootstrap reports an actionable blocker.
-   The same hosting profile shall also have ``enthali.jarvis-flow`` available.
+   Bootstrap shall ensure ``enthali.jarvis-core`` ``>= 0.42.0`` is installed
+   in the hosting VS Code instance and profile with Actor creation and model
+   listing tools callable in the initiating session, reporting an actionable
+   blocker if the host cannot be identified or Core is not ready.
 
 .. vc:: Jarvis detection addresses the actual host
-   :id: VC_SETUP_JARVIS_1
+   :id: VC_SETUP_JARVIS_DETECTION_ADDRESSES
    :status: approved
    :verifies: REQ_SETUP_JARVIS
 
-   With two VS Code installations or profiles, only readiness in the host
-   satisfies Bootstrap.
+   With two VS Code installations or profiles, only readiness in the actual
+   hosting profile satisfies Bootstrap.
 
 .. vc:: Jarvis installation targets the hosting instance and profile
-   :id: VC_SETUP_JARVIS_2
+   :id: VC_SETUP_JARVIS_INSTALLATION_TARGETS
    :status: approved
    :verifies: REQ_SETUP_JARVIS
 
-   Missing or older Core is upgraded to a supported version in the host.
+   Missing or older ``enthali.jarvis-core`` is upgraded to ``>= 0.42.0`` in
+   the hosting profile (never only in another installation).
 
 .. vc:: Jarvis readiness is established in the initiating session
-   :id: VC_SETUP_JARVIS_3
+   :id: VC_SETUP_JARVIS_READINESS_ESTABLISHED
    :status: approved
    :verifies: REQ_SETUP_JARVIS
 
-   An installed extension alone does not satisfy the goal; the initiating
-   session can call the Actor creation and model listing tools.
+   Extension presence alone fails; the initiating session must be able to call
+   the Actor creation and model listing tools.
 
 .. vc:: Jarvis installation failure remains explicit
-   :id: VC_SETUP_JARVIS_5
+   :id: VC_SETUP_JARVIS_INSTALLATION_FAILURE
    :status: approved
    :verifies: REQ_SETUP_JARVIS
 
-   An unidentified host or unavailable Core readiness leaves an actionable
-   blocker and the Jarvis Goal incomplete.
+   An unidentified host or unavailable Core readiness records an actionable
+   blocker and leaves the Jarvis Goal incomplete.
+
+.. req:: Setup Ensures Jarvis Flow In Host
+   :id: REQ_SETUP_JARVIS_FLOW
+   :status: approved
+   :implements: US_SETUP
+   :realized_by: profiles/bootstrap.md
+
+   Bootstrap shall ensure ``enthali.jarvis-flow`` is available in the same
+   hosting VS Code profile as Jarvis Core.
 
 .. vc:: Jarvis Flow is available in the hosting profile
-   :id: VC_SETUP_JARVIS_6
+   :id: VC_SETUP_JARVIS_FLOW_AVAILABILITY
    :status: approved
-   :verifies: REQ_SETUP_JARVIS
+   :verifies: REQ_SETUP_JARVIS_FLOW
 
-   The Jarvis Goal is met when both extensions are available in the hosting
-   profile and the Core tools are callable in the initiating session.
+   The Jarvis Goal passes only when ``enthali.jarvis-flow`` is also confirmed
+   available in the same hosting profile alongside ready Core.
 
 .. req:: Setup Continuation By The Admin
    :id: REQ_SETUP_CONTINUATION
@@ -361,78 +325,79 @@ Requirements
    :specializes: REQ_SETUP
    :realized_by: profiles/bootstrap.md
 
-   Bootstrap shall always hand off project and crew setup to Admin via the
-   selected Flight Profile's concrete next Contract
-   (from ``profile.toml`` ``entry``, e.g., ``profiles/<id>/setup-admin.md`` or
-   external profile entry path) under ``REQ_SETUP_ADMIN_TRANSFER``; the
-   initiating session commits that entry as
-   ``.syspilot/setup-admin-contract.md`` on the Setup branch before offering
-   continuation, then ends at the handoff. Admin verifies and acknowledges
-   the committed record before executing Stage 2. Project and crew provisioning
-   belong to Stage 2.
+   Bootstrap shall commit the selected Flight Profile's entry
+   (``profile.toml`` ``entry``) as ``.syspilot/setup-admin-contract.md`` on the
+   Setup branch before offering continuation to ``Admin``, and end at that
+   handoff so ``Admin`` executes Stage 2 after verifying the committed record.
 
 .. vc:: Setup routes by actually offered tools
-   :id: VC_SETUP_CONTINUATION_1
+   :id: VC_SETUP_CONTINUATION_ROUTES_ACTUALLY
    :status: approved
    :verifies: REQ_SETUP_CONTINUATION
 
-   The selected entry from the recorded profile source is present in the
-   Setup branch before Bootstrap offers continuation. Admin can resume from
-   the committed copy without rematerializing it or waiting for Bootstrap.
+   The selected profile entry is committed on ``setup/syspilot-<tag>`` before
+   continuation is offered, letting Admin resume without rematerializing it.
 
-.. req:: Setup Admin Transfer Authority
+.. req:: Setup Admin Transfer Commit
    :id: REQ_SETUP_ADMIN_TRANSFER
    :status: approved
    :implements: US_SETUP
    :specializes: REQ_SETUP_CONTINUATION
    :realized_by: profiles/bootstrap.md
 
-   Bootstrap shall preserve any existing ``Admin`` files unchanged and ask the
-   User before reusing a pre-existing ``Admin``; refusal stops without
-   transfer.
-   Bootstrap shall record the source repository, pinned Core tag and full
-   commit SHA, Setup branch, selected ``flight_profile``, recorded profile
-   source, concrete next Contract, and pre-existing actors in
-   ``.syspilot/bootstrap.md``, append the single ``Initiator -> Admin``
-   ``Handover log`` entry, and commit ``.syspilot/bootstrap.md`` on
-   ``setup/syspilot-<tag>`` before creating ``Admin`` or publishing any
-   continuation request under ``REQ_SETUP_ADMIN_DELIVERY``.
-   Git history identifies the commit introducing the entry; the entry shall
-   not contain that commit's own SHA. Setup Decision Records contain only
-   inputs known before transfer, not evidence from Admin creation. Admin
-   shall verify the committed entry and match the Setup Decision Records to
-   the selected profile, pinned source and revision, and committed Admin
-   Setup record before acknowledging Stage 2.
-   The transfer commit remains the handover record. Admin alone owns Stage 2
-   installation, verification, baseline sealing, and the logged Project Manager
-   handoff with its own messaging tools.
+   Before creating ``Admin`` or publishing a continuation request, Bootstrap
+   shall commit ``.syspilot/bootstrap.md`` on ``setup/syspilot-<tag>`` with
+   source repo, Core tag and full SHA, Setup branch, ``flight_profile``,
+   profile source, next Contract, pre-existing actors, and the single
+   ``Initiator -> Admin`` ``Handover log`` entry (containing no self-SHA or
+   post-transfer creation output).
 
 .. vc:: Setup commits Admin authority before requesting continuation
-   :id: VC_SETUP_CONTINUATION_2
+   :id: VC_SETUP_CONTINUATION_COMMITS_ADMIN
    :status: approved
    :verifies: REQ_SETUP_ADMIN_TRANSFER
 
-   The Bootstrap commit of ``.syspilot/bootstrap.md`` naming Admin in its
-   ``Handover log`` and recording source repo, pinned Core commit, selected
-   ``flight_profile``, recorded profile source, and next Contract precedes
-   Admin creation or request queueing. Git history identifies that commit
-   without a self-reference or creation-result placeholders in the record.
+   Git history confirms the ``.syspilot/bootstrap.md`` transfer commit (with
+   required fields, ``Initiator -> Admin`` log line, and no self-SHA or
+   creation placeholders) precedes Admin creation or continuation delivery.
+
+.. req:: Setup Existing Admin Preservation
+   :id: REQ_SETUP_ADMIN_TRANSFER_EXISTING
+   :status: approved
+   :implements: US_SETUP
+   :realized_by: profiles/bootstrap.md
+
+   When an ``Admin`` Actor already exists, Bootstrap shall leave its files
+   unchanged and request User confirmation before reuse, stopping without
+   transfer on refusal.
 
 .. vc:: Setup respects the existing Admin disposition
-   :id: VC_SETUP_CONTINUATION_6
+   :id: VC_SETUP_CONTINUATION_ADMIN_DISPOSITION
    :status: approved
-   :verifies: REQ_SETUP_ADMIN_TRANSFER
+   :verifies: REQ_SETUP_ADMIN_TRANSFER_EXISTING
 
-   Bootstrap preserves existing ``Admin`` files and asks before reusing an
-   existing ``Admin``; User refusal stops without transfer.
+   Existing ``Admin`` files stay byte-unchanged; User refusal stops Bootstrap
+   with no handover committed.
+
+.. req:: Setup Admin Single Stage 2 Executor
+   :id: REQ_SETUP_ADMIN_TRANSFER_EXECUTOR
+   :status: approved
+   :implements: US_SETUP
+   :realized_by: profiles/bootstrap.md
+
+   After verifying the committed transfer and Setup Decision Records against
+   the selected profile, pinned source, and committed Admin Setup record,
+   root ``Admin`` alone shall execute Stage 2 installation, verification,
+   baseline sealing, and the logged ``Project Manager`` handoff.
 
 .. vc:: Transferred Setup work has one executor
-   :id: VC_SETUP_CONTINUATION_7
+   :id: VC_SETUP_CONTINUATION_TRANSFERRED_WORK
    :status: approved
-   :verifies: REQ_SETUP_ADMIN_TRANSFER
+   :verifies: REQ_SETUP_ADMIN_TRANSFER_EXECUTOR
 
-   Admin alone owns Stage 2 installation, tool provisioning, verification,
-   discovery, and the logged Project Manager handoff.
+   Records show root ``Admin`` alone verifies the transfer and owns Stage 2
+   installation, tool checks, verification, discovery, and the logged
+   ``Project Manager`` handoff.
 
 .. req:: Setup Admin Delivery Route
    :id: REQ_SETUP_ADMIN_DELIVERY
@@ -441,39 +406,38 @@ Requirements
    :specializes: REQ_SETUP_CONTINUATION
    :realized_by: profiles/bootstrap.md
 
-   After the transfer commit, a new root Admin shall be created through
+   After the transfer commit, Bootstrap shall create a new root ``Admin`` via
    Jarvis with a listed Terra or Sonnet model requested and the continuation
-   supplied as its initial message. If no suitable model is available, report
-   a blocker. The initiating session reports the observed Admin path and
-   requested model separately from the transfer commit. For an existing Admin
-   approved for reuse, provide the continuation as a prompt for the User to
-   pass to Admin.
+   as its initial message (blocking if no suitable model is listed), or give
+   the User a manual continuation prompt for an approved reused ``Admin``.
+
+   The initiating session reports observed Admin path and requested model
+   separately from the transfer commit.
 
 .. vc:: New Admin delivery uses only Jarvis creation
-   :id: VC_SETUP_CONTINUATION_8
+   :id: VC_SETUP_CONTINUATION_ADMIN_DELIVERY
    :status: approved
    :verifies: REQ_SETUP_ADMIN_DELIVERY
 
-   Jarvis reports successful new Admin creation with the selected model and
-   the continuation supplied as the initial message. Bootstrap does not need
-   to inspect the Admin chat or wait for a receipt.
+   Jarvis reports successful new Admin creation with the continuation as the
+   initial message; Bootstrap does not inspect Admin's chat or await receipt.
 
 .. vc:: Existing Admin receives a manual continuation prompt
-   :id: VC_SETUP_CONTINUATION_9
+   :id: VC_SETUP_CONTINUATION_MANUAL_PROMPT
    :status: approved
    :verifies: REQ_SETUP_ADMIN_DELIVERY
 
-   When reuse is approved, Bootstrap supplies the prompt to the User and
-   reports that manual continuation is pending.
+   When reuse is approved, Bootstrap outputs the manual prompt to the User and
+   reports manual continuation pending.
 
 .. vc:: New Admin creation requests a listed Terra or Sonnet model
-   :id: VC_SETUP_CONTINUATION_14
+   :id: VC_SETUP_CONTINUATION_ADMIN_CREATION
    :status: approved
    :verifies: REQ_SETUP_ADMIN_DELIVERY
 
-   The initiating session reports the observed Admin path and the model
-   requested for creation, or the absence of a suitable model as a blocker. An
-   existing Admin retains its model and files.
+   The initiating session reports observed Admin path and requested Terra or
+   Sonnet model, or blocks when none is listed; reused Admins keep their model
+   and files.
 
 .. req:: Setup Continuation Request Content
    :id: REQ_SETUP_CONTINUATION_REQUEST
@@ -482,19 +446,21 @@ Requirements
    :specializes: REQ_SETUP_CONTINUATION
    :realized_by: profiles/bootstrap.md
 
-   The initial message or manual prompt identifies the target project root,
-   ``.syspilot/bootstrap.md`` and the handover commit. It asks Admin to verify
-   that handover and execute the committed ``.syspilot/setup-admin-contract.md``.
-   The Setup Decision Records supply source, version and selected entry identity.
+   The continuation initial message or manual prompt shall identify the target
+   project root, ``.syspilot/bootstrap.md``, and handover commit, and direct
+   ``Admin`` to verify that handover and execute the committed
+   ``.syspilot/setup-admin-contract.md``.
+
+   Setup Decision Records supply source, version, and selected entry identity.
 
 .. vc:: Setup continuation identifies where Admin resumes
-   :id: VC_SETUP_CONTINUATION_4
+   :id: VC_SETUP_CONTINUATION_IDENTIFIES_ADMIN
    :status: approved
    :verifies: REQ_SETUP_CONTINUATION_REQUEST
 
-   Admin can locate the target, committed handover and committed Admin Setup
-   record from the continuation and verify their identity against the
-   Setup Decision Records.
+   From the continuation text alone, Admin can locate the target root,
+   committed handover, and committed Admin Setup record and verify their
+   identity against Setup Decision Records.
 
 .. req:: Setup Continuation Language
    :id: REQ_SETUP_CONTINUATION_LANGUAGE
@@ -503,16 +469,17 @@ Requirements
    :specializes: REQ_SETUP_CONTINUATION
    :realized_by: profiles/bootstrap.md
 
-   Request/manual text shall use the User's language, or English if ambiguous,
-   preserving paths/tool/file names.
+   Bootstrap shall write continuation and manual recovery text in the User's
+   language (or English when ambiguous) while preserving paths, tool names, and
+   file names verbatim.
 
 .. vc:: Setup continuation preserves the recorded language choice
-   :id: VC_SETUP_CONTINUATION_11
+   :id: VC_SETUP_CONTINUATION_PRESERVES_RECORDED
    :status: approved
    :verifies: REQ_SETUP_CONTINUATION_LANGUAGE
 
-   Text uses the User's language (or English if ambiguous); paths and tool/file
-   names remain unchanged.
+   Inspecting continuation text confirms User language (English if ambiguous)
+   with all paths, tool names, and file names unchanged.
 
 .. req:: Setup Continuation Failure Recovery
    :id: REQ_SETUP_CONTINUATION_FAILURE
@@ -521,14 +488,15 @@ Requirements
    :specializes: REQ_SETUP_CONTINUATION
    :realized_by: profiles/bootstrap.md
 
-   Bootstrap shall tell the User how to continue in Admin's chat. If Admin
-   creation fails, report the blocker and the next step for establishing
-   Admin, with the manual continuation prompt once a transfer is committed.
+   If Admin creation fails or manual continuation is needed, then Bootstrap
+   shall tell the User how to proceed in Admin's chat, reporting the blocker,
+   next step, and manual continuation prompt once a transfer is committed.
 
 .. vc:: Continuation failure leaves an actionable manual recovery
-   :id: VC_SETUP_CONTINUATION_13
+   :id: VC_SETUP_CONTINUATION_MANUAL_RECOVERY
    :status: approved
    :verifies: REQ_SETUP_CONTINUATION_FAILURE
 
-   The User can distinguish between a created Admin ready to open, manual
-   continuation for an existing Admin, and an unresolved creation blocker.
+   Output distinguishes a created Admin ready to open, a manual continuation
+   prompt for a reused Admin, and an unresolved creation blocker with recovery
+   steps.

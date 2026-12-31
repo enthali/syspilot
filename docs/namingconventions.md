@@ -48,8 +48,9 @@ Every active non-root ID in this repository follows one shape:
 
 Examples:
 
-- Core: `US_SETUP`, `REQ_CONTRACT_HANDLING`, `AC_SETUP_1`,
-  `VC_RELEASE_1`, and `DOC_README`.
+- Core: `US_SETUP`, `REQ_CONTRACT_HANDLING`, and `DOC_README` (for positive
+  examples across ontology types, including descriptive `ac` and `vc` IDs, see
+  the [`syspilot.naming-conventions` Actor-Skill](https://github.com/enthali/syspilot/blob/main/profiles/tool-dev/skills/syspilot.naming-conventions/SKILL.md)).
 - Product Area / Flight Profile (`TD_` for `tool-dev`, `GEN_` for `generic`):
   `US_GEN_DEVELOPER`, `REQ_GEN_CONTRACT_DOCUMENTS`,
   `REQ_TD_CHANGE_CONTRACT`.
@@ -88,15 +89,19 @@ habits.
 
 ## Renaming an ID
 
-A rename is mechanical, and the build is the safety net:
+When renaming an existing ID, two separate verification gates are required
+because neither catches what the other misses:
 
-1. Write down the complete old-to-new mapping before touching anything.
-2. Rename the `:id:` fields.
-3. Update every typed link that referenced the old ID — `implements`,
-   `specializes`, `validates`, `verifies`, `includes`, `tracked_by`, and any
-   project-defined link your ontology adds.
-4. Update references outside the specification: skills, instructions, Contracts,
-   scripts, and release notes.
-5. Run the strict build. It fails on anything you missed, which is exactly what
-   you want it to do.
+- **Residual-reference search** checks the repository for mapped old IDs
+  outside the Sphinx-Needs graph — in skills, instructions, Contracts, scripts,
+  and release notes.
+- **Strict documentation build** checks graph integrity inside the
+  specification, ensuring Sphinx-Needs links resolve with zero errors. A clean
+  build does not catch stale IDs outside the graph.
+
+For naming rules on new IDs (not renaming workflows), see the standalone
+[`syspilot.naming-conventions` Actor-Skill](https://github.com/enthali/syspilot/blob/main/profiles/tool-dev/skills/syspilot.naming-conventions/SKILL.md)
+(`profiles/tool-dev/skills/syspilot.naming-conventions/SKILL.md`; see
+[Naming Conventions (Actor-Skill)](syspilot/tool-dev/skills/naming_conventions.rst)
+and [Actor-Skills](actor-skills.md) for specification and installation details).
 

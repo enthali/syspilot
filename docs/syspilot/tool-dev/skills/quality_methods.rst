@@ -27,7 +27,7 @@ User Story
    the applicable Contract, which retains scope and decision authority.
 
 .. ac:: Both review methods produce inspectable evidence
-   :id: AC_TD_QUALITY_METHODS_1
+   :id: AC_TD_QUALITY_METHODS_REVIEW_PRODUCE
    :status: approved
    :validates: US_TD_QUALITY_METHODS
 
@@ -47,30 +47,15 @@ Requirements
    :implements: US_TD_QUALITY_METHODS
    :realized_by: profiles/tool-dev/skills/syspilot.mece/SKILL.md
 
-   The MECE skill shall analyze an object recorded as impacted against its
-   comparable peers, where a comparable peer is an object of the same type in
-   the project's active ontology:
-
-   - discover the peer set through supporting script output for at least two
-     caller-selected scopes, namely peers declared in the same source
-     document and all peers of that type;
-   - report the selected scope and the exact discovered peer set, so the
-     coverage of the analysis is inspectable and reproducible;
-   - assess complete item coverage, overlapping or duplicated obligation,
-     contradiction, missing coverage, ambiguous partitioning, and
-     responsibility-boundary collision within that peer set;
-   - read object types and source locations from the active ontology and the
-     project's built specification data, rather than assuming Syspilot type
-     names or a fixed specification level; and
-   - state the limits of the analysis when peer data is incomplete or
-     unavailable, instead of reporting an empty result as a clean outcome.
-
-   The skill shall remain read-only with respect to versioned artifacts and
-   the applicable Contract. It reports findings and shall not correct
-   artifacts, decide scope, or transfer responsibility.
+   When invoked on an impacted object, ``syspilot.mece`` shall remain
+   read-only and assess its exact, deterministically discovered same-type peer
+   set (``same-document`` or all-type scope from the active ontology and built
+   Needs) for overlap, contradiction, missing coverage, ambiguous partitioning,
+   and boundary collisions, explicitly stating data limits when peer data is
+   incomplete.
 
 .. vc:: MECE reports a deterministic peer set and coverage findings
-   :id: VC_TD_MECE_ANALYSIS_1
+   :id: VC_TD_MECE_ANALYSIS_REPORTS_DETERMINISTIC
    :status: approved
    :verifies: REQ_TD_MECE_ANALYSIS
 
@@ -78,7 +63,7 @@ Requirements
    for current project data and synthetic type names; repeated runs agree.
 
 .. vc:: MECE reports semantic findings and data limits
-   :id: VC_TD_MECE_ANALYSIS_2
+   :id: VC_TD_MECE_ANALYSIS_REPORTS_SEMANTIC
    :status: approved
    :verifies: REQ_TD_MECE_ANALYSIS
 
@@ -87,7 +72,7 @@ Requirements
    empty result.
 
 .. vc:: MECE reports its exact coverage scope
-   :id: VC_TD_MECE_ANALYSIS_3
+   :id: VC_TD_MECE_ANALYSIS_COVERAGE_SCOPE
    :status: approved
    :verifies: REQ_TD_MECE_ANALYSIS
 
@@ -95,7 +80,7 @@ Requirements
    boundaries.
 
 .. vc:: MECE retains read-only authority
-   :id: VC_TD_MECE_ANALYSIS_4
+   :id: VC_TD_MECE_ANALYSIS_RETAINS_READ
    :status: approved
    :verifies: REQ_TD_MECE_ANALYSIS
 
@@ -108,37 +93,17 @@ Requirements
    :implements: US_TD_QUALITY_METHODS
    :realized_by: profiles/tool-dev/skills/syspilot.trace/SKILL.md
 
-   The Trace skill shall analyze the declared relationships of an object
-   recorded as impacted:
+   When invoked on an impacted object, ``syspilot.trace`` shall remain
+   read-only, reuse ``REQ_TD_IMPACT_QUERY`` traversal to the requested depth,
+   report exact observed link names, directions, and unresolved targets without
+   inferring requiredness or completeness, and separately assess linked-content
+   consistency (including untouched and same-type links).
 
-   - traverse that object's relationships to a caller-selected depth, so a
-     review can inspect direct neighbors only or dependencies to a second,
-     third, fourth, or deeper degree;
-   - obtain that traversal from the ontology-driven discovery realized for
-     ``REQ_TD_IMPACT_QUERY``, so depth handling, de-duplication, and cycle
-     protection retain a single verified implementation;
-   - report observed link names and directions from the project's configured
-     Sphinx-Needs links and exported Needs data, including unresolved targets,
-     without requiring Syspilot type-pair metadata;
-   - not infer missing required links, graph completeness, or the semantic
-     correctness of same-type links from observed type pairs;
-   - assess whether each linked object's content remains semantically
-     consistent with the analyzed object, including relationships that exist
-     but were not touched by the change under review; and
-   - report the examined depth and the exact relationship neighborhood it
-     evaluated, including unresolved targets, so the analysis is
-     reproducible.
-
-   The skill shall remain read-only with respect to versioned artifacts and
-   the applicable Contract. It reports findings and shall not correct
-   artifacts, decide scope, or transfer responsibility.
-
-   Reporting an absent relationship as a defect requires an explicit
-   requiredness rule. That is outside this capability unless a future Contract
-   explicitly includes it.
+   Flagging an absent link as a defect requires an explicit requiredness rule
+   outside this capability.
 
 .. vc:: Trace reports a depth-bounded typed relationship assessment
-   :id: VC_TD_TRACE_ANALYSIS_1
+   :id: VC_TD_TRACE_ANALYSIS_REPORTS_DEPTH
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 
@@ -147,7 +112,7 @@ Requirements
    both current and synthetic ontologies.
 
 .. vc:: Trace uses the shared impact traversal
-   :id: VC_TD_TRACE_ANALYSIS_2
+   :id: VC_TD_TRACE_ANALYSIS_SHARED_IMPACT
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 
@@ -155,7 +120,7 @@ Requirements
    second depth, de-duplication or cycle implementation.
 
 .. vc:: Trace distinguishes observed links from semantic conclusions
-   :id: VC_TD_TRACE_ANALYSIS_3
+   :id: VC_TD_TRACE_ANALYSIS_DISTINGUISHES_OBSERVED
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 
@@ -164,7 +129,7 @@ Requirements
    defect requires an explicit requiredness rule.
 
 .. vc:: Trace preserves artifact and Contract authority
-   :id: VC_TD_TRACE_ANALYSIS_4
+   :id: VC_TD_TRACE_ANALYSIS_PRESERVES_ARTIFACT
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 
@@ -172,7 +137,7 @@ Requirements
    authority.
 
 .. vc:: Trace assesses linked-content consistency
-   :id: VC_TD_TRACE_ANALYSIS_5
+   :id: VC_TD_TRACE_ANALYSIS_LINKED_CONSISTENCY
    :status: approved
    :verifies: REQ_TD_TRACE_ANALYSIS
 

@@ -132,7 +132,7 @@ exception to keeping feature branches local and needs the User's explicit
 authorization naming the run.
 
 After the preflighted commit P, the Technical Writer presents the release notes
-and Contract to the User. Before the merge, record P's full 40-character SHA
+and Contract to the User. Before forming R, record P's full 40-character SHA
 under `### Preflight`. Commit the User-checked `Release notes` Goal
 (`checked @ <sha>`) and explicit publication authorization evidence in
 `### Publication` on `release/v{version}`, changing only that release's
@@ -143,17 +143,21 @@ and authorization is separate from
 evidence limits and any triggered validation-only run.
 
 In a two-branch project, `Admin@<crew>` locks `main`, checks it out in the
-crew worktree, and merges `release/v{version}` into it as R. In a single-branch
-project, root Admin takes the shared branch lock and performs the merge in
-the main checkout. A dirty main checkout blocks publication; do not stash
-or discard changes. In both cases R contains the authorization. Before either
-publication push, Admin and Quality each review the complete, unfiltered
-`git diff P R` and record their dispositions. R must descend from P; the diff
-may contain only evidence lines in `docs/releases/v{version}.md`, with no
-rename, deletion or mode change. Reviewers confirm that R records P's full SHA
-and contains the User-checked `Release notes` Goal and explicit publication
-authorization; they review the substance of that authorization. Non-evidence
-changes or another changed path are rejected or require a new preflight.
+crew worktree, and **squash-merges** `release/v{version}` into it as a
+single-parent release commit R (whose sole parent equals the prior `main` tip;
+R does not descend from P). In a single-branch project, root Admin takes the
+shared branch lock and performs a normal merge in the main checkout. A dirty
+main checkout blocks publication; do not stash or discard changes. In both
+cases R carries the matching authorization; in two-branch squash mode,
+provenance is verified on `release/v{version}` before forming R because R does
+not descend from it. Before either publication push, Admin and Quality each
+review the complete, unfiltered `git diff P R` (comparing tree states directly)
+and record their dispositions. The diff may contain only publication-evidence
+lines inside `docs/releases/v{version}.md`, with no rename, deletion or mode
+change. Reviewers confirm that R records P's full SHA and contains the
+User-checked `Release notes` Goal and explicit publication authorization; they
+review the substance of that authorization. Non-evidence changes or another
+changed path are rejected or require a new preflight.
 
 Preflight reuse also depends on the build excluding `docs/releases/` and no
 automated build, QA or publication step using those records as inputs.
@@ -170,12 +174,17 @@ escalated to the User; the tag stays where it is, and the usual fix is a new
 patch version.
 
 R's SHA and tag/workflow/publication outcome are recorded under `### Publication`
-after the tag in a later commit changing only the release record. That commit
-does not move the tag. A successful tag run also records its environment
-baseline for the next release.
+after the tag in typically 1–2 post-tag commits on `main` changing only the
+release record, without moving, rewriting, or deleting existing published tags
+or prior `main` history (the prior `main` tip remains an ancestor of the final
+published tip). A successful tag run also records its environment baseline for
+the next release.
 
 In either mode, the publishing Admin holds the branch lock through the
-post-tag evidence commit, then releases it before handing off. The Project
-Manager back-merges under the integration-branch lock in two-branch mode and
-pushes both branches with the record. Single-branch mode needs no
-back-merge and pushes the shared branch once at closure.
+post-tag evidence commit, then releases it before handing off. At closure in
+two-branch mode, the Project Manager performs a **normal (two-parent) merge**
+of `main`'s final post-tag evidence tip back into `development` under the
+integration-branch lock and pushes both branches with the record, anchoring R
+and the post-tag evidence commits in `development`. Single-branch mode needs
+no back-merge; the Project Manager pushes the shared branch's final post-tag
+evidence tip at closure while the release tag stays on exact R.

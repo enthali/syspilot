@@ -82,19 +82,15 @@ needs_from_toml = "Syspilot Ontology/ontology.toml"
 # ac/vc needs are fine-grained (one per Given/When/Then) — start them
 # collapsed by default (clean layout) so only title/ID show until clicked;
 # CSS below indents/narrows them to read as sub-items of their parent.
-needs_global_options = {
+needs_fields = {
     "collapse": {
         "predicates": [
-            ("type == 'ac'", "True"),
-            ("type == 'vc'", "True"),
+            ("type == 'ac'", True),
+            ("type == 'vc'", True),
         ],
-        "default": "False",
+        "default": False,
     },
 }
-
-# Suppress known deprecation warnings from sphinx-needs config migration
-suppress_warnings = ["needs.deprecated"]
-
 
 # -- MyST Parser Configuration -----------------------------------------------
 # https://myst-parser.readthedocs.io/

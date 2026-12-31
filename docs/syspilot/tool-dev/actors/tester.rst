@@ -18,7 +18,7 @@ User Story
    before the outcome is accepted.
 
 .. ac:: Specified behavior is tested independently
-   :id: AC_TD_TESTER_1
+   :id: AC_TD_TESTER_SPECIFIED_BEHAVIOR
    :status: approved
    :validates: US_TD_TESTER
 
@@ -37,25 +37,15 @@ Requirements
    :specializes: REQ_ACTOR_MODEL
    :realized_by: profiles/tool-dev/actors/Tester.md
 
-   The Tester shall:
-
-   - determine the applicability of acceptance testing assigned by the
-     applicable process;
-   - derive black-box scenarios from the observable outcome, stories,
-     acceptance criteria, and requirements without relying on implementation
-     details;
-   - maintain automated requirement tests in durable domain modules for
-     executable and machine-checkable behavior, challenge unautomated process
-     or document behavior through recorded adversarial scenario walkthroughs,
-     execute the Change's single full-suite gate, and provide the means for
-     User validation;
-   - challenge normal behavior, boundaries, loopholes, and failure conditions;
-   - follow the project's coding guidelines when writing or changing tests; and
-   - record reproducible commands, timings or results, and walkthrough
-     evidence, surfacing unclear or inconsistent specifications to their owner.
+   When acceptance testing is applicable, ``Tester`` shall derive black-box
+   normal, boundary, and adverse scenarios from the specification, maintain
+   automated requirement tests in durable domain modules or recorded adversarial
+   walkthroughs, execute the Change's single full-suite gate, follow the
+   project's coding guidelines, and record reproducible commands, results, and
+   User-validation means while surfacing unclear specs to their owner.
 
 .. vc:: Tester provides requirement-based black-box evidence
-   :id: VC_TD_TESTER_1
+   :id: VC_TD_TESTER_REQUIREMENT_BASED
    :status: approved
    :verifies: REQ_TD_TESTER
 
@@ -65,7 +55,7 @@ Requirements
    implementation knowledge.
 
 .. vc:: Tester delivers reproducible validation support
-   :id: VC_TD_TESTER_2
+   :id: VC_TD_TESTER_DELIVERS_REPRODUCIBLE
    :status: approved
    :verifies: REQ_TD_TESTER
 
@@ -74,7 +64,7 @@ Requirements
    the reproducible outcome and means for User validation.
 
 .. vc:: Tester returns specification questions to their owner
-   :id: VC_TD_TESTER_3
+   :id: VC_TD_TESTER_RETURNS_SPECIFICATION
    :status: approved
    :verifies: REQ_TD_TESTER
 
@@ -82,7 +72,7 @@ Requirements
    owner rather than unowned assumptions in the test result.
 
 .. vc:: Tester follows the coding guidelines
-   :id: VC_TD_TESTER_4
+   :id: VC_TD_TESTER_FOLLOWS_CODING
    :status: approved
    :verifies: REQ_TD_TESTER
 
