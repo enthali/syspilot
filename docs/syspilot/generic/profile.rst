@@ -80,9 +80,10 @@ Requirements
 
    Each single-line starter seed in ``profiles/generic/seeds/`` shall bind
    role-specific project-root-relative paths and ``{skills relpath}`` Markdown
-   links (``contract-statistics``, ``retro``, and
-   ``parallel-change-integration`` for ``Project Manager``;
-   ``migration-map`` for ``Architect``, ``Developer``, and ``Quality``).
+   links (``contract-statistics``, ``retro``,
+   ``parallel-change-integration``, and ``root-cause`` for ``Project Manager``;
+   ``migration-map`` and ``root-cause`` for ``Architect`` and ``Developer``;
+   ``migration-map`` for ``Quality``).
 
 .. req:: Generic Profile Omits Sphinx-Needs Obligations
    :id: REQ_GEN_PROFILE_GENERIC_NO_SDD

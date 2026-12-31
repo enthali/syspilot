@@ -32,6 +32,7 @@ User Story
    ``REQ_TD_PROFILE_TOOL_DEV_NEEDS_CHECK``,
    ``REQ_TD_PROFILE_TOOL_DEV_NEED_AUTHORING``,
    ``REQ_TD_NAMING_CONVENTIONS_SKILL``,
+   ``REQ_TD_ROOT_CAUSE_SKILL``,
    ``REQ_MODEL_CONSIDERATIONS``) with no remaining ``docs/Example */``
    directories in the repository.
 
@@ -57,12 +58,15 @@ User Story
    ``[syspilot.retro](../skills/syspilot.retro/SKILL.md)``
    (``REQ_TD_PROFILE_TOOL_DEV_RETRO``), and
    ``[syspilot.parallel-change-integration](../skills/syspilot.parallel-change-integration/SKILL.md)``
-   (``REQ_TD_PARALLEL_INTEGRATION_SKILL``),
+   (``REQ_TD_PARALLEL_INTEGRATION_SKILL``), and
+   ``[syspilot.root-cause](../skills/syspilot.root-cause/SKILL.md)``
+   (``REQ_TD_ROOT_CAUSE_SKILL``),
    ``Architect@<Crew>`` links
    ``syspilot.impact-python``, ``syspilot.ontology``, ``syspilot.mece``,
-   ``syspilot.trace``, ``syspilot.need-authoring``, and
-   ``syspilot.naming-conventions`` via
-   ``../../skills/<name>/SKILL.md``, ``Quality@<Crew>``
+   ``syspilot.trace``, ``syspilot.need-authoring``,
+   ``syspilot.naming-conventions``, and ``syspilot.root-cause`` via
+   ``../../skills/<name>/SKILL.md``, ``Developer@<Crew>`` links
+   ``syspilot.root-cause`` via ``../../skills/<name>/SKILL.md``, ``Quality@<Crew>``
    links ``syspilot.mece``, ``syspilot.trace``, ``syspilot.need-authoring``,
    and ``syspilot.naming-conventions``
    (plus conditional optional ``syspilot.needs-check`` code-span reference)
@@ -117,8 +121,9 @@ Requirements
    ``<jarvis-actors-folder>/skills/<name>/``, installs zero profile skills into
    ``.github/skills/``, and renders role seeds with ``context.md``-relative
    Markdown links (``../skills/<name>/SKILL.md`` for root ``Project Manager``
-   and ``../../skills/<name>/SKILL.md`` for ``Architect@<Crew>`` and
-   ``Quality@<Crew>``) for required profile skills only; optional
+   and ``../../skills/<name>/SKILL.md`` for ``Architect@<Crew>``,
+   ``Developer@<Crew>``, and ``Quality@<Crew>``) for required profile skills
+   only; optional
    ``syspilot.needs-check`` is referenced conditionally as a code span in
    ``Quality@<Crew>`` and ``Tester@<Crew>`` seeds (using
    ``../../skills/<name>/SKILL.md``) so no dead Markdown link appears when

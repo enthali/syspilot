@@ -8,8 +8,8 @@ starter seeds, a strict documentation scaffold, a Sphinx-Needs
 ontology with Product Areas, and the Impact, Ontology, Need Authoring
 (`syspilot.need-authoring`), Naming Conventions (`syspilot.naming-conventions`),
 MECE, Trace, Contract Statistics, Parallel Change Integration
-(`syspilot.parallel-change-integration`), Retro, and optional Needs-Check
-(`syspilot.needs-check`) Actor-Skills.
+(`syspilot.parallel-change-integration`), Root Cause (`syspilot.root-cause`),
+Retro, and optional Needs-Check (`syspilot.needs-check`) Actor-Skills.
 
 Its own Update Contract covers reviewed updates, including affected ontology,
 specification checks, and tooling.

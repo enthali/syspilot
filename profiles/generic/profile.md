@@ -7,8 +7,8 @@ included by default, including Update, Migration and Model Considerations
 Contracts), starter seeds, coding guidelines, the Contract Statistics
 Actor-Skill (`syspilot.contract-statistics`), Migration Map Actor-Skill
 (`syspilot.migration-map`), Parallel Change Integration Actor-Skill
-(`syspilot.parallel-change-integration`), and Retro Actor-Skill
-(`syspilot.retro`).
+(`syspilot.parallel-change-integration`), Root Cause Actor-Skill
+(`syspilot.root-cause`), and Retro Actor-Skill (`syspilot.retro`).
 
 Its own Update Contract covers reviewed updates without requiring an ontology
 or specification toolchain.

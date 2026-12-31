@@ -37,6 +37,7 @@ MODEL_CONSIDERATIONS = "model-considerations.md"
 GENERIC_MIGRATION_SKILL = "syspilot.migration-map"
 PARALLEL_INTEGRATION_SKILL = "syspilot.parallel-change-integration"
 RETRO_SKILL = "syspilot.retro"
+ROOT_CAUSE_SKILL = "syspilot.root-cause"
 GENERIC = PROFILES / "generic"
 MIGRATION_SCRIPT = GENERIC / "skills" / GENERIC_MIGRATION_SKILL / "scripts" / "migration_map.py"
 CHECK_MIGRATION_SCRIPT = (
@@ -95,6 +96,7 @@ class ProfilePackageTests(unittest.TestCase):
                     "syspilot.ontology",
                     PARALLEL_INTEGRATION_SKILL,
                     RETRO_SKILL,
+                    ROOT_CAUSE_SKILL,
                     "syspilot.trace",
                 },
             },
@@ -105,6 +107,7 @@ class ProfilePackageTests(unittest.TestCase):
                     GENERIC_MIGRATION_SKILL,
                     PARALLEL_INTEGRATION_SKILL,
                     RETRO_SKILL,
+                    ROOT_CAUSE_SKILL,
                 },
             },
         }
@@ -253,7 +256,12 @@ class ProfilePackageTests(unittest.TestCase):
             "tool-dev": {
                 "Project Manager": (
                     "../skills",
-                    {"syspilot.contract-statistics", PARALLEL_INTEGRATION_SKILL, RETRO_SKILL},
+                    {
+                        "syspilot.contract-statistics",
+                        PARALLEL_INTEGRATION_SKILL,
+                        RETRO_SKILL,
+                        ROOT_CAUSE_SKILL,
+                    },
                 ),
                 "Architect": (
                     "../../skills",
@@ -264,8 +272,10 @@ class ProfilePackageTests(unittest.TestCase):
                         "syspilot.trace",
                         "syspilot.need-authoring",
                         "syspilot.naming-conventions",
+                        ROOT_CAUSE_SKILL,
                     },
                 ),
+                "Developer": ("../../skills", {ROOT_CAUSE_SKILL}),
                 "Quality": (
                     "../../skills",
                     {
@@ -279,10 +289,15 @@ class ProfilePackageTests(unittest.TestCase):
             "generic": {
                 "Project Manager": (
                     "../skills",
-                    {"syspilot.contract-statistics", PARALLEL_INTEGRATION_SKILL, RETRO_SKILL},
+                    {
+                        "syspilot.contract-statistics",
+                        PARALLEL_INTEGRATION_SKILL,
+                        RETRO_SKILL,
+                        ROOT_CAUSE_SKILL,
+                    },
                 ),
-                "Architect": ("../../skills", {GENERIC_MIGRATION_SKILL}),
-                "Developer": ("../../skills", {GENERIC_MIGRATION_SKILL}),
+                "Architect": ("../../skills", {GENERIC_MIGRATION_SKILL, ROOT_CAUSE_SKILL}),
+                "Developer": ("../../skills", {GENERIC_MIGRATION_SKILL, ROOT_CAUSE_SKILL}),
                 "Quality": ("../../skills", {GENERIC_MIGRATION_SKILL}),
             },
         }
@@ -368,6 +383,34 @@ class ProfilePackageTests(unittest.TestCase):
                 [
                     "REQ_TD_PARALLEL_INTEGRATION_SKILL",
                     "REQ_GEN_PARALLEL_INTEGRATION_SKILL",
+                ],
+            )
+
+    def test_root_cause_skill_is_markdown_only_and_identical_across_profiles(self):
+        skills = [
+            PROFILES / profile / "skills" / ROOT_CAUSE_SKILL / "SKILL.md"
+            for profile in ("tool-dev", "generic")
+        ]
+        self.assertEqual(skills[0].read_bytes(), skills[1].read_bytes())
+        self.assertFalse((ROOT / ".github" / "skills" / ROOT_CAUSE_SKILL).exists())
+        for skill in skills:
+            self.assertEqual(
+                {path.relative_to(skill.parent).as_posix() for path in skill.parent.rglob("*") if path.is_file()},
+                {"SKILL.md"},
+            )
+            value = text(skill)
+            match = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", value, re.S)
+            self.assertIsNotNone(match, f"missing leading YAML frontmatter in {skill}")
+            frontmatter = yaml.safe_load(match.group(1))
+            self.assertIsInstance(frontmatter, dict, skill)
+            self.assertEqual(frontmatter.get("name"), ROOT_CAUSE_SKILL)
+            self.assertIsInstance(frontmatter.get("description"), str)
+            self.assertTrue(frontmatter["description"].strip())
+            self.assertEqual(
+                frontmatter.get("requirements"),
+                [
+                    "REQ_TD_ROOT_CAUSE_SKILL",
+                    "REQ_GEN_ROOT_CAUSE_SKILL",
                 ],
             )
 
@@ -1201,6 +1244,7 @@ class GenericMigrationStructureTests(unittest.TestCase):
             GENERIC_MIGRATION_SKILL,
             PARALLEL_INTEGRATION_SKILL,
             RETRO_SKILL,
+            ROOT_CAUSE_SKILL,
         })
         self.assertEqual(sorted(path.stem for path in (GENERIC / "seeds").glob("*.md")), [
             "Admin", "Architect", "Developer", "Project Manager", "Quality",

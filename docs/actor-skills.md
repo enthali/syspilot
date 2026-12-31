@@ -32,8 +32,8 @@ that should use a skill indexes it in its own `context.md`:
 - **Role-scoped seeds:** the starter seeds in `profiles/<id>/seeds/` link each
   role only to the skills it actually uses. For example, `Architect` links to
   `syspilot.impact-python`, `syspilot.ontology`, `syspilot.mece`,
-  `syspilot.trace`, `syspilot.need-authoring`, and `syspilot.naming-conventions`,
-  while `Research` carries no profile skill links.
+  `syspilot.trace`, `syspilot.need-authoring`, `syspilot.naming-conventions`,
+  and `syspilot.root-cause`, while `Research` carries no profile skill links.
 
 Actors that do not list a skill in their `context.md` stay focused and do not
 carry unrelated skill instructions.
