@@ -85,13 +85,47 @@ def load_ontology(ontology_path: Path) -> tuple[dict[str, str], list[str], set[s
 
     sorted_prefixes = sorted(directive_by_prefix.keys(), key=len, reverse=True)
 
+    if "extra_options" in needs:
+        print(
+            f"DEPRECATION WARNING: {ontology_path} uses deprecated 'extra_options'; "
+            "use '[needs.fields.<name>]' instead.",
+            file=sys.stderr,
+        )
+    if "extra_links" in needs:
+        print(
+            f"DEPRECATION WARNING: {ontology_path} uses deprecated '[[needs.extra_links]]'; "
+            "use '[needs.links.<name>]' instead.",
+            file=sys.stderr,
+        )
+
     status_names: set[str] = set()
-    raw_statuses = needs.get("statuses", [])
-    if not isinstance(raw_statuses, list):
-        raise CheckError(f"Invalid ontology {ontology_path}: [[needs.statuses]] must be a list")
-    for entry in raw_statuses:
-        if isinstance(entry, dict) and isinstance(entry.get("name"), str) and entry["name"].strip():
-            status_names.add(entry["name"].strip())
+    fields = needs.get("fields")
+    if isinstance(fields, dict):
+        status_field = fields.get("status")
+        if isinstance(status_field, dict):
+            status_schema = status_field.get("schema")
+            if isinstance(status_schema, dict) and "enum" in status_schema:
+                raw_enum = status_schema["enum"]
+                if not isinstance(raw_enum, list):
+                    raise CheckError(
+                        f"Invalid ontology {ontology_path}: [needs.fields.status.schema].enum must be a list"
+                    )
+                for name in raw_enum:
+                    if isinstance(name, str) and name.strip():
+                        status_names.add(name.strip())
+
+    if "statuses" in needs:
+        print(
+            f"DEPRECATION WARNING: {ontology_path} uses deprecated '[[needs.statuses]]'; "
+            "use '[needs.fields.status.schema]' enum instead.",
+            file=sys.stderr,
+        )
+        raw_statuses = needs["statuses"]
+        if not isinstance(raw_statuses, list):
+            raise CheckError(f"Invalid ontology {ontology_path}: [[needs.statuses]] must be a list")
+        for entry in raw_statuses:
+            if isinstance(entry, dict) and isinstance(entry.get("name"), str) and entry["name"].strip():
+                status_names.add(entry["name"].strip())
 
     return directive_by_prefix, sorted_prefixes, status_names
 
@@ -160,34 +194,37 @@ def run_git(project_root: Path, args: list[str]) -> str:
 
 
 def build_needs_snapshot(docs_dir: Path, output_dir: Path) -> Path:
-    """Build Sphinx HTML docs into output_dir and return the generated needs.json path."""
+    """Build Sphinx HTML docs into output_dir via uv and return the generated needs.json path."""
     if not docs_dir.is_dir():
         raise CheckError(f"Documentation directory not found: {docs_dir}")
 
-    commands = [
-        ["uv", "run", "sphinx-build", "-b", "html", ".", str(output_dir)],
-        ["sphinx-build", "-b", "html", ".", str(output_dir)],
-    ]
-    last_error = "no sphinx-build command available"
-    for cmd in commands:
-        try:
-            result = subprocess.run(
-                cmd,
-                cwd=docs_dir,
-                capture_output=True,
-                text=True,
-            )
-        except FileNotFoundError:
-            continue
-        if result.returncode == 0:
-            needs_json = output_dir / "needs.json"
-            if needs_json.is_file():
-                return needs_json
-            raise CheckError(
-                f"Sphinx build succeeded in {docs_dir} but did not produce {needs_json}"
-            )
-        last_error = (result.stderr or result.stdout).strip()
-    raise CheckError(f"Sphinx build failed in {docs_dir}: {last_error}")
+    cmd = ["uv", "run", "sphinx-build", "-b", "html", ".", str(output_dir)]
+    try:
+        result = subprocess.run(
+            cmd,
+            cwd=docs_dir,
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError as error:
+        raise CheckError(
+            f"Sphinx build failed in {docs_dir}: 'uv' not found on PATH; cannot run 'uv run sphinx-build'."
+        ) from error
+
+    if result.returncode == 0:
+        needs_json = output_dir / "needs.json"
+        if needs_json.is_file():
+            return needs_json
+        raise CheckError(
+            f"Sphinx build succeeded in {docs_dir} but did not produce {needs_json}"
+        )
+
+    detail = "\n".join(
+        part for part in (result.stderr.strip(), result.stdout.strip()) if part
+    )
+    raise CheckError(
+        f"Sphinx build failed in {docs_dir} (exit code {result.returncode}): {detail}"
+    )
 
 
 def build_base_and_head_needs(

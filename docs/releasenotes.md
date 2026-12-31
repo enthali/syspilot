@@ -8,6 +8,11 @@
 
 - **Clean squash-merged releases on `main`:** In two-branch projects, publishing a release now squash-merges `release/v{version}` into `main` as a single release commit instead of creating a two-parent merge that carries individual development commits onto `main`. After tagging that commit on `main`, post-tag hash and evidence updates land in 1–2 short commits, and `main` is then normal-merged back into `development` so release history and evidence stay anchored there. Existing published tags (`v0.10.0`–`v0.14.1`) and prior `main` history are untouched.
 
+**Tool Development and ontologies**
+
+- **Modern `sphinx-needs` 7+ ontology schema (`#71`):** Both Syspilot's and `tool-dev`'s ontologies now use `fields` (with `status` enum constraint) and `links` instead of deprecated `extra_options`, `[[needs.statuses]]`, and `[[needs.extra_links]]`, and `docs/conf.py` drops `needs.deprecated` warning suppression. Installing the shipped modern ontology and creating its `needs_from_toml` binding requires `sphinx-needs >= 7.0.0` (`4.x`–`6.x` stops with upgrade guidance), while already-configured legacy projects remain untouched without forced migration. Both `get_need_links.py` copies and `check_contract_needs.py` accept both modern and legacy keys, emitting deprecation warnings to `stderr` only so machine-readable `stdout` stays intact.
+- **No silent `sphinx-build` fallback (`#70`):** `get_need_links.py` and `check_contract_needs.py` now build exclusively via `uv run sphinx-build` instead of falling back to a bare `sphinx-build` on `PATH`. When `uv` fails or is missing, the scripts exit with their own failure status (`get_need_links.py` exits `3`, `check_contract_needs.py` exits `2`) and report `uv`'s exit code and full `stderr`/`stdout` diagnostics on `stderr` (or a clear missing-`uv` message).
+
 ## v0.14.1 - Offline Documentation, Cleaner Contracts, and Simpler Need IDs
 
 *2026-12-30*

@@ -46,7 +46,9 @@ Requirements
    :realized_by: profiles/tool-dev/skills/syspilot.ontology/SKILL.md
 
    When explaining the active ontology, ``syspilot.ontology`` shall derive
-   types, statuses, extra options, and extra links from the active
+   types, statuses (``fields.status`` enum in modern ``sphinx-needs`` 7+
+   schemas or legacy ``[[needs.statuses]]``), options/fields, and links
+   (``links`` or legacy ``[[needs.extra_links]]``) from the active
    ``needs_from_toml`` schema (separating ``[needs]`` from optional
    ``[syspilot]`` metadata), omit removed types/actors/absent fields, and
    leave ownership and governance to Contracts.
@@ -134,9 +136,11 @@ Requirements
    :status: approved
    :verifies: REQ_TD_ONTOLOGY_LOCATION
 
-   The strict documentation build passes with ``needs_from_toml`` naming
-   ``docs/Syspilot Ontology/ontology.toml``, and no tracked file remains at
-   ``.syspilot/ontology.toml`` or ``docs/ontology-reference.md``.
+   The strict ``-W`` documentation build of Syspilot's own repository passes
+   with zero warnings and without ``suppress_warnings = ["needs.deprecated"]``,
+   with ``needs_from_toml`` naming ``docs/Syspilot Ontology/ontology.toml``,
+   and no tracked file remains at ``.syspilot/ontology.toml`` or
+   ``docs/ontology-reference.md``.
 
 .. vc:: The tracked ontology page follows the ontology
    :id: VC_TD_ONTOLOGY_LOCATION_TRACKED_PAGE

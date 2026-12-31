@@ -14,20 +14,20 @@ Sphinx-Needs reads `[needs]` directly through `needs_from_toml` in `docs/conf.py
 ### `[needs]`
 
 - Configuration requires explicit IDs, exports combined and per-ID JSON, and uses Graphviz flows.
-- `extra_options` lists the project's additional Need options.
+- `[needs.fields.<name>]` defines the project's additional Need fields (legacy `extra_options` is still accepted by tooling with a deprecation warning on `stderr`).
 - `[[needs.types]]` defines the Need types.
-- `[[needs.statuses]]` defines the allowed statuses.
-- `[[needs.extra_links]]` defines the named links, including their incoming and outgoing labels.
+- `[needs.fields.status.schema]` (`enum`) defines the allowed statuses (legacy `[[needs.statuses]]` is still accepted by tooling with a deprecation warning on `stderr`).
+- `[needs.links.<option>]` defines the named links, including their incoming and outgoing labels (legacy `[[needs.extra_links]]` is still accepted by tooling with a deprecation warning on `stderr`).
 
-Read the type, status, option, and link names from the active file; they differ between ontologies. Syspilot's own has `root`, `story`, `req`, `ac`, `vc`, and `doc`; the Example Ontology adds `design`, which links to a `req` through `details`.
+Read the type, status, field, and link names from the active file; they differ between ontologies. Syspilot's own has `root`, `story`, `req`, `ac`, `vc`, and `doc`; the Example Ontology adds `design`, which links to a `req` through `details`.
 
-Each type entry has `directive`, `title`, `prefix`, `color`, and `style`. Each status has `name` and `description`. Each extra link has `option`, `incoming`, and `outgoing`.
+Each type entry has `directive`, `title`, `prefix`, `color`, and `style`. Allowed statuses are listed in `[needs.fields.status.schema].enum` (legacy `[[needs.statuses]]` uses `name` and `description`). Each link table `[needs.links.<option>]` defines `incoming` and `outgoing` (legacy `[[needs.extra_links]]` uses `option`, `incoming`, and `outgoing`).
 
 ### `[syspilot]`
 
 - `schema_version` identifies the ontology schema.
 
-The graph uses the named, directed `[[needs.extra_links]]` definitions and exported Need links and backlinks. No Syspilot type-pair rules or status-transition metadata is required for traversal; the link definitions do not express requiredness or prove semantic correctness. Sphinx-Needs statuses remain configured under `[needs]`.
+The graph uses the named, directed `[needs.links.<option>]` definitions (or legacy `[[needs.extra_links]]`) and exported Need links and backlinks. No Syspilot type-pair rules or status-transition metadata is required for traversal; the link definitions do not express requiredness or prove semantic correctness. Sphinx-Needs statuses remain configured under `[needs.fields.status.schema]`.
 
 The ontology has no centralized artifact-owner or actor-name mapping. Applicable Contracts assign artifact ownership and `Current responsibility`.
 
@@ -35,7 +35,7 @@ The ontology has no centralized artifact-owner or actor-name mapping. Applicable
 
 1. Confirm that the applicable Contract includes the ontology change and records its owner, intended outcome, affected artifacts, and required evidence.
 2. Locate the active ontology through `needs_from_toml` and read the complete file; preserve unrelated project-specific content.
-3. Edit only the included current-schema surfaces: Need types, statuses, and extra options under `[needs]`, or named directed links under `[[needs.extra_links]]`. Preserve the descriptive `[syspilot]` schema version unless the Contract includes changing it.
+3. Edit only the included current-schema surfaces: Need types under `[[needs.types]]`, statuses and extra fields under `[needs.fields.*]`, or named directed links under `[needs.links.*]`. Preserve the descriptive `[syspilot]` schema version unless the Contract includes changing it.
 4. Keep link option names and incoming/outgoing labels coherent with the Needs that use them. Changing a link kind can affect existing Needs and their backlinks.
 5. Run the project's strict documentation and schema validation. For Syspilot itself:
 

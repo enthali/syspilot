@@ -60,41 +60,51 @@ def resolve_ontology_path(conf_path: Path = DOCS_DIR / "conf.py") -> Path:
 
 
 def ensure_build(needs_dir: Path) -> bool:
-    """Run sphinx-build if needs_id directory is missing or empty.
-    
+    """Run uv run sphinx-build if needs_id directory is missing or empty.
+
     Returns True if build was needed and successful.
     """
     if needs_dir.exists() and any(needs_dir.glob("*.json")):
         return True
-    
+
     print("Building docs (needs_id not found)...", file=sys.stderr)
-    
-    # Try uv first, fallback to direct sphinx-build
-    build_commands = [
-        ["uv", "run", "sphinx-build", "-b", "html", ".", "_build/html"],
-        ["sphinx-build", "-b", "html", ".", "_build/html"],
-    ]
-    
-    for cmd in build_commands:
-        try:
-            result = subprocess.run(
-                cmd,
-                cwd=DOCS_DIR,
-                capture_output=True,
-                text=True
-            )
-            if result.returncode == 0:
-                print("Build complete.", file=sys.stderr)
-                return True
-        except FileNotFoundError:
-            continue
-    
-    print("ERROR: Could not run sphinx-build", file=sys.stderr)
+
+    cmd = ["uv", "run", "sphinx-build", "-b", "html", ".", "_build/html"]
+    try:
+        result = subprocess.run(
+            cmd,
+            cwd=DOCS_DIR,
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        print(
+            "ERROR: 'uv' not found on PATH; cannot run 'uv run sphinx-build'.",
+            file=sys.stderr,
+        )
+        return False
+
+    if result.returncode == 0:
+        print("Build complete.", file=sys.stderr)
+        return True
+
+    detail = "\n".join(
+        part for part in (result.stderr.strip(), result.stdout.strip()) if part
+    )
+    print(
+        f"ERROR: 'uv run sphinx-build' failed (exit code {result.returncode}): {detail}",
+        file=sys.stderr,
+    )
     return False
 
 
 def load_link_options(ontology_path: Path) -> list[str]:
-    """Load all configured extra-link option names from the active ontology."""
+    """Load all configured link option names from the active ontology.
+
+    Supports both modern [needs.links.<name>] and legacy [[needs.extra_links]]
+    (unioning distinct link names when both appear) and emits deprecation
+    warnings to stderr for legacy keys.
+    """
     try:
         with ontology_path.open("rb") as ontology_file:
             ontology = tomllib.load(ontology_file)
@@ -105,20 +115,58 @@ def load_link_options(ontology_path: Path) -> list[str]:
     if not isinstance(needs, dict):
         raise ValueError(f"Invalid ontology {ontology_path}: [needs] table is missing")
 
-    extra_links = needs.get("extra_links", [])
-    if not isinstance(extra_links, list):
-        raise ValueError(
-            f"Invalid ontology {ontology_path}: [needs] extra_links must be a list"
+    if "extra_options" in needs:
+        print(
+            f"DEPRECATION WARNING: {ontology_path} uses deprecated 'extra_options'; "
+            "use '[needs.fields.<name>]' instead.",
+            file=sys.stderr,
+        )
+    if "statuses" in needs:
+        print(
+            f"DEPRECATION WARNING: {ontology_path} uses deprecated '[[needs.statuses]]'; "
+            "use '[needs.fields.status.schema]' enum instead.",
+            file=sys.stderr,
         )
 
-    options = []
-    for link in extra_links:
-        option = link.get("option") if isinstance(link, dict) else None
-        if not isinstance(option, str) or not option:
+    options: list[str] = []
+    seen: set[str] = set()
+
+    if "links" in needs:
+        modern_links = needs["links"]
+        if not isinstance(modern_links, dict):
             raise ValueError(
-                f"Invalid ontology {ontology_path}: every extra link needs an option"
+                f"Invalid ontology {ontology_path}: [needs.links] must be a table"
             )
-        options.append(option)
+        for option, config in modern_links.items():
+            if not isinstance(option, str) or not option or not isinstance(config, dict):
+                raise ValueError(
+                    f"Invalid ontology {ontology_path}: every [needs.links] entry must be a table keyed by option name"
+                )
+            if option not in seen:
+                seen.add(option)
+                options.append(option)
+
+    if "extra_links" in needs:
+        print(
+            f"DEPRECATION WARNING: {ontology_path} uses deprecated '[[needs.extra_links]]'; "
+            "use '[needs.links.<name>]' instead.",
+            file=sys.stderr,
+        )
+        extra_links = needs["extra_links"]
+        if not isinstance(extra_links, list):
+            raise ValueError(
+                f"Invalid ontology {ontology_path}: [needs] extra_links must be a list"
+            )
+        for link in extra_links:
+            option = link.get("option") if isinstance(link, dict) else None
+            if not isinstance(option, str) or not option:
+                raise ValueError(
+                    f"Invalid ontology {ontology_path}: every extra link needs an option"
+                )
+            if option not in seen:
+                seen.add(option)
+                options.append(option)
+
     return options
 
 

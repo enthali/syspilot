@@ -95,7 +95,10 @@ Admin reports missing chat tools as blockers. Stage 2 runs preflight and
 `--dry-run` on the execution path, commits a reviewable **Setup Plan**, and
 asks the User to check it once. The plan includes the project name (and, under
 `tool-dev`, Python 3.13+, `uv`, and
-Sphinx-Needs 4.1.0+ tooling/environment confirmation, installing missing host
+Sphinx-Needs tooling/environment confirmation (`7.0.0+` when installing the
+shipped modern `fields`/`links` ontology and creating its binding; existing
+compatible configurations are preserved without forced migration), installing
+missing host
 tools only with that authorization and verifying in a fresh process or via a
 verified absolute executable), while proposing defaults for branch topology,
 all profile Contracts (`tool-dev`: 6; `generic`: 7 including `migration.md`; both

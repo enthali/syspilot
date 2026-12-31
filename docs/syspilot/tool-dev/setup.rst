@@ -153,7 +153,8 @@ installation steps.
    ``pyproject.toml``, or other TOML) independently of the Sphinx-Needs
    environment; when absent, Setup shall install
    ``profiles/tool-dev/ontology/`` under ``docs/<Project name> Ontology/``
-   (requiring Sphinx-Needs ``>= 4.1.0`` for a new ``needs_from_toml`` binding).
+   (requiring Sphinx-Needs ``>= 7.0.0`` for the shipped ``fields``/``links``
+   ontology and its new ``needs_from_toml`` binding).
 
 .. vc:: Setup preserves ontology and environment independently
    :id: VC_TD_SETUP_ONTOLOGY_PRESERVES_ENVIRONMENT
@@ -171,8 +172,10 @@ installation steps.
    :status: approved
    :verifies: REQ_TD_SETUP_ONTOLOGY
 
-   Recorded versions below 4.1.0 block a new TOML binding with guidance, while
-   already configured projects remain untouched.
+   Recorded Sphinx-Needs versions below ``7.0.0`` (including ``4.x``–``6.x``)
+   block installing the shipped ``profiles/tool-dev/ontology/`` and creating
+   its new TOML binding with upgrade guidance, while already-configured legacy
+   projects remain untouched without forced migration.
 
 .. req:: Setup Preserves Or Provisions Sphinx-Needs Environment
    :id: REQ_TD_SETUP_ENVIRONMENT
@@ -246,10 +249,12 @@ installation steps.
 
    Before Stage 2 writes, ``Admin`` shall check required session tools
    (searching deferred tools first; surfacing missing tools as concrete
-   blockers) and verify Python ``3.13+``, ``uv``, and Sphinx-Needs (``4.1.0+``
-   only when Setup creates ``needs_from_toml``), reusing suitable environments
-   unchanged, obtaining User authorization before any installation, and
-   rechecking installed paths/versions in a fresh process.
+   blockers) and verify Python ``3.13+``, ``uv``, and Sphinx-Needs (``>=
+   7.0.0`` when Setup installs the shipped ``profiles/tool-dev/ontology/``
+   with its new ``needs_from_toml`` binding; preserving existing legacy
+   environments untouched when an existing ontology is preserved), reusing
+   suitable environments unchanged, obtaining User authorization before any
+   installation, and rechecking installed paths/versions in a fresh process.
 
 .. vc:: Admin Setup reuses suitable host tools unchanged
    :id: VC_TD_SETUP_TOOLS_ADMIN_REUSES

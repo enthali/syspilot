@@ -29,7 +29,7 @@ The target repository defaults to the current working directory; use `--project-
 
 ## Traversal
 
-The tool reads every `option` declared by the active ontology's `[[needs.extra_links]]`. It traverses each `<option>` and `<option>_back` field in addition to standard `links` and `links_back`, so customer-defined link types work without code changes.
+The tool reads every link option declared by the active ontology's `[needs.links.<option>]` (and legacy `[[needs.extra_links]]`, emitting a deprecation warning on `stderr` without affecting `stdout`). When Needs data is missing and `--no-build` is not passed, it builds exclusively via `uv run sphinx-build` with no bare `sphinx-build` fallback. It traverses each `<option>` and `<option>_back` field in addition to standard `links` and `links_back`, so customer-defined link types work without code changes.
 
 - `--direction out` follows outgoing fields.
 - `--direction in` follows incoming `*_back` fields.

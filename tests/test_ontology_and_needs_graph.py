@@ -78,7 +78,6 @@ def sample_project(folder, spec=SAMPLE, ontology=PROFILE):
         "project = 'Sample'\n"
         "extensions = ['myst_parser', 'sphinx_needs']\n"
         "needs_from_toml = 'Acme Ontology/ontology.toml'\n"
-        "suppress_warnings = ['needs.deprecated']\n"
         "exclude_patterns = ['_build']\n",
         encoding="utf-8",
     )
@@ -131,10 +130,16 @@ class OntologySchemaTests(unittest.TestCase):
             {"root", "area", "story", "req", "design", "ac", "vc", "doc"},
         )
         self.assertEqual(
-            {entry["option"] for entry in needs["extra_links"]},
+            set(needs["links"]),
             {"tracked_by", "implements", "specializes", "details", "validates", "verifies", "includes", "relates_to"},
         )
-        self.assertIn("realized_by", needs["extra_options"])
+        self.assertIn("realized_by", needs["fields"])
+        self.assertEqual(
+            needs["fields"]["status"]["schema"]["enum"],
+            ["draft", "open", "approved", "implemented", "verified", "deprecated"],
+        )
+        for deprecated_key in ("extra_options", "statuses", "extra_links"):
+            self.assertNotIn(deprecated_key, needs)
 
     def _validate_svg(self, svg_path: Path) -> tuple[set[str], set[tuple[str, str, str]]]:
         ns = "{http://www.w3.org/2000/svg}"
@@ -509,6 +514,385 @@ class BuiltNeedsGraphTests(unittest.TestCase):
                 need = self.needs[need_id]
                 self.assertTrue(need.get("verifies_back"), need_id)
                 self.assertTrue(need.get("implements"), need_id)
+
+
+class DualReadAndUvOnlyTests(unittest.TestCase):
+    IMPACT_SCRIPTS = (
+        ROOT / ".github" / "skills" / "syspilot.impact-python" / "scripts" / "get_need_links.py",
+        ROOT / "profiles" / "tool-dev" / "skills" / "syspilot.impact-python" / "scripts" / "get_need_links.py",
+    )
+    NEEDS_CHECK_SCRIPT = (
+        ROOT / "profiles" / "tool-dev" / "skills" / "syspilot.needs-check" / "scripts" / "check_contract_needs.py"
+    )
+
+    def _load_module(self, path: Path, name: str):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(module)
+        return module
+
+    def test_get_need_links_cli_dual_read_edges_and_mixed_union(self):
+        modern = (
+            "[needs]\n"
+            "[needs.fields.realized_by]\nnullable = true\n"
+            "[needs.fields.status.schema]\nenum = ['open', 'approved']\n"
+            "[needs.links.custom_a]\nincoming = 'a in'\noutgoing = 'a out'\n"
+            "[needs.links.custom_b]\nincoming = 'b in'\noutgoing = 'b out'\n"
+        )
+        legacy = (
+            "[needs]\n"
+            "extra_options = ['realized_by']\n"
+            "[[needs.statuses]]\nname = 'open'\n"
+            "[[needs.statuses]]\nname = 'approved'\n"
+            "[[needs.extra_links]]\noption = 'custom_a'\nincoming = 'a in'\noutgoing = 'a out'\n"
+            "[[needs.extra_links]]\noption = 'custom_b'\nincoming = 'b in'\noutgoing = 'b out'\n"
+        )
+        mixed = (
+            "[needs]\n"
+            "[needs.links.custom_a]\nincoming = 'a in'\noutgoing = 'a out'\n"
+            "[[needs.extra_links]]\noption = 'custom_b'\nincoming = 'b in'\noutgoing = 'b out'\n"
+        )
+        need_payload = {
+            "versions": {
+                "": {
+                    "needs": {
+                        "NODE_A": {
+                            "id": "NODE_A",
+                            "type": "req",
+                            "title": "Node A",
+                            "status": "approved",
+                            "links": [],
+                            "links_back": [],
+                            "custom_a": ["NODE_B"],
+                            "custom_a_back": [],
+                            "custom_b": [],
+                            "custom_b_back": ["NODE_C"],
+                        }
+                    }
+                }
+            }
+        }
+        expected_edges = [
+            {"source": "NODE_A", "target": "NODE_B", "option": "custom_a", "direction": "out", "depth": 1},
+            {"source": "NODE_C", "target": "NODE_A", "option": "custom_b", "direction": "in", "depth": 1},
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            needs_dir = base / "needs_id"
+            needs_dir.mkdir()
+            (needs_dir / "NODE_A.json").write_text(json.dumps(need_payload), encoding="utf-8")
+            m_path, l_path, x_path = base / "modern.toml", base / "legacy.toml", base / "mixed.toml"
+            m_path.write_text(modern, encoding="utf-8")
+            l_path.write_text(legacy, encoding="utf-8")
+            x_path.write_text(mixed, encoding="utf-8")
+
+            for script_path in self.IMPACT_SCRIPTS:
+                with self.subTest(script=str(script_path.relative_to(ROOT))):
+                    outputs = {}
+                    for label, ont in (("modern", m_path), ("legacy", l_path), ("mixed", x_path)):
+                        proc = subprocess.run(
+                            [
+                                sys.executable,
+                                str(script_path),
+                                "NODE_A",
+                                "--direction",
+                                "both",
+                                "--depth",
+                                "1",
+                                "--typed",
+                                "--no-build",
+                                "--ontology",
+                                str(ont),
+                                "--needs-dir",
+                                str(needs_dir),
+                            ],
+                            capture_output=True,
+                            text=True,
+                        )
+                        self.assertEqual(proc.returncode, 0, proc.stderr)
+                        data = json.loads(proc.stdout)
+                        outputs[label] = (data["edges"], proc.stderr)
+                    self.assertEqual(outputs["modern"][0], expected_edges)
+                    self.assertEqual(outputs["legacy"][0], expected_edges)
+                    self.assertEqual(outputs["mixed"][0], expected_edges)
+                    self.assertEqual(outputs["modern"][1], "")
+                    self.assertIn("DEPRECATION WARNING", outputs["legacy"][1])
+                    self.assertIn("[[needs.extra_links]]", outputs["mixed"][1])
+
+    def test_check_contract_needs_cli_dual_read_and_no_uv_prebuilt(self):
+        import os
+
+        modern = (
+            "[needs]\n"
+            "[[needs.types]]\ndirective = 'req'\nprefix = 'REQ_'\n"
+            "[needs.fields.status.schema]\nenum = ['draft', 'approved']\n"
+            "[needs.links.implements]\nincoming = 'is implemented by'\noutgoing = 'implements'\n"
+        )
+        legacy = (
+            "[needs]\n"
+            "extra_options = ['realized_by']\n"
+            "[[needs.types]]\ndirective = 'req'\nprefix = 'REQ_'\n"
+            "[[needs.statuses]]\nname = 'draft'\n"
+            "[[needs.statuses]]\nname = 'approved'\n"
+            "[[needs.extra_links]]\noption = 'implements'\nincoming = 'is implemented by'\noutgoing = 'implements'\n"
+        )
+        mixed = (
+            "[needs]\n"
+            "[[needs.types]]\ndirective = 'req'\nprefix = 'REQ_'\n"
+            "[needs.fields.status.schema]\nenum = ['draft']\n"
+            "[[needs.statuses]]\nname = 'approved'\n"
+        )
+        base_needs = {"current_version": "1", "versions": {"1": {"needs": {}}}}
+        head_needs = {
+            "current_version": "1",
+            "versions": {
+                "1": {
+                    "needs": {
+                        "REQ_DEMO": {
+                            "id": "REQ_DEMO",
+                            "type": "req",
+                            "status": "draft",
+                            "title": "Demo",
+                            "docname": "spec",
+                        }
+                    }
+                }
+            },
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            contract = base / "contract.md"
+            contract.write_text(
+                "# Change Contract: demo\n\n## Goals\n\n"
+                "| Goal | Owner | Oracle | Checked by | Status |\n"
+                "|---|---|---|---|---|\n"
+                "| **Architecture & Specification** | Architect | — | Quality | open |\n",
+                encoding="utf-8",
+            )
+            base_json, head_json = base / "base.json", base / "head.json"
+            base_json.write_text(json.dumps(base_needs), encoding="utf-8")
+            head_json.write_text(json.dumps(head_needs), encoding="utf-8")
+            m_path, l_path, x_path = base / "modern.toml", base / "legacy.toml", base / "mixed.toml"
+            m_path.write_text(modern, encoding="utf-8")
+            l_path.write_text(legacy, encoding="utf-8")
+            x_path.write_text(mixed, encoding="utf-8")
+
+            env = os.environ.copy()
+            env["PATH"] = ""
+            results = {}
+            for label, ont in (("modern", m_path), ("legacy", l_path), ("mixed", x_path)):
+                proc = subprocess.run(
+                    [
+                        sys.executable,
+                        str(self.NEEDS_CHECK_SCRIPT),
+                        "--contract",
+                        str(contract),
+                        "--ontology",
+                        str(ont),
+                        "--base-needs",
+                        str(base_json),
+                        "--head-needs",
+                        str(head_json),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    env=env,
+                )
+                results[label] = (proc.returncode, proc.stdout, proc.stderr)
+            self.assertEqual(results["modern"][0], 1, results["modern"][2])
+            self.assertEqual(results["legacy"][0], results["modern"][0])
+            self.assertEqual(results["mixed"][0], results["modern"][0])
+            self.assertEqual(results["legacy"][1], results["modern"][1])
+            self.assertEqual(results["mixed"][1], results["modern"][1])
+            self.assertEqual(results["modern"][2], "")
+            for key in ("extra_options", "[[needs.statuses]]", "[[needs.extra_links]]"):
+                self.assertIn(key, results["legacy"][2])
+            self.assertIn("[[needs.statuses]]", results["mixed"][2])
+
+    def test_cli_build_paths_use_uv_only_and_never_call_sentinel(self):
+        import os
+
+        cli_runner = (
+            "import json, os, pathlib, runpy, subprocess, sys\n"
+            "target = sys.argv[1]\n"
+            "sys.argv = [target, *sys.argv[2:]]\n"
+            "real_run = subprocess.run\n"
+            "state = pathlib.Path(os.environ['FAKE_UV_STATE'])\n"
+            "log = pathlib.Path(os.environ['FAKE_UV_LOG'])\n"
+            "sentinel = pathlib.Path(os.environ['SENTINEL_MARKER'])\n"
+            "mode = os.environ['FAKE_UV_MODE']\n"
+            "def fake_run(cmd, *args, **kwargs):\n"
+            "    if cmd and cmd[0] == 'sphinx-build':\n"
+            "        sentinel.write_text('called')\n"
+            "        return subprocess.CompletedProcess(cmd, 0, stdout='', stderr='')\n"
+            "    if cmd and cmd[0] == 'uv':\n"
+            "        count = (int(state.read_text()) if state.exists() else 0) + 1\n"
+            "        state.write_text(str(count))\n"
+            "        with log.open('a', encoding='utf-8') as f:\n"
+            "            f.write(json.dumps(cmd) + '\\n')\n"
+            "        if mode == 'missing':\n"
+            "            raise FileNotFoundError('uv')\n"
+            "        if mode == 'fail' or (mode == 'base_fail' and count == 2):\n"
+            "            return subprocess.CompletedProcess(\n"
+            "                cmd, 7, stdout='actual failure on stdout\\n', stderr='info line on stderr\\n'\n"
+            "            )\n"
+            "        out = pathlib.Path(os.environ['FAKE_NEEDS_OUT']) if os.environ.get('FAKE_NEEDS_OUT') else pathlib.Path(cmd[6])\n"
+            "        out.mkdir(parents=True, exist_ok=True)\n"
+            "        payload = {'current_version': '1', 'versions': {'1': {'needs': {'NODE_A': {'id': 'NODE_A', 'type': 'req', 'title': 'A', 'status': 'approved', 'docname': 'spec', 'links': [], 'links_back': []}}}}}\n"
+            "        (out / 'needs.json').write_text(json.dumps(payload), encoding='utf-8')\n"
+            "        needs_id = out / 'needs_id' if not os.environ.get('FAKE_NEEDS_OUT') else out\n"
+            "        needs_id.mkdir(exist_ok=True)\n"
+            "        (needs_id / 'NODE_A.json').write_text(json.dumps(payload), encoding='utf-8')\n"
+            "        return subprocess.CompletedProcess(cmd, 0, stdout='', stderr='')\n"
+            "    return real_run(cmd, *args, **kwargs)\n"
+            "subprocess.run = fake_run\n"
+            "runpy.run_path(target, run_name='__main__')\n"
+        )
+
+        ontology_toml = (
+            "[needs]\n"
+            "[[needs.types]]\ndirective = 'req'\nprefix = 'REQ_'\n"
+            "[needs.fields.status.schema]\nenum = ['approved']\n"
+            "[needs.links.implements]\nincoming = 'is implemented by'\noutgoing = 'implements'\n"
+        )
+
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            runner = base / "runner.py"
+            runner.write_text(cli_runner, encoding="utf-8")
+
+            # Minimal git repo for check_contract_needs default build path (head + base worktree)
+            repo = base / "repo"
+            docs = repo / "docs"
+            docs.mkdir(parents=True)
+            ont = docs / "ontology.toml"
+            ont.write_text(ontology_toml, encoding="utf-8")
+            (docs / "conf.py").write_text(
+                "project = 'Demo'\nneeds_from_toml = 'ontology.toml'\n", encoding="utf-8"
+            )
+            contract = repo / "contract.md"
+            contract.write_text(
+                "# Change Contract: demo\n\n## Goals\n\n"
+                "| Goal | Owner | Oracle | Checked by | Status |\n"
+                "|---|---|---|---|---|\n"
+                "| **Architecture & Specification** | Architect | — | Quality | open |\n",
+                encoding="utf-8",
+            )
+            subprocess.run(["git", "init", "-b", "main"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "add", "."], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "init"], cwd=repo, check=True, capture_output=True)
+            base_ref = subprocess.run(
+                ["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True
+            ).stdout.strip()
+            (repo / "README.md").write_text("head\n", encoding="utf-8")
+            subprocess.run(["git", "add", "README.md"], cwd=repo, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-m", "head"], cwd=repo, check=True, capture_output=True)
+
+            sentinel = base / "sentinel-called.txt"
+
+            def run_env(mode: str, state: Path, log: Path) -> dict[str, str]:
+                env = os.environ.copy()
+                env["FAKE_UV_MODE"] = mode
+                env["FAKE_UV_STATE"] = str(state)
+                env["FAKE_UV_LOG"] = str(log)
+                env["SENTINEL_MARKER"] = str(sentinel)
+                return env
+
+            # Impact CLIs: succeed, missing uv, failing uv with split streams
+            for idx, script_path in enumerate(self.IMPACT_SCRIPTS):
+                for label, mode in (("succeed", "succeed"), ("missing", "missing"), ("fail", "fail")):
+                    with self.subTest(script=str(script_path.relative_to(ROOT)), case=label):
+                        if sentinel.exists():
+                            sentinel.unlink()
+                        tag = f"impact_{idx}_{label}"
+                        state, log = base / f"{tag}.state", base / f"{tag}.log"
+                        for f in (state, log):
+                            if f.exists():
+                                f.unlink()
+                        target_needs_dir = base / f"{tag}_needs_id"
+                        env = run_env(mode, state, log)
+                        if mode == "succeed":
+                            env["FAKE_NEEDS_OUT"] = str(target_needs_dir)
+                        proc = subprocess.run(
+                            [
+                                sys.executable,
+                                str(runner),
+                                str(script_path),
+                                "NODE_A",
+                                "--ontology",
+                                str(ont),
+                                "--needs-dir",
+                                str(target_needs_dir),
+                            ],
+                            capture_output=True,
+                            text=True,
+                            env=env,
+                        )
+                        self.assertFalse(sentinel.exists(), "bare sphinx-build sentinel was called")
+                        called = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+                        self.assertEqual(called, [["uv", "run", "sphinx-build", "-b", "html", ".", "_build/html"]])
+                        if mode == "succeed":
+                            self.assertEqual(proc.returncode, 0, proc.stderr)
+                            self.assertEqual(json.loads(proc.stdout)["id"], "NODE_A")
+                        elif mode == "fail":
+                            self.assertNotEqual(proc.returncode, 0)
+                            self.assertIn("exit code 7", proc.stderr)
+                            self.assertIn("info line on stderr", proc.stderr)
+                            self.assertIn("actual failure on stdout", proc.stderr)
+                        else:
+                            self.assertNotEqual(proc.returncode, 0)
+                            self.assertIn("'uv' not found", proc.stderr)
+
+            # Needs-Check CLI default path: succeed, head fail, base fail, missing uv
+            for label, mode, expect_rc in (
+                ("succeed", "succeed", 0),
+                ("head_fail", "fail", 2),
+                ("base_fail", "base_fail", 2),
+                ("missing_uv", "missing", 2),
+            ):
+                with self.subTest(script="check_contract_needs.py", case=label):
+                    if sentinel.exists():
+                        sentinel.unlink()
+                    state, log = base / f"nc_{label}.state", base / f"nc_{label}.log"
+                    for f in (state, log):
+                        if f.exists():
+                            f.unlink()
+                    proc = subprocess.run(
+                        [
+                            sys.executable,
+                            str(runner),
+                            str(self.NEEDS_CHECK_SCRIPT),
+                            "--project-root",
+                            str(repo),
+                            "--base",
+                            base_ref,
+                            "--contract",
+                            str(contract),
+                            "--ontology",
+                            str(ont),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        env=run_env(mode, state, log),
+                    )
+                    self.assertEqual(proc.returncode, expect_rc, proc.stdout + proc.stderr)
+                    self.assertFalse(sentinel.exists(), "bare sphinx-build sentinel was called")
+                    called = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+                    expected_calls = 1 if label in ("head_fail", "missing_uv") else 2
+                    self.assertEqual(len(called), expected_calls)
+                    for cmd in called:
+                        self.assertEqual(cmd[:5], ["uv", "run", "sphinx-build", "-b", "html"])
+                    if label in ("head_fail", "base_fail"):
+                        self.assertIn("exit code 7", proc.stderr)
+                        self.assertIn("info line on stderr", proc.stderr)
+                        self.assertIn("actual failure on stdout", proc.stderr)
+                    elif label == "missing_uv":
+                        self.assertIn("'uv' not found", proc.stderr)
 
 
 if __name__ == "__main__":

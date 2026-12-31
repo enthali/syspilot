@@ -135,3 +135,56 @@ Needs-Check Oracle
    (failing in ``after-validation``, passing in ``verification-only``),
    ``checked @ <sha>`` format checks, and acceptance of ``n/a (<reason>)``
    versus rejection of bare ``n/a``, empty ``n/a ()``, and nested parentheses.
+
+.. req:: Needs-Check Dual-Reads Modern And Legacy Ontology Keys
+   :id: REQ_TD_NEEDS_CHECK_DUAL_READ_ONTOLOGY
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.needs-check/scripts/check_contract_needs.py
+
+   When reading an ontology TOML, ``check_contract_needs.py`` shall accept
+   modern ``sphinx-needs`` 7+ ``fields`` (including the ``status`` enum
+   constraint) and ``links`` cleanly, accept legacy ``extra_options``,
+   ``[[needs.statuses]]``, and ``[[needs.extra_links]]`` while emitting a
+   deprecation warning naming each deprecated key and its replacement to
+   ``stderr`` only (keeping ``stdout`` intact), and produce equivalent
+   Contract-check outcomes across modern, legacy, and mixed schemas without
+   introducing new validation semantics beyond the existing Contract
+   type-to-status policy.
+
+.. vc:: Needs-check warns on stderr for legacy ontology keys
+   :id: VC_TD_NEEDS_CHECK_DUAL_READ_ONTOLOGY_STDERR
+   :status: approved
+   :verifies: REQ_TD_NEEDS_CHECK_DUAL_READ_ONTOLOGY
+
+   Automated tests verify equivalent modern ``fields``/``links`` and legacy
+   ``extra_options``/``statuses``/``extra_links`` ontologies produce the same
+   exit code and ``stdout`` Contract-check outcomes; modern-only emits zero
+   deprecation warnings, legacy emits deprecation warnings naming each
+   deprecated key and replacement on ``stderr``, and no new validation
+   semantics are introduced for extra fields or link definitions.
+
+.. req:: Needs-Check Uses uv Run Without Bare sphinx-build Fallback
+   :id: REQ_TD_NEEDS_CHECK_UV_ONLY_BUILD
+   :status: approved
+   :implements: US_TD_PROFILE_TOOL_DEV
+   :realized_by: profiles/tool-dev/skills/syspilot.needs-check/scripts/check_contract_needs.py
+
+   On the default snapshot-build path (building both head and base snapshots),
+   ``check_contract_needs.py`` shall invoke ``uv run sphinx-build`` only and
+   shall never fall back to a bare ``sphinx-build`` on ``PATH``, reporting
+   ``uv``'s exit code and error output (or a clear ``uv``-missing message) on
+   head or base failure; when paired prebuilt snapshots are supplied, it shall
+   require no build or ``uv`` invocation.
+
+.. vc:: Needs-check never falls back to bare sphinx-build on PATH
+   :id: VC_TD_NEEDS_CHECK_UV_ONLY_BUILD_NO_FALLBACK
+   :status: approved
+   :verifies: REQ_TD_NEEDS_CHECK_UV_ONLY_BUILD
+
+   Tests placing a sentinel ``sphinx-build`` on ``PATH`` verify that on the
+   default path, when ``uv run`` succeeds, fails on head, fails on base, or
+   ``uv`` is missing, the sentinel is never invoked and failures report
+   ``uv``'s exit code and error output (or a clear ``uv``-missing message);
+   and verify that paired prebuilt snapshots succeed with no build or ``uv``
+   dependency.

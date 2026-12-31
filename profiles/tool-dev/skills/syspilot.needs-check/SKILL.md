@@ -47,7 +47,7 @@ python "$skill/scripts/check_contract_needs.py" `
 - `--ontology <path>`: active ontology TOML. Defaults to the static literal `needs_from_toml` string in `docs/conf.py`, resolved relative to that file without executing configuration.
 - `--base-needs <path>` / `--head-needs <path>`: paired prebuilt `needs.json` files (must be passed together with `--contract`).
 
-The script uses the Python standard library only. It invokes `git` and `sphinx-build` only when prebuilt `--base-needs` / `--head-needs` files are not supplied, building into temporary directories so the caller's checkout stays untouched.
+The script uses the Python standard library only. When prebuilt `--base-needs` / `--head-needs` files are supplied, it skips Git worktrees and Sphinx builds (no `uv` required). Otherwise, it invokes `git` and `uv run sphinx-build` only (no bare `sphinx-build` fallback) for both head and base snapshots, building into temporary directories so the caller's checkout stays untouched and reporting `uv`'s exit code and output on failure. It reads both modern (`[needs.fields.status.schema]` / `[needs.links.*]`) and legacy (`[[needs.statuses]]` / `[[needs.extra_links]]` / `extra_options`) ontology keys, emitting deprecation warnings to `stderr` only.
 
 ## Checks
 

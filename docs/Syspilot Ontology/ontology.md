@@ -24,7 +24,7 @@ change.
 
 ## Link Diagram
 
-Arrows show stored outgoing links. The diagram is written by hand, because `[[needs.extra_links]]`
+Arrows show stored outgoing links. The diagram is written by hand, because `[needs.links.<option>]`
 does not name endpoint types.
 
 ![Syspilot Ontology Link Diagram](ontology.svg)
