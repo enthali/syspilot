@@ -1,8 +1,8 @@
 # Change Contract: root-cause-skill (K57)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-31<br>
 **Assigned crew:** Crew1<br>
@@ -60,13 +60,14 @@
 | 2026-12-31 01:15 +01:00 | Tester@Crew1 | Quality@Crew1 | K56-rebased Acceptance Testing done @ `e0e19c7`: Silent ACK preserved, parity/absence/whitespace clean, strict clean docs build, docs build tests, and full QA suite passed. Ready for Quality check. |
 | 2026-12-31 01:15 +01:00 | Quality@Crew1 | User | Checked Acceptance Testing on the K56 base; presenting the rebased candidate for User Validation. Quality retains Contract responsibility until the decision. |
 | 2026-12-31 01:21 +01:00 | Quality@Crew1 | Project Manager | User directly accepted the verified K56-rebased candidate. Proceed with Integration & Closure subject to the locked base and candidate check; no push approval was given. |
+| 2026-12-31 01:23 +01:00 | Project Manager | — | Verified under the `development` lock that `development` tip matches checked base `ebd14a7ac522b541e9bc15b012782734592e16c7` and all commits after checked candidate `e0e19c7` (`942f3e6`, `17ba7bd`, `cc3acc2`) are pure bookkeeping in this Contract. Squash-integrated `feature/root-cause-skill` (`cc3acc2`) into local `development` as `0689bf443f73e139307c74c895417d1dc4b837ce` (21 files, +703/-28). Recorded statistics (`.syspilot/stats/root-cause-skill-stat.md`: 462 calls, 1447.2 AIU, 53m 46s wall clock, 4% before / 96% from first handover to Quality; includes concurrent main-checkout work). Marked K57 Done and released `Crew1` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew1 | Project Manager | held |
-| development | Project Manager | not held |
+| Crew1 | Project Manager | released |
+| development | Project Manager | released |
 
 ## Intent
 
@@ -86,7 +87,7 @@
 | **Example Sync** | Technical Writer | Synchronize `profiles/tool-dev/profile.md` and `profiles/generic/profile.md` (and matching metadata) within clone-and-own boundaries. | Quality | checked @ 4073112 |
 | **Acceptance Testing** | Tester | Walk through applying `syspilot.root-cause` to a sample bug-fix Contract (Goal ordering before `Implementation`, open Why-chain table with *"Why wasn't it noticed earlier?"*, plain-chat review before coding, failing repro before fix, verified upstream boundary handling, and skipping on already-proven localized fixes); verify Markdown-only packaging, seed links, strict clean docs build, docs build tests, and full QA suite. | Quality | checked @ e0e19c7 |
 | **User Validation** | Quality | Present the verified skill and specs in both profiles from the crew worktree for User acceptance. | User | checked @ e0e19c7 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K71 (`Crew2`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K71 (`Crew2`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | done @ 0689bf4 |
 
 ## Records
 
