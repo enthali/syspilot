@@ -1,8 +1,8 @@
 # Change Contract: Silent ACK for Successful Contract Handoffs (K56)
 
-**Status:** active<br>
+**Status:** closed<br>
 **Definitions:** `docs/Syspilot Contracts/change.md`. Read it first; this Contract applies.<br>
-**Current responsibility:** Project Manager<br>
+**Current responsibility:** —<br>
 **Current blocker:** none<br>
 **Created:** 2026-12-31<br>
 **Assigned crew:** Crew2<br>
@@ -34,13 +34,14 @@
 | 2026-12-31 01:00 +01:00 | Tester@Crew2 | Quality@Crew2 | `Acceptance Testing` is `done @ 00a3668c1602bc3a7fca58765d8fbf33c8b0c870` (started without a standalone ACK per Silent ACK). Handed off for Quality check. |
 | 2026-12-31 01:00 +01:00 | Quality@Crew2 | User | `Acceptance Testing` is `checked @ 2b95cfcdf12f19bb7de34837afcd9fa73fa579b6`. Presenting the shipped rule and acceptance evidence for User Validation; Quality retains responsibility until the decision. |
 | 2026-12-31 01:02 +01:00 | Quality@Crew2 | Project Manager | User directly accepted K56 for both Flight Profiles. `User Validation` is `checked @ 2b95cfcdf12f19bb7de34837afcd9fa73fa579b6`. Local `development` still matches `67adefb`; Integration & Closure is next, subject to the locked base and candidate check. No push authorized. |
+| 2026-12-31 01:03 +01:00 | Project Manager | — | Verified under the `development` lock that `development` tip matches checked base `67adefbfa576bf06ab3c9f4804e4d6a3358f44ee` and all commits after checked candidate `2b95cfcdf12f19bb7de34837afcd9fa73fa579b6` (`1559501`, `b2910cd`) are pure bookkeeping in this Contract. Squash-integrated `feature/silent-handoff-ack` (`b2910cd`) into local `development` as `725f4f8e0f6b7f12f52f9828432324380beec4cf` (9 files, +403/-45). Recorded statistics (`.syspilot/stats/silent-handoff-ack-stat.md`: 188 calls, 497.5 AIU, 18m 32s wall clock, 12% before / 88% from first handover to Quality; includes concurrent main-checkout work). Marked K56 Done and released `Crew2` and `development`. Not pushed to `origin/development` (awaiting User approval). |
 
 ## Resources
 
 | Resource | Held by | Status |
 |---|---|---|
-| Crew2 | Project Manager | held |
-| `development` | Project Manager | not held |
+| Crew2 | Project Manager | released |
+| `development` | Project Manager | released |
 
 ## Intent
 
@@ -60,7 +61,7 @@
 | **Example Sync** | Technical Writer | Both shipped Flight Profiles agree with the repository instruction on success and failure handling. | Quality | checked @ dd07f6c8a1548952f610393264f7099390a5a1d2 |
 | **Acceptance Testing** | Tester | Walk through a valid handoff with no success reply, a wrong assignee, an unavailable commit, and a valid handoff followed by a blocker. Negative cases report the problem; an unverifiable handoff authorizes no work. Confirm consultation and Setup acknowledgements still work as specified. Run the full QA suite and strict clean docs build. | Quality | checked @ 2b95cfcdf12f19bb7de34837afcd9fa73fa579b6 |
 | **User Validation** | Quality | Present the shipped rule and positive/negative walkthrough results for direct User acceptance. | User | checked @ 2b95cfcdf12f19bb7de34837afcd9fa73fa579b6 |
-| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K57 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | open |
+| **Integration & Closure** | Project Manager | All other active Goals are checked; apply `syspilot.parallel-change-integration` if K57 (`Crew1`) integrated first, squash-integrate into `development`, record statistics, and release resources. Push only with User approval. | — | done @ 725f4f8 |
 
 ## Records
 
