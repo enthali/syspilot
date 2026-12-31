@@ -69,7 +69,7 @@ class StatsCase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.repo = Path(self.tmp.name) / "repo"
+        self.repo = Path(self.tmp.name).resolve() / "repo"
         self.repo.mkdir()
         git(self.repo, "init", "-q")
         self.store = Path(self.tmp.name) / "store.db"
